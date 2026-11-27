@@ -8,7 +8,7 @@ GitStore requires **zero binary hosting**, operates on **two platforms only** (G
 
 ---
 
-## 🚀 Key Architectural Pillars (Hardened in Phase 0.1.13)
+## 🚀 Key Architectural Pillars (Hardened in Phase 0.1.14)
 
 1. **Strict Two-Platform Confinement:**
    - **GitHub:** GitHub Pages (Static Storefront), GitHub Actions (Privileged Batch Processing Engine), GitHub Issues (Ingestion Queue), GitHub Releases (Direct Binary Distribution).
@@ -48,19 +48,17 @@ GitStore requires **zero binary hosting**, operates on **two platforms only** (G
    - Permissions strictly purged of unsupported keys (`metadata: read` removed; `contents: write` for build/commit; `pages: write`, `id-token: write`, `contents: read` for deploy).
    - Decision separation: `commit_needed` is separated from `deploy_needed`. Case B recovery skips the commit step entirely, preserving the recovered commit SHA unchanged via a dedicated `resolve-sha` step.
    - Evaluates deployment status using dedicated endpoint `GET /repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}` checking for `status === "succeed"`. Unknown status halts execution immediately.
-9. **Bounded Fan-Out Subcollections, Work-Plan Concurrency Lock, Lease Renewal & Atomic Completion:**
-   - Finalization is separated into a 2-tier architecture respecting Firestore quotas and document bounds:
-     - **Tier 1 (State Anchor Transaction):** Reads `/system_config/catalog_state`, `/system_config/deployment_state`, and `/system_deployments/{generationId}` BEFORE writes. Requires `fanoutPreparationStatus === 'prepared'` and valid canonical 64-character hex `workPlanDigest` (failing closed as `PREPARED_DIGEST_MISSING_OR_INVALID_ABORT` if missing or malformed). Atomically commits exactly 3 state documents. Stale generations abort immediately (`stale_aborted`).
-     - **Tier 2 (Bounded Subcollection Fan-Out):** Work is partitioned into bounded subcollection documents (`/system_deployments/{generationId}/fanout_batches/{batchId}`) containing at most 400 IDs each (~55 KB conservative size, ~5.37% of 1 MiB limit). Parent generation document retains strictly $O(1)$ scalar summary counters (`expectedSubmissionCount`, `completedSubmissionCount`, `totalFanoutBatches`, `completedFanoutBatches`).
-     - **Concurrency-Safe Work-Plan Preparation:** `prepareFanoutBatches` reads fresh generation documents inside an atomic 15-minute preparation ownership transaction (`acquirePreparationLock`), preventing concurrent workers from preparing different plans. Validates all input IDs (`INVALID_SUBMISSION_ID_ABORT`), deduplicates, sorts lexicographically, computes canonical 64-character hex `workPlanDigest`, enforces immutability once prepared (`WORKPLAN_MUTATION_CONFLICT`), and deeply verifies child batches even on idempotent retries.
-     - **Active Batch Content Protection & Completed Immutability:** Never modifies `submissionIds` or `batchDigest` while a batch is actively leased; conflicting active batch content fails closed as `ACTIVE_BATCH_MUTATION_CONFLICT`. Completed batches remain strictly immutable (`COMPLETED_BATCH_CORRUPT_CONFLICT`).
-     - **Bounded Cleanup & Paginated Verification:** Stale batch cleanup and deep readback verification use bounded cursor pagination (`limit(50)` on `batchIndex` ASC). Cleanup never removes active or completed batches.
-     - **Fail-Closed Product & Revision Checks:** Missing product documents fail closed (`skipped_product_not_found`). Delisted and flagged products fail closed and are never published or reactivated. Submissions require a valid positive integer `approvedCatalogRevision <= capturedRevision`.
-     - **Option A Heartbeat Lease Renewal Protocol:** Batches are claimed via `acquireBatchLease()`. Before each mini-chunk, if remaining lease < 5 minutes, `renewBatchLease()` transactionally asserts ownership, verifies expiry, enforces a 60-minute ceiling from `leaseAcquiredAt` (`MAX_LEASE_WINDOW_EXCEEDED`), and extends `leaseExpiresAt` by 15 minutes. Renewal failure aborts worker execution (`LEASE_RENEWAL_LOST_ABORT`).
-     - **Global Generation Fence:** Mini-chunk transactions read `/system_config/deployment_state` at the same consistency boundary. If $genSeq < latestPublishedSequence$, fan-out aborts as stale (`STALE_GLOBAL_GENERATION_ABORT`), strictly preventing older generations from modifying unreached records once a newer generation publishes. Fails closed on equal-sequence conflicting IDs (`HALT_CONFLICT`).
-     - **Pure Transaction Callbacks & Atomic Completion:** Callbacks mutate zero outer variables; child batch completion and parent summary increments commit in a single atomic transaction.
-     - **Atomic Manual-Review Recovery with Deterministic Audit Logging:** Exhausted retries (5 attempts) or fatal sequence conflicts (`HALT_CONFLICT`) trigger a single atomic Firestore transaction (`db.runTransaction`) reading all docs before writes, transitioning active child batch to `manual_review` (lease cleared), parent generation to `manual_review`, and writing deterministic audit log `/admin_logs/fanout_mr_{genId}_{batchId}_attempt_{attempts}`.
-     - **Stable Immutable Reconciler Pagination:** Reconciler discovers incomplete published generations via cursor pagination ordered strictly by immutable `generationSequence` ASC (`limit(10)`, `startAfter(lastGenDoc)`). Status mutations during traversal do not shift cursor positioning, and scheduled multi-run sweeps recover remaining work without skip hazards.
+9. **Bounded Fan-Out Subcollections, Monotonic Token Preparation Fencing, Safe Cleanup & Atomic Completion:**
+   - Finalization is separated into a 2-tier architecture anchored by immutable fencing tokens (`preparationEpoch`, `leaseEpoch`), Firestore quotas, and document bounds:
+     - **Tier 1 (State Anchor Transaction):** Reads `/system_config/catalog_state`, `/system_config/deployment_state`, and `/system_deployments/{generationId}` BEFORE writes. Requires `fanoutPreparationStatus === 'prepared'`, cleared lock ownership (`!preparationOwner && !preparationExpiresAt`), and valid canonical 64-character hex `workPlanDigest` (`PREPARED_DIGEST_MISSING_OR_INVALID_ABORT`). Atomically commits exactly 3 state documents. Stale generations abort immediately (`stale_aborted`).
+     - **Tier 2 (Bounded Subcollection Fan-Out):** Work is partitioned into bounded subcollection documents (`/system_deployments/{generationId}/fanout_batches/{batchId}`) containing at most 400 IDs each (~55 KB conservative size, ~5.37% of 1 MiB limit). Parent generation document retains strictly $O(1)$ scalar summary counters.
+     - **Epoch-Fenced Work-Plan Preparation (`prepareFanoutBatches`):** Reads fresh generation state inside `acquirePreparationLock`, incrementing monotonic `preparationEpoch` (`+1`) with `preparationOwner`, `preparationDigest`, metadata counts, and 15-minute `preparationExpiresAt`. Stale cleanup, batch upserts (`upsertPreparedBatchFenced`), and final preparation commit (`finalizePreparationLock`) all re-assert owner, exact epoch, intended digest, and unexpired lock inside Firestore transactions.
+     - **Transaction-Fenced Stale Cleanup & Batch Immutability:** Paginates via `CLEANUP_PAGE_SIZE = 50` (`orderBy('batchIndex', 'asc')`, `startAfter`), executing `deleteStaleBatchIfPermitted` per candidate inside a transaction reading parent epoch + batch doc; protects completed, `manual_review`, newer-epoch (`batch.preparationEpoch > acquiredEpoch`), and active-lease batches (including `pending` -> `processing` transitions). Active batches cannot be mutated (`ACTIVE_BATCH_MUTATION_CONFLICT`); completed batches remain strictly immutable (`COMPLETED_BATCH_CORRUPT_CONFLICT`).
+     - **Fenced Fan-Out (`leaseEpoch`) & Option A Lease Renewal:** `acquireGenerationFanoutSlot` and `acquireBatchLease` establish parent eligibility and monotonic `leaseEpoch` (`+1`). `renewBatchLease` (<5m trigger, 60m ceiling), every mini-chunk transaction, and atomic batch completion validate `(leaseOwner, leaseEpoch)`, parent state, and Global Deployment Fence. Superseded workers exit with zero Firestore writes.
+     - **Fail-Closed Product & Revision Checks:** Missing, mismatched, `delisted`, `flagged`, or non-`active` products and invalid/post-capture `approvedCatalogRevision` fail closed.
+     - **Concurrency-Safe Atomic Generation Finalization (`finalizeGenerationIfComplete`):** Single transaction proving parent state, Global Fence, zero `pending`/`processing`/`manual_review` batches, zero out-of-bounds batches, exact `completed` `.count() === totalFanoutBatches` (detecting missing batches), and matching scalar counters before setting `status: 'finalized'`.
+     - **Fenced Atomic Manual-Review Recovery:** Eligible 5-retry or `HALT_CONFLICT` failures atomically update child batch, parent generation, and deterministic `/admin_logs/fanout_mr_{genId}_{batchId}_attempt_{attempts}` in ONE transaction; superseded workers write nothing.
+     - **Stable Immutable Reconciler Pagination:** Reconciler discovers incomplete published generations ordered strictly by immutable `generationSequence` ASC (`limit(10)`, `startAfter(lastGenDoc)`). Status mutations do not shift cursor ordering, and scheduled sweeps recover remaining work without skip hazards.
 10. **Single Shared Generation Ordering Function & Split-Job Workflow:**
     - Unified ordering logic across generation creation, Case B recovery, pre-deployment guard, and finalization into one shared function `evaluateGenerationOrdering(artifactSeq, artifactGenId, activeSeq, activeGenId)`.
     - Split-job workflow: `build-and-commit` (`contents: write`) and `deploy-to-pages` (`pages: write`, `id-token: write`, `contents: read` targeting `environment: github-pages`).
@@ -114,10 +112,10 @@ GitStore/
 │       ├── github-verifier.js      # REST API repository & asset validator
 │       ├── pre-deploy-guard.js     # Pre-deployment shared ordering assertion
 │       └── catalog-compiler.js     # Static JSON generator & recursive canonical digest
-├── docs/                           # Master Architectural Specifications (v1.13.0)
-│   ├── ARCHITECTURE.md             # Core system design, interface contracts, ADR-01 through ADR-22
+├── docs/                           # Master Architectural Specifications (v1.14.0)
+│   ├── ARCHITECTURE.md             # Core system design, interface contracts, ADR-01 through ADR-28
 │   ├── DATABASE_SCHEMA.md          # Complete Firestore schema, bounded fanout batches, reconciler logic & security rules
-│   ├── SECURITY.md                 # Threat model, RBAC, action-bound step-up auth, 19-row verification matrix
+│   ├── SECURITY.md                 # Threat model, RBAC, action-bound step-up auth, 36-scenario verification matrix
 │   ├── SUBMISSION_PIPELINE.md      # Ingestion lifecycle, 12-state state machine, 12 failure scenarios
 │   ├── AUTHENTICATION.md           # GitHub OAuth, magic links, App Check quotas, step-up proof
 │   ├── DEPLOYMENT_GUIDE.md         # Operations guide, split-job workflow, secrets, pre-deploy guard
@@ -146,25 +144,25 @@ All technical specifications are organized within the [`docs/`](./docs) director
 
 | Document | Purpose | Version | Status |
 |---|---|---|---|
-| [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) | High-level architecture, contracts, ADR-01 to ADR-26 | 1.13.0 | `IN_REVIEW` ⏳ |
-| [`docs/DATABASE_SCHEMA.md`](./docs/DATABASE_SCHEMA.md) | Firestore collections, security rules, bounded fanout batches, reconciler logic | 1.13.0 | `IN_REVIEW` ⏳ |
-| [`docs/SECURITY.md`](./docs/SECURITY.md) | Threat model, action-bound step-up proof, 18-scenario verification matrix | 1.13.0 | `IN_REVIEW` ⏳ |
-| [`docs/SUBMISSION_PIPELINE.md`](./docs/SUBMISSION_PIPELINE.md) | 12-state machine, ownership tiers, 12 failure scenarios | 1.13.0 | `IN_REVIEW` ⏳ |
+| [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) | High-level architecture, contracts, ADR-01 to ADR-28 | 1.14.0 | `IN_REVIEW` ⏳ |
+| [`docs/DATABASE_SCHEMA.md`](./docs/DATABASE_SCHEMA.md) | Firestore collections, security rules, bounded fanout batches, reconciler logic | 1.14.0 | `IN_REVIEW` ⏳ |
+| [`docs/SECURITY.md`](./docs/SECURITY.md) | Threat model, action-bound step-up proof, 36-scenario verification matrix | 1.14.0 | `IN_REVIEW` ⏳ |
+| [`docs/SUBMISSION_PIPELINE.md`](./docs/SUBMISSION_PIPELINE.md) | 12-state machine, ownership tiers, 12 failure scenarios | 1.14.0 | `IN_REVIEW` ⏳ |
 | [`docs/AUTHENTICATION.md`](./docs/AUTHENTICATION.md) | OAuth, magic links, App Check quotas, step-up proof | 1.9.0 | `IN_REVIEW` ⏳ |
-| [`docs/DEPLOYMENT_GUIDE.md`](./docs/DEPLOYMENT_GUIDE.md) | Node 24 workflow, secrets, pre-deploy guard, manifest v1.13.0 | 1.13.0 | `IN_REVIEW` ⏳ |
-| [`docs/TESTING_STRATEGY.md`](./docs/TESTING_STRATEGY.md) | Testing pyramid, digest test vectors, emulator tests | 1.13.0 | `IN_REVIEW` ⏳ |
+| [`docs/DEPLOYMENT_GUIDE.md`](./docs/DEPLOYMENT_GUIDE.md) | Node 24 workflow, secrets, pre-deploy guard, manifest v1.14.0 | 1.14.0 | `IN_REVIEW` ⏳ |
+| [`docs/TESTING_STRATEGY.md`](./docs/TESTING_STRATEGY.md) | Testing pyramid, digest test vectors, emulator tests | 1.14.0 | `IN_REVIEW` ⏳ |
 | [`docs/COST_AND_LIMITS.md`](./docs/COST_AND_LIMITS.md) | Free-tier limits, hard-stop behavior, zero-cost analysis | 1.9.0 | `IN_REVIEW` ⏳ |
 | [`docs/PRD.md`](./docs/PRD.md) | Product vision, target personas, functional requirements | 1.9.0 | `IN_REVIEW` ⏳ |
-| [`docs/SDD.md`](./docs/SDD.md) | System design, sequence diagrams, component breakdowns | 1.13.0 | `IN_REVIEW` ⏳ |
-| [`docs/PHASE_PLAN.md`](./docs/PHASE_PLAN.md) | Master development roadmap & phase control system | 1.13.0 | `IN_REVIEW` ⏳ |
-| [`docs/ROADMAP.md`](./docs/ROADMAP.md) | Strategic Gantt chart & execution timeline | 1.13.0 | `IN_REVIEW` ⏳ |
+| [`docs/SDD.md`](./docs/SDD.md) | System design, sequence diagrams, component breakdowns | 1.14.0 | `IN_REVIEW` ⏳ |
+| [`docs/PHASE_PLAN.md`](./docs/PHASE_PLAN.md) | Master development roadmap & phase control system | 1.14.0 | `IN_REVIEW` ⏳ |
+| [`docs/ROADMAP.md`](./docs/ROADMAP.md) | Strategic Gantt chart & execution timeline | 1.14.0 | `IN_REVIEW` ⏳ |
 | [`docs/UI_DESIGN_SYSTEM.md`](./docs/UI_DESIGN_SYSTEM.md) | Obsidian Dark Neo-Brutalist tokens & layout specs | 1.1.0 | `APPROVED` ✅ |
 
 ---
 
 ## 🚦 Project Status & Execution Governance
 
-- **Current Active Phase:** **Phase 0.1.13 — Work-Plan Concurrency, Lease Renewal & Reconciliation Correctness** (`IN_REVIEW` ⏳).
+- **Current Active Phase:** **Phase 0.1.14 — Preparation Fencing, Cleanup Safety & Finalization Integrity** (`IN_REVIEW` ⏳).
 - **Execution Rule:** GitStore operates under strict phase-gate control. Implementation work on **Phase 1 (Frontend Core Foundation)** requires explicit user `APPROVED` sign-off.
 - **Repository:** [`https://github.com/Rohitpvt/GitStore.git`](https://github.com/Rohitpvt/GitStore.git)
 - **Primary Branch:** `main`

@@ -1,8 +1,8 @@
 # GitStore — Master Phase Plan & Development Control System
 
-**Document Version:** 1.13.0  
-**Last Updated:** 2026-11-06  
-**Current Project State:** Phase 0.1.13 (Work-Plan Concurrency, Lease Renewal & Reconciliation Correctness) — `IN_REVIEW` 🔍 | Awaiting User `APPROVED` Gate for Phase 1  
+**Document Version:** 1.14.0  
+**Last Updated:** 2026-11-27  
+**Current Project State:** Phase 0.1.14 (Preparation Fencing, Cleanup Safety & Finalization Integrity) — `IN_REVIEW` 🔍 | Awaiting User `APPROVED` Gate for Phase 1  
 **Project Lead:** Technical Project Manager, Software Architect, & QA Lead  
 **Governing Standard:** Strict Dual-Platform Confinement (**GitHub** & **Firebase** ONLY)
 
@@ -39,7 +39,8 @@ To ensure strict quality control and eliminate premature execution:
 | **Phase 0.1.10**| Fan-Out Ordering, Firestore Scalability & Recovery Error Integrity | `COMPLETED` ✅ | 100% (All 5 core problems resolved & verified) | Hardened Baseline |
 | **Phase 0.1.11**| Fan-Out Generation Fencing, Idempotent Retry Accounting & Schema Truthfulness | `IN_REVIEW` ⏳ | 100% (All 8 core defect areas resolved & verified) | User Review Pending |
 | **Phase 0.1.12**| Fan-Out Work-Plan Integrity, Lease Ownership & Fail-Closed Recovery | `IN_REVIEW` ⏳ | 100% (All 7 core defect areas resolved & documented) | User Review Pending |
-| **Phase 0.1.13**| Work-Plan Concurrency, Lease Renewal & Reconciliation Correctness | `IN_REVIEW` ⏳ | 100% (All 7 core defect areas resolved & documented) | Active In Review |
+| **Phase 0.1.13**| Work-Plan Concurrency, Lease Renewal & Reconciliation Correctness | `IN_REVIEW` ⏳ | 100% (All 7 core defect areas resolved & documented) | User Review Pending |
+| **Phase 0.1.14**| Preparation Fencing, Cleanup Safety & Finalization Integrity | `IN_REVIEW` ⏳ | 100% (All 8 core audit areas resolved & documented) | Active In Review |
 | **Phase 1** | Frontend Core Foundation (Mock Storefront) | `NOT_STARTED` 🛑 | 0 / 5 Subphases | Requires Phase 0.1 Approval |
 | **Phase 2** | Firebase Foundation and Authentication | `NOT_STARTED` 🛑 | 0 / 4 Subphases | Requires Phase 1 Approval |
 | **Phase 3** | Developer Dashboard and Submission System | `NOT_STARTED` 🛑 | 0 / 4 Subphases | Requires Phase 2 Approval |
@@ -177,7 +178,7 @@ To ensure strict quality control and eliminate premature execution:
 ---
 
 ### Phase 0.1.13: Work-Plan Concurrency, Lease Renewal & Reconciliation Correctness
-- **Status:** `IN_REVIEW` ⏳ (All 7 Core Defect Areas Resolved & Documented; Active In Review)
+- **Status:** `IN_REVIEW` ⏳ (All 7 Core Defect Areas Resolved & Documented; Awaiting User Gate)
 - **Objective:** Resolve the 7 remaining architectural, security, and concurrency issues identified in the Phase 0.1.12 independent review:
   1. *Concurrency-Safe Work-Plan Preparation (`prepareFanoutBatches`):* Never relies on stale `genData` passed into the function; reads fresh generation documents inside an atomic 15-minute preparation ownership transaction (`acquirePreparationLock`). Prevents concurrent workers from preparing conflicting work plans for the same generation via `fanoutPreparationStatus: 'preparing'`, `preparationOwner`, and `preparationExpiresAt`. Expired preparation locks are safely reclaimable by subsequent workers. Enforces mandatory canonical 64-character hex `workPlanDigest` (`/^[0-9a-f]{64}$/`); missing or malformed digests fail closed as `PREPARED_DIGEST_MISSING_OR_INVALID_ABORT`. Even on idempotent retries where a generation is already marked `prepared`, it deeply verifies the persisted child batch plan before returning. Tier 1 publication strictly cannot proceed while preparation is incomplete or held by another worker.
   2. *Active Batch Content Protection & Completed Immutability:* Never modifies `submissionIds` or `batchDigest` while a batch is actively leased. Existing batch documents are read and asserted; if an active batch contains work-plan content differing from the expected plan, it fails closed as `ACTIVE_BATCH_MUTATION_CONFLICT` (never silently rewriting an active batch). Completed batches (`status === 'completed'`) remain strictly immutable; any digest mismatch fails closed as `COMPLETED_BATCH_CORRUPT_CONFLICT`.
@@ -188,6 +189,22 @@ To ensure strict quality control and eliminate premature execution:
   7. *Governance & Version Synchronization:* Corrects governance defect by maintaining Phase 0.1.11 and Phase 0.1.12 as `IN_REVIEW` ⏳ until explicit user acceptance. Synchronizes Data Schema Version `1.13.0`, Document Version `1.13.0`, deployment manifest `schemaVersion: "1.13.0"`, ADR range `ADR-01 to ADR-26`, and the 18-scenario formal verification matrix across all 11 documentation files.
 - **Files Modified:** All 11 architecture, schema, security, and governance files across `docs/` and root repository.
 - **Definition of Done (DoD):** All 7 defect areas resolved, ADR-25 and ADR-26 added, 18-scenario verification matrix populated with truthful classifications, documentation synchronized to v1.13.0, zero application code written, working tree verified clean.
+
+---
+
+### Phase 0.1.14: Preparation Fencing, Cleanup Safety & Finalization Integrity
+- **Status:** `IN_REVIEW` ⏳ (All 8 Core Audit Areas Resolved & Documented; Active In Review)
+- **Objective:** Resolve remaining correctness defects identified in the independent audit of Phase 0.1.13 (`450ddb9b8c67955c366e2c837425dd82f0865508`) without expanding scope or implementing application code:
+  1. *Code & Identifier Audit (`CLEANUP_PAGE_SIZE`):* Corrected the undeclared variable typo `CLEUP_PAGE_SIZE = 50` and hardcoded `50` in bounded cleanup pagination (`DATABASE_SCHEMA.md`), fixed mixed template-literal/placeholder strings across documentation, updated stale `actions/checkout` table row in `ARCHITECTURE.md`, and synchronized `SystemDeploymentSummary`.
+  2. *Preparation Lock Ownership Fencing & Atomic Final Commit (`finalizePreparationLock`):* Introduced monotonic `preparationEpoch` (`+1` per lock acquisition) alongside `preparationOwner`, `preparationDigest`, metadata counts, and 15-minute `preparationExpiresAt`. Re-wrote final preparation commit as an atomic transaction re-reading `genDocRef` and asserting owner, exact `preparationEpoch`, `'preparing'` state, stored digest/metadata match, and unexpired lock (`PREPARATION_LOCK_EXPIRED_ABORT` / `PREPARATION_FENCING_ABORT`).
+  3. *Complete Expiration & Reclamation Worker Fencing (`preparationEpoch`):* Wrapped stale deletion and child batch upserts (`upsertPreparedBatchFenced`) inside transactions verifying parent ownership and exact epoch token so an expired worker can never finalize, overwrite, or delete batches after lock expiration/reclamation.
+  4. *Transaction-Fenced Stale Batch Cleanup (`deleteStaleBatchIfPermitted`):* Paginates via `CLEANUP_PAGE_SIZE = 50` (`orderBy('batchIndex', 'asc')`, `startAfter`), executing per-candidate Firestore transactions reading both parent epoch and batch doc; refuses deletion of `completed`, `manual_review`, newer-epoch (`batch.preparationEpoch > acquiredEpoch`), and active-lease batches (including `pending` -> `processing` transitions racing between query and deletion).
+  5. *Fan-Out Worker Ownership & `leaseEpoch` Fencing:* Introduced monotonic `leaseEpoch` on `FanoutBatchDocument` and fenced generation entry (`acquireGenerationFanoutSlot`). Revalidated ownership, `leaseEpoch`, parent eligibility, and Global Deployment Fence inside `renewBatchLease`, every mini-chunk transaction, and atomic batch completion. Superseded workers exit with zero Firestore mutations (`isFencingOrSupersededError`).
+  6. *Concurrency-Safe Atomic Generation Finalization (`finalizeGenerationIfComplete`):* Replaced un-transactional query-then-update completion with one atomic transaction checking parent state, Global Fence, zero `pending`/`processing`/`manual_review` batches, zero out-of-bounds batches, exact `completed` `.count() === totalFanoutBatches` (catching missing batches), and parent scalar counter consistency.
+  7. *Fenced Error & Atomic Audit Integrity:* Isolated error and retry paths so superseded workers perform zero DB writes; protected `completed` batches and newer leases inside atomic manual-review recovery; handled missing parent/child docs with anomaly metadata while preserving deterministic `/admin_logs/fanout_mr_{genId}_{batchId}_attempt_{attempts}` idempotency.
+  8. *Expanded 36-Scenario Verification Matrix & Governance Preservation:* Retained 18 Phase 0.1.13 baseline scenarios (updated for epoch fencing) and added 18 Phase 0.1.14 scenarios (Scenarios 19–36) in `SECURITY.md`; added **ADR-27** and **ADR-28** in `ARCHITECTURE.md`; synchronized all 11 files to v1.14.0 while keeping Phases 0.1.11–0.1.14 `IN_REVIEW` and Phase 1 `NOT_STARTED`.
+- **Files Modified:** All 11 architecture, schema, security, and governance files across `docs/` and root repository.
+- **Definition of Done (DoD):** All audit defects closed cleanly, ADR-27 and ADR-28 codified, 36-scenario verification matrix complete with truthful `DOCUMENTED_TEST_SPECIFICATION` labels, all 11 docs synchronized to v1.14.0, zero application code written, working tree clean.
 
 ---
 
