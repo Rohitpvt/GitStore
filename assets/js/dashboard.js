@@ -18,9 +18,17 @@ export async function fetchUserSubmissions(uid) {
 }
 
 export function getNextBatchCountdown(now = new Date()) {
+  const slots = [7, 27, 47];
+  const utcMin = now.getUTCMinutes();
+  const utcSec = now.getUTCSeconds();
   const next = new Date(now);
-  const nextSlotMin = Math.floor(now.getUTCMinutes() / 20) * 20 + 20;
-  next.setUTCMinutes(nextSlotMin, 0, 0);
+  const nextSlot = slots.find((m) => m > utcMin || (m === utcMin && utcSec === 0));
+
+  if (nextSlot !== undefined) {
+    next.setUTCMinutes(nextSlot, 0, 0);
+  } else {
+    next.setUTCHours(now.getUTCHours() + 1, 7, 0, 0);
+  }
 
   const diffSec = Math.max(0, Math.floor((next.getTime() - now.getTime()) / 1000));
   const mins = String(Math.floor(diffSec / 60)).padStart(2, "0");

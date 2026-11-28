@@ -30,7 +30,7 @@
       </ul>
       <div class="nav-actions">
         <a class="btn btn-sm" href="./login.html" data-auth-guest>Sign In</a>
-        <a class="btn btn-sm" href="./profile.html">Profile</a>
+        <a class="btn btn-sm" href="./profile.html" data-auth-user style="display:none;">Profile</a>
         <a class="btn btn-sm btn-primary" href="./submit.html" data-scramble>+ Drop App</a>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
       </div>
@@ -41,8 +41,8 @@
     <a class="btn btn-sm" href="./explore.html">Explore Catalog</a>
     <a class="btn btn-sm" href="./submit.html">Submit Release</a>
     <a class="btn btn-sm" href="./dashboard.html">Queue Status</a>
-    <a class="btn btn-sm" href="./profile.html">Developer Profile</a>
-    <a class="btn btn-sm" href="./login.html">Developer Sign In</a>
+    <a class="btn btn-sm" href="./profile.html" data-auth-user style="display:none;">Developer Profile</a>
+    <a class="btn btn-sm" href="./login.html" data-auth-guest>Developer Sign In</a>
   </nav>
 
   <main class="container">

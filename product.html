@@ -27,7 +27,8 @@
       </ul>
       <div class="nav-actions">
         <a class="btn btn-sm" href="./explore.html">&larr; Back</a>
-        <a class="btn btn-sm" href="./profile.html">Profile</a>
+        <a class="btn btn-sm" href="./login.html" data-auth-guest>Sign In</a>
+        <a class="btn btn-sm" href="./profile.html" data-auth-user style="display:none;">Profile</a>
         <a class="btn btn-sm btn-primary" href="./submit.html">+ Drop App</a>
       </div>
     </div>
@@ -46,6 +47,9 @@
 
   <script type="module">
     import { loadProductById, escapeHtml } from "./assets/js/catalog.js";
+    import { syncNavAuth } from "./assets/js/auth.js";
+
+    syncNavAuth();
 
     const root = document.getElementById("product-root");
     const params = new URLSearchParams(window.location.search);

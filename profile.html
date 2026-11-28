@@ -26,7 +26,8 @@
         <li><a href="./dashboard.html">Queue</a></li>
       </ul>
       <div class="nav-actions">
-        <a class="btn btn-sm btn-green" href="./profile.html">Profile</a>
+        <a class="btn btn-sm" href="./login.html" data-auth-guest>Sign In</a>
+        <a class="btn btn-sm btn-green" href="./profile.html" data-auth-user style="display:none;">Profile</a>
         <a class="btn btn-sm btn-primary" href="./submit.html">+ Drop App</a>
       </div>
     </div>
@@ -155,10 +156,12 @@
   </footer>
 
   <script type="module">
-    import { watchAuth, logoutUser, getGithubProviderInfo } from "./assets/js/auth.js";
+    import { watchAuth, syncNavAuth, logoutUser, getGithubProviderInfo } from "./assets/js/auth.js";
     import { loadUserProfile, saveUserProfile } from "./assets/js/profile.js";
     import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
     import { loadCatalog, escapeHtml } from "./assets/js/catalog.js";
+
+    syncNavAuth();
 
     const alertBox = document.getElementById("profile-alert");
     const guestBox = document.getElementById("profile-guest");
@@ -268,12 +271,12 @@
                 ? `<a class="text-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">View &nearr;</a>`
                 : `<span class="tech-label">#${escapeHtml(item.queueNumber)}</span>`;
             return `
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--glass-border); background:var(--bg-secondary);">
-                <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 12px; border:1px solid var(--glass-border); background:var(--bg-secondary);">
+                <div style="min-width:0; flex:1;">
                   <strong>${escapeHtml(item.productData?.displayName || item.repoName)}</strong>
-                  <div class="tech-label">${escapeHtml(item.assetName)}</div>
+                  <div class="tech-label" style="overflow-wrap:anywhere; word-break:break-word;">${escapeHtml(item.assetName)}</div>
                 </div>
-                <div style="display:flex; align-items:center; gap:10px;">
+                <div style="display:flex; align-items:center; gap:10px; flex-shrink:0; white-space:nowrap;">
                   <span class="badge ${badgeClass}">${escapeHtml(item.status)}</span>
                   ${link}
                 </div>

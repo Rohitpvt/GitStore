@@ -26,7 +26,8 @@
         <li><a class="active" href="./dashboard.html">Queue</a></li>
       </ul>
       <div class="nav-actions">
-        <a class="btn btn-sm" href="./profile.html">Profile</a>
+        <a class="btn btn-sm" href="./login.html" data-auth-guest>Sign In</a>
+        <a class="btn btn-sm" href="./profile.html" data-auth-user style="display:none;">Profile</a>
         <a class="btn btn-sm btn-primary" href="./submit.html">+ Drop App</a>
       </div>
     </div>
@@ -77,11 +78,13 @@
   </main>
 
   <script type="module">
-    import { watchAuth } from "./assets/js/auth.js";
+    import { watchAuth, syncNavAuth } from "./assets/js/auth.js";
     import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
     import { escapeHtml } from "./assets/js/catalog.js";
     import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import { db } from "./assets/js/firebase-config.js";
+
+    syncNavAuth();
 
     const statusEl = document.getElementById("dash-status");
     const tbody = document.getElementById("queue-tbody");

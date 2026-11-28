@@ -78,5 +78,8 @@ export function syncNavAuth() {
     document.querySelectorAll("[data-auth-guest]").forEach((el) => {
       el.style.display = user ? "none" : "";
     });
+    document.querySelectorAll("[data-auth-user]").forEach((el) => {
+      el.style.display = user ? "inline-flex" : "none";
+    });
   });
 }
