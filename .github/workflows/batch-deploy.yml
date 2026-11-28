@@ -58,7 +58,12 @@ jobs:
 
   deploy-pages:
     needs: process-batch
-    if: always() && !cancelled() && needs.process-batch.result != 'failure' && (github.event_name == 'push' || needs.process-batch.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')
+    # Never deploy on schedule/dispatch if 0 submissions were published (changed != 'true')
+    if: >-
+      always() &&
+      !cancelled() &&
+      needs.process-batch.result != 'failure' &&
+      (github.event_name == 'push' || needs.process-batch.outputs.changed == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
