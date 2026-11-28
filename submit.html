@@ -226,7 +226,10 @@
           alertBox.innerHTML = `<div class="status-banner success">Detected Skill Repo (<code>${hasSkillMd}</code>) in <strong>${owner}/${repo}</strong> and auto-filled all fields!</div>`;
         } else {
           pickerWrap.style.display = "none";
-          const liveWebUrl = repoData.homepage || parsedMd.liveUrl || "";
+          const ghPagesUrl = repoData.has_pages
+            ? `https://${owner.toLowerCase()}.github.io/${repo}/`
+            : "";
+          const liveWebUrl = (repoData.homepage || "").trim() || ghPagesUrl || parsedMd.liveUrl || "";
           const isWeb = Boolean(liveWebUrl) || fileNames.some((n) => n.toLowerCase() === "index.html" || n.toLowerCase() === "package.json");
           if ((repoData.topics || []).some((t) => /skill|agent/i.test(t))) {
             categoryEl.value = "agent-skill";

@@ -68,9 +68,10 @@ export function extractMetadataFromMarkdown(md, owner, repo, branch) {
     })
     .slice(0, 6);
 
-  // Extract first non-GitHub live URL if homepage isn't set
+  // Extract first non-GitHub live app URL if homepage isn't set (ignoring badge/runtime/license links)
   const urlMatches = [...body.matchAll(/https?:\/\/[^\s)>"']+/g)].map((m) => m[0]);
-  const liveUrl = urlMatches.find((u) => !/github\.com|shields\.io|githubusercontent\.com/i.test(u)) || "";
+  const ignorePattern = /github\.com|shields\.io|githubusercontent\.com|python\.org|nodejs\.org|npmjs\.com|pypi\.org|opensource\.org|creativecommons\.org|mit-license\.org|apache\.org|w3\.org/i;
+  const liveUrl = urlMatches.find((u) => !ignorePattern.test(u)) || "";
 
   // Clean markdown into readable plain text
   const plainLines = body
