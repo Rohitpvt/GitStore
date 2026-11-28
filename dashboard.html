@@ -43,6 +43,21 @@
 
     <div id="dash-status"></div>
 
+    <section class="system-strip" style="margin-top:0; margin-bottom:20px;">
+      <div class="stat-tile crosshair-box">
+        <div class="tech-label">NEXT_BATCH_DEPLOY</div>
+        <div id="batch-countdown" class="stat-tile-value text-cyan">--:--</div>
+      </div>
+      <div class="stat-tile crosshair-box">
+        <div class="tech-label">ESTIMATED_GO_LIVE</div>
+        <div id="batch-target-time" class="stat-tile-value text-green" style="font-size:1.25rem; margin-top:4px;">--:--</div>
+      </div>
+      <div class="stat-tile crosshair-box">
+        <div class="tech-label">BATCH_SCHEDULE</div>
+        <div class="stat-tile-value" style="font-size:1.1rem; margin-top:4px;">EVERY 20 MIN (UTC)</div>
+      </div>
+    </section>
+
     <div class="glass-panel crosshair-box queue-table-wrap">
       <table class="queue-table">
         <thead>
@@ -63,11 +78,21 @@
 
   <script type="module">
     import { watchAuth } from "./assets/js/auth.js";
-    import { fetchUserSubmissions } from "./assets/js/dashboard.js";
+    import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
     import { escapeHtml } from "./assets/js/catalog.js";
 
     const statusEl = document.getElementById("dash-status");
     const tbody = document.getElementById("queue-tbody");
+    const countdownEl = document.getElementById("batch-countdown");
+    const targetTimeEl = document.getElementById("batch-target-time");
+
+    startBatchCountdown(({ formatted, targetLocalTime }) => {
+      countdownEl.textContent = formatted;
+      targetTimeEl.textContent = targetLocalTime;
+      document.querySelectorAll("[data-live-batch-eta]").forEach((el) => {
+        el.textContent = `Going live in ${formatted} (~${targetLocalTime})`;
+      });
+    });
 
     function badgeFor(status) {
       if (status === "published") return `<span class="badge badge-green">PUBLISHED</span>`;
@@ -94,10 +119,12 @@
         }
         tbody.innerHTML = items
           .map((item) => {
-            const action =
-              item.status === "published" && item.publishedProductId
-                ? `<a class="text-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">Open Store Page &rarr;</a>`
-                : escapeHtml(item.rejectionReason || "Waiting for 20-min batch");
+            let action = escapeHtml(item.rejectionReason || "Waiting for 20-min batch");
+            if (item.status === "published" && item.publishedProductId) {
+              action = `<a class="text-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">Open Store Page &rarr;</a>`;
+            } else if (item.status === "queued" || item.status === "approved_for_batch") {
+              action = `<span class="text-cyan" data-live-batch-eta>Going live in ${escapeHtml(countdownEl.textContent)}</span>`;
+            }
             return `
               <tr>
                 <td><strong>#${escapeHtml(item.queueNumber)}</strong></td>

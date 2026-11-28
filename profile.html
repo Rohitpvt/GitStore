@@ -83,6 +83,7 @@
         <div class="stat-tile crosshair-box">
           <div class="tech-label">IN_BATCH_QUEUE</div>
           <div id="stat-sub-queue" class="stat-tile-value text-cyan">00</div>
+          <div id="prof-batch-timer" class="tech-label text-cyan" style="margin-top:4px; display:none;">NEXT: --:--</div>
         </div>
         <div class="stat-tile crosshair-box">
           <div class="tech-label">REVIEW_OR_REJECTED</div>
@@ -156,7 +157,7 @@
   <script type="module">
     import { watchAuth, logoutUser, getGithubProviderInfo } from "./assets/js/auth.js";
     import { loadUserProfile, saveUserProfile } from "./assets/js/profile.js";
-    import { fetchUserSubmissions } from "./assets/js/dashboard.js";
+    import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
     import { loadCatalog, escapeHtml } from "./assets/js/catalog.js";
 
     const alertBox = document.getElementById("profile-alert");
@@ -246,6 +247,14 @@
         document.getElementById("stat-sub-pub").textContent = pad2(pub);
         document.getElementById("stat-sub-queue").textContent = pad2(queued);
         document.getElementById("stat-sub-other").textContent = pad2(other);
+
+        if (queued > 0) {
+          const timerEl = document.getElementById("prof-batch-timer");
+          timerEl.style.display = "block";
+          startBatchCountdown(({ formatted }) => {
+            timerEl.textContent = `GO LIVE IN ${formatted}`;
+          });
+        }
 
         const listEl = document.getElementById("recent-releases-list");
         if (allReleases.length === 0) {

@@ -16,3 +16,24 @@ export async function fetchUserSubmissions(uid) {
     .map((d) => ({ id: d.id, ...d.data() }))
     .sort((a, b) => (b.queueNumber || 0) - (a.queueNumber || 0));
 }
+
+export function getNextBatchCountdown(now = new Date()) {
+  const next = new Date(now);
+  const nextSlotMin = Math.floor(now.getUTCMinutes() / 20) * 20 + 20;
+  next.setUTCMinutes(nextSlotMin, 0, 0);
+
+  const diffSec = Math.max(0, Math.floor((next.getTime() - now.getTime()) / 1000));
+  const mins = String(Math.floor(diffSec / 60)).padStart(2, "0");
+  const secs = String(diffSec % 60).padStart(2, "0");
+
+  return {
+    formatted: `${mins}:${secs}`,
+    targetLocalTime: next.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    remainingSeconds: diffSec
+  };
+}
+
+export function startBatchCountdown(onTick) {
+  onTick(getNextBatchCountdown());
+  return setInterval(() => onTick(getNextBatchCountdown()), 1000);
+}

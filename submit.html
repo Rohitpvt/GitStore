@@ -126,6 +126,7 @@
     import { watchAuth } from "./assets/js/auth.js";
     import { isFirebaseConfigured } from "./assets/js/firebase-config.js";
     import { parseGitHubRepoUrl, fetchRepoAndReleases, extractMetadataFromMarkdown, enqueueSubmission, slugify } from "./assets/js/submit.js";
+    import { getNextBatchCountdown } from "./assets/js/dashboard.js";
 
     const alertBox = document.getElementById("submit-alert");
     const form = document.getElementById("submit-form");
@@ -294,7 +295,8 @@
           }
         });
 
-        alertBox.innerHTML = `<div class="status-banner success">Queued as <strong>#${result.queueNumber}</strong>! Redirecting to your queue dashboard...</div>`;
+        const eta = getNextBatchCountdown();
+        alertBox.innerHTML = `<div class="status-banner success">Queued as <strong>#${result.queueNumber}</strong>! Next 20-min batch goes live in <strong>${eta.formatted}</strong> (~${eta.targetLocalTime}). Redirecting...</div>`;
         setTimeout(() => {
           window.location.href = "./dashboard.html";
         }, 1200);
