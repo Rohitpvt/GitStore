@@ -43,17 +43,22 @@ export function initHeroSplitReveal() {
   }
 
   const lines = heroTitle.innerHTML.split(/<br\s*\/?>/i);
+  let charIndex = 0;
   heroTitle.innerHTML = lines
-    .map((line, lineIdx) => {
-      const clean = line.trim();
-      const chars = [...clean]
-        .map((ch, i) => {
-          const delay = (lineIdx * 8 + i) * 22;
-          const safe = ch === " " ? "&nbsp;" : ch;
-          return `<span class="split-char" style="transition-delay:${delay}ms">${safe}</span>`;
+    .map((line) => {
+      const words = line.trim().split(/\s+/);
+      const wordHtml = words
+        .map((word) => {
+          const chars = [...word]
+            .map((ch) => {
+              const delay = charIndex++ * 22;
+              return `<span class="split-char" style="transition-delay:${delay}ms">${ch}</span>`;
+            })
+            .join("");
+          return `<span class="split-word">${chars}</span>`;
         })
-        .join("");
-      return `<span class="split-line">${chars}</span>`;
+        .join(" ");
+      return `<span class="split-line">${wordHtml}</span>`;
     })
     .join("");
 
