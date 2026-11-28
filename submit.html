@@ -78,7 +78,7 @@
             <option value="desktop-app">Desktop App</option>
             <option value="android-apk">Android APK</option>
             <option value="cli-tool">CLI Tool</option>
-            <option value="web-template">Web Template</option>
+            <option value="web-template">Web App / Template</option>
             <option value="agent-skill">Agent Skill / Skill Repo</option>
           </select>
         </div>
@@ -101,6 +101,7 @@
           <label><input type="checkbox" name="platform" value="macos" /> macOS</label>
           <label><input type="checkbox" name="platform" value="linux" /> Linux</label>
           <label><input type="checkbox" name="platform" value="android" /> Android</label>
+          <label><input type="checkbox" name="platform" value="web" /> Web</label>
           <label><input type="checkbox" name="platform" value="ai-agent" /> AI Agent / Skill</label>
         </div>
       </div>
@@ -224,11 +225,20 @@
           alertBox.innerHTML = `<div class="status-banner success">Detected Skill Repo (<code>${hasSkillMd}</code>) in <strong>${owner}/${repo}</strong> and auto-filled all fields!</div>`;
         } else {
           pickerWrap.style.display = "none";
+          const liveWebUrl = repoData.homepage || parsedMd.liveUrl || "";
+          const isWeb = Boolean(liveWebUrl) || fileNames.some((n) => n.toLowerCase() === "index.html" || n.toLowerCase() === "package.json");
           if ((repoData.topics || []).some((t) => /skill|agent/i.test(t))) {
             categoryEl.value = "agent-skill";
             setPlatforms(["ai-agent"]);
+            document.getElementById("asset-name").value = "SKILL.md";
+            document.getElementById("release-tag").value = branch;
+          } else if (isWeb) {
+            categoryEl.value = "web-template";
+            setPlatforms(["web"]);
+            document.getElementById("asset-name").value = liveWebUrl || "source-archive.zip";
+            document.getElementById("release-tag").value = branch;
           }
-          alertBox.innerHTML = `<div class="status-banner">Repo found (${owner}/${repo}) and metadata auto-filled, but no binary Releases or <code>SKILL.md</code> were detected.</div>`;
+          alertBox.innerHTML = `<div class="status-banner success">Repo found (${owner}/${repo}) and all fields auto-filled! Ready to push to queue.</div>`;
         }
       } catch (err) {
         alertBox.innerHTML = `<div class="status-banner error">${err.message}</div>`;

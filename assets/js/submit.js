@@ -68,10 +68,15 @@ export function extractMetadataFromMarkdown(md, owner, repo, branch) {
     })
     .slice(0, 6);
 
+  // Extract first non-GitHub live URL if homepage isn't set
+  const urlMatches = [...body.matchAll(/https?:\/\/[^\s)>"']+/g)].map((m) => m[0]);
+  const liveUrl = urlMatches.find((u) => !/github\.com|shields\.io|githubusercontent\.com/i.test(u)) || "";
+
   // Clean markdown into readable plain text
   const plainLines = body
     .replace(/```[\s\S]*?```/g, "")
     .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
+    .replace(/\[\]\(([^)]+)\)/g, "$1")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/<[^>]+>/g, "")
     .split(/\r?\n/)
@@ -81,7 +86,7 @@ export function extractMetadataFromMarkdown(md, owner, repo, branch) {
   const tagline = (plainLines[0] || "").slice(0, 140);
   const description = plainLines.slice(0, 8).join("\n\n").slice(0, 1500);
 
-  return { tagline, description, promoImages };
+  return { tagline, description, promoImages, liveUrl };
 }
 
 export function slugify(text) {
