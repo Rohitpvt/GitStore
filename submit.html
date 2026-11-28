@@ -277,6 +277,11 @@
       try {
         const { owner, repo, canonicalUrl } = parseGitHubRepoUrl(document.getElementById("repo-url").value);
         const displayName = document.getElementById("display-name").value.trim();
+        const assetNameVal = document.getElementById("asset-name").value.trim();
+        let categoryVal = document.getElementById("category").value;
+        if (/^https?:\/\//i.test(assetNameVal) && categoryVal === "desktop-app") {
+          categoryVal = "web-template";
+        }
         const promoImages = document
           .getElementById("promo-urls")
           .value.split("\n")
@@ -287,14 +292,14 @@
           repoUrl: canonicalUrl,
           repoOwner: owner,
           repoName: repo,
-          assetName: document.getElementById("asset-name").value.trim(),
+          assetName: assetNameVal,
           releaseTag: document.getElementById("release-tag").value.trim() || "latest",
           productData: {
             displayName,
             slug: slugify(displayName),
             tagline: document.getElementById("tagline").value.trim(),
             description: document.getElementById("description").value.trim(),
-            category: document.getElementById("category").value,
+            category: categoryVal,
             platforms,
             iconUrl: document.getElementById("icon-url").value.trim(),
             promoImages

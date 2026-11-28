@@ -91,14 +91,29 @@
     const countdownEl = document.getElementById("batch-countdown");
     const targetTimeEl = document.getElementById("batch-target-time");
     const adminLink = document.getElementById("admin-panel-link");
+    let countdownTimerId = null;
 
-    startBatchCountdown(({ formatted, targetLocalTime }) => {
-      countdownEl.textContent = formatted;
-      targetTimeEl.textContent = targetLocalTime;
-      document.querySelectorAll("[data-live-batch-eta]").forEach((el) => {
-        el.textContent = `Going live in ${formatted} (~${targetLocalTime})`;
+    function setIdleTimer() {
+      if (countdownTimerId) {
+        clearInterval(countdownTimerId);
+        countdownTimerId = null;
+      }
+      countdownEl.textContent = "IDLE";
+      targetTimeEl.textContent = "NO QUEUED ITEMS";
+    }
+
+    function ensureActiveTimer() {
+      if (countdownTimerId) return;
+      countdownTimerId = startBatchCountdown(({ formatted, targetLocalTime }) => {
+        countdownEl.textContent = formatted;
+        targetTimeEl.textContent = targetLocalTime;
+        document.querySelectorAll("[data-live-batch-eta]").forEach((el) => {
+          el.textContent = `Going live in ${formatted} (~${targetLocalTime})`;
+        });
       });
-    });
+    }
+
+    setIdleTimer();
 
     function badgeFor(status) {
       if (status === "published") return `<span class="badge badge-green">PUBLISHED</span>`;
@@ -129,6 +144,13 @@
 
       try {
         const items = await fetchUserSubmissions(user.uid);
+        const hasQueued = items.some((i) => i.status === "queued" || i.status === "approved_for_batch");
+        if (hasQueued) {
+          ensureActiveTimer();
+        } else {
+          setIdleTimer();
+        }
+
         if (items.length === 0) {
           tbody.innerHTML = `<tr><td colspan="5" class="text-muted">No submissions yet. <a class="text-cyan" href="./submit.html">Submit your first app</a>.</td></tr>`;
           return;

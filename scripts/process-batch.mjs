@@ -39,7 +39,8 @@ async function verifySubmission(sub) {
   if (!repoOwner || !repoName || !assetName) {
     throw new Error("Missing repository owner, name, or asset filename.");
   }
-  if (sub.productData?.category !== "web-template" && !hasAllowedExtension(assetName)) {
+  const isHttpUrl = /^https?:\/\//i.test(assetName);
+  if (!isHttpUrl && sub.productData?.category !== "web-template" && !hasAllowedExtension(assetName)) {
     throw new Error(`Unsupported asset extension for "${assetName}". Allowed: ${ALLOWED_EXTENSIONS.join(", ")}`);
   }
 
@@ -60,14 +61,13 @@ async function verifySubmission(sub) {
     };
   }
 
-  // Web apps / templates can link to a live URL or branch archive without a binary Release
-  if (sub.productData?.category === "web-template") {
+  // Web apps / templates or any direct live URL publish without requiring a binary Release
+  if (isHttpUrl || sub.productData?.category === "web-template") {
     const branch = repoData.default_branch || "main";
-    const isUrl = /^https?:\/\//i.test(assetName);
     return {
       repoData,
       releaseTag: branch,
-      downloadUrl: isUrl ? assetName : (repoData.homepage || `https://github.com/${repoOwner}/${repoName}/archive/refs/heads/${branch}.zip`),
+      downloadUrl: isHttpUrl ? assetName : (repoData.homepage || `https://github.com/${repoOwner}/${repoName}/archive/refs/heads/${branch}.zip`),
       assetSizeBytes: null
     };
   }
