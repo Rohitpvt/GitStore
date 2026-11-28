@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In // GitStore</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./explore.html">Explore</a></li>
+        <li><a href="./submit.html">Submit</a></li>
+        <li><a href="./dashboard.html">Queue</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="./index.html">Storefront</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="display:flex; align-items:center; justify-content:center; min-height:70vh;">
+    <section class="glass-panel crosshair-box" style="max-width:480px; width:100%;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="36" height="36" />
+        <span class="brand-logo" style="font-size:1.45rem;">GITSTORE</span>
+      </div>
+      <span class="tech-label">AUTH_GATEWAY // GITHUB_OAUTH</span>
+      <h1 class="section-title" style="margin: 8px 0 12px;">Developer Sign In</h1>
+      <p class="text-muted" style="margin-bottom: 24px;">
+        Authenticate with GitHub so GitStore can verify repository ownership for automatic 10-minute batch publishing.
+      </p>
+
+      <div id="auth-status"></div>
+
+      <div id="signed-out-view">
+        <button id="github-login-btn" type="button" class="btn btn-primary" style="width:100%;">
+          Continue with GitHub
+        </button>
+      </div>
+
+      <div id="signed-in-view" style="display:none;">
+        <p style="margin-bottom:16px;">Signed in as <strong id="user-name" class="text-green"></strong></p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-green" href="./submit.html">Submit a Repo</a>
+          <a class="btn" href="./dashboard.html">View Queue</a>
+          <button id="logout-btn" type="button" class="btn btn-sm">Sign Out</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { watchAuth, signInWithGitHub, logoutUser } from "./assets/js/auth.js";
+    import { isFirebaseConfigured } from "./assets/js/firebase-config.js";
+
+    const statusBox = document.getElementById("auth-status");
+    const signedOutView = document.getElementById("signed-out-view");
+    const signedInView = document.getElementById("signed-in-view");
+    const userNameEl = document.getElementById("user-name");
+    const loginBtn = document.getElementById("github-login-btn");
+    const logoutBtn = document.getElementById("logout-btn");
+
+    if (!isFirebaseConfigured()) {
+      statusBox.innerHTML = `<div class="status-banner error">Firebase is not configured yet. Add your project credentials in <code>assets/js/firebase-config.js</code> (see <code>docs/SETUP_GUIDE.md</code>).</div>`;
+      loginBtn.disabled = true;
+    }
+
+    watchAuth((user) => {
+      if (user) {
+        signedOutView.style.display = "none";
+        signedInView.style.display = "block";
+        userNameEl.textContent = user.displayName || user.email || "GitHub Developer";
+      } else {
+        signedOutView.style.display = "block";
+        signedInView.style.display = "none";
+      }
+    });
+
+    loginBtn.addEventListener("click", async () => {
+      statusBox.innerHTML = "";
+      try {
+        await signInWithGitHub();
+        const next = new URLSearchParams(window.location.search).get("next");
+        if (next) window.location.href = next;
+      } catch (err) {
+        statusBox.innerHTML = `<div class="status-banner error">${err.message}</div>`;
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await logoutUser();
+    });
+  </script>
+</body>
+</html>

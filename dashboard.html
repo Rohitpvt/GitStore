@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queue Dashboard // GitStore</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./explore.html">Explore</a></li>
+        <li><a href="./submit.html">Submit</a></li>
+        <li><a class="active" href="./dashboard.html">Queue</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm btn-primary" href="./submit.html">+ New Submission</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 24px;">
+    <div class="section-header" style="margin-top:0;">
+      <div>
+        <span class="tech-label">BATCH_STACK_TRACKER // 10M_DEPLOY</span>
+        <h1 class="section-title">Developer Queue</h1>
+      </div>
+      <a class="btn btn-sm" href="./admin.html">Admin Panel</a>
+    </div>
+
+    <div id="dash-status"></div>
+
+    <div class="glass-panel crosshair-box queue-table-wrap">
+      <table class="queue-table">
+        <thead>
+          <tr>
+            <th>Queue #</th>
+            <th>App Name</th>
+            <th>Repository &amp; Asset</th>
+            <th>Status</th>
+            <th>Notes / Action</th>
+          </tr>
+        </thead>
+        <tbody id="queue-tbody">
+          <tr><td colspan="5" class="text-muted">Checking authentication...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script type="module">
+    import { watchAuth } from "./assets/js/auth.js";
+    import { fetchUserSubmissions } from "./assets/js/dashboard.js";
+    import { escapeHtml } from "./assets/js/catalog.js";
+
+    const statusEl = document.getElementById("dash-status");
+    const tbody = document.getElementById("queue-tbody");
+
+    function badgeFor(status) {
+      if (status === "published") return `<span class="badge badge-green">PUBLISHED</span>`;
+      if (status === "rejected") return `<span class="badge badge-pink">REJECTED</span>`;
+      return `<span class="badge badge-cyan">${escapeHtml(status.toUpperCase())}</span>`;
+    }
+
+    watchAuth(async (user, configured) => {
+      if (!configured) {
+        statusEl.innerHTML = `<div class="status-banner error">Firebase is not configured yet.</div>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="text-muted">Configure Firebase to view your queue.</td></tr>`;
+        return;
+      }
+      if (!user) {
+        tbody.innerHTML = `<tr><td colspan="5"><a class="text-cyan" href="./login.html?next=./dashboard.html">Sign in with GitHub</a> to view your submissions.</td></tr>`;
+        return;
+      }
+
+      try {
+        const items = await fetchUserSubmissions(user.uid);
+        if (items.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-muted">No submissions yet. <a class="text-cyan" href="./submit.html">Submit your first app</a>.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = items
+          .map((item) => {
+            const action =
+              item.status === "published" && item.publishedProductId
+                ? `<a class="text-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">Open Store Page &rarr;</a>`
+                : escapeHtml(item.rejectionReason || "Waiting for 10-min batch");
+            return `
+              <tr>
+                <td><strong>#${escapeHtml(item.queueNumber)}</strong></td>
+                <td>${escapeHtml(item.productData?.displayName || item.repoName)}</td>
+                <td>${escapeHtml(item.repoOwner)}/${escapeHtml(item.repoName)}<br /><span class="tech-label">${escapeHtml(item.assetName)}</span></td>
+                <td>${badgeFor(item.status)}</td>
+                <td>${action}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      } catch (err) {
+        statusEl.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+// Static Catalog Loader & UI Helpers (0 Firestore reads for public browsing)
+
+export function escapeHtml(str = "") {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+export async function loadCatalog() {
+  const res = await fetch("./data/catalog.json", { cache: "no-store" });
+  if (!res.ok) throw new Error(`Failed to load catalog (${res.status})`);
+  return res.json();
+}
+
+export async function loadCategories() {
+  const res = await fetch("./data/categories.json", { cache: "no-store" });
+  if (!res.ok) throw new Error(`Failed to load categories (${res.status})`);
+  return res.json();
+}
+
+export async function loadProductById(productId) {
+  const safeId = encodeURIComponent(productId);
+  const res = await fetch(`./data/products/${safeId}.json`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`Product not found (${res.status})`);
+  return res.json();
+}
+
+export function renderProductCard(product) {
+  const platforms = (product.platforms || [])
+    .map((p) => `<span class="badge badge-cyan">${escapeHtml(p)}</span>`)
+    .join("");
+
+  const verifiedBadge = product.verifiedOwner
+    ? `<span class="badge badge-green">VERIFIED_OWNER</span>`
+    : `<span class="badge">COMMUNITY</span>`;
+
+  const fallbackIcon = `https://avatars.githubusercontent.com/${encodeURIComponent(product.repoOwner || "github")}?size=120`;
+  const iconUrl = product.iconUrl || fallbackIcon;
+
+  return `
+    <article class="product-card crosshair-box">
+      <div>
+        <div class="product-card-head">
+          <img class="product-icon" src="${escapeHtml(iconUrl)}" alt="${escapeHtml(product.displayName)} icon" loading="lazy" />
+          <div>
+            <h3 class="product-title">${escapeHtml(product.displayName)}</h3>
+            <span class="tech-label">${escapeHtml(product.repoOwner)}/${escapeHtml(product.repoName)}</span>
+          </div>
+        </div>
+        <p class="product-tagline" style="margin-top: 12px;">${escapeHtml(product.tagline)}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top: 12px;">
+          ${verifiedBadge}
+          ${platforms}
+        </div>
+      </div>
+      <div class="product-meta-row">
+        <span>${escapeHtml(product.assetName || "Release")} · ${escapeHtml(product.version || "latest")}</span>
+        <a class="btn btn-sm btn-primary" href="./product.html?id=${encodeURIComponent(product.id)}">Inspect</a>
+      </div>
+    </article>
+  `;
+}
+
+export function renderMenuItemRow(product) {
+  const fallbackIcon = `https://avatars.githubusercontent.com/${encodeURIComponent(product.repoOwner || "github")}?size=120`;
+  const iconUrl = product.iconUrl || fallbackIcon;
+  return `
+    <div class="menu-item">
+      <img class="product-icon" style="width:44px;height:44px;" src="${escapeHtml(iconUrl)}" alt="${escapeHtml(product.displayName)} icon" loading="lazy" />
+      <div>
+        <strong style="font-family:var(--font-display); font-size:1.05rem;">${escapeHtml(product.displayName)}</strong>
+        <div class="tech-label">${escapeHtml(product.repoOwner)}/${escapeHtml(product.repoName)} · ${escapeHtml(product.assetName)}</div>
+      </div>
+      <div class="menu-item-leader" aria-hidden="true"></div>
+      <span class="badge badge-cyan">${escapeHtml(product.version || "latest")}</span>
+      <a class="btn btn-sm btn-primary" href="./product.html?id=${encodeURIComponent(product.id)}">GET_BUILD</a>
+    </div>
+  `;
+}

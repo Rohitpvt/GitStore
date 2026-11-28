@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitStore // Open Software &amp; Release Depot</title>
+  <meta name="description" content="A Play Store–style storefront for GitHub Releases (.exe, .apk, .zip, .dmg) hosted 100% on GitHub Pages." />
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+</head>
+<body>
+  <canvas id="grain-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./explore.html">Explore</a></li>
+        <li><a href="./submit.html">Submit</a></li>
+        <li><a href="./dashboard.html">Queue</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="./login.html">Sign In</a>
+        <a class="btn btn-sm btn-primary" href="./submit.html" data-scramble>+ Drop App</a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a class="btn btn-sm" href="./explore.html">Explore Catalog</a>
+    <a class="btn btn-sm" href="./submit.html">Submit Release</a>
+    <a class="btn btn-sm" href="./dashboard.html">Queue Status</a>
+    <a class="btn btn-sm" href="./login.html">Developer Sign In</a>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <span class="vertical-jp-label" aria-hidden="true">ギットストア // 配布システム // V1.0</span>
+      <div class="hero-kicker">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span data-scramble>SYSTEM_READY // GITHUB_PAGES_DEPOT // BATCH_SYNC: 10M</span>
+      </div>
+      <h1 class="hero-title" data-split-reveal>GITHUB RELEASES.<br />STOREFRONT GRADE.</h1>
+      <p class="hero-sub">
+        Discover and download finished <code>.exe</code>, <code>.apk</code>, <code>.dmg</code>, and <code>.zip</code> builds
+        directly from developers' public GitHub repositories. Zero middleman hosting.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./explore.html" data-scramble>Browse Catalog</a>
+        <a class="btn btn-green" href="./submit.html" data-scramble>Submit Your Repo</a>
+      </div>
+
+      <div class="system-strip">
+        <div class="stat-tile crosshair-box">
+          <div class="tech-label">INDEXED_DROPS</div>
+          <div class="stat-tile-value text-green" id="stat-total">--</div>
+        </div>
+        <div class="stat-tile crosshair-box">
+          <div class="tech-label">BATCH_INTERVAL</div>
+          <div class="stat-tile-value text-cyan">10 MIN</div>
+        </div>
+        <div class="stat-tile crosshair-box">
+          <div class="tech-label">BINARY_HOSTING</div>
+          <div class="stat-tile-value">GITHUB RELEASES</div>
+        </div>
+        <div class="stat-tile crosshair-box">
+          <div class="tech-label">LAST_SYNC</div>
+          <div class="stat-tile-value" id="stat-sync" style="font-size:1.05rem; margin-top:6px;">--</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="capabilities-heading" style="margin-top: 24px;">
+      <div class="section-header">
+        <div>
+          <span class="tech-label">ARCHITECTURE // ゼロコスト</span>
+          <h2 id="capabilities-heading" class="section-title">How GitStore Works</h2>
+        </div>
+      </div>
+      <div class="capability-grid">
+        <div class="capability-card">
+          <span class="tech-label text-green" data-scramble>01 // DIRECT_RELEASES</span>
+          <h3 class="font-display" style="margin:8px 0;">Zero Binary Hosting</h3>
+          <p class="text-muted" style="font-size:0.9rem;">Downloads point straight to verified GitHub Release assets (.exe, .apk, .dmg, .zip).</p>
+        </div>
+        <div class="capability-card">
+          <span class="tech-label text-cyan" data-scramble>02 // STACK_QUEUE_10M</span>
+          <h3 class="font-display" style="margin:8px 0;">10-Min Batch Deploy</h3>
+          <p class="text-muted" style="font-size:0.9rem;">New drops get a dedicated queue number and deploy together every 10 minutes via GitHub Actions.</p>
+        </div>
+        <div class="capability-card">
+          <span class="tech-label text-pink" data-scramble>03 // STATIC_0_READS</span>
+          <h3 class="font-display" style="margin:8px 0;">Owner Auto-Publish</h3>
+          <p class="text-muted" style="font-size:0.9rem;">GitHub OAuth confirms repo ownership for automatic batch publishing with zero DB reads for visitors.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="featured-heading">
+      <div class="section-header">
+        <div>
+          <span class="tech-label">CURATED_RELEASES // 特選アプリ</span>
+          <h2 id="featured-heading" class="section-title">Featured Drops</h2>
+        </div>
+        <a class="btn btn-sm" href="./explore.html">View All &rarr;</a>
+      </div>
+      <div id="featured-grid" class="catalog-grid">
+        <div class="glass-panel text-muted">Loading catalog...</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="feed-heading">
+      <div class="section-header">
+        <div>
+          <span class="tech-label">RELEASE_LEDGER // 最新ビルド</span>
+          <h2 id="feed-heading" class="section-title">Latest Release Feed</h2>
+        </div>
+      </div>
+      <div id="release-feed" class="release-feed">
+        <div class="glass-panel text-muted">Loading release ledger...</div>
+      </div>
+    </section>
+
+    <section class="cta-panel crosshair-box">
+      <span class="badge badge-green" style="margin-bottom:14px;">SYSTEM_READY</span>
+      <h2 class="section-title" style="margin-bottom:12px;">Shipped an .exe or .apk on GitHub?</h2>
+      <p class="text-muted" style="max-width:540px; margin:0 auto 24px;">
+        Drop your repository link, select your release asset, and get queued for the next 10-minute GitStore batch deployment.
+      </p>
+      <a class="btn btn-primary" href="./submit.html" data-scramble>Deploy To GitStore</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="20" height="20" />
+        <span>GITSTORE // ZERO-COST STATIC SOFTWARE DEPOT</span>
+      </div>
+      <span>POWERED BY GITHUB PAGES + ACTIONS + FIREBASE</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { loadCatalog, renderProductCard, renderMenuItemRow } from "./assets/js/catalog.js";
+    import { initDesignSystem } from "./assets/js/motion.js";
+
+    initDesignSystem();
+
+    const grid = document.getElementById("featured-grid");
+    const feed = document.getElementById("release-feed");
+    const statTotal = document.getElementById("stat-total");
+    const statSync = document.getElementById("stat-sync");
+
+    loadCatalog()
+      .then((data) => {
+        const products = data.products || [];
+        statTotal.textContent = String(products.length).padStart(2, "0");
+        statSync.textContent = data.generatedAt
+          ? new Date(data.generatedAt).toLocaleString()
+          : "STATIC";
+
+        const featured = products.filter((p) => p.featured);
+        const list = featured.length > 0 ? featured : products.slice(0, 6);
+
+        if (list.length === 0) {
+          grid.innerHTML = `<div class="glass-panel">No apps published yet. <a class="text-cyan" href="./submit.html">Submit the first one!</a></div>`;
+          feed.innerHTML = "";
+          return;
+        }
+        grid.innerHTML = list.map(renderProductCard).join("");
+        feed.innerHTML = products.slice(0, 6).map(renderMenuItemRow).join("");
+      })
+      .catch((err) => {
+        grid.innerHTML = `<div class="status-banner error">Failed to load catalog: ${err.message}</div>`;
+      });
+  </script>
+</body>
+</html>

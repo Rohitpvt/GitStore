@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product // GitStore</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./explore.html">Explore</a></li>
+        <li><a href="./submit.html">Submit</a></li>
+        <li><a href="./dashboard.html">Queue</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="./explore.html">&larr; Back</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="product-root">
+    <div class="glass-panel text-muted" style="margin-top: 32px;">Loading release manifest...</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GITSTORE // RELEASE VERIFICATION</span>
+      <span>BINARIES SERVED DIRECTLY FROM GITHUB RELEASES</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { loadProductById, escapeHtml } from "./assets/js/catalog.js";
+
+    const root = document.getElementById("product-root");
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    function formatBytes(bytes) {
+      if (!bytes || Number.isNaN(bytes)) return "See GitHub Release";
+      const mb = bytes / (1024 * 1024);
+      return `${mb.toFixed(2)} MB`;
+    }
+
+    if (!id) {
+      root.innerHTML = `<div class="status-banner error" style="margin-top:32px;">Missing product ID. <a class="text-cyan" href="./explore.html">Browse catalog</a>.</div>`;
+    } else {
+      loadProductById(id)
+        .then((p) => {
+          document.title = `${p.displayName} // GitStore`;
+          const platforms = (p.platforms || [])
+            .map((pl) => `<span class="badge badge-cyan">${escapeHtml(pl)}</span>`)
+            .join("");
+
+          const verifiedBadge = p.verifiedOwner
+            ? `<span class="badge badge-green">VERIFIED_OWNER</span>`
+            : `<span class="badge">COMMUNITY_LISTING</span>`;
+
+          const promoHtml = (p.promoImages || []).length
+            ? `<section style="margin-top:40px;">
+                 <span class="tech-label">PROMO_SCREENSHOTS</span>
+                 <div class="promo-gallery">
+                   ${p.promoImages
+                     .map(
+                       (img) =>
+                         `<img class="promo-shot" src="${escapeHtml(img)}" alt="${escapeHtml(p.displayName)} screenshot" loading="lazy" />`
+                     )
+                     .join("")}
+                 </div>
+               </section>`
+            : "";
+
+          const iconUrl =
+            p.iconUrl ||
+            `https://avatars.githubusercontent.com/${encodeURIComponent(p.repoOwner)}?size=160`;
+
+          root.innerHTML = `
+            <div class="product-hero">
+              <div class="glass-panel crosshair-box">
+                <div class="product-card-head" style="margin-bottom: 18px;">
+                  <img class="product-icon" style="width:72px;height:72px;filter:none;" src="${escapeHtml(iconUrl)}" alt="${escapeHtml(p.displayName)} icon" />
+                  <div>
+                    <span class="tech-label">${escapeHtml(p.repoOwner)}/${escapeHtml(p.repoName)}</span>
+                    <h1 class="section-title" style="margin-top:4px;">${escapeHtml(p.displayName)}</h1>
+                  </div>
+                </div>
+                <p style="font-size:1.1rem; margin-bottom:16px;">${escapeHtml(p.tagline)}</p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px;">
+                  ${verifiedBadge}
+                  <span class="badge badge-pink">${escapeHtml(p.category)}</span>
+                  ${platforms}
+                </div>
+                <hr style="border:none; border-top:1px solid var(--glass-border); margin:20px 0;" />
+                <span class="tech-label">ABOUT_THIS_RELEASE</span>
+                <p style="margin-top:10px; white-space:pre-line; color:var(--text-primary);">${escapeHtml(p.description || p.tagline)}</p>
+              </div>
+
+              <aside class="glass-panel crosshair-box" style="height: fit-content;">
+                <span class="tech-label">DIRECT_BINARY_RELEASE</span>
+                <h2 class="font-display" style="font-size:1.35rem; margin: 8px 0 18px;">${escapeHtml(p.assetName)}</h2>
+                <div style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem; margin-bottom:24px;">
+                  <div style="display:flex; justify-content:space-between;">
+                    <span class="text-muted">Version</span>
+                    <span class="text-green">${escapeHtml(p.version || "latest")}</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between;">
+                    <span class="text-muted">Size</span>
+                    <span>${formatBytes(p.assetSizeBytes)}</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between;">
+                    <span class="text-muted">Source</span>
+                    <a class="text-cyan" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
+                  </div>
+                </div>
+                <a class="btn btn-primary" style="width:100%;" href="${escapeHtml(p.downloadUrl)}" target="_blank" rel="noopener noreferrer">
+                  Download Release
+                </a>
+                <p class="tech-label" style="margin-top:12px; text-align:center;">
+                  SERVED DIRECTLY FROM GITHUB.COM
+                </p>
+              </aside>
+            </div>
+            ${promoHtml}
+          `;
+        })
+        .catch((err) => {
+          root.innerHTML = `<div class="status-banner error" style="margin-top:32px;">${escapeHtml(err.message)} — <a class="text-cyan" href="./explore.html">Return to catalog</a>.</div>`;
+        });
+    }
+  </script>
+</body>
+</html>

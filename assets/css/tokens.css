@@ -1,0 +1,41 @@
+:root {
+  /* Obsidian Palette */
+  --bg-primary: #040405;
+  --bg-secondary: #0a0a0c;
+  --bg-glass: rgba(10, 10, 12, 0.72);
+  --bg-glass-strong: rgba(10, 10, 12, 0.88);
+
+  /* High-Contrast Neon Accents */
+  --accent-green: #00ff66;
+  --accent-pink: #ff2a6d;
+  --accent-cyan: #05d9e8;
+
+  /* Text & Borders */
+  --text-primary: #f0f0f0;
+  --text-muted: #888888;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(5, 217, 232, 0.45);
+  --grid-line: rgba(255, 255, 255, 0.035);
+
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-tech: 'Noto Sans JP', sans-serif;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 12px;
+  --space-md: 24px;
+  --space-lg: 48px;
+  --space-xl: 80px;
+  --container-max: 1200px;
+
+  /* Chamfered Tech-Cut Polygons */
+  --cut-sm: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  --cut-md: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 220ms var(--ease-expo);
+  --transition-med: 380ms var(--ease-expo);
+}

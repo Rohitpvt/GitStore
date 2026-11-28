@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Release // GitStore</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./explore.html">Explore</a></li>
+        <li><a class="active" href="./submit.html">Submit</a></li>
+        <li><a href="./dashboard.html">Queue</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="./dashboard.html">My Queue</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 820px; padding-top: 24px;">
+    <span class="tech-label">BATCH_QUEUE_INGESTION // 10M_CYCLE</span>
+    <h1 class="section-title" style="margin: 8px 0 12px;">Submit a GitHub Release</h1>
+    <p class="text-muted" style="margin-bottom: 24px;">
+      Paste your repository URL, select or enter your release installer (<code>.exe</code>, <code>.apk</code>, <code>.zip</code>, <code>.dmg</code>), and queue it for the next 10-minute batch deploy.
+    </p>
+
+    <div id="submit-alert"></div>
+
+    <form id="submit-form" class="glass-panel crosshair-box">
+      <div class="field-group">
+        <label class="field-label" for="repo-url">GitHub Repository URL *</label>
+        <div style="display:flex; gap:10px;">
+          <input id="repo-url" class="input" type="url" required placeholder="https://github.com/Rohitpvt/Cocoa-Notch.git" />
+          <button id="inspect-repo-btn" type="button" class="btn btn-sm">Fetch Releases</button>
+        </div>
+      </div>
+
+      <div id="release-picker-wrap" class="field-group" style="display:none;">
+        <label class="field-label" for="release-asset-select">Detected Release Assets</label>
+        <select id="release-asset-select" class="select"></select>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+        <div class="field-group">
+          <label class="field-label" for="asset-name">Release File Name *</label>
+          <input id="asset-name" class="input" type="text" required placeholder="Cocoa-Notch-Setup.exe" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="release-tag">Release Tag</label>
+          <input id="release-tag" class="input" type="text" placeholder="v1.0.0 (or latest)" />
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+        <div class="field-group">
+          <label class="field-label" for="display-name">Store Display Name *</label>
+          <input id="display-name" class="input" type="text" required placeholder="Cocoa Notch" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="category">Category *</label>
+          <select id="category" class="select" required>
+            <option value="desktop-app">Desktop App</option>
+            <option value="android-apk">Android APK</option>
+            <option value="cli-tool">CLI Tool</option>
+            <option value="web-template">Web Template</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="tagline">Short Tagline *</label>
+        <input id="tagline" class="input" type="text" maxlength="140" required placeholder="One-line summary of what your software does" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="description">Full Description *</label>
+        <textarea id="description" class="textarea" rows="4" required placeholder="Features, requirements, and installation notes..."></textarea>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Target Platforms *</span>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:4px;">
+          <label><input type="checkbox" name="platform" value="windows" checked /> Windows</label>
+          <label><input type="checkbox" name="platform" value="macos" /> macOS</label>
+          <label><input type="checkbox" name="platform" value="linux" /> Linux</label>
+          <label><input type="checkbox" name="platform" value="android" /> Android</label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="icon-url">App Icon URL (GitHub raw or external)</label>
+        <input id="icon-url" class="input" type="url" placeholder="https://raw.githubusercontent.com/..." />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="promo-urls">Promo Screenshot URLs (one per line)</label>
+        <textarea id="promo-urls" class="textarea" rows="3" placeholder="https://raw.githubusercontent.com/.../screen1.png"></textarea>
+      </div>
+
+      <button id="submit-btn" type="submit" class="btn btn-primary" style="width:100%;">
+        Push to 10-Min Batch Queue
+      </button>
+    </form>
+  </main>
+
+  <script type="module">
+    import { watchAuth } from "./assets/js/auth.js";
+    import { isFirebaseConfigured } from "./assets/js/firebase-config.js";
+    import { parseGitHubRepoUrl, fetchRepoAndReleases, enqueueSubmission, slugify } from "./assets/js/submit.js";
+
+    const alertBox = document.getElementById("submit-alert");
+    const form = document.getElementById("submit-form");
+    const inspectBtn = document.getElementById("inspect-repo-btn");
+    const pickerWrap = document.getElementById("release-picker-wrap");
+    const assetSelect = document.getElementById("release-asset-select");
+    const submitBtn = document.getElementById("submit-btn");
+
+    let currentUser = null;
+
+    watchAuth((user, configured) => {
+      currentUser = user;
+      if (!configured || !isFirebaseConfigured()) {
+        alertBox.innerHTML = `<div class="status-banner error">Firebase is not configured yet. Update <code>assets/js/firebase-config.js</code> first.</div>`;
+        submitBtn.disabled = true;
+        return;
+      }
+      if (!user) {
+        alertBox.innerHTML = `<div class="status-banner">You need to <a class="text-cyan" href="./login.html?next=./submit.html">sign in with GitHub</a> before submitting.</div>`;
+        submitBtn.disabled = true;
+      } else {
+        alertBox.innerHTML = `<div class="status-banner success">Signed in as <strong>${user.displayName || "Developer"}</strong>. Ready to queue.</div>`;
+        submitBtn.disabled = false;
+      }
+    });
+
+    inspectBtn.addEventListener("click", async () => {
+      alertBox.innerHTML = "";
+      try {
+        const { owner, repo } = parseGitHubRepoUrl(document.getElementById("repo-url").value);
+        inspectBtn.textContent = "Fetching...";
+        const { repoData, releases } = await fetchRepoAndReleases(owner, repo);
+
+        if (!document.getElementById("display-name").value) {
+          document.getElementById("display-name").value = repoData.name;
+        }
+        if (!document.getElementById("tagline").value && repoData.description) {
+          document.getElementById("tagline").value = repoData.description.slice(0, 140);
+        }
+
+        const assets = [];
+        for (const rel of releases) {
+          for (const asset of rel.assets || []) {
+            assets.push({ tag: rel.tag_name, name: asset.name });
+          }
+        }
+
+        if (assets.length > 0) {
+          pickerWrap.style.display = "flex";
+          assetSelect.innerHTML = assets
+            .map((a) => `<option value="${a.name}" data-tag="${a.tag}">${a.tag} — ${a.name}</option>`)
+            .join("");
+          document.getElementById("asset-name").value = assets[0].name;
+          document.getElementById("release-tag").value = assets[0].tag;
+        } else {
+          pickerWrap.style.display = "none";
+          alertBox.innerHTML = `<div class="status-banner">Repo found (${owner}/${repo}), but no GitHub Release assets were detected yet.</div>`;
+        }
+      } catch (err) {
+        alertBox.innerHTML = `<div class="status-banner error">${err.message}</div>`;
+      } finally {
+        inspectBtn.textContent = "Fetch Releases";
+      }
+    });
+
+    assetSelect.addEventListener("change", () => {
+      const opt = assetSelect.selectedOptions[0];
+      if (!opt) return;
+      document.getElementById("asset-name").value = opt.value;
+      document.getElementById("release-tag").value = opt.dataset.tag || "";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const platforms = [...form.querySelectorAll('input[name="platform"]:checked')].map((el) => el.value);
+      if (platforms.length === 0) {
+        alertBox.innerHTML = `<div class="status-banner error">Select at least one target platform.</div>`;
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Queueing...";
+
+      try {
+        const { owner, repo, canonicalUrl } = parseGitHubRepoUrl(document.getElementById("repo-url").value);
+        const displayName = document.getElementById("display-name").value.trim();
+        const promoImages = document
+          .getElementById("promo-urls")
+          .value.split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        const result = await enqueueSubmission(currentUser, {
+          repoUrl: canonicalUrl,
+          repoOwner: owner,
+          repoName: repo,
+          assetName: document.getElementById("asset-name").value.trim(),
+          releaseTag: document.getElementById("release-tag").value.trim() || "latest",
+          productData: {
+            displayName,
+            slug: slugify(displayName),
+            tagline: document.getElementById("tagline").value.trim(),
+            description: document.getElementById("description").value.trim(),
+            category: document.getElementById("category").value,
+            platforms,
+            iconUrl: document.getElementById("icon-url").value.trim(),
+            promoImages
+          }
+        });
+
+        alertBox.innerHTML = `<div class="status-banner success">Queued as <strong>#${result.queueNumber}</strong>! Redirecting to your queue dashboard...</div>`;
+        setTimeout(() => {
+          window.location.href = "./dashboard.html";
+        }, 1200);
+      } catch (err) {
+        alertBox.innerHTML = `<div class="status-banner error">${err.message}</div>`;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Push to 10-Min Batch Queue";
+      }
+    });
+  </script>
+</body>
+</html>

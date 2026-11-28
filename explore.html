@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore // GitStore</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a class="active" href="./explore.html">Explore</a></li>
+        <li><a href="./submit.html">Submit</a></li>
+        <li><a href="./dashboard.html">Queue</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="./login.html">Sign In</a>
+        <a class="btn btn-sm btn-primary" href="./submit.html">+ Drop App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <span class="tech-label">STATIC_INDEX // 0_DB_READS</span>
+        <h1 class="section-title">Explore Releases</h1>
+      </div>
+      <span class="tech-label" id="result-count">0 ITEMS</span>
+    </div>
+
+    <div class="filter-bar">
+      <label class="sr-only" for="search-input">Search apps</label>
+      <input id="search-input" class="input" type="search" placeholder="Search by app name, repo, or .exe / .apk..." />
+      <label class="sr-only" for="platform-filter">Filter by platform</label>
+      <select id="platform-filter" class="select" style="max-width: 220px;">
+        <option value="all">All Platforms</option>
+        <option value="windows">Windows</option>
+        <option value="macos">macOS</option>
+        <option value="linux">Linux</option>
+        <option value="android">Android</option>
+        <option value="web">Web</option>
+      </select>
+    </div>
+
+    <div id="category-pills" class="filter-pills"></div>
+    <div id="explore-grid" class="catalog-grid">
+      <div class="glass-panel text-muted">Loading releases...</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GITSTORE // EXPLORE CATALOG</span>
+      <span>DIRECT GITHUB RELEASES</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { loadCatalog, loadCategories, renderProductCard, escapeHtml } from "./assets/js/catalog.js";
+
+    const searchInput = document.getElementById("search-input");
+    const platformSelect = document.getElementById("platform-filter");
+    const categoryPills = document.getElementById("category-pills");
+    const grid = document.getElementById("explore-grid");
+    const countLabel = document.getElementById("result-count");
+
+    let allProducts = [];
+    let activeCategory = "all";
+
+    function renderFiltered() {
+      const q = searchInput.value.trim().toLowerCase();
+      const platform = platformSelect.value;
+
+      const filtered = allProducts.filter((p) => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const matchPlat = platform === "all" || (p.platforms || []).includes(platform);
+        const haystack = `${p.displayName} ${p.tagline} ${p.repoOwner} ${p.repoName} ${p.assetName}`.toLowerCase();
+        const matchQuery = !q || haystack.includes(q);
+        return matchCat && matchPlat && matchQuery;
+      });
+
+      countLabel.textContent = `${filtered.length} ITEM${filtered.length === 1 ? "" : "S"}`;
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="glass-panel text-muted">No matching releases found. Try clearing filters.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(renderProductCard).join("");
+    }
+
+    Promise.all([loadCatalog(), loadCategories()])
+      .then(([catData, categoriesData]) => {
+        allProducts = catData.products || [];
+        const categories = categoriesData.categories || [{ id: "all", label: "All Drops" }];
+
+        categoryPills.innerHTML = categories
+          .map(
+            (c) =>
+              `<button type="button" class="btn btn-sm ${c.id === "all" ? "btn-green" : ""}" data-cat="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
+          )
+          .join("");
+
+        categoryPills.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-cat]");
+          if (!btn) return;
+          activeCategory = btn.dataset.cat;
+          categoryPills.querySelectorAll("button").forEach((b) => b.classList.remove("btn-green"));
+          btn.classList.add("btn-green");
+          renderFiltered();
+        });
+
+        searchInput.addEventListener("input", renderFiltered);
+        platformSelect.addEventListener("change", renderFiltered);
+        renderFiltered();
+      })
+      .catch((err) => {
+        grid.innerHTML = `<div class="status-banner error">Error loading catalog: ${err.message}</div>`;
+      });
+  </script>
+</body>
+</html>

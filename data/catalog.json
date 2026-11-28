@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-11-28T08:20:00Z",
+  "batchNumber": 1,
+  "totalProducts": 1,
+  "products": [
+    {
+      "id": "prod-1410738138-cocoa-notch",
+      "slug": "cocoa-notch",
+      "displayName": "Cocoa Notch",
+      "tagline": "Interactive Dynamic Island–style notch utility for Windows desktops.",
+      "category": "desktop-app",
+      "platforms": ["windows"],
+      "version": "windows-v0.2.7",
+      "assetName": "Cocoa-Windows-0.2.7-setup.exe",
+      "repoOwner": "Rohitpvt",
+      "repoName": "Cocoa-Notch",
+      "repoUrl": "https://github.com/Rohitpvt/Cocoa-Notch",
+      "downloadUrl": "https://github.com/Rohitpvt/Cocoa-Notch/releases/download/windows-v0.2.7/Cocoa-Windows-0.2.7-setup.exe",
+      "iconUrl": "https://avatars.githubusercontent.com/u/78869336?v=4",
+      "featured": true,
+      "verifiedOwner": true,
+      "publishedAt": "2026-11-28T08:20:00Z"
+    }
+  ]
+}

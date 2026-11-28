@@ -1,0 +1,20 @@
+{
+  "id": "prod-1410738138-cocoa-notch",
+  "slug": "cocoa-notch",
+  "displayName": "Cocoa Notch",
+  "tagline": "Interactive Dynamic Island–style notch utility for Windows desktops.",
+  "description": "Cocoa Notch brings a sleek, responsive top-bar notch overlay to Windows. Control media playback, monitor quick system status, and keep essential widgets anchored cleanly at the top edge of your screen — distributed directly via GitHub Releases.",
+  "category": "desktop-app",
+  "platforms": ["windows"],
+  "version": "windows-v0.2.7",
+  "assetName": "Cocoa-Windows-0.2.7-setup.exe",
+  "assetSizeBytes": 5348020,
+  "repoOwner": "Rohitpvt",
+  "repoName": "Cocoa-Notch",
+  "repoUrl": "https://github.com/Rohitpvt/Cocoa-Notch",
+  "downloadUrl": "https://github.com/Rohitpvt/Cocoa-Notch/releases/download/windows-v0.2.7/Cocoa-Windows-0.2.7-setup.exe",
+  "iconUrl": "https://avatars.githubusercontent.com/u/78869336?v=4",
+  "promoImages": [],
+  "verifiedOwner": true,
+  "publishedAt": "2026-11-28T08:20:00Z"
+}

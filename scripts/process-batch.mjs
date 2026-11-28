@@ -1,0 +1,240 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import admin from "firebase-admin";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, "..");
+const DATA_DIR = path.join(ROOT_DIR, "data");
+const PRODUCTS_DIR = path.join(DATA_DIR, "products");
+
+const ALLOWED_EXTENSIONS = [".exe", ".apk", ".zip", ".dmg", ".msi", ".appimage", ".tar.gz"];
+
+function getGitHubHeaders() {
+  const headers = {
+    "Accept": "application/vnd.github+json",
+    "User-Agent": "GitStore-Batch-Processor/1.0"
+  };
+  if (process.env.GITHUB_TOKEN) {
+    headers["Authorization"] = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+  return headers;
+}
+
+async function fetchJson(url) {
+  const res = await fetch(url, { headers: getGitHubHeaders() });
+  if (!res.ok) {
+    throw new Error(`GitHub API ${res.status} for ${url}`);
+  }
+  return res.json();
+}
+
+function hasAllowedExtension(filename = "") {
+  const lower = filename.toLowerCase();
+  return ALLOWED_EXTENSIONS.some((ext) => lower.endsWith(ext));
+}
+
+async function verifySubmission(sub) {
+  const { repoOwner, repoName, assetName, releaseTag } = sub;
+  if (!repoOwner || !repoName || !assetName) {
+    throw new Error("Missing repository owner, name, or asset filename.");
+  }
+  if (!hasAllowedExtension(assetName)) {
+    throw new Error(`Unsupported asset extension for "${assetName}". Allowed: ${ALLOWED_EXTENSIONS.join(", ")}`);
+  }
+
+  const repoData = await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}`);
+  if (repoData.private) {
+    throw new Error("Private repositories are not supported.");
+  }
+
+  const releases = await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}/releases?per_page=10`);
+  if (!Array.isArray(releases) || releases.length === 0) {
+    throw new Error("No GitHub Releases found in this repository.");
+  }
+
+  const targetRelease = releaseTag && releaseTag !== "latest"
+    ? releases.find((r) => r.tag_name === releaseTag) || releases[0]
+    : releases[0];
+
+  const asset = (targetRelease.assets || []).find((a) => a.name === assetName);
+  if (!asset) {
+    throw new Error(`Asset "${assetName}" not found in release "${targetRelease.tag_name}".`);
+  }
+
+  return {
+    repoData,
+    releaseTag: targetRelease.tag_name,
+    downloadUrl: asset.browser_download_url,
+    assetSizeBytes: asset.size
+  };
+}
+
+async function readJsonFile(filePath, fallback) {
+  try {
+    const raw = await fs.readFile(filePath, "utf8");
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
+async function main() {
+  const rawCreds = process.env.FIREBASE_SERVICE_ACCOUNT;
+  if (!rawCreds) {
+    console.log("FIREBASE_SERVICE_ACCOUNT not set; skipping Firestore batch processing.");
+    return;
+  }
+
+  const serviceAccount = JSON.parse(rawCreds);
+  admin.initializeApp({
+    credential: admin.credential.cert(serviceAccount)
+  });
+
+  const db = admin.firestore();
+  const snap = await db
+    .collection("submissions")
+    .where("status", "in", ["queued", "approved_for_batch"])
+    .orderBy("queueNumber", "asc")
+    .limit(50)
+    .get();
+
+  if (snap.empty) {
+    console.log("Queue is empty. Nothing to process in this 10-minute batch.");
+    return;
+  }
+
+  await fs.mkdir(PRODUCTS_DIR, { recursive: true });
+  const catalogPath = path.join(DATA_DIR, "catalog.json");
+  const categoriesPath = path.join(DATA_DIR, "categories.json");
+
+  const catalog = await readJsonFile(catalogPath, {
+    generatedAt: new Date().toISOString(),
+    batchNumber: 0,
+    totalProducts: 0,
+    products: []
+  });
+
+  let publishedCount = 0;
+  const nowIso = new Date().toISOString();
+
+  for (const docSnap of snap.docs) {
+    const sub = docSnap.data();
+    const docRef = docSnap.ref;
+    console.log(`Processing queue #${sub.queueNumber}: ${sub.repoOwner}/${sub.repoName} (${sub.assetName})`);
+
+    try {
+      const verified = await verifySubmission(sub);
+      const isRepoOwner =
+        sub.submitterGithubId &&
+        String(sub.submitterGithubId) === String(verified.repoData.owner?.id);
+
+      if (sub.status !== "approved_for_batch" && !isRepoOwner) {
+        await docRef.update({
+          status: "needs_review",
+          updatedAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+        console.log(`-> Routed #${sub.queueNumber} to needs_review (third-party submitter).`);
+        continue;
+      }
+
+      const slug = sub.productData?.slug || sub.repoName.toLowerCase();
+      const productId = `prod-${verified.repoData.id}-${slug}`;
+      const productSummary = {
+        id: productId,
+        slug,
+        displayName: sub.productData?.displayName || sub.repoName,
+        tagline: sub.productData?.tagline || "",
+        category: sub.productData?.category || "desktop-app",
+        platforms: sub.productData?.platforms || ["windows"],
+        version: verified.releaseTag,
+        assetName: sub.assetName,
+        repoOwner: sub.repoOwner,
+        repoName: sub.repoName,
+        repoUrl: sub.repoUrl,
+        downloadUrl: verified.downloadUrl,
+        iconUrl: sub.productData?.iconUrl || verified.repoData.owner?.avatar_url || "",
+        featured: false,
+        verifiedOwner: isRepoOwner,
+        publishedAt: nowIso
+      };
+
+      const productDetail = {
+        ...productSummary,
+        description: sub.productData?.description || productSummary.tagline,
+        assetSizeBytes: verified.assetSizeBytes,
+        promoImages: sub.productData?.promoImages || []
+      };
+
+      await fs.writeFile(
+        path.join(PRODUCTS_DIR, `${productId}.json`),
+        JSON.stringify(productDetail, null, 2) + "\n",
+        "utf8"
+      );
+
+      const idx = catalog.products.findIndex((p) => p.id === productId);
+      if (idx >= 0) {
+        catalog.products[idx] = productSummary;
+      } else {
+        catalog.products.unshift(productSummary);
+      }
+
+      await docRef.update({
+        status: "published",
+        publishedProductId: productId,
+        rejectionReason: null,
+        updatedAt: admin.firestore.FieldValue.serverTimestamp()
+      });
+      publishedCount += 1;
+      console.log(`-> Published #${sub.queueNumber} as ${productId}`);
+    } catch (err) {
+      await docRef.update({
+        status: "rejected",
+        rejectionReason: err.message,
+        updatedAt: admin.firestore.FieldValue.serverTimestamp()
+      });
+      console.warn(`-> Rejected #${sub.queueNumber}: ${err.message}`);
+    }
+  }
+
+  if (publishedCount > 0) {
+    catalog.generatedAt = nowIso;
+    catalog.batchNumber = (catalog.batchNumber || 0) + 1;
+    catalog.totalProducts = catalog.products.length;
+    await fs.writeFile(catalogPath, JSON.stringify(catalog, null, 2) + "\n", "utf8");
+
+    const catMap = new Map([
+      ["desktop-app", "Desktop Apps"],
+      ["android-apk", "Android APK"],
+      ["cli-tool", "CLI Tools"],
+      ["web-template", "Web Templates"]
+    ]);
+    const counts = Object.fromEntries([...catMap.keys()].map((k) => [k, 0]));
+    for (const p of catalog.products) {
+      if (counts[p.category] !== undefined) counts[p.category] += 1;
+    }
+    const categoriesJson = {
+      generatedAt: nowIso,
+      categories: [
+        { id: "all", label: "All Drops", count: catalog.products.length },
+        ...[...catMap.entries()].map(([id, label]) => ({ id, label, count: counts[id] }))
+      ]
+    };
+    await fs.writeFile(categoriesPath, JSON.stringify(categoriesJson, null, 2) + "\n", "utf8");
+  }
+
+  await db.doc("system_config/queue_counter").set(
+    {
+      lastBatchRunAt: admin.firestore.FieldValue.serverTimestamp(),
+      lastBatchCount: publishedCount
+    },
+    { merge: true }
+  );
+
+  console.log(`Batch complete. Published ${publishedCount} item(s).`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // User profiles: private to owner (or admin read). Role cannot be self-elevated.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && (!('role' in request.resource.data) || request.resource.data.role == 'developer');
+      allow update: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.role == resource.data.role;
+    }
+
+    // Sequential queue counter: authenticated users can increment by exactly +1.
+    match /system_config/queue_counter {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.lastNumber == 1;
+      allow update: if isSignedIn()
+        && request.resource.data.lastNumber == resource.data.lastNumber + 1
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastNumber']);
+    }
+
+    // Submissions queue stack
+    match /submissions/{submissionId} {
+      allow read: if (isSignedIn() && resource.data.developerUid == request.auth.uid) || isAdmin();
+
+      allow create: if isSignedIn()
+        && request.resource.data.developerUid == request.auth.uid
+        && request.resource.data.status == 'queued'
+        && request.resource.data.keys().hasOnly([
+          'id', 'queueNumber', 'developerUid', 'submitterGithubId',
+          'repoUrl', 'repoOwner', 'repoName', 'assetName', 'releaseTag',
+          'productData', 'status', 'createdAt', 'updatedAt'
+        ]);
+
+      // Admins can approve/reject items in needs_review; batch worker uses Admin SDK.
+      allow update: if isAdmin()
+        && resource.data.status == 'needs_review'
+        && request.resource.data.status in ['approved_for_batch', 'rejected']
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'rejectionReason', 'updatedAt']);
+
+      allow delete: if false;
+    }
+  }
+}

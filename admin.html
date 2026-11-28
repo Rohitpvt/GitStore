@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Moderation // GitStore</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./explore.html">Explore</a></li>
+        <li><a href="./submit.html">Submit</a></li>
+        <li><a href="./dashboard.html">Queue</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="./dashboard.html">My Queue</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 24px;">
+    <span class="tech-label">MODERATION_GATE // THIRD_PARTY_SUBMISSIONS</span>
+    <h1 class="section-title" style="margin: 8px 0 12px;">Admin Review Queue</h1>
+    <p class="text-muted" style="margin-bottom: 24px;">
+      Third-party repository submissions are held in <code>needs_review</code> until an admin approves them for the next 10-minute batch.
+    </p>
+
+    <div id="admin-alert"></div>
+
+    <div class="glass-panel crosshair-box queue-table-wrap">
+      <table class="queue-table">
+        <thead>
+          <tr>
+            <th>Queue #</th>
+            <th>App &amp; Repo</th>
+            <th>Release Asset</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="admin-tbody">
+          <tr><td colspan="4" class="text-muted">Checking admin permissions...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script type="module">
+    import {
+      collection,
+      query,
+      where,
+      orderBy,
+      getDocs,
+      doc,
+      updateDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { db } from "./assets/js/firebase-config.js";
+    import { watchAuth } from "./assets/js/auth.js";
+    import { escapeHtml } from "./assets/js/catalog.js";
+
+    const alertBox = document.getElementById("admin-alert");
+    const tbody = document.getElementById("admin-tbody");
+
+    async function loadReviewQueue() {
+      const q = query(
+        collection(db, "submissions"),
+        where("status", "==", "needs_review"),
+        orderBy("queueNumber", "asc")
+      );
+      const snap = await getDocs(q);
+      if (snap.empty) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-muted">No pending third-party submissions.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = snap.docs
+        .map((d) => {
+          const item = d.data();
+          return `
+            <tr data-id="${escapeHtml(d.id)}">
+              <td><strong>#${escapeHtml(item.queueNumber)}</strong></td>
+              <td>
+                <strong>${escapeHtml(item.productData?.displayName || item.repoName)}</strong><br />
+                <a class="text-cyan" href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noopener noreferrer">
+                  ${escapeHtml(item.repoOwner)}/${escapeHtml(item.repoName)} &nearr;
+                </a>
+              </td>
+              <td><code>${escapeHtml(item.assetName)}</code></td>
+              <td style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-green" data-action="approve">Approve</button>
+                <button type="button" class="btn btn-sm btn-primary" data-action="reject">Reject</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    tbody.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const row = btn.closest("tr[data-id]");
+      const id = row?.dataset.id;
+      if (!id) return;
+
+      const action = btn.dataset.action;
+      try {
+        if (action === "approve") {
+          await updateDoc(doc(db, "submissions", id), {
+            status: "approved_for_batch",
+            rejectionReason: null,
+            updatedAt: serverTimestamp()
+          });
+        } else {
+          const reason = window.prompt("Rejection reason:", "Failed moderation review") || "Rejected by admin";
+          await updateDoc(doc(db, "submissions", id), {
+            status: "rejected",
+            rejectionReason: reason,
+            updatedAt: serverTimestamp()
+          });
+        }
+        await loadReviewQueue();
+      } catch (err) {
+        alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    watchAuth(async (user, configured) => {
+      if (!configured) {
+        alertBox.innerHTML = `<div class="status-banner error">Firebase is not configured yet.</div>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="text-muted">Configure Firebase first.</td></tr>`;
+        return;
+      }
+      if (!user) {
+        tbody.innerHTML = `<tr><td colspan="4"><a class="text-cyan" href="./login.html?next=./admin.html">Sign in with GitHub</a> to access moderation.</td></tr>`;
+        return;
+      }
+      try {
+        await loadReviewQueue();
+      } catch (err) {
+        alertBox.innerHTML = `<div class="status-banner error">Admin access required (set <code>role: "admin"</code> on your <code>/users/{uid}</code> doc in Firestore Console): ${escapeHtml(err.message)}</div>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="text-muted">Access denied.</td></tr>`;
+      }
+    });
+  </script>
+</body>
+</html>
