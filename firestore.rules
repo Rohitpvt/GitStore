@@ -9,10 +9,17 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == uid;
     }
 
-    function isAdmin() {
+    function isOwnerAccount() {
       return isSignedIn()
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+        && 'github.com' in request.auth.token.firebase.identities
+        && request.auth.token.firebase.identities['github.com'][0] == '78869336';
+    }
+
+    function isAdmin() {
+      return isOwnerAccount()
+        || (isSignedIn()
+          && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin');
     }
 
     // User profiles: private to owner (or admin read). Role cannot be self-elevated.
@@ -48,14 +55,61 @@ service cloud.firestore {
           'productData', 'status', 'createdAt', 'updatedAt'
         ]);
 
-      // Admins can approve/reject items in needs_review; batch worker uses Admin SDK.
-      allow update: if isAdmin()
+      // Owners can edit & re-queue their own published or rejected submissions
+      allow update: if (
+        isOwner(resource.data.developerUid)
+        && resource.data.status in ['published', 'rejected']
+        && request.resource.data.developerUid == resource.data.developerUid
+        && request.resource.data.status == 'queued'
+        && request.resource.data.queueNumber is int
+        && request.resource.data.queueNumber > resource.data.queueNumber
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'repoUrl', 'repoOwner', 'repoName', 'assetName', 'releaseTag',
+          'productData', 'status', 'queueNumber', 'rejectionReason', 'updatedAt'
+        ])
+      ) || (
+        // Admins can approve/reject items in needs_review; batch worker uses Admin SDK.
+        isAdmin()
         && resource.data.status == 'needs_review'
         && request.resource.data.status in ['approved_for_batch', 'rejected']
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['status', 'rejectionReason', 'updatedAt']);
+          .hasOnly(['status', 'rejectionReason', 'updatedAt'])
+      );
 
       allow delete: if false;
+    }
+
+    function isRegisteredDeveloper() {
+      return isSignedIn()
+        && 'github.com' in request.auth.token.firebase.identities
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    // Public reviews, ratings (1-5), and threaded replies per product
+    // - Only verified GitHub-registered users (/users/{uid}) can post
+    // - One top-level review per user per repo (enforced by reviewId == uid)
+    match /products/{productId}/reviews/{reviewId} {
+      allow read: if true;
+
+      allow create: if isRegisteredDeveloper()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.productId == productId
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() >= 1
+        && request.resource.data.comment.size() <= 1000
+        && (
+          (request.resource.data.parentId == null
+            && reviewId == request.auth.uid
+            && request.resource.data.rating is int
+            && request.resource.data.rating >= 1
+            && request.resource.data.rating <= 5)
+          || (request.resource.data.parentId is string
+            && reviewId != request.auth.uid
+            && request.resource.data.rating == null)
+        );
+
+      allow update: if false;
+      allow delete: if isOwner(resource.data.authorUid) || isAdmin();
     }
   }
 }

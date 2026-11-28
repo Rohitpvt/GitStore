@@ -47,7 +47,8 @@
 
   <script type="module">
     import { loadProductById, escapeHtml } from "./assets/js/catalog.js";
-    import { syncNavAuth } from "./assets/js/auth.js";
+    import { syncNavAuth, watchAuth } from "./assets/js/auth.js";
+    import { isVerifiedRegisteredUser, fetchProductReviews, postProductReview, deleteProductReview } from "./assets/js/reviews.js";
 
     syncNavAuth();
 
@@ -171,7 +172,219 @@
               </aside>
             </div>
             ${promoHtml}
+
+            <section id="reviews-section" class="glass-panel crosshair-box" style="margin-top:36px;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:20px;">
+                <div>
+                  <span class="tech-label">COMMUNITY_FEEDBACK // RATINGS_&_THREADS</span>
+                  <h2 class="section-title" style="margin-top:4px;">Reviews &amp; Discussion</h2>
+                </div>
+                <div style="text-align:right;">
+                  <div id="avg-rating-value" class="font-display text-green" style="font-size:1.75rem;">-- / 5.0</div>
+                  <div id="review-count-label" class="tech-label">0 REVIEWS</div>
+                </div>
+              </div>
+
+              <div id="review-auth-notice"></div>
+
+              <form id="review-form" style="display:none; margin-bottom:28px; padding-bottom:24px; border-bottom:1px dashed var(--glass-border);">
+                <div class="field-group" style="margin-bottom:14px;">
+                  <span class="field-label">Your Rating *</span>
+                  <div id="star-picker" style="display:flex; gap:8px; margin-top:4px;">
+                    <button type="button" class="btn btn-sm btn-green" data-star="1">★ 1</button>
+                    <button type="button" class="btn btn-sm btn-green" data-star="2">★ 2</button>
+                    <button type="button" class="btn btn-sm btn-green" data-star="3">★ 3</button>
+                    <button type="button" class="btn btn-sm btn-green" data-star="4">★ 4</button>
+                    <button type="button" class="btn btn-sm btn-green" data-star="5">★ 5</button>
+                  </div>
+                </div>
+                <div class="field-group" style="margin-bottom:14px;">
+                  <label class="field-label" for="review-comment">Review Comment *</label>
+                  <textarea id="review-comment" class="textarea" rows="3" maxlength="1000" required placeholder="Share your experience with this release..."></textarea>
+                </div>
+                <button id="submit-review-btn" type="submit" class="btn btn-primary btn-sm">Post Review</button>
+              </form>
+
+              <div id="reviews-list" style="display:flex; flex-direction:column; gap:16px;">
+                <p class="text-muted">Loading reviews...</p>
+              </div>
+            </section>
           `;
+
+          // Reviews, Ratings & Threaded Comments Logic
+          let activeUser = null;
+          let isRegistered = false;
+          let selectedRating = 5;
+          const starPicker = document.getElementById("star-picker");
+          const reviewForm = document.getElementById("review-form");
+          const reviewNotice = document.getElementById("review-auth-notice");
+          const reviewsList = document.getElementById("reviews-list");
+
+          function paintStars(val) {
+            selectedRating = val;
+            starPicker.querySelectorAll("button[data-star]").forEach((b) => {
+              const s = Number(b.dataset.star);
+              b.classList.toggle("btn-green", s <= val);
+            });
+          }
+
+          starPicker.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-star]");
+            if (btn) paintStars(Number(btn.dataset.star));
+          });
+
+          function renderStarsText(n) {
+            return "★".repeat(n) + "☆".repeat(Math.max(0, 5 - n));
+          }
+
+          async function refreshReviews() {
+            const all = await fetchProductReviews(p.id);
+            const topLevel = all.filter((r) => !r.parentId);
+            const repliesByParent = new Map();
+            for (const r of all) {
+              if (!r.parentId) continue;
+              if (!repliesByParent.has(r.parentId)) repliesByParent.set(r.parentId, []);
+              repliesByParent.get(r.parentId).push(r);
+            }
+
+            if (topLevel.length > 0) {
+              const avg = topLevel.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / topLevel.length;
+              document.getElementById("avg-rating-value").textContent = `★ ${avg.toFixed(1)} / 5.0`;
+            } else {
+              document.getElementById("avg-rating-value").textContent = "NO RATINGS";
+            }
+            document.getElementById("review-count-label").textContent = `${topLevel.length} REVIEW${topLevel.length === 1 ? "" : "S"}`;
+
+            const alreadyReviewed = Boolean(activeUser && topLevel.some((r) => r.authorUid === activeUser.uid));
+            if (activeUser && isRegistered) {
+              if (alreadyReviewed) {
+                reviewForm.style.display = "none";
+                reviewNotice.innerHTML = `<div class="status-banner success">You have already reviewed this repo (one review per repo). Delete your review below to post a new one.</div>`;
+              } else {
+                reviewNotice.innerHTML = "";
+                reviewForm.style.display = "block";
+              }
+            }
+
+            if (topLevel.length === 0) {
+              reviewsList.innerHTML = `<p class="text-muted">No reviews yet. Be the first to rate and review this release!</p>`;
+              return;
+            }
+
+            const renderItem = (item, isReply = false) => {
+              const replies = (repliesByParent.get(item.id) || []).slice().reverse();
+              const canDelete = activeUser && activeUser.uid === item.authorUid;
+              const dateStr = item.createdAtMs ? new Date(item.createdAtMs).toLocaleDateString() : "Just now";
+              const avatar = item.authorAvatar || `https://avatars.githubusercontent.com/${encodeURIComponent(item.authorUsername || "github")}?size=64`;
+              const borderStyle = isReply
+                ? "margin-left:24px; border-left:2px solid var(--accent-cyan); padding-left:14px; margin-top:10px;"
+                : "padding:16px; border:1px solid var(--glass-border); background:var(--bg-secondary);";
+
+              return `
+                <div data-review-id="${escapeHtml(item.id)}" style="${borderStyle}">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <img src="${escapeHtml(avatar)}" alt="${escapeHtml(item.authorName)}" width="28" height="28" style="border:1px solid var(--glass-border);" />
+                      <strong>${escapeHtml(item.authorName)}</strong>
+                      ${!isReply && item.rating ? `<span class="text-green" style="letter-spacing:2px;">${renderStarsText(item.rating)}</span>` : `<span class="badge badge-cyan">REPLY</span>`}
+                    </div>
+                    <span class="tech-label">${escapeHtml(dateStr)}</span>
+                  </div>
+                  <p style="margin-top:10px; white-space:pre-line;">${escapeHtml(item.comment)}</p>
+                  <div style="display:flex; gap:10px; margin-top:10px;">
+                    ${!isReply && activeUser && isRegistered ? `<button type="button" class="btn btn-sm" data-reply-toggle="${escapeHtml(item.id)}">Reply</button>` : ""}
+                    ${canDelete ? `<button type="button" class="btn btn-sm btn-primary" data-delete-review="${escapeHtml(item.id)}">Delete</button>` : ""}
+                  </div>
+                  <div class="reply-box-slot" data-reply-slot="${escapeHtml(item.id)}" style="display:none; margin-top:12px;">
+                    <textarea class="textarea" rows="2" maxlength="1000" placeholder="Write a reply..."></textarea>
+                    <div style="display:flex; gap:8px; margin-top:8px;">
+                      <button type="button" class="btn btn-sm btn-green" data-send-reply="${escapeHtml(item.id)}">Send Reply</button>
+                      <button type="button" class="btn btn-sm" data-cancel-reply="${escapeHtml(item.id)}">Cancel</button>
+                    </div>
+                  </div>
+                  ${replies.map((rep) => renderItem(rep, true)).join("")}
+                </div>
+              `;
+            };
+
+            reviewsList.innerHTML = topLevel.map((r) => renderItem(r, false)).join("");
+          }
+
+          watchAuth(async (user) => {
+            activeUser = user;
+            isRegistered = user ? await isVerifiedRegisteredUser(user).catch(() => false) : false;
+            if (!user) {
+              reviewForm.style.display = "none";
+              reviewNotice.innerHTML = `<div class="status-banner"><a class="text-cyan" href="./login.html?next=${encodeURIComponent(window.location.pathname + window.location.search)}">Sign in with GitHub</a> to leave a rating, review, or reply.</div>`;
+            } else if (!isRegistered) {
+              reviewForm.style.display = "none";
+              reviewNotice.innerHTML = `<div class="status-banner error">Only verified GitHub-registered developers can post reviews or ratings.</div>`;
+            }
+            refreshReviews().catch((err) => {
+              reviewsList.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+            });
+          });
+
+          reviewForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!activeUser) return;
+            const btn = document.getElementById("submit-review-btn");
+            const comment = document.getElementById("review-comment").value.trim();
+            if (!comment) return;
+            btn.disabled = true;
+            btn.textContent = "Posting...";
+            try {
+              await postProductReview(activeUser, { productId: p.id, parentId: null, rating: selectedRating, comment });
+              document.getElementById("review-comment").value = "";
+              paintStars(5);
+              await refreshReviews();
+            } catch (err) {
+              reviewNotice.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+            } finally {
+              btn.disabled = false;
+              btn.textContent = "Post Review";
+            }
+          });
+
+          reviewsList.addEventListener("click", async (e) => {
+            const toggleBtn = e.target.closest("button[data-reply-toggle]");
+            if (toggleBtn) {
+              const slot = reviewsList.querySelector(`[data-reply-slot="${toggleBtn.dataset.replyToggle}"]`);
+              if (slot) slot.style.display = slot.style.display === "none" ? "block" : "none";
+              return;
+            }
+            const cancelBtn = e.target.closest("button[data-cancel-reply]");
+            if (cancelBtn) {
+              const slot = reviewsList.querySelector(`[data-reply-slot="${cancelBtn.dataset.cancelReply}"]`);
+              if (slot) slot.style.display = "none";
+              return;
+            }
+            const sendBtn = e.target.closest("button[data-send-reply]");
+            if (sendBtn && activeUser) {
+              const parentId = sendBtn.dataset.sendReply;
+              const slot = reviewsList.querySelector(`[data-reply-slot="${parentId}"]`);
+              const comment = slot?.querySelector("textarea")?.value.trim();
+              if (!comment) return;
+              sendBtn.disabled = true;
+              try {
+                await postProductReview(activeUser, { productId: p.id, parentId, rating: null, comment });
+                await refreshReviews();
+              } catch (err) {
+                reviewNotice.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+              }
+              return;
+            }
+            const delBtn = e.target.closest("button[data-delete-review]");
+            if (delBtn && activeUser) {
+              delBtn.disabled = true;
+              try {
+                await deleteProductReview(p.id, delBtn.dataset.deleteReview);
+                await refreshReviews();
+              } catch (err) {
+                reviewNotice.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+              }
+            }
+          });
 
           // Enrich with live GitHub repository stats & contributors
           const apiBase = `https://api.github.com/repos/${encodeURIComponent(p.repoOwner)}/${encodeURIComponent(p.repoName)}`;

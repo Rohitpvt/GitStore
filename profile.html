@@ -71,25 +71,25 @@
         </div>
       </section>
 
-      <!-- Live Stats Strip -->
+      <!-- Live Stats Strip (Clickable Filters for Your Releases) -->
       <section class="system-strip" style="margin-top:0; margin-bottom:28px;">
-        <div class="stat-tile crosshair-box">
+        <button type="button" class="stat-tile crosshair-box" data-release-filter="all" aria-pressed="true" style="text-align:left; cursor:pointer; border-color:var(--accent-cyan);">
           <div class="tech-label">TOTAL_SUBMISSIONS</div>
           <div id="stat-sub-total" class="stat-tile-value">00</div>
-        </div>
-        <div class="stat-tile crosshair-box">
+        </button>
+        <button type="button" class="stat-tile crosshair-box" data-release-filter="published" aria-pressed="false" style="text-align:left; cursor:pointer;">
           <div class="tech-label">PUBLISHED_APPS</div>
           <div id="stat-sub-pub" class="stat-tile-value text-green">00</div>
-        </div>
-        <div class="stat-tile crosshair-box">
+        </button>
+        <button type="button" class="stat-tile crosshair-box" data-release-filter="queued" aria-pressed="false" style="text-align:left; cursor:pointer;">
           <div class="tech-label">IN_BATCH_QUEUE</div>
           <div id="stat-sub-queue" class="stat-tile-value text-cyan">00</div>
           <div id="prof-batch-timer" class="tech-label text-cyan" style="margin-top:4px; display:none;">NEXT: --:--</div>
-        </div>
-        <div class="stat-tile crosshair-box">
+        </button>
+        <button type="button" class="stat-tile crosshair-box" data-release-filter="other" aria-pressed="false" style="text-align:left; cursor:pointer;">
           <div class="tech-label">REVIEW_OR_REJECTED</div>
           <div id="stat-sub-other" class="stat-tile-value text-pink">00</div>
-        </div>
+        </button>
       </section>
 
       <!-- Edit Profile + Recent Drops Grid -->
@@ -210,10 +210,13 @@
           } catch {}
         }
 
+        const isStoreOwner = String(ghId) === "78869336";
+        const effectiveRole = isStoreOwner ? "OWNER // ADMIN" : (profile.role || "developer").toUpperCase();
+
         document.getElementById("prof-avatar").src =
           profile.avatarUrl || gh.avatarUrl || `https://avatars.githubusercontent.com/${encodeURIComponent(username)}`;
         document.getElementById("prof-name-heading").textContent = profile.displayName || username;
-        document.getElementById("prof-role-badge").textContent = (profile.role || "developer").toUpperCase();
+        document.getElementById("prof-role-badge").textContent = effectiveRole;
         document.getElementById("prof-gh-username").textContent = username;
         document.getElementById("prof-gh-id").textContent = ghId || "N/A";
         document.getElementById("prof-bio-preview").textContent = profile.bio || "No bio set yet. Add a short developer bio below.";
@@ -233,6 +236,7 @@
         const catalogMatches = (catalogData.products || [])
           .filter((p) => p.repoOwner && p.repoOwner.toLowerCase() === username.toLowerCase() && !seenProductIds.has(p.id))
           .map((p) => ({
+            catalogId: p.id,
             status: "published",
             publishedProductId: p.id,
             assetName: p.assetName,
@@ -260,30 +264,67 @@
         }
 
         const listEl = document.getElementById("recent-releases-list");
-        if (allReleases.length === 0) {
-          listEl.innerHTML = `<p class="text-muted">No releases submitted yet. <a class="text-cyan" href="./submit.html">Drop your first app &rarr;</a></p>`;
-        } else {
-          listEl.innerHTML = allReleases.slice(0, 5).map((item) => {
+        const filterBtns = document.querySelectorAll("[data-release-filter]");
+
+        function renderReleases(filterKey = "all") {
+          const filtered = allReleases.filter((item) => {
+            if (filterKey === "published") return item.status === "published";
+            if (filterKey === "queued") return item.status === "queued" || item.status === "approved_for_batch";
+            if (filterKey === "other") return item.status !== "published" && item.status !== "queued" && item.status !== "approved_for_batch";
+            return true;
+          });
+
+          if (filtered.length === 0) {
+            listEl.innerHTML = allReleases.length === 0
+              ? `<p class="text-muted">No releases submitted yet. <a class="text-cyan" href="./submit.html">Drop your first app &rarr;</a></p>`
+              : `<p class="text-muted">No releases in this category.</p>`;
+            return;
+          }
+
+          listEl.innerHTML = filtered.map((item) => {
             const badgeClass =
               item.status === "published" ? "badge-green" : item.status === "rejected" ? "badge-pink" : "badge-cyan";
             const link =
               item.status === "published" && item.publishedProductId
-                ? `<a class="text-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">View &nearr;</a>`
-                : `<span class="tech-label">#${escapeHtml(item.queueNumber)}</span>`;
+                ? `<a class="btn btn-sm btn-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">View &nearr;</a>`
+                : `<span class="tech-label">QUEUE #${escapeHtml(item.queueNumber)}</span>`;
+            let editLink = "";
+            if (item.id && (item.status === "published" || item.status === "rejected")) {
+              editLink = `<a class="btn btn-sm" href="./submit.html?edit=${encodeURIComponent(item.id)}">Edit &amp; Re-Queue</a>`;
+            } else if (item.catalogId) {
+              editLink = `<a class="btn btn-sm" href="./submit.html?editCatalog=${encodeURIComponent(item.catalogId)}">Edit &amp; Re-Queue</a>`;
+            }
             return `
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 12px; border:1px solid var(--glass-border); background:var(--bg-secondary);">
-                <div style="min-width:0; flex:1;">
-                  <strong>${escapeHtml(item.productData?.displayName || item.repoName)}</strong>
-                  <div class="tech-label" style="overflow-wrap:anywhere; word-break:break-word;">${escapeHtml(item.assetName)}</div>
-                </div>
-                <div style="display:flex; align-items:center; gap:10px; flex-shrink:0; white-space:nowrap;">
+              <div style="display:flex; flex-direction:column; gap:10px; padding:14px; border:1px solid var(--glass-border); background:var(--bg-secondary);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                  <strong style="font-family:var(--font-display); font-size:1.05rem;">${escapeHtml(item.productData?.displayName || item.repoName)}</strong>
                   <span class="badge ${badgeClass}">${escapeHtml(item.status)}</span>
+                </div>
+                <div class="tech-label" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(item.assetName)}">
+                  ${escapeHtml(item.assetName)}
+                </div>
+                <div style="display:flex; justify-content:flex-end; align-items:center; gap:8px; padding-top:8px; border-top:1px dashed var(--glass-border);">
+                  ${editLink}
                   ${link}
                 </div>
               </div>
             `;
           }).join("");
         }
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.releaseFilter;
+            filterBtns.forEach((b) => {
+              const active = b === btn;
+              b.setAttribute("aria-pressed", String(active));
+              b.style.borderColor = active ? "var(--accent-cyan)" : "var(--glass-border)";
+            });
+            renderReleases(key);
+          });
+        });
+
+        renderReleases("all");
       } catch (err) {
         alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
       }

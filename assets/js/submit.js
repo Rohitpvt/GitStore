@@ -1,5 +1,6 @@
 import {
   doc,
+  getDoc,
   collection,
   runTransaction,
   serverTimestamp
@@ -134,4 +135,49 @@ export async function enqueueSubmission(user, payload) {
   });
 
   return { id: subRef.id, queueNumber };
+}
+
+export async function getSubmissionById(submissionId) {
+  const snap = await getDoc(doc(db, "submissions", submissionId));
+  if (!snap.exists()) throw new Error("Submission not found.");
+  return { id: snap.id, ...snap.data() };
+}
+
+export async function updateAndRequeueSubmission(user, submissionId, payload) {
+  const counterRef = doc(db, "system_config", "queue_counter");
+  const subRef = doc(db, "submissions", submissionId);
+
+  const queueNumber = await runTransaction(db, async (tx) => {
+    const [counterSnap, subSnap] = await Promise.all([tx.get(counterRef), tx.get(subRef)]);
+    if (!subSnap.exists()) throw new Error("Submission not found.");
+    const existing = subSnap.data();
+    if (existing.developerUid !== user.uid) throw new Error("You can only edit your own submissions.");
+    if (!["published", "rejected"].includes(existing.status)) {
+      throw new Error("Only published or rejected submissions can be edited.");
+    }
+
+    const nextNumber = counterSnap.exists() ? (counterSnap.data().lastNumber || 0) + 1 : 1;
+    if (counterSnap.exists()) {
+      tx.update(counterRef, { lastNumber: nextNumber });
+    } else {
+      tx.set(counterRef, { lastNumber: nextNumber });
+    }
+
+    tx.update(subRef, {
+      queueNumber: nextNumber,
+      repoUrl: payload.repoUrl,
+      repoOwner: payload.repoOwner,
+      repoName: payload.repoName,
+      assetName: payload.assetName,
+      releaseTag: payload.releaseTag || "latest",
+      productData: payload.productData,
+      status: "queued",
+      rejectionReason: null,
+      updatedAt: serverTimestamp()
+    });
+
+    return nextNumber;
+  });
+
+  return { id: submissionId, queueNumber };
 }

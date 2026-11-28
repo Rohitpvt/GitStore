@@ -124,10 +124,11 @@
   </main>
 
   <script type="module">
-    import { watchAuth, syncNavAuth } from "./assets/js/auth.js";
+    import { watchAuth, syncNavAuth } from "./assets/js/auth.js?v=2";
     import { isFirebaseConfigured } from "./assets/js/firebase-config.js";
-    import { parseGitHubRepoUrl, fetchRepoAndReleases, extractMetadataFromMarkdown, enqueueSubmission, slugify } from "./assets/js/submit.js";
-    import { getNextBatchCountdown } from "./assets/js/dashboard.js";
+    import { parseGitHubRepoUrl, fetchRepoAndReleases, extractMetadataFromMarkdown, enqueueSubmission, getSubmissionById, updateAndRequeueSubmission, slugify } from "./assets/js/submit.js?v=2";
+    import { getNextBatchCountdown } from "./assets/js/dashboard.js?v=2";
+    import { loadProductById } from "./assets/js/catalog.js?v=2";
 
     syncNavAuth();
 
@@ -137,10 +138,31 @@
     const pickerWrap = document.getElementById("release-picker-wrap");
     const assetSelect = document.getElementById("release-asset-select");
     const submitBtn = document.getElementById("submit-btn");
+    const params = new URLSearchParams(window.location.search);
+    const editId = params.get("edit");
+    const editCatalogId = params.get("editCatalog");
 
     let currentUser = null;
+    let editLoaded = false;
 
-    watchAuth((user, configured) => {
+    function populateFormFields({ repoUrl, assetName, releaseTag, productData }) {
+      document.getElementById("repo-url").value = repoUrl || "";
+      document.getElementById("asset-name").value = assetName || "";
+      document.getElementById("release-tag").value = releaseTag || "";
+      document.getElementById("display-name").value = productData?.displayName || "";
+      document.getElementById("category").value = productData?.category || "desktop-app";
+      document.getElementById("tagline").value = productData?.tagline || "";
+      document.getElementById("description").value = productData?.description || "";
+      document.getElementById("icon-url").value = productData?.iconUrl || "";
+      document.getElementById("promo-urls").value = (productData?.promoImages || []).join("\n");
+
+      const plats = productData?.platforms || [];
+      form.querySelectorAll('input[name="platform"]').forEach((cb) => {
+        cb.checked = plats.includes(cb.value);
+      });
+    }
+
+    watchAuth(async (user, configured) => {
       currentUser = user;
       if (!configured || !isFirebaseConfigured()) {
         alertBox.innerHTML = `<div class="status-banner error">Firebase is not configured yet. Update <code>assets/js/firebase-config.js</code> first.</div>`;
@@ -148,9 +170,37 @@
         return;
       }
       if (!user) {
-        alertBox.innerHTML = `<div class="status-banner">You need to <a class="text-cyan" href="./login.html?next=./submit.html">sign in with GitHub</a> before submitting.</div>`;
+        alertBox.innerHTML = `<div class="status-banner">You need to <a class="text-cyan" href="./login.html?next=${encodeURIComponent(window.location.pathname + window.location.search)}">sign in with GitHub</a> before submitting.</div>`;
         submitBtn.disabled = true;
-      } else {
+        return;
+      }
+
+      if ((editId || editCatalogId) && !editLoaded) {
+        editLoaded = true;
+        try {
+          if (editId) {
+            const existing = await getSubmissionById(editId);
+            if (existing.developerUid !== user.uid) throw new Error("You can only edit your own submissions.");
+            populateFormFields(existing);
+            alertBox.innerHTML = `<div class="status-banner">Editing <strong>${existing.productData?.displayName || existing.repoName}</strong> (currently <code>${existing.status}</code>). Saving will re-queue it for the next 20-minute batch.</div>`;
+          } else {
+            const prod = await loadProductById(editCatalogId);
+            populateFormFields({
+              repoUrl: prod.repoUrl,
+              assetName: prod.assetName,
+              releaseTag: prod.version,
+              productData: prod
+            });
+            alertBox.innerHTML = `<div class="status-banner">Editing live app <strong>${prod.displayName}</strong>. Saving will queue your update for the next 20-minute batch.</div>`;
+          }
+          document.querySelector("h1.section-title").textContent = "Edit & Re-Queue Release";
+          submitBtn.textContent = "Save & Re-Queue for 20-Min Batch";
+          submitBtn.disabled = false;
+        } catch (err) {
+          alertBox.innerHTML = `<div class="status-banner error">${err.message}</div>`;
+          submitBtn.disabled = true;
+        }
+      } else if (!editId && !editCatalogId) {
         alertBox.innerHTML = `<div class="status-banner success">Signed in as <strong>${user.displayName || "Developer"}</strong>. Ready to queue.</div>`;
         submitBtn.disabled = false;
       }
@@ -288,7 +338,7 @@
           .map((s) => s.trim())
           .filter(Boolean);
 
-        const result = await enqueueSubmission(currentUser, {
+        const submissionPayload = {
           repoUrl: canonicalUrl,
           repoOwner: owner,
           repoName: repo,
@@ -304,7 +354,11 @@
             iconUrl: document.getElementById("icon-url").value.trim(),
             promoImages
           }
-        });
+        };
+
+        const result = editId
+          ? await updateAndRequeueSubmission(currentUser, editId, submissionPayload)
+          : await enqueueSubmission(currentUser, submissionPayload);
 
         const eta = getNextBatchCountdown();
         alertBox.innerHTML = `<div class="status-banner success">Queued as <strong>#${result.queueNumber}</strong>! Next 20-min batch goes live in <strong>${eta.formatted}</strong> (~${eta.targetLocalTime}). Redirecting...</div>`;
@@ -314,7 +368,7 @@
       } catch (err) {
         alertBox.innerHTML = `<div class="status-banner error">${err.message}</div>`;
         submitBtn.disabled = false;
-        submitBtn.textContent = "Push to 10-Min Batch Queue";
+        submitBtn.textContent = editId ? "Save & Re-Queue for 20-Min Batch" : "Push to 20-Min Batch Queue";
       }
     });
   </script>

@@ -63,15 +63,16 @@
       <table class="queue-table">
         <thead>
           <tr>
-            <th>Queue #</th>
-            <th>App Name</th>
+            <th style="white-space:nowrap;">Queue #</th>
+            <th style="white-space:nowrap;">App Name</th>
             <th>Repository &amp; Asset</th>
-            <th>Status</th>
-            <th>Notes / Action</th>
+            <th style="white-space:nowrap;">Status</th>
+            <th>Notes</th>
+            <th style="text-align:right; white-space:nowrap;">Actions</th>
           </tr>
         </thead>
         <tbody id="queue-tbody">
-          <tr><td colspan="5" class="text-muted">Checking authentication...</td></tr>
+          <tr><td colspan="6" class="text-muted">Checking authentication...</td></tr>
         </tbody>
       </table>
     </div>
@@ -124,23 +125,30 @@
     watchAuth(async (user, configured) => {
       if (!configured) {
         statusEl.innerHTML = `<div class="status-banner error">Firebase is not configured yet.</div>`;
-        tbody.innerHTML = `<tr><td colspan="5" class="text-muted">Configure Firebase to view your queue.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="text-muted">Configure Firebase to view your queue.</td></tr>`;
         return;
       }
       if (!user) {
         adminLink.style.display = "none";
-        tbody.innerHTML = `<tr><td colspan="5"><a class="text-cyan" href="./login.html?next=./dashboard.html">Sign in with GitHub</a> to view your submissions.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6"><a class="text-cyan" href="./login.html?next=./dashboard.html">Sign in with GitHub</a> to view your submissions.</td></tr>`;
         return;
       }
 
-      // Only reveal Admin Panel button if user has role === "admin"
-      getDoc(doc(db, "users", user.uid))
-        .then((snap) => {
-          adminLink.style.display = snap.exists() && snap.data().role === "admin" ? "inline-flex" : "none";
-        })
-        .catch(() => {
-          adminLink.style.display = "none";
-        });
+      // Reveal Admin Panel button for store owner (GitHub ID 78869336) or role === "admin"
+      const isStoreOwner = (user.providerData || []).some(
+        (p) => p.providerId === "github.com" && String(p.uid) === "78869336"
+      );
+      if (isStoreOwner) {
+        adminLink.style.display = "inline-flex";
+      } else {
+        getDoc(doc(db, "users", user.uid))
+          .then((snap) => {
+            adminLink.style.display = snap.exists() && snap.data().role === "admin" ? "inline-flex" : "none";
+          })
+          .catch(() => {
+            adminLink.style.display = "none";
+          });
+      }
 
       try {
         const items = await fetchUserSubmissions(user.uid);
@@ -152,24 +160,40 @@
         }
 
         if (items.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="5" class="text-muted">No submissions yet. <a class="text-cyan" href="./submit.html">Submit your first app</a>.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="6" class="text-muted">No submissions yet. <a class="text-cyan" href="./submit.html">Submit your first app</a>.</td></tr>`;
           return;
         }
         tbody.innerHTML = items
           .map((item) => {
-            let action = escapeHtml(item.rejectionReason || "Waiting for 20-min batch");
+            let noteHtml = `<span class="text-muted">Waiting for 20-min batch</span>`;
+            let actionsHtml = "";
+
             if (item.status === "published" && item.publishedProductId) {
-              action = `<a class="text-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">Open Store Page &rarr;</a>`;
+              noteHtml = `<span class="text-green">Live on GitStore</span>`;
+              actionsHtml = `<a class="btn btn-sm btn-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">View &nearr;</a>`;
+            } else if (item.status === "rejected") {
+              noteHtml = `<span class="text-pink" style="font-size:0.85rem;">${escapeHtml(item.rejectionReason || "Rejected")}</span>`;
             } else if (item.status === "queued" || item.status === "approved_for_batch") {
-              action = `<span class="text-cyan" data-live-batch-eta>Going live in ${escapeHtml(countdownEl.textContent)}</span>`;
+              noteHtml = `<span class="text-cyan" data-live-batch-eta>Going live in ${escapeHtml(countdownEl.textContent)}</span>`;
             }
+
+            if (item.status === "published" || item.status === "rejected") {
+              actionsHtml = `<a class="btn btn-sm" href="./submit.html?edit=${encodeURIComponent(item.id)}">Edit</a>` + (actionsHtml ? ` ${actionsHtml}` : "");
+            }
+
             return `
               <tr>
-                <td><strong>#${escapeHtml(item.queueNumber)}</strong></td>
-                <td>${escapeHtml(item.productData?.displayName || item.repoName)}</td>
-                <td>${escapeHtml(item.repoOwner)}/${escapeHtml(item.repoName)}<br /><span class="tech-label">${escapeHtml(item.assetName)}</span></td>
-                <td>${badgeFor(item.status)}</td>
-                <td>${action}</td>
+                <td style="white-space:nowrap;"><strong>#${escapeHtml(item.queueNumber)}</strong></td>
+                <td style="white-space:nowrap;"><strong>${escapeHtml(item.productData?.displayName || item.repoName)}</strong></td>
+                <td style="max-width:260px;">
+                  <div>${escapeHtml(item.repoOwner)}/${escapeHtml(item.repoName)}</div>
+                  <div class="tech-label" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(item.assetName)}">${escapeHtml(item.assetName)}</div>
+                </td>
+                <td style="white-space:nowrap;">${badgeFor(item.status)}</td>
+                <td style="max-width:260px;">${noteHtml}</td>
+                <td style="text-align:right; white-space:nowrap;">
+                  <div style="display:inline-flex; gap:8px; align-items:center;">${actionsHtml || "—"}</div>
+                </td>
               </tr>
             `;
           })
