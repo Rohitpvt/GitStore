@@ -26,7 +26,7 @@
         <li><a href="./dashboard.html">Queue</a></li>
       </ul>
       <div class="nav-actions">
-        <a class="btn btn-sm" href="./login.html">Sign In</a>
+        <a class="btn btn-sm" href="./login.html" data-auth-guest>Sign In</a>
         <a class="btn btn-sm" href="./profile.html">Profile</a>
         <a class="btn btn-sm btn-primary" href="./submit.html">+ Drop App</a>
       </div>
@@ -71,6 +71,9 @@
 
   <script type="module">
     import { loadCatalog, loadCategories, renderProductCard, escapeHtml } from "./assets/js/catalog.js";
+    import { syncNavAuth } from "./assets/js/auth.js";
+
+    syncNavAuth();
 
     const searchInput = document.getElementById("search-input");
     const platformSelect = document.getElementById("platform-filter");

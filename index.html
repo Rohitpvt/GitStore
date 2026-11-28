@@ -29,7 +29,7 @@
         <li><a href="./dashboard.html">Queue</a></li>
       </ul>
       <div class="nav-actions">
-        <a class="btn btn-sm" href="./login.html">Sign In</a>
+        <a class="btn btn-sm" href="./login.html" data-auth-guest>Sign In</a>
         <a class="btn btn-sm" href="./profile.html">Profile</a>
         <a class="btn btn-sm btn-primary" href="./submit.html" data-scramble>+ Drop App</a>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
@@ -156,8 +156,10 @@
   <script type="module">
     import { loadCatalog, renderProductCard, renderMenuItemRow } from "./assets/js/catalog.js";
     import { initDesignSystem } from "./assets/js/motion.js";
+    import { syncNavAuth } from "./assets/js/auth.js";
 
     initDesignSystem();
+    syncNavAuth();
 
     const grid = document.getElementById("featured-grid");
     const feed = document.getElementById("release-feed");

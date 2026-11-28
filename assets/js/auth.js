@@ -72,3 +72,11 @@ export function watchAuth(callback) {
   }
   return onAuthStateChanged(auth, (user) => callback(user, true));
 }
+
+export function syncNavAuth() {
+  watchAuth((user) => {
+    document.querySelectorAll("[data-auth-guest]").forEach((el) => {
+      el.style.display = user ? "none" : "";
+    });
+  });
+}
