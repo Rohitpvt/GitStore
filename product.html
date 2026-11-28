@@ -88,14 +88,20 @@
           const iconUrl =
             p.iconUrl ||
             `https://avatars.githubusercontent.com/${encodeURIComponent(p.repoOwner)}?size=160`;
+          const ownerUrl = `https://github.com/${encodeURIComponent(p.repoOwner)}`;
 
           root.innerHTML = `
             <div class="product-hero">
               <div class="glass-panel crosshair-box">
                 <div class="product-card-head" style="margin-bottom: 18px;">
-                  <img class="product-icon" style="width:72px;height:72px;filter:none;" src="${escapeHtml(iconUrl)}" alt="${escapeHtml(p.displayName)} icon" />
+                  <a href="${escapeHtml(ownerUrl)}" target="_blank" rel="noopener noreferrer" title="View ${escapeHtml(p.repoOwner)} on GitHub">
+                    <img class="product-icon" style="width:72px;height:72px;filter:none;border-color:var(--accent-green);" src="${escapeHtml(iconUrl)}" alt="${escapeHtml(p.repoOwner)} avatar" />
+                  </a>
                   <div>
-                    <span class="tech-label">${escapeHtml(p.repoOwner)}/${escapeHtml(p.repoName)}</span>
+                    <a class="tech-label text-cyan" href="${escapeHtml(ownerUrl)}" target="_blank" rel="noopener noreferrer">
+                      @${escapeHtml(p.repoOwner)} &nearr;
+                    </a>
+                    <span class="tech-label"> / ${escapeHtml(p.repoName)}</span>
                     <h1 class="section-title" style="margin-top:4px;">${escapeHtml(p.displayName)}</h1>
                   </div>
                 </div>
@@ -105,15 +111,35 @@
                   <span class="badge badge-pink">${escapeHtml(p.category)}</span>
                   ${platforms}
                 </div>
+
+                <!-- Repository Telemetry Strip (populated live from GitHub API) -->
+                <div id="repo-telemetry" class="system-strip" style="margin-top:0; margin-bottom:24px; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));">
+                  <div class="stat-tile"><div class="tech-label">STARS</div><div id="gh-stars" class="stat-tile-value text-green" style="font-size:1.25rem;">--</div></div>
+                  <div class="stat-tile"><div class="tech-label">FORKS</div><div id="gh-forks" class="stat-tile-value text-cyan" style="font-size:1.25rem;">--</div></div>
+                  <div class="stat-tile"><div class="tech-label">LANGUAGE</div><div id="gh-lang" class="stat-tile-value" style="font-size:1.1rem; margin-top:4px;">--</div></div>
+                  <div class="stat-tile"><div class="tech-label">LICENSE</div><div id="gh-license" class="stat-tile-value" style="font-size:1.1rem; margin-top:4px;">--</div></div>
+                  <div class="stat-tile"><div class="tech-label">ISSUES</div><div id="gh-issues" class="stat-tile-value text-pink" style="font-size:1.25rem;">--</div></div>
+                </div>
+
                 <hr style="border:none; border-top:1px solid var(--glass-border); margin:20px 0;" />
                 <span class="tech-label">ABOUT_THIS_RELEASE</span>
                 <p style="margin-top:10px; white-space:pre-line; color:var(--text-primary);">${escapeHtml(p.description || p.tagline)}</p>
+
+                <div id="contributors-section" style="margin-top:24px; display:none;">
+                  <hr style="border:none; border-top:1px solid var(--glass-border); margin:20px 0;" />
+                  <span class="tech-label">CONTRIBUTORS</span>
+                  <div id="contributors-list" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;"></div>
+                </div>
               </div>
 
               <aside class="glass-panel crosshair-box" style="height: fit-content;">
                 <span class="tech-label">DIRECT_BINARY_RELEASE</span>
                 <h2 class="font-display" style="font-size:1.35rem; margin: 8px 0 18px;">${escapeHtml(p.assetName)}</h2>
                 <div style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem; margin-bottom:24px;">
+                  <div style="display:flex; justify-content:space-between;">
+                    <span class="text-muted">Developer</span>
+                    <a class="text-cyan" href="${escapeHtml(ownerUrl)}" target="_blank" rel="noopener noreferrer">@${escapeHtml(p.repoOwner)} &nearr;</a>
+                  </div>
                   <div style="display:flex; justify-content:space-between;">
                     <span class="text-muted">Version</span>
                     <span class="text-green">${escapeHtml(p.version || "latest")}</span>
@@ -123,13 +149,18 @@
                     <span>${formatBytes(p.assetSizeBytes)}</span>
                   </div>
                   <div style="display:flex; justify-content:space-between;">
-                    <span class="text-muted">Source</span>
-                    <a class="text-cyan" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
+                    <span class="text-muted">Updated</span>
+                    <span id="gh-updated">--</span>
                   </div>
                 </div>
-                <a class="btn btn-primary" style="width:100%;" href="${escapeHtml(p.downloadUrl)}" target="_blank" rel="noopener noreferrer">
-                  Download Release
-                </a>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <a class="btn btn-primary" style="width:100%;" href="${escapeHtml(p.downloadUrl)}" target="_blank" rel="noopener noreferrer">
+                    Download Release
+                  </a>
+                  <a class="btn btn-green" style="width:100%;" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">
+                    View Original Git Repo &nearr;
+                  </a>
+                </div>
                 <p class="tech-label" style="margin-top:12px; text-align:center;">
                   SERVED DIRECTLY FROM GITHUB.COM
                 </p>
@@ -137,6 +168,40 @@
             </div>
             ${promoHtml}
           `;
+
+          // Enrich with live GitHub repository stats & contributors
+          const apiBase = `https://api.github.com/repos/${encodeURIComponent(p.repoOwner)}/${encodeURIComponent(p.repoName)}`;
+          Promise.all([
+            fetch(apiBase).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+            fetch(`${apiBase}/contributors?per_page=8`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+          ]).then(([repoInfo, contributors]) => {
+            if (repoInfo) {
+              document.getElementById("gh-stars").textContent = String(repoInfo.stargazers_count ?? 0);
+              document.getElementById("gh-forks").textContent = String(repoInfo.forks_count ?? 0);
+              document.getElementById("gh-lang").textContent = repoInfo.language || "N/A";
+              document.getElementById("gh-license").textContent = repoInfo.license?.spdx_id || "NONE";
+              document.getElementById("gh-issues").textContent = String(repoInfo.open_issues_count ?? 0);
+              if (repoInfo.pushed_at) {
+                document.getElementById("gh-updated").textContent = new Date(repoInfo.pushed_at).toLocaleDateString();
+              }
+            }
+            if (Array.isArray(contributors) && contributors.length > 0) {
+              const sec = document.getElementById("contributors-section");
+              const list = document.getElementById("contributors-list");
+              sec.style.display = "block";
+              list.innerHTML = contributors
+                .map(
+                  (c) => `
+                  <a class="badge" style="gap:8px; padding:5px 10px;" href="${escapeHtml(c.html_url)}" target="_blank" rel="noopener noreferrer">
+                    <img src="${escapeHtml(c.avatar_url)}" alt="${escapeHtml(c.login)}" width="20" height="20" style="border-radius:2px;" />
+                    <span>@${escapeHtml(c.login)}</span>
+                    <span class="text-muted">(${c.contributions})</span>
+                  </a>
+                `
+                )
+                .join("");
+            }
+          });
         })
         .catch((err) => {
           root.innerHTML = `<div class="status-banner error" style="margin-top:32px;">${escapeHtml(err.message)} — <a class="text-cyan" href="./explore.html">Return to catalog</a>.</div>`;
