@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Profile // GitStore</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./explore.html">Explore</a></li>
+        <li><a href="./submit.html">Submit</a></li>
+        <li><a href="./dashboard.html">Queue</a></li>
+        <li><a class="active" href="./profile.html">Profile</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm btn-primary" href="./submit.html">+ Drop App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 960px; padding-top: 24px;">
+    <div class="section-header" style="margin-top:0;">
+      <div>
+        <span class="tech-label">IDENTITY_NODE // REGISTERED_DEVELOPER</span>
+        <h1 class="section-title">Developer Profile</h1>
+      </div>
+      <button id="profile-logout-btn" type="button" class="btn btn-sm" style="display:none;">Sign Out</button>
+    </div>
+
+    <div id="profile-alert"></div>
+
+    <div id="profile-guest" class="glass-panel crosshair-box" style="display:none;">
+      <p style="margin-bottom:16px;">Sign in with your GitHub account to view and manage your GitStore developer profile.</p>
+      <a class="btn btn-primary" href="./login.html?next=./profile.html">Sign In with GitHub</a>
+    </div>
+
+    <div id="profile-content" style="display:none;">
+      <!-- Identity Card -->
+      <section class="glass-panel crosshair-box" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; margin-bottom:24px;">
+        <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+          <img id="prof-avatar" class="product-icon" style="width:84px; height:84px; filter:none; border-color:var(--accent-green);" src="" alt="Developer avatar" />
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <h2 id="prof-name-heading" class="font-display" style="font-size:1.75rem;">--</h2>
+              <span id="prof-role-badge" class="badge badge-green">DEVELOPER</span>
+            </div>
+            <p class="tech-label" style="margin-top:4px;">
+              @<span id="prof-gh-username">--</span> · GH_ID: <span id="prof-gh-id">--</span>
+            </p>
+            <p id="prof-bio-preview" class="text-muted" style="margin-top:8px; max-width:520px; font-size:0.92rem;"></p>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a id="prof-gh-link" class="btn btn-sm" href="#" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+          <a class="btn btn-sm btn-green" href="./dashboard.html">Queue Dashboard</a>
+        </div>
+      </section>
+
+      <!-- Live Stats Strip -->
+      <section class="system-strip" style="margin-top:0; margin-bottom:28px;">
+        <div class="stat-tile crosshair-box">
+          <div class="tech-label">TOTAL_SUBMISSIONS</div>
+          <div id="stat-sub-total" class="stat-tile-value">00</div>
+        </div>
+        <div class="stat-tile crosshair-box">
+          <div class="tech-label">PUBLISHED_APPS</div>
+          <div id="stat-sub-pub" class="stat-tile-value text-green">00</div>
+        </div>
+        <div class="stat-tile crosshair-box">
+          <div class="tech-label">IN_BATCH_QUEUE</div>
+          <div id="stat-sub-queue" class="stat-tile-value text-cyan">00</div>
+        </div>
+        <div class="stat-tile crosshair-box">
+          <div class="tech-label">REVIEW_OR_REJECTED</div>
+          <div id="stat-sub-other" class="stat-tile-value text-pink">00</div>
+        </div>
+      </section>
+
+      <!-- Edit Profile + Recent Drops Grid -->
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:24px;">
+        <form id="profile-form" class="glass-panel crosshair-box">
+          <span class="tech-label">PROFILE_SETTINGS</span>
+          <h3 class="font-display" style="font-size:1.3rem; margin:6px 0 18px;">Edit Developer Info</h3>
+
+          <div class="field-group">
+            <label class="field-label" for="input-display-name">Display Name *</label>
+            <input id="input-display-name" class="input" type="text" maxlength="60" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-bio">Developer Bio</label>
+            <textarea id="input-bio" class="textarea" rows="3" maxlength="240" placeholder="Indie developer building open-source Windows &amp; Android tools..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-website">Website / Portfolio URL</label>
+            <input id="input-website" class="input" type="url" placeholder="https://github.com/Rohitpvt" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-platform">Primary Target Platform</label>
+            <select id="input-platform" class="select">
+              <option value="windows">Windows (.exe / .msi)</option>
+              <option value="android">Android (.apk)</option>
+              <option value="macos">macOS (.dmg)</option>
+              <option value="linux">Linux (.AppImage / .tar.gz)</option>
+              <option value="web">Web / Templates</option>
+            </select>
+          </div>
+
+          <button id="save-profile-btn" type="submit" class="btn btn-primary" style="width:100%;">
+            Save Profile Changes
+          </button>
+        </form>
+
+        <section class="glass-panel crosshair-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div>
+              <span class="tech-label">RECENT_ACTIVITY</span>
+              <h3 class="font-display" style="font-size:1.3rem; margin-top:4px;">Your Releases</h3>
+            </div>
+            <a class="btn btn-sm" href="./dashboard.html">All &rarr;</a>
+          </div>
+          <div id="recent-releases-list" style="display:flex; flex-direction:column; gap:10px;">
+            <p class="text-muted">Loading your submissions...</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="20" height="20" />
+        <span>GITSTORE // DEVELOPER IDENTITY</span>
+      </div>
+      <span>POWERED BY GITHUB PAGES + ACTIONS + FIREBASE</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { watchAuth, logoutUser, getGithubProviderInfo } from "./assets/js/auth.js";
+    import { loadUserProfile, saveUserProfile } from "./assets/js/profile.js";
+    import { fetchUserSubmissions } from "./assets/js/dashboard.js";
+    import { escapeHtml } from "./assets/js/catalog.js";
+
+    const alertBox = document.getElementById("profile-alert");
+    const guestBox = document.getElementById("profile-guest");
+    const contentBox = document.getElementById("profile-content");
+    const logoutBtn = document.getElementById("profile-logout-btn");
+    const form = document.getElementById("profile-form");
+    const saveBtn = document.getElementById("save-profile-btn");
+
+    let activeUser = null;
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    watchAuth(async (user, configured) => {
+      activeUser = user;
+      if (!configured) {
+        alertBox.innerHTML = `<div class="status-banner error">Firebase is not configured.</div>`;
+        return;
+      }
+
+      if (!user) {
+        guestBox.style.display = "block";
+        contentBox.style.display = "none";
+        logoutBtn.style.display = "none";
+        return;
+      }
+
+      guestBox.style.display = "none";
+      contentBox.style.display = "block";
+      logoutBtn.style.display = "inline-flex";
+
+      try {
+        const profile = await loadUserProfile(user);
+        const gh = getGithubProviderInfo(user);
+        const username = profile.githubUsername || gh.githubUsername || "developer";
+
+        document.getElementById("prof-avatar").src =
+          profile.avatarUrl || gh.avatarUrl || `https://avatars.githubusercontent.com/${encodeURIComponent(username)}`;
+        document.getElementById("prof-name-heading").textContent = profile.displayName || username;
+        document.getElementById("prof-role-badge").textContent = (profile.role || "developer").toUpperCase();
+        document.getElementById("prof-gh-username").textContent = username;
+        document.getElementById("prof-gh-id").textContent = profile.githubId || gh.githubId || "N/A";
+        document.getElementById("prof-bio-preview").textContent = profile.bio || "No bio set yet. Add a short developer bio below.";
+        document.getElementById("prof-gh-link").href = `https://github.com/${encodeURIComponent(username)}`;
+
+        document.getElementById("input-display-name").value = profile.displayName || "";
+        document.getElementById("input-bio").value = profile.bio || "";
+        document.getElementById("input-website").value = profile.websiteUrl || "";
+        document.getElementById("input-platform").value = profile.preferredPlatform || "windows";
+
+        const subs = await fetchUserSubmissions(user.uid);
+        const pub = subs.filter((s) => s.status === "published").length;
+        const queued = subs.filter((s) => s.status === "queued" || s.status === "approved_for_batch").length;
+        const other = subs.length - pub - queued;
+
+        document.getElementById("stat-sub-total").textContent = pad2(subs.length);
+        document.getElementById("stat-sub-pub").textContent = pad2(pub);
+        document.getElementById("stat-sub-queue").textContent = pad2(queued);
+        document.getElementById("stat-sub-other").textContent = pad2(other);
+
+        const listEl = document.getElementById("recent-releases-list");
+        if (subs.length === 0) {
+          listEl.innerHTML = `<p class="text-muted">No releases submitted yet. <a class="text-cyan" href="./submit.html">Drop your first app &rarr;</a></p>`;
+        } else {
+          listEl.innerHTML = subs.slice(0, 5).map((item) => {
+            const badgeClass =
+              item.status === "published" ? "badge-green" : item.status === "rejected" ? "badge-pink" : "badge-cyan";
+            const link =
+              item.status === "published" && item.publishedProductId
+                ? `<a class="text-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">View &nearr;</a>`
+                : `<span class="tech-label">#${escapeHtml(item.queueNumber)}</span>`;
+            return `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--glass-border); background:var(--bg-secondary);">
+                <div>
+                  <strong>${escapeHtml(item.productData?.displayName || item.repoName)}</strong>
+                  <div class="tech-label">${escapeHtml(item.assetName)}</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span class="badge ${badgeClass}">${escapeHtml(item.status)}</span>
+                  ${link}
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      } catch (err) {
+        alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeUser) return;
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving...";
+      alertBox.innerHTML = "";
+
+      try {
+        const displayName = document.getElementById("input-display-name").value.trim();
+        const bio = document.getElementById("input-bio").value.trim();
+        const websiteUrl = document.getElementById("input-website").value.trim();
+        const preferredPlatform = document.getElementById("input-platform").value;
+
+        await saveUserProfile(activeUser, { displayName, bio, websiteUrl, preferredPlatform });
+        document.getElementById("prof-name-heading").textContent = displayName;
+        document.getElementById("prof-bio-preview").textContent = bio || "No bio set yet.";
+        alertBox.innerHTML = `<div class="status-banner success">Profile updated in Firestore!</div>`;
+      } catch (err) {
+        alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Profile Changes";
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await logoutUser();
+      window.location.href = "./index.html";
+    });
+  </script>
+</body>
+</html>
