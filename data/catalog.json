@@ -1,15 +1,37 @@
 {
-  "generatedAt": "2026-11-28T08:20:00Z",
-  "batchNumber": 1,
-  "totalProducts": 1,
+  "generatedAt": "2026-11-28T16:54:51.134Z",
+  "batchNumber": 2,
+  "totalProducts": 2,
   "products": [
+    {
+      "id": "prod-1214605333-study-portal",
+      "slug": "study-portal",
+      "displayName": "Study-Portal",
+      "tagline": "AI Academic Portal  A smart platform for Christ University students to access and share study materials, powered by AI for content validatio",
+      "category": "web-template",
+      "platforms": [
+        "web"
+      ],
+      "version": "main",
+      "assetName": "https://study-portal-final-123.vercel.app",
+      "repoOwner": "Rohitpvt",
+      "repoName": "Study-Portal",
+      "repoUrl": "https://github.com/Rohitpvt/Study-Portal",
+      "downloadUrl": "https://study-portal-final-123.vercel.app",
+      "iconUrl": "https://avatars.githubusercontent.com/u/78869336?v=4",
+      "featured": false,
+      "verifiedOwner": true,
+      "publishedAt": "2026-11-28T16:54:51.134Z"
+    },
     {
       "id": "prod-1410738138-cocoa-notch",
       "slug": "cocoa-notch",
       "displayName": "Cocoa Notch",
       "tagline": "Interactive Dynamic Island–style notch utility for Windows desktops.",
       "category": "desktop-app",
-      "platforms": ["windows"],
+      "platforms": [
+        "windows"
+      ],
       "version": "windows-v0.2.7",
       "assetName": "Cocoa-Windows-0.2.7-setup.exe",
       "repoOwner": "Rohitpvt",

@@ -1,11 +1,35 @@
 {
-  "generatedAt": "2026-11-28T08:10:00Z",
+  "generatedAt": "2026-11-28T16:54:51.134Z",
   "categories": [
-    { "id": "all", "label": "All Drops", "count": 1 },
-    { "id": "desktop-app", "label": "Desktop Apps", "count": 1 },
-    { "id": "android-apk", "label": "Android APK", "count": 0 },
-    { "id": "cli-tool", "label": "CLI Tools", "count": 0 },
-    { "id": "web-template", "label": "Web Templates", "count": 0 },
-    { "id": "agent-skill", "label": "Agent Skills", "count": 0 }
+    {
+      "id": "all",
+      "label": "All Drops",
+      "count": 2
+    },
+    {
+      "id": "desktop-app",
+      "label": "Desktop Apps",
+      "count": 1
+    },
+    {
+      "id": "android-apk",
+      "label": "Android APK",
+      "count": 0
+    },
+    {
+      "id": "cli-tool",
+      "label": "CLI Tools",
+      "count": 0
+    },
+    {
+      "id": "web-template",
+      "label": "Web Templates",
+      "count": 1
+    },
+    {
+      "id": "agent-skill",
+      "label": "Agent Skills",
+      "count": 0
+    }
   ]
 }
