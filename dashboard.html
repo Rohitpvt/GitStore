@@ -38,7 +38,7 @@
         <span class="tech-label">BATCH_STACK_TRACKER // 20M_DEPLOY</span>
         <h1 class="section-title">Developer Queue</h1>
       </div>
-      <a class="btn btn-sm" href="./admin.html">Admin Panel</a>
+      <a id="admin-panel-link" class="btn btn-sm" href="./admin.html" style="display:none;">Admin Panel</a>
     </div>
 
     <div id="dash-status"></div>
@@ -80,11 +80,14 @@
     import { watchAuth } from "./assets/js/auth.js";
     import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
     import { escapeHtml } from "./assets/js/catalog.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { db } from "./assets/js/firebase-config.js";
 
     const statusEl = document.getElementById("dash-status");
     const tbody = document.getElementById("queue-tbody");
     const countdownEl = document.getElementById("batch-countdown");
     const targetTimeEl = document.getElementById("batch-target-time");
+    const adminLink = document.getElementById("admin-panel-link");
 
     startBatchCountdown(({ formatted, targetLocalTime }) => {
       countdownEl.textContent = formatted;
@@ -107,9 +110,19 @@
         return;
       }
       if (!user) {
+        adminLink.style.display = "none";
         tbody.innerHTML = `<tr><td colspan="5"><a class="text-cyan" href="./login.html?next=./dashboard.html">Sign in with GitHub</a> to view your submissions.</td></tr>`;
         return;
       }
+
+      // Only reveal Admin Panel button if user has role === "admin"
+      getDoc(doc(db, "users", user.uid))
+        .then((snap) => {
+          adminLink.style.display = snap.exists() && snap.data().role === "admin" ? "inline-flex" : "none";
+        })
+        .catch(() => {
+          adminLink.style.display = "none";
+        });
 
       try {
         const items = await fetchUserSubmissions(user.uid);
