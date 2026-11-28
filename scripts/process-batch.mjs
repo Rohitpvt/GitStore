@@ -8,7 +8,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const DATA_DIR = path.join(ROOT_DIR, "data");
 const PRODUCTS_DIR = path.join(DATA_DIR, "products");
 
-const ALLOWED_EXTENSIONS = [".exe", ".apk", ".zip", ".dmg", ".msi", ".appimage", ".tar.gz"];
+const ALLOWED_EXTENSIONS = [".exe", ".apk", ".zip", ".dmg", ".msi", ".appimage", ".tar.gz", ".md"];
 
 function getGitHubHeaders() {
   const headers = {
@@ -46,6 +46,18 @@ async function verifySubmission(sub) {
   const repoData = await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}`);
   if (repoData.private) {
     throw new Error("Private repositories are not supported.");
+  }
+
+  // Skill-based repos (e.g. SKILL.md) can publish directly from default branch without a binary Release
+  if (sub.productData?.category === "agent-skill" && assetName.toLowerCase().endsWith(".md")) {
+    const branch = repoData.default_branch || "main";
+    await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}/contents/${encodeURIComponent(assetName)}?ref=${encodeURIComponent(branch)}`);
+    return {
+      repoData,
+      releaseTag: branch,
+      downloadUrl: `https://github.com/${repoOwner}/${repoName}/archive/refs/heads/${branch}.zip`,
+      assetSizeBytes: null
+    };
   }
 
   const releases = await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}/releases?per_page=10`);
@@ -209,7 +221,8 @@ async function main() {
       ["desktop-app", "Desktop Apps"],
       ["android-apk", "Android APK"],
       ["cli-tool", "CLI Tools"],
-      ["web-template", "Web Templates"]
+      ["web-template", "Web Templates"],
+      ["agent-skill", "Agent Skills"]
     ]);
     const counts = Object.fromEntries([...catMap.keys()].map((k) => [k, 0]));
     for (const p of catalog.products) {

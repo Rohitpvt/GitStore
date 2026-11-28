@@ -79,6 +79,7 @@
             <option value="android-apk">Android APK</option>
             <option value="cli-tool">CLI Tool</option>
             <option value="web-template">Web Template</option>
+            <option value="agent-skill">Agent Skill / Skill Repo</option>
           </select>
         </div>
       </div>
@@ -100,6 +101,7 @@
           <label><input type="checkbox" name="platform" value="macos" /> macOS</label>
           <label><input type="checkbox" name="platform" value="linux" /> Linux</label>
           <label><input type="checkbox" name="platform" value="android" /> Android</label>
+          <label><input type="checkbox" name="platform" value="ai-agent" /> AI Agent / Skill</label>
         </div>
       </div>
 
@@ -179,7 +181,11 @@
           document.getElementById("release-tag").value = assets[0].tag;
         } else {
           pickerWrap.style.display = "none";
-          alertBox.innerHTML = `<div class="status-banner">Repo found (${owner}/${repo}), but no GitHub Release assets were detected yet.</div>`;
+          if (document.getElementById("category").value === "agent-skill" && !document.getElementById("asset-name").value) {
+            document.getElementById("asset-name").value = "SKILL.md";
+            document.getElementById("release-tag").value = repoData.default_branch || "main";
+          }
+          alertBox.innerHTML = `<div class="status-banner">Repo found (${owner}/${repo}). No binary Releases detected — for Agent Skills, use <code>SKILL.md</code> or a zip asset.</div>`;
         }
       } catch (err) {
         alertBox.innerHTML = `<div class="status-banner error">${err.message}</div>`;
