@@ -98,7 +98,7 @@ async function main() {
     .get();
 
   if (snap.empty) {
-    console.log("Queue is empty. Nothing to process in this 10-minute batch.");
+    console.log("Queue is empty. Nothing to process in this 20-minute batch.");
     return;
   }
 

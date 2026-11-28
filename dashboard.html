@@ -35,7 +35,7 @@
   <main class="container">
     <div class="section-header" style="margin-top:0;">
       <div>
-        <span class="tech-label">BATCH_STACK_TRACKER // 10M_DEPLOY</span>
+        <span class="tech-label">BATCH_STACK_TRACKER // 20M_DEPLOY</span>
         <h1 class="section-title">Developer Queue</h1>
       </div>
       <a class="btn btn-sm" href="./admin.html">Admin Panel</a>
@@ -97,7 +97,7 @@
             const action =
               item.status === "published" && item.publishedProductId
                 ? `<a class="text-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">Open Store Page &rarr;</a>`
-                : escapeHtml(item.rejectionReason || "Waiting for 10-min batch");
+                : escapeHtml(item.rejectionReason || "Waiting for 20-min batch");
             return `
               <tr>
                 <td><strong>#${escapeHtml(item.queueNumber)}</strong></td>

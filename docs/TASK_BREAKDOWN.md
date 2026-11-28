@@ -22,9 +22,9 @@
 - [ ] Build `submit.html` & `assets/js/submit.js` (Repo URL parser, live GitHub Releases asset fetcher, promo image preview, atomic `queueNumber` submission)
 - [ ] Build `dashboard.html` & `assets/js/dashboard.js` (User's submissions with live queue number & status badges)
 
-## Phase 4: 10-Minute Batch Processor & Deployment
+## Phase 4: 20-minute Batch Processor & Deployment
 - [ ] Build `scripts/process-batch.mjs` (Firestore query, GitHub API verification, owner vs. third-party check, JSON compilation)
-- [ ] Create `.github/workflows/batch-deploy.yml` (`*/10 * * * *` cron + `workflow_dispatch` + GitHub Pages deploy)
+- [ ] Create `.github/workflows/batch-deploy.yml` (`*/20 * * * *` cron + `workflow_dispatch` + GitHub Pages deploy)
 
 ## Phase 5: Moderation & Final QA
 - [ ] Build `admin.html` for reviewing `needs_review` submissions

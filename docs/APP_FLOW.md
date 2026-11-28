@@ -14,9 +14,9 @@
 5. Developer fills in Display Name, Tagline, Description, Category, Platforms, and Promo Image URLs (GitHub raw URLs or external URLs).
 6. Developer clicks **Submit to Queue**:
    - Firestore transaction increments `queueNumber` and writes `/submissions/{id}` with `status: "queued"`.
-   - Redirects to `dashboard.html` showing `Queue #N — Waiting for next 10-min batch`.
+   - Redirects to `dashboard.html` showing `Queue #N — Waiting for next 20-min batch`.
 
-## 3. 10-Minute Batch Worker Flow
+## 3. 20-minute Batch Worker Flow
 1. GitHub Actions triggers `scripts/process-batch.mjs`.
 2. Worker queries Firestore for `status == "queued"` (ordered by `queueNumber ASC`). If none, exits cleanly with `0` commits.
 3. For each queued item:

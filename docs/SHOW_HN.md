@@ -10,7 +10,7 @@ I built **GitStore** to solve a simple annoyance: GitHub is great for hosting so
 - **100% Static Storefront on GitHub Pages:** Pure HTML, CSS, and vanilla ES6 JS. Visitors browse pre-compiled `data/catalog.json` with zero database reads.
 - **Zero Binary Hosting:** All download buttons point directly to the author's **GitHub Releases** asset.
 - **Firebase Auth + Queue Stack:** Developers sign in with GitHub OAuth, paste their repo URL, pick their release asset (e.g. `.exe`), and add promo image URLs. Submissions go into a Firestore queue with a sequential `queueNumber`.
-- **10-Minute Batch Deployment:** To avoid GitHub Pages build limits when multiple people submit at once, a GitHub Actions cron job runs every 10 minutes, verifies repos/assets via the GitHub API, compiles static JSON in one commit, and deploys Pages.
+- **20-minute Batch Deployment:** To avoid GitHub Pages build limits when multiple people submit at once, a GitHub Actions cron job runs every 20 minutes, verifies repos/assets via the GitHub API, compiles static JSON in one commit, and deploys Pages.
 
 Repo: https://github.com/Rohitpvt/GitStore
 

@@ -12,12 +12,12 @@ GitStore is a zero-cost (`$0/month`), GitHub Pages–hosted software and app sto
 | :--- | :--- |
 | [PRD.md](./PRD.md) | Product vision, target personas, user stories, and core requirements |
 | [TRD.md](./TRD.md) | Technical constraints, API contracts, quotas, and non-functional requirements |
-| [SDD.md](./SDD.md) | System architecture, two-platform confinement, and 10-minute batch engine |
+| [SDD.md](./SDD.md) | System architecture, two-platform confinement, and 20-minute batch engine |
 | [APP_FLOW.md](./APP_FLOW.md) | End-to-end user, developer, batch worker, and admin flows |
 | [DATABASE_SCHEMA.md](./DATABASE_SCHEMA.md) | Firestore collections, queue counter, and `firestore.rules` |
 | [FRONTEND_STYLE_ARCHITECTURE.md](./FRONTEND_STYLE_ARCHITECTURE.md) | Obsidian Neo-Brutalist design tokens, layout grid, and components |
 | [SETUP_GUIDE.md](./SETUP_GUIDE.md) | Local development, Firebase project, and GitHub OAuth setup |
-| [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) | GitHub Pages configuration and 10-minute Actions batch workflow |
+| [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) | GitHub Pages configuration and 20-minute Actions batch workflow |
 | [ROADMAP.md](./ROADMAP.md) | Phased implementation milestones |
 | [TASK_BREAKDOWN.md](./TASK_BREAKDOWN.md) | Granular engineering checklist across Phases 0–5 |
 | [FINAL_BROWSER_CHECKLIST.md](./FINAL_BROWSER_CHECKLIST.md) | Pre-launch cross-browser, responsive, and accessibility QA |

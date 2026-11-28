@@ -20,7 +20,7 @@ GitHub is the standard place to host open-source and indie software codebases, b
   - Pick or enter the target release asset filename (`.exe`, `.apk`, `.zip`, `.dmg`).
   - Add display name, tagline, description, category, platform(s), and GitHub/external promo image URLs.
 - **Developer Queue Dashboard (`dashboard.html`):** Displays each submission's sequential `queueNumber`, current status (`queued`, `needs_review`, `published`, `rejected`), and rejection reason if any.
-- **10-Minute Batch Deployment:** Automatically batches queued submissions every 10 minutes via GitHub Actions to avoid GitHub Pages build rate limits.
+- **20-minute Batch Deployment:** Automatically batches queued submissions every 20 minutes via GitHub Actions to avoid GitHub Pages build rate limits.
 - **Admin Moderation (`admin.html`):** Approve or reject `needs_review` community submissions.
 
 ## 5. Non-Goals (Launch Scope)
