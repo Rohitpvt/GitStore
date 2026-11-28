@@ -157,7 +157,7 @@
     import { watchAuth, logoutUser, getGithubProviderInfo } from "./assets/js/auth.js";
     import { loadUserProfile, saveUserProfile } from "./assets/js/profile.js";
     import { fetchUserSubmissions } from "./assets/js/dashboard.js";
-    import { escapeHtml } from "./assets/js/catalog.js";
+    import { loadCatalog, escapeHtml } from "./assets/js/catalog.js";
 
     const alertBox = document.getElementById("profile-alert");
     const guestBox = document.getElementById("profile-guest");
@@ -193,14 +193,25 @@
       try {
         const profile = await loadUserProfile(user);
         const gh = getGithubProviderInfo(user);
-        const username = profile.githubUsername || gh.githubUsername || "developer";
+        const ghId = profile.githubId || gh.githubId;
+        let username = gh.githubUsername || profile.githubUsername || "developer";
+
+        if (ghId && (!username || username.includes(" "))) {
+          try {
+            const ghRes = await fetch(`https://api.github.com/user/${encodeURIComponent(ghId)}`);
+            if (ghRes.ok) {
+              const ghData = await ghRes.json();
+              if (ghData.login) username = ghData.login;
+            }
+          } catch {}
+        }
 
         document.getElementById("prof-avatar").src =
           profile.avatarUrl || gh.avatarUrl || `https://avatars.githubusercontent.com/${encodeURIComponent(username)}`;
         document.getElementById("prof-name-heading").textContent = profile.displayName || username;
         document.getElementById("prof-role-badge").textContent = (profile.role || "developer").toUpperCase();
         document.getElementById("prof-gh-username").textContent = username;
-        document.getElementById("prof-gh-id").textContent = profile.githubId || gh.githubId || "N/A";
+        document.getElementById("prof-gh-id").textContent = ghId || "N/A";
         document.getElementById("prof-bio-preview").textContent = profile.bio || "No bio set yet. Add a short developer bio below.";
         document.getElementById("prof-gh-link").href = `https://github.com/${encodeURIComponent(username)}`;
 
@@ -209,21 +220,38 @@
         document.getElementById("input-website").value = profile.websiteUrl || "";
         document.getElementById("input-platform").value = profile.preferredPlatform || "windows";
 
-        const subs = await fetchUserSubmissions(user.uid);
-        const pub = subs.filter((s) => s.status === "published").length;
-        const queued = subs.filter((s) => s.status === "queued" || s.status === "approved_for_batch").length;
-        const other = subs.length - pub - queued;
+        const [subs, catalogData] = await Promise.all([
+          fetchUserSubmissions(user.uid),
+          loadCatalog().catch(() => ({ products: [] }))
+        ]);
 
-        document.getElementById("stat-sub-total").textContent = pad2(subs.length);
+        const seenProductIds = new Set(subs.map((s) => s.publishedProductId).filter(Boolean));
+        const catalogMatches = (catalogData.products || [])
+          .filter((p) => p.repoOwner && p.repoOwner.toLowerCase() === username.toLowerCase() && !seenProductIds.has(p.id))
+          .map((p) => ({
+            status: "published",
+            publishedProductId: p.id,
+            assetName: p.assetName,
+            repoName: p.repoName,
+            queueNumber: "LIVE",
+            productData: { displayName: p.displayName }
+          }));
+
+        const allReleases = [...subs, ...catalogMatches];
+        const pub = allReleases.filter((s) => s.status === "published").length;
+        const queued = allReleases.filter((s) => s.status === "queued" || s.status === "approved_for_batch").length;
+        const other = allReleases.length - pub - queued;
+
+        document.getElementById("stat-sub-total").textContent = pad2(allReleases.length);
         document.getElementById("stat-sub-pub").textContent = pad2(pub);
         document.getElementById("stat-sub-queue").textContent = pad2(queued);
         document.getElementById("stat-sub-other").textContent = pad2(other);
 
         const listEl = document.getElementById("recent-releases-list");
-        if (subs.length === 0) {
+        if (allReleases.length === 0) {
           listEl.innerHTML = `<p class="text-muted">No releases submitted yet. <a class="text-cyan" href="./submit.html">Drop your first app &rarr;</a></p>`;
         } else {
-          listEl.innerHTML = subs.slice(0, 5).map((item) => {
+          listEl.innerHTML = allReleases.slice(0, 5).map((item) => {
             const badgeClass =
               item.status === "published" ? "badge-green" : item.status === "rejected" ? "badge-pink" : "badge-cyan";
             const link =

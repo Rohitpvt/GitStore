@@ -13,9 +13,10 @@ import { auth, db, githubProvider, isFirebaseConfigured } from "./firebase-confi
 
 export function getGithubProviderInfo(user) {
   const gh = (user?.providerData || []).find((p) => p.providerId === "github.com");
+  const screenName = user?.reloadUserInfo?.screenName || null;
   return {
     githubId: gh?.uid ? String(gh.uid) : null,
-    githubUsername: gh?.displayName || user?.displayName || "developer",
+    githubUsername: screenName || gh?.displayName || user?.displayName || "developer",
     avatarUrl: gh?.photoURL || user?.photoURL || ""
   };
 }
