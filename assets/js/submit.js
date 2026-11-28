@@ -21,16 +21,67 @@ export function parseGitHubRepoUrl(rawUrl) {
 }
 
 export async function fetchRepoAndReleases(owner, repo) {
-  const repoRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
+  const base = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+  const repoRes = await fetch(base);
   if (!repoRes.ok) {
     throw new Error(`Repository ${owner}/${repo} not found or private (${repoRes.status})`);
   }
   const repoData = await repoRes.json();
+  const branch = repoData.default_branch || "main";
 
-  const relRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases?per_page=5`);
-  const releases = relRes.ok ? await relRes.json() : [];
+  const [relRes, contentsRes] = await Promise.all([
+    fetch(`${base}/releases?per_page=5`).catch(() => null),
+    fetch(`${base}/contents?ref=${encodeURIComponent(branch)}`).catch(() => null)
+  ]);
 
-  return { repoData, releases };
+  const releases = relRes && relRes.ok ? await relRes.json() : [];
+  const rootFiles = contentsRes && contentsRes.ok ? await contentsRes.json() : [];
+  const fileNames = Array.isArray(rootFiles) ? rootFiles.map((f) => f.name) : [];
+
+  const hasSkillMd = fileNames.find((n) => n.toLowerCase() === "skill.md");
+  const readmeName = fileNames.find((n) => n.toLowerCase() === "readme.md") || hasSkillMd;
+
+  let readmeText = "";
+  if (readmeName) {
+    try {
+      const rawRes = await fetch(`https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${encodeURIComponent(readmeName)}`);
+      if (rawRes.ok) readmeText = await rawRes.text();
+    } catch {}
+  }
+
+  return { repoData, releases, fileNames, hasSkillMd, readmeText };
+}
+
+export function extractMetadataFromMarkdown(md, owner, repo, branch) {
+  if (!md) return { tagline: "", description: "", promoImages: [] };
+
+  // Strip YAML frontmatter if present
+  let body = md.replace(/^---\s*[\s\S]*?\s*---\s*/m, "");
+  // Extract image URLs before stripping markdown syntax
+  const imgMatches = [...body.matchAll(/!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)].map((m) => m[1]);
+  const promoImages = imgMatches
+    .filter((u) => !/shields\.io|badge|img\.shields/i.test(u))
+    .map((u) => {
+      if (/^https?:\/\//i.test(u)) return u;
+      const cleanPath = u.replace(/^\.?\//, "");
+      return `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${cleanPath}`;
+    })
+    .slice(0, 6);
+
+  // Clean markdown into readable plain text
+  const plainLines = body
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/<[^>]+>/g, "")
+    .split(/\r?\n/)
+    .map((l) => l.replace(/^#+\s*/, "").replace(/^[-*>]\s+/, "").trim())
+    .filter((l) => l.length > 15);
+
+  const tagline = (plainLines[0] || "").slice(0, 140);
+  const description = plainLines.slice(0, 8).join("\n\n").slice(0, 1500);
+
+  return { tagline, description, promoImages };
 }
 
 export function slugify(text) {

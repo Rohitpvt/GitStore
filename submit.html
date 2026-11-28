@@ -124,7 +124,7 @@
   <script type="module">
     import { watchAuth } from "./assets/js/auth.js";
     import { isFirebaseConfigured } from "./assets/js/firebase-config.js";
-    import { parseGitHubRepoUrl, fetchRepoAndReleases, enqueueSubmission, slugify } from "./assets/js/submit.js";
+    import { parseGitHubRepoUrl, fetchRepoAndReleases, extractMetadataFromMarkdown, enqueueSubmission, slugify } from "./assets/js/submit.js";
 
     const alertBox = document.getElementById("submit-alert");
     const form = document.getElementById("submit-form");
@@ -156,13 +156,26 @@
       try {
         const { owner, repo } = parseGitHubRepoUrl(document.getElementById("repo-url").value);
         inspectBtn.textContent = "Fetching...";
-        const { repoData, releases } = await fetchRepoAndReleases(owner, repo);
+        const { repoData, releases, fileNames, hasSkillMd, readmeText } = await fetchRepoAndReleases(owner, repo);
+        const branch = repoData.default_branch || "main";
+        const parsedMd = extractMetadataFromMarkdown(readmeText, owner, repo, branch);
 
-        if (!document.getElementById("display-name").value) {
-          document.getElementById("display-name").value = repoData.name;
+        // Auto-fill display name, tagline, description, icon, promo images
+        document.getElementById("display-name").value = repoData.name || repo;
+        const taglineVal = repoData.description || parsedMd.tagline || "";
+        if (taglineVal) document.getElementById("tagline").value = taglineVal.slice(0, 140);
+
+        const releaseNotes = releases[0]?.body ? releases[0].body.trim() : "";
+        const descVal = parsedMd.description || releaseNotes || repoData.description || "";
+        if (descVal && !document.getElementById("description").value.trim()) {
+          document.getElementById("description").value = descVal;
         }
-        if (!document.getElementById("tagline").value && repoData.description) {
-          document.getElementById("tagline").value = repoData.description.slice(0, 140);
+
+        if (!document.getElementById("icon-url").value.trim() && repoData.owner?.avatar_url) {
+          document.getElementById("icon-url").value = repoData.owner.avatar_url;
+        }
+        if (!document.getElementById("promo-urls").value.trim() && parsedMd.promoImages.length > 0) {
+          document.getElementById("promo-urls").value = parsedMd.promoImages.join("\n");
         }
 
         const assets = [];
@@ -172,6 +185,13 @@
           }
         }
 
+        const categoryEl = document.getElementById("category");
+        const setPlatforms = (targets) => {
+          form.querySelectorAll('input[name="platform"]').forEach((cb) => {
+            cb.checked = targets.includes(cb.value);
+          });
+        };
+
         if (assets.length > 0) {
           pickerWrap.style.display = "flex";
           assetSelect.innerHTML = assets
@@ -179,13 +199,36 @@
             .join("");
           document.getElementById("asset-name").value = assets[0].name;
           document.getElementById("release-tag").value = assets[0].tag;
+
+          const lower = assets[0].name.toLowerCase();
+          if (lower.endsWith(".apk")) {
+            categoryEl.value = "android-apk";
+            setPlatforms(["android"]);
+          } else if (lower.endsWith(".dmg")) {
+            categoryEl.value = "desktop-app";
+            setPlatforms(["macos"]);
+          } else if (lower.endsWith(".appimage")) {
+            categoryEl.value = "desktop-app";
+            setPlatforms(["linux"]);
+          } else {
+            categoryEl.value = "desktop-app";
+            setPlatforms(["windows"]);
+          }
+          alertBox.innerHTML = `<div class="status-banner success">Auto-filled metadata &amp; detected ${assets.length} release asset(s) from <strong>${owner}/${repo}</strong>!</div>`;
+        } else if (hasSkillMd) {
+          pickerWrap.style.display = "none";
+          categoryEl.value = "agent-skill";
+          setPlatforms(["ai-agent"]);
+          document.getElementById("asset-name").value = hasSkillMd;
+          document.getElementById("release-tag").value = branch;
+          alertBox.innerHTML = `<div class="status-banner success">Detected Skill Repo (<code>${hasSkillMd}</code>) in <strong>${owner}/${repo}</strong> and auto-filled all fields!</div>`;
         } else {
           pickerWrap.style.display = "none";
-          if (document.getElementById("category").value === "agent-skill" && !document.getElementById("asset-name").value) {
-            document.getElementById("asset-name").value = "SKILL.md";
-            document.getElementById("release-tag").value = repoData.default_branch || "main";
+          if ((repoData.topics || []).some((t) => /skill|agent/i.test(t))) {
+            categoryEl.value = "agent-skill";
+            setPlatforms(["ai-agent"]);
           }
-          alertBox.innerHTML = `<div class="status-banner">Repo found (${owner}/${repo}). No binary Releases detected — for Agent Skills, use <code>SKILL.md</code> or a zip asset.</div>`;
+          alertBox.innerHTML = `<div class="status-banner">Repo found (${owner}/${repo}) and metadata auto-filled, but no binary Releases or <code>SKILL.md</code> were detected.</div>`;
         }
       } catch (err) {
         alertBox.innerHTML = `<div class="status-banner error">${err.message}</div>`;
