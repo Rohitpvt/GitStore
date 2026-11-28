@@ -95,14 +95,16 @@ async function main() {
   const snap = await db
     .collection("submissions")
     .where("status", "in", ["queued", "approved_for_batch"])
-    .orderBy("queueNumber", "asc")
-    .limit(50)
     .get();
 
   if (snap.empty) {
     console.log("Queue is empty. Nothing to process in this 10-minute batch.");
     return;
   }
+
+  const orderedDocs = [...snap.docs]
+    .sort((a, b) => (a.data().queueNumber || 0) - (b.data().queueNumber || 0))
+    .slice(0, 50);
 
   await fs.mkdir(PRODUCTS_DIR, { recursive: true });
   const catalogPath = path.join(DATA_DIR, "catalog.json");
@@ -118,7 +120,7 @@ async function main() {
   let publishedCount = 0;
   const nowIso = new Date().toISOString();
 
-  for (const docSnap of snap.docs) {
+  for (const docSnap of orderedDocs) {
     const sub = docSnap.data();
     const docRef = docSnap.ref;
     console.log(`Processing queue #${sub.queueNumber}: ${sub.repoOwner}/${sub.repoName} (${sub.assetName})`);

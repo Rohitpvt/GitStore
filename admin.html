@@ -32,7 +32,7 @@
     </div>
   </header>
 
-  <main class="container" style="padding-top: 24px;">
+  <main class="container">
     <span class="tech-label">MODERATION_GATE // THIRD_PARTY_SUBMISSIONS</span>
     <h1 class="section-title" style="margin: 8px 0 12px;">Admin Review Queue</h1>
     <p class="text-muted" style="margin-bottom: 24px;">
@@ -63,7 +63,6 @@
       collection,
       query,
       where,
-      orderBy,
       getDocs,
       doc,
       updateDoc,
@@ -79,8 +78,7 @@
     async function loadReviewQueue() {
       const q = query(
         collection(db, "submissions"),
-        where("status", "==", "needs_review"),
-        orderBy("queueNumber", "asc")
+        where("status", "==", "needs_review")
       );
       const snap = await getDocs(q);
       if (snap.empty) {
@@ -88,11 +86,14 @@
         return;
       }
 
-      tbody.innerHTML = snap.docs
-        .map((d) => {
-          const item = d.data();
+      const docs = snap.docs
+        .map((d) => ({ id: d.id, data: d.data() }))
+        .sort((a, b) => (a.data.queueNumber || 0) - (b.data.queueNumber || 0));
+
+      tbody.innerHTML = docs
+        .map(({ id, data: item }) => {
           return `
-            <tr data-id="${escapeHtml(d.id)}">
+            <tr data-id="${escapeHtml(id)}">
               <td><strong>#${escapeHtml(item.queueNumber)}</strong></td>
               <td>
                 <strong>${escapeHtml(item.productData?.displayName || item.repoName)}</strong><br />

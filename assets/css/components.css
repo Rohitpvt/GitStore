@@ -255,6 +255,7 @@
   background: rgba(5, 217, 232, 0.08);
   font-size: 0.9rem;
   margin-bottom: var(--space-md);
+  overflow-wrap: anywhere;
 }
 
 .status-banner.error {
