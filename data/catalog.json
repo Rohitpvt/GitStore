@@ -1,8 +1,28 @@
 {
-  "generatedAt": "2026-11-28T16:54:51.134Z",
-  "batchNumber": 2,
-  "totalProducts": 2,
+  "generatedAt": "2026-11-28T18:30:12.663Z",
+  "batchNumber": 3,
+  "totalProducts": 3,
   "products": [
+    {
+      "id": "prod-1329069034-fairtab",
+      "slug": "fairtab",
+      "displayName": "FairTab",
+      "tagline": "An offline-first group expense splitter for roommates, travelers, and friends that calculates fair shares and simplifies debts.",
+      "category": "web-template",
+      "platforms": [
+        "web"
+      ],
+      "version": "main",
+      "assetName": "https://rohitpvt.github.io/FairTab/",
+      "repoOwner": "Rohitpvt",
+      "repoName": "FairTab",
+      "repoUrl": "https://github.com/Rohitpvt/FairTab",
+      "downloadUrl": "https://rohitpvt.github.io/FairTab/",
+      "iconUrl": "https://avatars.githubusercontent.com/u/78869336?v=4",
+      "featured": false,
+      "verifiedOwner": true,
+      "publishedAt": "2026-11-28T18:30:12.663Z"
+    },
     {
       "id": "prod-1214605333-study-portal",
       "slug": "study-portal",
