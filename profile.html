@@ -172,10 +172,10 @@
   </footer>
 
   <script type="module">
-    import { watchAuth, syncNavAuth, logoutUser, getGithubProviderInfo } from "./assets/js/auth.js";
+    import { watchAuth, syncNavAuth, logoutUser, getGithubProviderInfo, isStoreOwnerUser } from "./assets/js/auth.js";
     import { loadUserProfile, saveUserProfile, fetchBookmarks, removeBookmark } from "./assets/js/profile.js";
     import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
-    import { loadCatalog, escapeHtml, buildGitStoreBadgeMarkdown } from "./assets/js/catalog.js";
+    import { loadCatalog, escapeHtml, buildGitStoreBadgeMarkdown, copyWithFeedback } from "./assets/js/catalog.js";
     import { deleteRejectedSubmission, queueProductRemoval } from "./assets/js/submit.js";
 
     syncNavAuth();
@@ -227,8 +227,7 @@
           } catch {}
         }
 
-        const isStoreOwner = String(ghId) === "78869336";
-        const effectiveRole = isStoreOwner ? "OWNER // ADMIN" : (profile.role || "developer").toUpperCase();
+        const effectiveRole = isStoreOwnerUser(user) ? "OWNER // ADMIN" : (profile.role || "developer").toUpperCase();
 
         document.getElementById("prof-avatar").src =
           profile.avatarUrl || gh.avatarUrl || `https://avatars.githubusercontent.com/${encodeURIComponent(username)}`;
@@ -342,13 +341,7 @@
         listEl.addEventListener("click", async (e) => {
           const badgeBtn = e.target.closest("button[data-copy-badge]");
           if (badgeBtn) {
-            try {
-              await navigator.clipboard.writeText(buildGitStoreBadgeMarkdown(badgeBtn.dataset.copyBadge));
-              badgeBtn.textContent = "Copied!";
-              setTimeout(() => {
-                badgeBtn.textContent = "Badge";
-              }, 2000);
-            } catch {}
+            await copyWithFeedback(badgeBtn, buildGitStoreBadgeMarkdown(badgeBtn.dataset.copyBadge));
             return;
           }
           const btn = e.target.closest("button[data-delete-release]");

@@ -82,7 +82,7 @@
   </footer>
 
   <script type="module">
-    import { loadCatalog, loadCategories, renderProductCard, escapeHtml } from "./assets/js/catalog.js";
+    import { loadCatalog, loadCategories, renderProductCard, escapeHtml, fetchGitHubCached } from "./assets/js/catalog.js";
     import { syncNavAuth } from "./assets/js/auth.js";
     import { fetchProductReviews } from "./assets/js/reviews.js";
 
@@ -172,26 +172,10 @@
       await Promise.all(
         allProducts.map(async (p) => {
           if (typeof p.stars === "number" && Array.isArray(p.topics) && p.pushedAt) return;
-          const key = `gh-telemetry:${p.repoOwner}/${p.repoName}`;
-          let repoInfo = null;
-          try {
-            const raw = sessionStorage.getItem(key);
-            if (raw) {
-              const parsed = JSON.parse(raw);
-              if (Date.now() - parsed.ts < 10 * 60 * 1000) repoInfo = parsed.repoInfo;
-            }
-          } catch {}
-          if (!repoInfo) {
-            try {
-              const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(p.repoOwner)}/${encodeURIComponent(p.repoName)}`);
-              if (res.ok) {
-                repoInfo = await res.json();
-                try {
-                  sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), repoInfo, contributors: null }));
-                } catch {}
-              }
-            } catch {}
-          }
+          const repoInfo = await fetchGitHubCached(
+            `gh-repo:${p.repoOwner}/${p.repoName}`,
+            `repos/${encodeURIComponent(p.repoOwner)}/${encodeURIComponent(p.repoName)}`
+          );
           if (repoInfo) {
             p.stars = repoInfo.stargazers_count ?? 0;
             p.pushedAt = repoInfo.pushed_at || p.publishedAt;

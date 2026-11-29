@@ -102,20 +102,24 @@ export function slugify(text) {
     .slice(0, 48) || "app";
 }
 
+async function incrementQueueCounter(tx) {
+  const counterRef = doc(db, "system_config", "queue_counter");
+  const counterSnap = await tx.get(counterRef);
+  const nextNumber = counterSnap.exists() ? (counterSnap.data().lastNumber || 0) + 1 : 1;
+  if (counterSnap.exists()) {
+    tx.update(counterRef, { lastNumber: nextNumber });
+  } else {
+    tx.set(counterRef, { lastNumber: nextNumber });
+  }
+  return nextNumber;
+}
+
 export async function enqueueSubmission(user, payload) {
   const { githubId } = getGithubProviderInfo(user);
-  const counterRef = doc(db, "system_config", "queue_counter");
   const subRef = doc(collection(db, "submissions"));
 
   const queueNumber = await runTransaction(db, async (tx) => {
-    const counterSnap = await tx.get(counterRef);
-    const nextNumber = counterSnap.exists() ? (counterSnap.data().lastNumber || 0) + 1 : 1;
-
-    if (counterSnap.exists()) {
-      tx.update(counterRef, { lastNumber: nextNumber });
-    } else {
-      tx.set(counterRef, { lastNumber: nextNumber });
-    }
+    const nextNumber = await incrementQueueCounter(tx);
 
     tx.set(subRef, {
       id: subRef.id,
@@ -146,11 +150,10 @@ export async function getSubmissionById(submissionId) {
 }
 
 export async function updateAndRequeueSubmission(user, submissionId, payload) {
-  const counterRef = doc(db, "system_config", "queue_counter");
   const subRef = doc(db, "submissions", submissionId);
 
   const queueNumber = await runTransaction(db, async (tx) => {
-    const [counterSnap, subSnap] = await Promise.all([tx.get(counterRef), tx.get(subRef)]);
+    const subSnap = await tx.get(subRef);
     if (!subSnap.exists()) throw new Error("Submission not found.");
     const existing = subSnap.data();
     if (existing.developerUid !== user.uid) throw new Error("You can only edit your own submissions.");
@@ -158,12 +161,7 @@ export async function updateAndRequeueSubmission(user, submissionId, payload) {
       throw new Error("Only published or rejected submissions can be edited.");
     }
 
-    const nextNumber = counterSnap.exists() ? (counterSnap.data().lastNumber || 0) + 1 : 1;
-    if (counterSnap.exists()) {
-      tx.update(counterRef, { lastNumber: nextNumber });
-    } else {
-      tx.set(counterRef, { lastNumber: nextNumber });
-    }
+    const nextNumber = await incrementQueueCounter(tx);
 
     tx.update(subRef, {
       queueNumber: nextNumber,
@@ -190,19 +188,13 @@ export async function deleteRejectedSubmission(submissionId) {
 
 export async function queueProductRemoval(user, item) {
   const { githubId } = getGithubProviderInfo(user);
-  const counterRef = doc(db, "system_config", "queue_counter");
 
   if (item.id) {
     const subRef = doc(db, "submissions", item.id);
     const queueNumber = await runTransaction(db, async (tx) => {
-      const [counterSnap, subSnap] = await Promise.all([tx.get(counterRef), tx.get(subRef)]);
+      const subSnap = await tx.get(subRef);
       if (!subSnap.exists()) throw new Error("Submission not found.");
-      const nextNumber = counterSnap.exists() ? (counterSnap.data().lastNumber || 0) + 1 : 1;
-      if (counterSnap.exists()) {
-        tx.update(counterRef, { lastNumber: nextNumber });
-      } else {
-        tx.set(counterRef, { lastNumber: nextNumber });
-      }
+      const nextNumber = await incrementQueueCounter(tx);
       tx.update(subRef, {
         status: "removal_queued",
         queueNumber: nextNumber,
@@ -216,13 +208,7 @@ export async function queueProductRemoval(user, item) {
 
   const subRef = doc(collection(db, "submissions"));
   const queueNumber = await runTransaction(db, async (tx) => {
-    const counterSnap = await tx.get(counterRef);
-    const nextNumber = counterSnap.exists() ? (counterSnap.data().lastNumber || 0) + 1 : 1;
-    if (counterSnap.exists()) {
-      tx.update(counterRef, { lastNumber: nextNumber });
-    } else {
-      tx.set(counterRef, { lastNumber: nextNumber });
-    }
+    const nextNumber = await incrementQueueCounter(tx);
     tx.set(subRef, {
       id: subRef.id,
       queueNumber: nextNumber,

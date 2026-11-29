@@ -47,7 +47,7 @@
   </footer>
 
   <script type="module">
-    import { loadCatalog, loadCategories, renderProductCard, escapeHtml, safeUrl } from "./assets/js/catalog.js";
+    import { loadCatalog, loadCategories, renderProductCard, escapeHtml, safeUrl, fetchGitHubCached } from "./assets/js/catalog.js";
     import { syncNavAuth } from "./assets/js/auth.js";
 
     syncNavAuth();
@@ -131,31 +131,7 @@
           renderShelf();
 
           // Enrich developer header from GitHub API (10-minute sessionStorage cache)
-          const cacheKey = `gh-user:${owner.toLowerCase()}`;
-          let cachedUser = null;
-          try {
-            const raw = sessionStorage.getItem(cacheKey);
-            if (raw) {
-              const parsed = JSON.parse(raw);
-              if (Date.now() - parsed.ts < 10 * 60 * 1000) cachedUser = parsed.user;
-            }
-          } catch {}
-
-          const userPromise = cachedUser
-            ? Promise.resolve(cachedUser)
-            : fetch(`https://api.github.com/users/${encodeURIComponent(owner)}`)
-                .then((r) => (r.ok ? r.json() : null))
-                .then((u) => {
-                  if (u) {
-                    try {
-                      sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), user: u }));
-                    } catch {}
-                  }
-                  return u;
-                })
-                .catch(() => null);
-
-          userPromise.then((u) => {
+          fetchGitHubCached(`gh-user:${owner.toLowerCase()}`, `users/${encodeURIComponent(owner)}`).then((u) => {
             if (!u) return;
             if (u.avatar_url) document.getElementById("dev-avatar").src = safeUrl(u.avatar_url);
             if (u.name) document.getElementById("dev-name").textContent = `${u.name} (@${u.login || displayOwner})`;

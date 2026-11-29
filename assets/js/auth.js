@@ -11,6 +11,26 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { auth, db, githubProvider, isFirebaseConfigured } from "./firebase-config.js";
 
+export const STORE_OWNER_GITHUB_ID = "78869336";
+
+export function isStoreOwnerUser(user) {
+  return (user?.providerData || []).some(
+    (p) => p.providerId === "github.com" && String(p.uid) === STORE_OWNER_GITHUB_ID
+  );
+}
+
+export async function isAdminUser(user) {
+  if (!user) return false;
+  if (isStoreOwnerUser(user)) return true;
+  if (!db) return false;
+  try {
+    const snap = await getDoc(doc(db, "users", user.uid));
+    return snap.exists() && snap.data().role === "admin";
+  } catch {
+    return false;
+  }
+}
+
 export function getGithubProviderInfo(user) {
   const gh = (user?.providerData || []).find((p) => p.providerId === "github.com");
   const screenName = user?.reloadUserInfo?.screenName || null;

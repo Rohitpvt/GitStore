@@ -50,12 +50,14 @@
           <tr>
             <th>Queue #</th>
             <th>App &amp; Repo</th>
+            <th>Status</th>
+            <th>Notes</th>
             <th>Release Asset</th>
             <th>Actions</th>
           </tr>
         </thead>
         <tbody id="admin-tbody">
-          <tr><td colspan="4" class="text-muted">Checking admin permissions...</td></tr>
+          <tr><td colspan="6" class="text-muted">Checking admin permissions...</td></tr>
         </tbody>
       </table>
     </div>
@@ -86,6 +88,7 @@
     <h2 class="section-title" style="margin: 8px 0 12px; font-size: 1.75rem;">Featured Homepage Toggle</h2>
     <p class="text-muted" style="margin-bottom: 20px;">
       Toggle <code>featured: true</code> on standout drops. Changes sync to <code>catalog.json</code> in the next 20-minute batch.
+      <span id="featured-batch-eta" class="tech-label text-cyan" style="display:none; margin-left:8px;"></span>
     </p>
 
     <div class="glass-panel crosshair-box queue-table-wrap">
@@ -114,11 +117,13 @@
       doc,
       setDoc,
       updateDoc,
+      deleteDoc,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import { db } from "./assets/js/firebase-config.js";
     import { watchAuth, syncNavAuth } from "./assets/js/auth.js";
     import { escapeHtml, safeUrl, loadCatalog } from "./assets/js/catalog.js";
+    import { startBatchCountdown } from "./assets/js/dashboard.js";
 
     syncNavAuth();
 
@@ -126,6 +131,8 @@
     const tbody = document.getElementById("admin-tbody");
     const reportsTbody = document.getElementById("reports-tbody");
     const featuredTbody = document.getElementById("featured-tbody");
+    const featuredEtaEl = document.getElementById("featured-batch-eta");
+    let featuredTimerId = null;
     let currentAdminUid = null;
 
     async function loadReviewQueue() {
@@ -133,9 +140,24 @@
         collection(db, "submissions"),
         where("status", "==", "needs_review")
       );
-      const snap = await getDocs(q);
-      if (snap.empty) {
-        tbody.innerHTML = `<tr><td colspan="4" class="text-muted">No pending third-party submissions.</td></tr>`;
+      const [snap, overrideSnap, catData] = await Promise.all([
+        getDocs(q),
+        getDocs(collection(db, "featured_overrides")),
+        loadCatalog().catch(() => ({ products: [] }))
+      ]);
+
+      const productsById = new Map((catData.products || []).map((p) => [p.id, p]));
+      const pendingFeatured = [];
+      overrideSnap.docs.forEach((d) => {
+        const ov = d.data();
+        const prod = productsById.get(d.id);
+        if (prod && Boolean(prod.featured) !== Boolean(ov.featured)) {
+          pendingFeatured.push({ id: d.id, prod, featured: Boolean(ov.featured) });
+        }
+      });
+
+      if (snap.empty && pendingFeatured.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-muted">No pending third-party submissions or featured updates.</td></tr>`;
         return;
       }
 
@@ -143,7 +165,7 @@
         .map((d) => ({ id: d.id, data: d.data() }))
         .sort((a, b) => (a.data.queueNumber || 0) - (b.data.queueNumber || 0));
 
-      tbody.innerHTML = docs
+      const subRows = docs
         .map(({ id, data: item }) => {
           return `
             <tr data-id="${escapeHtml(id)}">
@@ -154,6 +176,8 @@
                   ${escapeHtml(item.repoOwner)}/${escapeHtml(item.repoName)} &nearr;
                 </a>
               </td>
+              <td><span class="badge badge-pink">NEEDS_REVIEW</span></td>
+              <td><span class="text-muted" style="font-size:0.85rem;">Third-party submission awaiting approval</span></td>
               <td><code>${escapeHtml(item.assetName)}</code></td>
               <td style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-sm btn-green" data-action="approve">Approve</button>
@@ -161,18 +185,55 @@
               </td>
             </tr>
           `;
-        })
-        .join("");
+        });
+
+      const featRows = pendingFeatured.map(({ id, prod, featured }) => {
+        return `
+          <tr data-feat-queue-id="${escapeHtml(id)}">
+            <td><strong>#FEAT</strong></td>
+            <td>
+              <strong>${escapeHtml(prod.displayName)}</strong><br />
+              <a class="text-cyan" href="${escapeHtml(safeUrl(prod.repoUrl))}" target="_blank" rel="noopener noreferrer">
+                ${escapeHtml(prod.repoOwner)}/${escapeHtml(prod.repoName)} &nearr;
+              </a>
+            </td>
+            <td><span class="badge badge-cyan">QUEUED</span></td>
+            <td><span class="text-cyan" data-admin-batch-eta>Waiting for 20-min batch</span></td>
+            <td><span class="badge">SET FEATURED: ${featured ? "TRUE" : "FALSE"}</span></td>
+            <td style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-primary" data-action="cancel-feat">Cancel Sync</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = [...featRows, ...subRows].join("");
     }
 
     tbody.addEventListener("click", async (e) => {
       const btn = e.target.closest("button[data-action]");
       if (!btn) return;
+      const action = btn.dataset.action;
+
+      if (action === "cancel-feat") {
+        const featRow = btn.closest("tr[data-feat-queue-id]");
+        const featId = featRow?.dataset.featQueueId;
+        if (!featId) return;
+        btn.disabled = true;
+        try {
+          await deleteDoc(doc(db, "featured_overrides", featId));
+          await Promise.all([loadReviewQueue(), loadFeaturedManager()]);
+        } catch (err) {
+          alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+          btn.disabled = false;
+        }
+        return;
+      }
+
       const row = btn.closest("tr[data-id]");
       const id = row?.dataset.id;
       if (!id) return;
 
-      const action = btn.dataset.action;
       try {
         if (action === "approve") {
           await updateDoc(doc(db, "submissions", id), {
@@ -260,6 +321,32 @@
         return;
       }
 
+      const hasPendingSync = products.some(
+        (p) => overrides.has(p.id) && overrides.get(p.id) !== Boolean(p.featured)
+      );
+      if (hasPendingSync) {
+        featuredEtaEl.style.display = "inline-block";
+        if (!featuredTimerId) {
+          featuredTimerId = startBatchCountdown(({ isDeploying, formatted, targetLocalTime }) => {
+            const etaText = isDeploying
+              ? "Batch deploying now..."
+              : `Going live in ${formatted} (~${targetLocalTime})`;
+            featuredEtaEl.textContent = isDeploying
+              ? "BATCH DEPLOYING NOW..."
+              : `NEXT SYNC IN ${formatted} (~${targetLocalTime})`;
+            document.querySelectorAll("[data-admin-batch-eta]").forEach((el) => {
+              el.textContent = etaText;
+            });
+          });
+        }
+      } else {
+        featuredEtaEl.style.display = "none";
+        if (featuredTimerId) {
+          clearInterval(featuredTimerId);
+          featuredTimerId = null;
+        }
+      }
+
       featuredTbody.innerHTML = products
         .map((p) => {
           const isFeat = overrides.has(p.id) ? overrides.get(p.id) : Boolean(p.featured);
@@ -301,7 +388,7 @@
           updatedAt: serverTimestamp(),
           updatedBy: currentAdminUid
         });
-        await loadFeaturedManager();
+        await Promise.all([loadFeaturedManager(), loadReviewQueue()]);
       } catch (err) {
         alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
         btn.disabled = false;
@@ -312,13 +399,13 @@
       currentAdminUid = user?.uid || null;
       if (!configured) {
         alertBox.innerHTML = `<div class="status-banner error">Firebase is not configured yet.</div>`;
-        tbody.innerHTML = `<tr><td colspan="4" class="text-muted">Configure Firebase first.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="text-muted">Configure Firebase first.</td></tr>`;
         reportsTbody.innerHTML = `<tr><td colspan="4" class="text-muted">Configure Firebase first.</td></tr>`;
         featuredTbody.innerHTML = `<tr><td colspan="4" class="text-muted">Configure Firebase first.</td></tr>`;
         return;
       }
       if (!user) {
-        tbody.innerHTML = `<tr><td colspan="4"><a class="text-cyan" href="./login.html?next=./admin.html">Sign in with GitHub</a> to access moderation.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6"><a class="text-cyan" href="./login.html?next=./admin.html">Sign in with GitHub</a> to access moderation.</td></tr>`;
         reportsTbody.innerHTML = `<tr><td colspan="4"><a class="text-cyan" href="./login.html?next=./admin.html">Sign in with GitHub</a> to view reports.</td></tr>`;
         featuredTbody.innerHTML = `<tr><td colspan="4"><a class="text-cyan" href="./login.html?next=./admin.html">Sign in with GitHub</a> to manage featured drops.</td></tr>`;
         return;
@@ -327,7 +414,7 @@
         await Promise.all([loadReviewQueue(), loadUserReports(), loadFeaturedManager()]);
       } catch (err) {
         alertBox.innerHTML = `<div class="status-banner error">Admin access required (set <code>role: "admin"</code> on your <code>/users/{uid}</code> doc in Firestore Console): ${escapeHtml(err.message)}</div>`;
-        tbody.innerHTML = `<tr><td colspan="4" class="text-muted">Access denied.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="text-muted">Access denied.</td></tr>`;
         reportsTbody.innerHTML = `<tr><td colspan="4" class="text-muted">Access denied.</td></tr>`;
         featuredTbody.innerHTML = `<tr><td colspan="4" class="text-muted">Access denied.</td></tr>`;
       }

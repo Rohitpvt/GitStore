@@ -1,41 +1,15 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import {
+  DATA_DIR,
+  PRODUCTS_DIR,
+  fetchJson,
+  isValidRepoPart,
+  safeHttpsUrl,
+  extractAssetSha256
+} from "./lib/github.mjs";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT_DIR = path.resolve(__dirname, "..");
-const DATA_DIR = path.join(ROOT_DIR, "data");
-const PRODUCTS_DIR = path.join(DATA_DIR, "products");
 const CATALOG_PATH = path.join(DATA_DIR, "catalog.json");
-
-function getGitHubHeaders() {
-  const headers = {
-    "Accept": "application/vnd.github+json",
-    "User-Agent": "GitStore-Release-Sync/1.0"
-  };
-  if (process.env.GITHUB_TOKEN) {
-    headers["Authorization"] = `Bearer ${process.env.GITHUB_TOKEN}`;
-  }
-  return headers;
-}
-
-async function fetchJson(url) {
-  const res = await fetch(url, { headers: getGitHubHeaders() });
-  if (!res.ok) {
-    throw new Error(`GitHub API ${res.status} for ${url}`);
-  }
-  return res.json();
-}
-
-function safeHttpsUrl(raw, fallback = "") {
-  if (!raw || typeof raw !== "string") return fallback;
-  try {
-    const u = new URL(raw.trim());
-    return u.protocol === "https:" || u.protocol === "http:" ? u.href : fallback;
-  } catch {
-    return fallback;
-  }
-}
 
 function getExtension(filename = "") {
   const lower = filename.toLowerCase();
@@ -55,35 +29,13 @@ function findMatchingAsset(assets, oldAssetName) {
   return sameExt.length === 1 ? sameExt[0] : null;
 }
 
-async function extractAssetSha256(release, asset) {
-  if (typeof asset?.digest === "string" && /^sha256:[a-f0-9]{64}$/i.test(asset.digest.trim())) {
-    return asset.digest.trim().slice(7).toLowerCase();
-  }
-  const assets = Array.isArray(release?.assets) ? release.assets : [];
-  const lowerAsset = String(asset?.name || "").toLowerCase();
-  const candidates = [`${lowerAsset}.sha256`, `${lowerAsset}.sha256sum`, "sha256sums.txt", "checksums.txt", "sha256.txt"];
-  const checksumAsset = assets.find((a) => candidates.includes(String(a.name || "").toLowerCase()));
-  if (checksumAsset?.browser_download_url && (checksumAsset.size || 0) <= 65536) {
-    try {
-      const res = await fetch(checksumAsset.browser_download_url, { headers: getGitHubHeaders() });
-      if (res.ok) {
-        const lines = (await res.text()).split(/\r?\n/);
-        const line = lines.find((l) => l.toLowerCase().includes(lowerAsset)) || lines[0] || "";
-        const m = line.match(/\b([a-f0-9]{64})\b/i);
-        if (m) return m[1].toLowerCase();
-      }
-    } catch {}
-  }
-  return null;
-}
-
 function isReleaseBackedProduct(p) {
   if (!p?.repoOwner || !p?.repoName || !p?.assetName) return false;
   if (/^https?:\/\//i.test(p.assetName)) return false;
   if (p.category === "web-template") return false;
   const lower = p.assetName.toLowerCase();
   if (lower.endsWith(".md") || lower.endsWith(".json") || lower === "source-archive.zip") return false;
-  return /^[A-Za-z0-9_.-]+$/.test(p.repoOwner) && /^[A-Za-z0-9_.-]+$/.test(p.repoName);
+  return isValidRepoPart(p.repoOwner) && isValidRepoPart(p.repoName);
 }
 
 async function main() {

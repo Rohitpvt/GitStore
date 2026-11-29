@@ -48,7 +48,7 @@
   </footer>
 
   <script type="module">
-    import { loadProductById, escapeHtml, safeUrl } from "./assets/js/catalog.js";
+    import { loadProductById, escapeHtml, safeUrl, copyWithFeedback, fetchGitHubCached } from "./assets/js/catalog.js";
     import { syncNavAuth, watchAuth, getGithubProviderInfo } from "./assets/js/auth.js";
     import { isVerifiedRegisteredUser, fetchProductReviews, postProductReview, deleteProductReview } from "./assets/js/reviews.js";
     import { isBookmarked, toggleBookmark } from "./assets/js/profile.js";
@@ -288,15 +288,7 @@
           `;
 
           document.querySelectorAll("button[data-copy-text]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              try {
-                await navigator.clipboard.writeText(btn.dataset.copyText || "");
-                btn.textContent = "Copied";
-                setTimeout(() => {
-                  btn.textContent = "Copy";
-                }, 2000);
-              } catch {}
-            });
+            btn.addEventListener("click", () => copyWithFeedback(btn, btn.dataset.copyText || "", "Copied"));
           });
 
           const lightbox = document.getElementById("promo-lightbox");
@@ -602,32 +594,11 @@
           });
 
           // Enrich with live GitHub repository stats & contributors (cached 10m in sessionStorage)
-          const cacheKey = `gh-telemetry:${p.repoOwner}/${p.repoName}`;
-          const cachedRaw = sessionStorage.getItem(cacheKey);
-          let telemetryPromise;
-          if (cachedRaw) {
-            try {
-              const cached = JSON.parse(cachedRaw);
-              if (Date.now() - cached.ts < 10 * 60 * 1000) {
-                telemetryPromise = Promise.resolve([cached.repoInfo, cached.contributors]);
-              }
-            } catch {}
-          }
-          if (!telemetryPromise) {
-            const apiBase = `https://api.github.com/repos/${encodeURIComponent(p.repoOwner)}/${encodeURIComponent(p.repoName)}`;
-            telemetryPromise = Promise.all([
-              fetch(apiBase).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-              fetch(`${apiBase}/contributors?per_page=8`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-            ]).then(([repoInfo, contributors]) => {
-              if (repoInfo) {
-                try {
-                  sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), repoInfo, contributors }));
-                } catch {}
-              }
-              return [repoInfo, contributors];
-            });
-          }
-          telemetryPromise.then(([repoInfo, contributors]) => {
+          const repoSlug = `${encodeURIComponent(p.repoOwner)}/${encodeURIComponent(p.repoName)}`;
+          Promise.all([
+            fetchGitHubCached(`gh-repo:${p.repoOwner}/${p.repoName}`, `repos/${repoSlug}`),
+            fetchGitHubCached(`gh-contrib:${p.repoOwner}/${p.repoName}`, `repos/${repoSlug}/contributors?per_page=8`)
+          ]).then(([repoInfo, contributors]) => {
             if (repoInfo) {
               document.getElementById("gh-stars").textContent = String(repoInfo.stargazers_count ?? 0);
               document.getElementById("gh-forks").textContent = String(repoInfo.forks_count ?? 0);

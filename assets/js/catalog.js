@@ -25,6 +25,40 @@ export function buildGitStoreBadgeMarkdown(productId) {
   return `[![Available on GitStore](https://img.shields.io/badge/Available%20on-GitStore-00FF66?style=for-the-badge&logo=github&logoColor=white&labelColor=0A0A0D)](${pageUrl})`;
 }
 
+export async function copyWithFeedback(button, text, copiedLabel = "Copied!") {
+  if (!button) return;
+  const original = button.textContent;
+  try {
+    await navigator.clipboard.writeText(text || "");
+    button.textContent = copiedLabel;
+    setTimeout(() => {
+      button.textContent = original;
+    }, 2000);
+  } catch {}
+}
+
+export async function fetchGitHubCached(cacheKey, apiPath, ttlMs = 10 * 60 * 1000) {
+  try {
+    const raw = sessionStorage.getItem(cacheKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Date.now() - parsed.ts < ttlMs) return parsed.data;
+    }
+  } catch {}
+
+  try {
+    const res = await fetch(`https://api.github.com/${apiPath}`);
+    if (!res.ok) return null;
+    const data = await res.json();
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data }));
+    } catch {}
+    return data;
+  } catch {
+    return null;
+  }
+}
+
 export async function loadCatalog() {
   const res = await fetch("./data/catalog.json", { cache: "no-store" });
   if (!res.ok) throw new Error(`Failed to load catalog (${res.status})`);

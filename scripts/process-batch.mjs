@@ -1,47 +1,20 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import admin from "firebase-admin";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT_DIR = path.resolve(__dirname, "..");
-const DATA_DIR = path.join(ROOT_DIR, "data");
-const PRODUCTS_DIR = path.join(DATA_DIR, "products");
+import {
+  DATA_DIR,
+  PRODUCTS_DIR,
+  fetchJson,
+  isValidRepoPart,
+  safeHttpsUrl,
+  extractAssetSha256
+} from "./lib/github.mjs";
 
 const ALLOWED_EXTENSIONS = [".exe", ".apk", ".zip", ".dmg", ".msi", ".appimage", ".tar.gz", ".md", ".json"];
-
-function getGitHubHeaders() {
-  const headers = {
-    "Accept": "application/vnd.github+json",
-    "User-Agent": "GitStore-Batch-Processor/1.0"
-  };
-  if (process.env.GITHUB_TOKEN) {
-    headers["Authorization"] = `Bearer ${process.env.GITHUB_TOKEN}`;
-  }
-  return headers;
-}
-
-async function fetchJson(url) {
-  const res = await fetch(url, { headers: getGitHubHeaders() });
-  if (!res.ok) {
-    throw new Error(`GitHub API ${res.status} for ${url}`);
-  }
-  return res.json();
-}
 
 function hasAllowedExtension(filename = "") {
   const lower = filename.toLowerCase();
   return ALLOWED_EXTENSIONS.some((ext) => lower.endsWith(ext));
-}
-
-function safeHttpsUrl(raw, fallback = "") {
-  if (!raw || typeof raw !== "string") return fallback;
-  try {
-    const u = new URL(raw.trim());
-    return u.protocol === "https:" || u.protocol === "http:" ? u.href : fallback;
-  } catch {
-    return fallback;
-  }
 }
 
 function sanitizeSlug(raw, fallback = "app") {
@@ -53,53 +26,12 @@ function sanitizeSlug(raw, fallback = "app") {
     .slice(0, 48) || "app";
 }
 
-async function extractAssetSha256(targetRelease, asset) {
-  if (typeof asset?.digest === "string" && /^sha256:[a-f0-9]{64}$/i.test(asset.digest.trim())) {
-    return asset.digest.trim().slice(7).toLowerCase();
-  }
-
-  const assets = Array.isArray(targetRelease?.assets) ? targetRelease.assets : [];
-  const lowerAsset = String(asset?.name || "").toLowerCase();
-  const checksumCandidates = [
-    `${lowerAsset}.sha256`,
-    `${lowerAsset}.sha256sum`,
-    "sha256sums.txt",
-    "checksums.txt",
-    "sha256.txt"
-  ];
-  const checksumAsset = assets.find((a) => checksumCandidates.includes(String(a.name || "").toLowerCase()));
-  if (checksumAsset?.browser_download_url && (checksumAsset.size || 0) <= 65536) {
-    try {
-      const res = await fetch(checksumAsset.browser_download_url, { headers: getGitHubHeaders() });
-      if (res.ok) {
-        const text = await res.text();
-        const lines = text.split(/\r?\n/);
-        const matchingLine = lines.find((l) => l.toLowerCase().includes(lowerAsset)) || lines[0] || "";
-        const match = matchingLine.match(/\b([a-f0-9]{64})\b/i);
-        if (match) return match[1].toLowerCase();
-      }
-    } catch {}
-  }
-
-  if (typeof targetRelease?.body === "string") {
-    const lines = targetRelease.body.split(/\r?\n/);
-    const matchingLine = lines.find((l) => {
-      const low = l.toLowerCase();
-      return (low.includes(lowerAsset) || low.includes("sha256")) && /\b[a-f0-9]{64}\b/i.test(l);
-    });
-    const match = matchingLine?.match(/\b([a-f0-9]{64})\b/i);
-    if (match) return match[1].toLowerCase();
-  }
-
-  return null;
-}
-
 async function verifySubmission(sub) {
   const { repoOwner, repoName, assetName, releaseTag } = sub;
   if (!repoOwner || !repoName || !assetName) {
     throw new Error("Missing repository owner, name, or asset filename.");
   }
-  if (!/^[A-Za-z0-9_.-]+$/.test(repoOwner) || !/^[A-Za-z0-9_.-]+$/.test(repoName)) {
+  if (!isValidRepoPart(repoOwner) || !isValidRepoPart(repoName)) {
     throw new Error("Invalid repository owner or name.");
   }
   const isHttpUrl = /^https?:\/\//i.test(assetName);

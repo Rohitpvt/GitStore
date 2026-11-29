@@ -128,11 +128,11 @@
   </main>
 
   <script type="module">
-    import { watchAuth, syncNavAuth } from "./assets/js/auth.js?v=2";
+    import { watchAuth, syncNavAuth } from "./assets/js/auth.js";
     import { isFirebaseConfigured } from "./assets/js/firebase-config.js";
-    import { parseGitHubRepoUrl, fetchRepoAndReleases, extractMetadataFromMarkdown, enqueueSubmission, getSubmissionById, updateAndRequeueSubmission, slugify } from "./assets/js/submit.js?v=2";
-    import { getNextBatchCountdown } from "./assets/js/dashboard.js?v=2";
-    import { loadProductById, escapeHtml } from "./assets/js/catalog.js?v=2";
+    import { parseGitHubRepoUrl, fetchRepoAndReleases, extractMetadataFromMarkdown, enqueueSubmission, getSubmissionById, updateAndRequeueSubmission, slugify } from "./assets/js/submit.js";
+    import { getNextBatchCountdown } from "./assets/js/dashboard.js";
+    import { loadProductById, escapeHtml } from "./assets/js/catalog.js";
 
     syncNavAuth();
 
