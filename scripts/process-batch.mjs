@@ -53,6 +53,47 @@ function sanitizeSlug(raw, fallback = "app") {
     .slice(0, 48) || "app";
 }
 
+async function extractAssetSha256(targetRelease, asset) {
+  if (typeof asset?.digest === "string" && /^sha256:[a-f0-9]{64}$/i.test(asset.digest.trim())) {
+    return asset.digest.trim().slice(7).toLowerCase();
+  }
+
+  const assets = Array.isArray(targetRelease?.assets) ? targetRelease.assets : [];
+  const lowerAsset = String(asset?.name || "").toLowerCase();
+  const checksumCandidates = [
+    `${lowerAsset}.sha256`,
+    `${lowerAsset}.sha256sum`,
+    "sha256sums.txt",
+    "checksums.txt",
+    "sha256.txt"
+  ];
+  const checksumAsset = assets.find((a) => checksumCandidates.includes(String(a.name || "").toLowerCase()));
+  if (checksumAsset?.browser_download_url && (checksumAsset.size || 0) <= 65536) {
+    try {
+      const res = await fetch(checksumAsset.browser_download_url, { headers: getGitHubHeaders() });
+      if (res.ok) {
+        const text = await res.text();
+        const lines = text.split(/\r?\n/);
+        const matchingLine = lines.find((l) => l.toLowerCase().includes(lowerAsset)) || lines[0] || "";
+        const match = matchingLine.match(/\b([a-f0-9]{64})\b/i);
+        if (match) return match[1].toLowerCase();
+      }
+    } catch {}
+  }
+
+  if (typeof targetRelease?.body === "string") {
+    const lines = targetRelease.body.split(/\r?\n/);
+    const matchingLine = lines.find((l) => {
+      const low = l.toLowerCase();
+      return (low.includes(lowerAsset) || low.includes("sha256")) && /\b[a-f0-9]{64}\b/i.test(l);
+    });
+    const match = matchingLine?.match(/\b([a-f0-9]{64})\b/i);
+    if (match) return match[1].toLowerCase();
+  }
+
+  return null;
+}
+
 async function verifySubmission(sub) {
   const { repoOwner, repoName, assetName, releaseTag } = sub;
   if (!repoOwner || !repoName || !assetName) {
@@ -122,11 +163,18 @@ async function verifySubmission(sub) {
     throw new Error(`Asset "${assetName}" not found in release "${targetRelease.tag_name}".`);
   }
 
+  const sha256 = await extractAssetSha256(targetRelease, asset);
+  const releaseNotes = typeof targetRelease.body === "string"
+    ? targetRelease.body.trim().slice(0, 4000)
+    : "";
+
   return {
     repoData,
     releaseTag: targetRelease.tag_name,
     downloadUrl: asset.browser_download_url,
-    assetSizeBytes: asset.size
+    assetSizeBytes: asset.size,
+    sha256,
+    releaseNotes
   };
 }
 
@@ -152,20 +200,18 @@ async function main() {
   });
 
   const db = admin.firestore();
-  const snap = await db
-    .collection("submissions")
-    .where("status", "in", ["queued", "approved_for_batch"])
-    .limit(50)
-    .get();
+  const [snap, featuredSnap] = await Promise.all([
+    db
+      .collection("submissions")
+      .where("status", "in", ["queued", "approved_for_batch", "removal_queued"])
+      .limit(50)
+      .get(),
+    db.collection("featured_overrides").limit(100).get()
+  ]);
 
-  if (snap.empty) {
-    console.log("Queue is empty. Nothing to process in this 20-minute batch.");
-    return;
-  }
-
-  const orderedDocs = [...snap.docs]
-    .sort((a, b) => (a.data().queueNumber || 0) - (b.data().queueNumber || 0))
-    .slice(0, 50);
+  const featuredOverrides = new Map(
+    featuredSnap.docs.map((d) => [d.id, Boolean(d.data().featured)])
+  );
 
   await fs.mkdir(PRODUCTS_DIR, { recursive: true });
   const catalogPath = path.join(DATA_DIR, "catalog.json");
@@ -178,6 +224,19 @@ async function main() {
     products: []
   });
 
+  const hasFeaturedDiff = catalog.products.some(
+    (p) => featuredOverrides.has(p.id) && Boolean(p.featured) !== featuredOverrides.get(p.id)
+  );
+
+  if (snap.empty && !hasFeaturedDiff) {
+    console.log("Queue is empty. Nothing to process in this 20-minute batch.");
+    return;
+  }
+
+  const orderedDocs = [...snap.docs]
+    .sort((a, b) => (a.data().queueNumber || 0) - (b.data().queueNumber || 0))
+    .slice(0, 50);
+
   let publishedCount = 0;
   const nowIso = new Date().toISOString();
 
@@ -187,6 +246,33 @@ async function main() {
     console.log(`Processing queue #${sub.queueNumber}: ${sub.repoOwner}/${sub.repoName} (${sub.assetName})`);
 
     try {
+      if (sub.status === "removal_queued") {
+        if (!/^[A-Za-z0-9_.-]+$/.test(sub.repoOwner || "") || !/^[A-Za-z0-9_.-]+$/.test(sub.repoName || "")) {
+          throw new Error("Invalid repository owner or name.");
+        }
+        const repoData = await fetchJson(`https://api.github.com/repos/${encodeURIComponent(sub.repoOwner)}/${encodeURIComponent(sub.repoName)}`);
+        const isRepoOwner =
+          sub.submitterGithubId &&
+          String(sub.submitterGithubId) === String(repoData.owner?.id);
+        if (!isRepoOwner) {
+          throw new Error("Only the repository owner can remove a published listing.");
+        }
+        const targetId = sub.publishedProductId || `prod-${repoData.id}-${sanitizeSlug(sub.productData?.slug, sub.repoName)}`;
+        const prevLen = catalog.products.length;
+        catalog.products = catalog.products.filter((p) => p.id !== targetId);
+        const detailPath = path.resolve(PRODUCTS_DIR, `${targetId}.json`);
+        if (detailPath.startsWith(PRODUCTS_DIR + path.sep)) {
+          await fs.unlink(detailPath).catch(() => {});
+        }
+        if (catalog.products.length !== prevLen) publishedCount += 1;
+        await docRef.update({
+          status: "removed",
+          updatedAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+        console.log(`-> Removed #${sub.queueNumber} (${targetId}) from catalog.`);
+        continue;
+      }
+
       const verified = await verifySubmission(sub);
       const isRepoOwner =
         sub.submitterGithubId &&
@@ -223,8 +309,11 @@ async function main() {
         repoUrl: canonicalRepoUrl,
         downloadUrl: safeDownloadUrl,
         iconUrl: safeIconUrl,
-        featured: false,
+        featured: featuredOverrides.get(productId) ?? false,
         verifiedOwner: isRepoOwner,
+        stars: verified.repoData.stargazers_count ?? 0,
+        pushedAt: verified.repoData.pushed_at || nowIso,
+        topics: Array.isArray(verified.repoData.topics) ? verified.repoData.topics.slice(0, 8) : [],
         publishedAt: nowIso
       };
 
@@ -232,6 +321,8 @@ async function main() {
         ...productSummary,
         description: String(sub.productData?.description || productSummary.tagline).slice(0, 5000),
         assetSizeBytes: verified.assetSizeBytes,
+        sha256: verified.sha256 || null,
+        releaseNotes: verified.releaseNotes || "",
         promoImages: safePromoImages
       };
 
@@ -269,6 +360,24 @@ async function main() {
       });
       console.warn(`-> Rejected #${sub.queueNumber}: ${err.message}`);
     }
+  }
+
+  // Apply any admin featured_overrides to existing catalog products
+  for (const p of catalog.products) {
+    if (!featuredOverrides.has(p.id)) continue;
+    const nextFeatured = featuredOverrides.get(p.id);
+    if (Boolean(p.featured) === nextFeatured) continue;
+    p.featured = nextFeatured;
+    const detailPath = path.resolve(PRODUCTS_DIR, `${p.id}.json`);
+    if (detailPath.startsWith(PRODUCTS_DIR + path.sep)) {
+      const detail = await readJsonFile(detailPath, null);
+      if (detail) {
+        detail.featured = nextFeatured;
+        await fs.writeFile(detailPath, JSON.stringify(detail, null, 2) + "\n", "utf8");
+      }
+    }
+    publishedCount += 1;
+    console.log(`-> Updated featured=${nextFeatured} on ${p.id}`);
   }
 
   if (publishedCount > 0) {

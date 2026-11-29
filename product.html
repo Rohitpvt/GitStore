@@ -49,8 +49,11 @@
 
   <script type="module">
     import { loadProductById, escapeHtml, safeUrl } from "./assets/js/catalog.js";
-    import { syncNavAuth, watchAuth } from "./assets/js/auth.js";
+    import { syncNavAuth, watchAuth, getGithubProviderInfo } from "./assets/js/auth.js";
     import { isVerifiedRegisteredUser, fetchProductReviews, postProductReview, deleteProductReview } from "./assets/js/reviews.js";
+    import { isBookmarked, toggleBookmark } from "./assets/js/profile.js";
+    import { db } from "./assets/js/firebase-config.js";
+    import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     syncNavAuth();
 
@@ -78,18 +81,29 @@
             ? `<span class="badge badge-green">VERIFIED_OWNER</span>`
             : `<span class="badge">COMMUNITY_LISTING</span>`;
 
-          const promoHtml = (p.promoImages || []).length
+          const promoList = (p.promoImages || []).map((img) => safeUrl(img)).filter((u) => u !== "#");
+          const promoHtml = promoList.length
             ? `<section style="margin-top:40px;">
                  <span class="tech-label">PROMO_SCREENSHOTS</span>
                  <div class="promo-gallery">
-                   ${p.promoImages
+                   ${promoList
                      .map(
-                       (img) =>
-                         `<img class="promo-shot" src="${escapeHtml(safeUrl(img))}" alt="${escapeHtml(p.displayName)} screenshot" loading="lazy" />`
+                       (img, idx) =>
+                         `<img class="promo-shot" src="${escapeHtml(img)}" alt="${escapeHtml(p.displayName)} screenshot ${idx + 1}" loading="lazy" role="button" tabindex="0" data-promo-idx="${idx}" style="cursor:zoom-in;" />`
                      )
                      .join("")}
                  </div>
-               </section>`
+               </section>
+               <div id="promo-lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(4,4,6,0.92); backdrop-filter:blur(8px); flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:20px;">
+                 <div style="display:flex; align-items:center; justify-content:space-between; width:min(92vw, 960px);">
+                   <span id="lightbox-counter" class="tech-label text-cyan">1 / ${promoList.length}</span>
+                   <div style="display:flex; gap:8px;">
+                     ${promoList.length > 1 ? `<button id="lightbox-prev" type="button" class="btn btn-sm" aria-label="Previous screenshot">&larr;</button><button id="lightbox-next" type="button" class="btn btn-sm" aria-label="Next screenshot">&rarr;</button>` : ""}
+                     <button id="lightbox-close" type="button" class="btn btn-sm btn-primary" aria-label="Close preview">&times; Close</button>
+                   </div>
+                 </div>
+                 <img id="lightbox-img" src="" alt="${escapeHtml(p.displayName)} expanded screenshot" style="max-width:92vw; max-height:80vh; object-fit:contain; border:1px solid var(--accent-green); background:#040405;" />
+               </div>`
             : "";
 
           const iconUrl = safeUrl(
@@ -97,17 +111,25 @@
             `https://avatars.githubusercontent.com/${encodeURIComponent(p.repoOwner)}?size=160`
           );
           const ownerUrl = safeUrl(`https://github.com/${encodeURIComponent(p.repoOwner)}`);
+          const installMap = {
+            "agent-skill": `git clone https://github.com/${p.repoOwner}/${p.repoName}.git ~/.agents/skills/${p.slug || p.repoName}`,
+            "plugin": `git clone https://github.com/${p.repoOwner}/${p.repoName}.git`,
+            "cli-tool": `npx github:${p.repoOwner}/${p.repoName}`
+          };
+          const installCmd = installMap[p.category] || "";
+
+          const devShelfUrl = `./developer.html?u=${encodeURIComponent(p.repoOwner)}`;
 
           root.innerHTML = `
             <div class="product-hero">
               <div class="glass-panel crosshair-box">
                 <div class="product-card-head" style="margin-bottom: 18px;">
-                  <a href="${escapeHtml(ownerUrl)}" target="_blank" rel="noopener noreferrer" title="View ${escapeHtml(p.repoOwner)} on GitHub">
+                  <a href="${escapeHtml(devShelfUrl)}" title="View all GitStore releases by @${escapeHtml(p.repoOwner)}">
                     <img class="product-icon" style="width:72px;height:72px;filter:none;border-color:var(--accent-green);" src="${escapeHtml(iconUrl)}" alt="${escapeHtml(p.repoOwner)} avatar" />
                   </a>
                   <div>
-                    <a class="tech-label text-cyan" href="${escapeHtml(ownerUrl)}" target="_blank" rel="noopener noreferrer">
-                      @${escapeHtml(p.repoOwner)} &nearr;
+                    <a class="tech-label text-cyan" href="${escapeHtml(devShelfUrl)}">
+                      @${escapeHtml(p.repoOwner)}
                     </a>
                     <span class="tech-label"> / ${escapeHtml(p.repoName)}</span>
                     <h1 class="section-title" style="margin-top:4px;">${escapeHtml(p.displayName)}</h1>
@@ -133,6 +155,12 @@
                 <span class="tech-label">ABOUT_THIS_RELEASE</span>
                 <p style="margin-top:10px; white-space:pre-line; color:var(--text-primary);">${escapeHtml(p.description || p.tagline)}</p>
 
+                ${p.releaseNotes ? `
+                  <hr style="border:none; border-top:1px solid var(--glass-border); margin:20px 0;" />
+                  <span class="tech-label">RELEASE_CHANGELOG // ${escapeHtml(p.version || "latest")}</span>
+                  <div style="margin-top:10px; white-space:pre-line; color:var(--text-muted); font-size:0.92rem; line-height:1.6;">${escapeHtml(p.releaseNotes)}</div>
+                ` : ""}
+
                 <div id="contributors-section" style="margin-top:24px; display:none;">
                   <hr style="border:none; border-top:1px solid var(--glass-border); margin:20px 0;" />
                   <span class="tech-label">CONTRIBUTORS</span>
@@ -140,13 +168,13 @@
                 </div>
               </div>
 
-              <aside class="glass-panel crosshair-box" style="height: fit-content;">
+              <aside class="glass-panel crosshair-box" style="height: fit-content; min-width: 0;">
                 <span class="tech-label">DIRECT_BINARY_RELEASE</span>
-                <h2 class="font-display" style="font-size:1.35rem; margin: 8px 0 18px;">${escapeHtml(p.assetName)}</h2>
+                <h2 class="font-display" style="font-size:1.35rem; margin: 8px 0 18px; overflow-wrap: anywhere; word-break: break-word;">${escapeHtml(p.assetName)}</h2>
                 <div style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem; margin-bottom:24px;">
                   <div style="display:flex; justify-content:space-between;">
                     <span class="text-muted">Developer</span>
-                    <a class="text-cyan" href="${escapeHtml(ownerUrl)}" target="_blank" rel="noopener noreferrer">@${escapeHtml(p.repoOwner)} &nearr;</a>
+                    <a class="text-cyan" href="${escapeHtml(devShelfUrl)}">@${escapeHtml(p.repoOwner)}</a>
                   </div>
                   <div style="display:flex; justify-content:space-between;">
                     <span class="text-muted">Version</span>
@@ -160,7 +188,25 @@
                     <span class="text-muted">Updated</span>
                     <span id="gh-updated">--</span>
                   </div>
+                  ${p.sha256 ? `
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px dashed var(--glass-border);">
+                      <span class="text-muted">SHA-256</span>
+                      <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+                        <code class="tech-label" style="font-size:0.75rem;" title="${escapeHtml(p.sha256)}">${escapeHtml(p.sha256.slice(0, 10))}...${escapeHtml(p.sha256.slice(-8))}</code>
+                        <button type="button" class="btn btn-sm" style="padding:3px 8px; font-size:0.68rem;" data-copy-text="${escapeHtml(p.sha256)}">Copy</button>
+                      </div>
+                    </div>
+                  ` : ""}
                 </div>
+                ${installCmd ? `
+                  <div style="margin-bottom:18px; padding:12px; border:1px solid var(--glass-border); background:var(--bg-secondary);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                      <span class="tech-label">ONE_CLICK_INSTALL</span>
+                      <button type="button" class="btn btn-sm" style="padding:3px 8px; font-size:0.68rem;" data-copy-text="${escapeHtml(installCmd)}">Copy</button>
+                    </div>
+                    <code style="display:block; font-size:0.78rem; color:var(--accent-green); overflow-x:auto; white-space:nowrap; padding-bottom:2px;">${escapeHtml(installCmd)}</code>
+                  </div>
+                ` : ""}
                 <div style="display:flex; flex-direction:column; gap:10px;">
                   <a class="btn btn-primary" style="width:100%;" href="${escapeHtml(safeUrl(p.downloadUrl))}" target="_blank" rel="noopener noreferrer">
                     Download Release
@@ -168,7 +214,34 @@
                   <a class="btn btn-green" style="width:100%;" href="${escapeHtml(safeUrl(p.repoUrl))}" target="_blank" rel="noopener noreferrer">
                     View Original Git Repo &nearr;
                   </a>
+                  <button id="bookmark-btn" type="button" class="btn" style="width:100%;">
+                    &#9734; Save to Library
+                  </button>
+                  <button id="report-toggle-btn" type="button" class="btn btn-sm" style="width:100%; border-color: rgba(255,42,109,0.35); color: var(--accent-pink);">
+                    &#9873; Report Broken Link / Abuse
+                  </button>
                 </div>
+                <form id="report-panel" style="display:none; margin-top:14px; padding:12px; border:1px solid rgba(255,42,109,0.4); background:var(--bg-secondary);">
+                  <span class="tech-label text-pink">FLAG_LISTING_FOR_ADMIN</span>
+                  <div class="field-group" style="margin:8px 0 10px;">
+                    <label class="field-label" for="report-reason">Reason *</label>
+                    <select id="report-reason" class="select" required>
+                      <option value="broken_link">Broken Link / 404</option>
+                      <option value="malware_abuse">Malware / Security Abuse</option>
+                      <option value="spam_misleading">Spam / Misleading Info</option>
+                      <option value="copyright_other">Copyright / Rule Violation</option>
+                    </select>
+                  </div>
+                  <div class="field-group" style="margin-bottom:10px;">
+                    <label class="field-label" for="report-details">Details (optional)</label>
+                    <textarea id="report-details" class="textarea" rows="2" maxlength="500" placeholder="Describe the broken URL or rule violation..."></textarea>
+                  </div>
+                  <div id="report-status" style="margin-bottom:8px;"></div>
+                  <div style="display:flex; gap:8px;">
+                    <button id="report-submit-btn" type="submit" class="btn btn-sm btn-primary" style="flex:1;">Send Report</button>
+                    <button id="report-cancel-btn" type="button" class="btn btn-sm">Cancel</button>
+                  </div>
+                </form>
                 <p class="tech-label" style="margin-top:12px; text-align:center;">
                   SERVED DIRECTLY FROM GITHUB.COM
                 </p>
@@ -213,6 +286,59 @@
               </div>
             </section>
           `;
+
+          document.querySelectorAll("button[data-copy-text]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              try {
+                await navigator.clipboard.writeText(btn.dataset.copyText || "");
+                btn.textContent = "Copied";
+                setTimeout(() => {
+                  btn.textContent = "Copy";
+                }, 2000);
+              } catch {}
+            });
+          });
+
+          const lightbox = document.getElementById("promo-lightbox");
+          if (lightbox && promoList.length > 0) {
+            const lbImg = document.getElementById("lightbox-img");
+            const lbCounter = document.getElementById("lightbox-counter");
+            let currentIdx = 0;
+
+            const showSlide = (idx) => {
+              currentIdx = (idx + promoList.length) % promoList.length;
+              lbImg.src = promoList[currentIdx];
+              lbCounter.textContent = `${currentIdx + 1} / ${promoList.length}`;
+              lightbox.style.display = "flex";
+            };
+            const closeLightbox = () => {
+              lightbox.style.display = "none";
+            };
+
+            document.querySelectorAll("img[data-promo-idx]").forEach((imgEl) => {
+              const open = () => showSlide(Number(imgEl.dataset.promoIdx) || 0);
+              imgEl.addEventListener("click", open);
+              imgEl.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  open();
+                }
+              });
+            });
+
+            document.getElementById("lightbox-close")?.addEventListener("click", closeLightbox);
+            document.getElementById("lightbox-prev")?.addEventListener("click", () => showSlide(currentIdx - 1));
+            document.getElementById("lightbox-next")?.addEventListener("click", () => showSlide(currentIdx + 1));
+            lightbox.addEventListener("click", (e) => {
+              if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener("keydown", (e) => {
+              if (lightbox.style.display !== "flex") return;
+              if (e.key === "Escape") closeLightbox();
+              if (e.key === "ArrowLeft") showSlide(currentIdx - 1);
+              if (e.key === "ArrowRight") showSlide(currentIdx + 1);
+            });
+          }
 
           // Reviews, Ratings & Threaded Comments Logic
           let activeUser = null;
@@ -313,9 +439,95 @@
             reviewsList.innerHTML = topLevel.map((r) => renderItem(r, false)).join("");
           }
 
+          const bookmarkBtn = document.getElementById("bookmark-btn");
+          function paintBookmark(saved) {
+            if (!bookmarkBtn) return;
+            bookmarkBtn.classList.toggle("btn-green", saved);
+            bookmarkBtn.innerHTML = saved ? "&#9733; Saved in Library" : "&#9734; Save to Library";
+          }
+
+          if (bookmarkBtn) {
+            bookmarkBtn.addEventListener("click", async () => {
+              if (!activeUser) {
+                window.location.href = `./login.html?next=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+                return;
+              }
+              bookmarkBtn.disabled = true;
+              try {
+                const saved = await toggleBookmark(activeUser.uid, p);
+                paintBookmark(saved);
+              } catch (err) {
+                reviewNotice.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+              } finally {
+                bookmarkBtn.disabled = false;
+              }
+            });
+          }
+
+          const reportToggleBtn = document.getElementById("report-toggle-btn");
+          const reportPanel = document.getElementById("report-panel");
+          const reportCancelBtn = document.getElementById("report-cancel-btn");
+          const reportStatusEl = document.getElementById("report-status");
+
+          reportToggleBtn?.addEventListener("click", () => {
+            if (!activeUser) {
+              window.location.href = `./login.html?next=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+              return;
+            }
+            reportPanel.style.display = reportPanel.style.display === "none" ? "block" : "none";
+          });
+
+          reportCancelBtn?.addEventListener("click", () => {
+            reportPanel.style.display = "none";
+          });
+
+          reportPanel?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!activeUser || !db) return;
+            const submitReportBtn = document.getElementById("report-submit-btn");
+            const reason = document.getElementById("report-reason").value;
+            const details = document.getElementById("report-details").value.trim();
+            const gh = getGithubProviderInfo(activeUser);
+            const reportId = `${p.id}_${activeUser.uid}`;
+
+            submitReportBtn.disabled = true;
+            submitReportBtn.textContent = "Sending...";
+            reportStatusEl.innerHTML = "";
+            try {
+              await setDoc(doc(db, "reports", reportId), {
+                id: reportId,
+                productId: p.id,
+                displayName: p.displayName || p.repoName || "",
+                repoOwner: p.repoOwner || "",
+                repoName: p.repoName || "",
+                repoUrl: p.repoUrl || "",
+                downloadUrl: p.downloadUrl || "",
+                reason,
+                details,
+                reporterUid: activeUser.uid,
+                reporterUsername: gh.githubUsername || "developer",
+                status: "open",
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+              reportStatusEl.innerHTML = `<div class="status-banner success">Reported to Admin Review Queue.</div>`;
+              document.getElementById("report-details").value = "";
+            } catch (err) {
+              reportStatusEl.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+            } finally {
+              submitReportBtn.disabled = false;
+              submitReportBtn.textContent = "Send Report";
+            }
+          });
+
           watchAuth(async (user) => {
             activeUser = user;
             isRegistered = user ? await isVerifiedRegisteredUser(user).catch(() => false) : false;
+            if (user) {
+              isBookmarked(user.uid, p.id).then(paintBookmark).catch(() => {});
+            } else {
+              paintBookmark(false);
+            }
             if (!user) {
               reviewForm.style.display = "none";
               reviewNotice.innerHTML = `<div class="status-banner"><a class="text-cyan" href="./login.html?next=${encodeURIComponent(window.location.pathname + window.location.search)}">Sign in with GitHub</a> to leave a rating, review, or reply.</div>`;

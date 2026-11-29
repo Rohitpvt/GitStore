@@ -1,6 +1,7 @@
 import {
   doc,
   getDoc,
+  deleteDoc,
   collection,
   runTransaction,
   serverTimestamp
@@ -181,4 +182,64 @@ export async function updateAndRequeueSubmission(user, submissionId, payload) {
   });
 
   return { id: submissionId, queueNumber };
+}
+
+export async function deleteRejectedSubmission(submissionId) {
+  await deleteDoc(doc(db, "submissions", submissionId));
+}
+
+export async function queueProductRemoval(user, item) {
+  const { githubId } = getGithubProviderInfo(user);
+  const counterRef = doc(db, "system_config", "queue_counter");
+
+  if (item.id) {
+    const subRef = doc(db, "submissions", item.id);
+    const queueNumber = await runTransaction(db, async (tx) => {
+      const [counterSnap, subSnap] = await Promise.all([tx.get(counterRef), tx.get(subRef)]);
+      if (!subSnap.exists()) throw new Error("Submission not found.");
+      const nextNumber = counterSnap.exists() ? (counterSnap.data().lastNumber || 0) + 1 : 1;
+      if (counterSnap.exists()) {
+        tx.update(counterRef, { lastNumber: nextNumber });
+      } else {
+        tx.set(counterRef, { lastNumber: nextNumber });
+      }
+      tx.update(subRef, {
+        status: "removal_queued",
+        queueNumber: nextNumber,
+        publishedProductId: item.publishedProductId || subSnap.data().publishedProductId || null,
+        updatedAt: serverTimestamp()
+      });
+      return nextNumber;
+    });
+    return { id: item.id, queueNumber };
+  }
+
+  const subRef = doc(collection(db, "submissions"));
+  const queueNumber = await runTransaction(db, async (tx) => {
+    const counterSnap = await tx.get(counterRef);
+    const nextNumber = counterSnap.exists() ? (counterSnap.data().lastNumber || 0) + 1 : 1;
+    if (counterSnap.exists()) {
+      tx.update(counterRef, { lastNumber: nextNumber });
+    } else {
+      tx.set(counterRef, { lastNumber: nextNumber });
+    }
+    tx.set(subRef, {
+      id: subRef.id,
+      queueNumber: nextNumber,
+      developerUid: user.uid,
+      submitterGithubId: githubId,
+      repoUrl: item.repoUrl || `https://github.com/${item.repoOwner}/${item.repoName}`,
+      repoOwner: item.repoOwner,
+      repoName: item.repoName,
+      assetName: item.assetName,
+      releaseTag: item.version || "latest",
+      publishedProductId: item.publishedProductId || item.catalogId,
+      productData: item.productData || { displayName: item.repoName },
+      status: "removal_queued",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    return nextNumber;
+  });
+  return { id: subRef.id, queueNumber };
 }

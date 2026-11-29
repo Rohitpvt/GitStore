@@ -19,6 +19,12 @@ export function safeUrl(raw = "") {
   }
 }
 
+export function buildGitStoreBadgeMarkdown(productId) {
+  const basePath = window.location.pathname.replace(/[^/]*$/, "");
+  const pageUrl = `${window.location.origin}${basePath}product.html?id=${encodeURIComponent(productId)}`;
+  return `[![Available on GitStore](https://img.shields.io/badge/Available%20on-GitStore-00FF66?style=for-the-badge&logo=github&logoColor=white&labelColor=0A0A0D)](${pageUrl})`;
+}
+
 export async function loadCatalog() {
   const res = await fetch("./data/catalog.json", { cache: "no-store" });
   if (!res.ok) throw new Error(`Failed to load catalog (${res.status})`);

@@ -83,8 +83,8 @@
   <script type="module">
     import { watchAuth, syncNavAuth } from "./assets/js/auth.js";
     import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
-    import { escapeHtml } from "./assets/js/catalog.js";
-    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { escapeHtml, buildGitStoreBadgeMarkdown, loadCatalog } from "./assets/js/catalog.js";
+    import { collection, doc, getDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import { db } from "./assets/js/firebase-config.js";
 
     syncNavAuth();
@@ -142,17 +142,16 @@
       const isStoreOwner = (user.providerData || []).some(
         (p) => p.providerId === "github.com" && String(p.uid) === "78869336"
       );
-      if (isStoreOwner) {
-        adminLink.style.display = "inline-flex";
-      } else {
-        getDoc(doc(db, "users", user.uid))
-          .then((snap) => {
-            adminLink.style.display = snap.exists() && snap.data().role === "admin" ? "inline-flex" : "none";
-          })
-          .catch(() => {
-            adminLink.style.display = "none";
-          });
+      let isAdminUser = isStoreOwner;
+      if (!isAdminUser) {
+        try {
+          const userSnap = await getDoc(doc(db, "users", user.uid));
+          isAdminUser = userSnap.exists() && userSnap.data().role === "admin";
+        } catch {
+          isAdminUser = false;
+        }
       }
+      adminLink.style.display = isAdminUser ? "inline-flex" : "none";
 
       try {
         const items = await fetchUserSubmissions(user.uid);
@@ -162,14 +161,40 @@
 
         // Keep active/rejected items always, and hide published items 1 hour after going live (unless ?all=1)
         const visibleItems = showAll
-          ? items
+          ? [...items]
           : items.filter((item) => {
               if (item.status !== "published") return true;
               const updatedMs = item.updatedAt?.toMillis ? item.updatedAt.toMillis() : 0;
               return updatedMs > 0 && (nowMs - updatedMs) < ONE_HOUR_MS;
             });
 
-        const hasQueued = visibleItems.some((i) => i.status === "queued" || i.status === "approved_for_batch");
+        // For admins, include pending featured_overrides waiting for the next 20-min batch
+        if (isAdminUser) {
+          try {
+            const [overrideSnap, catData] = await Promise.all([
+              getDocs(collection(db, "featured_overrides")),
+              loadCatalog()
+            ]);
+            const productsById = new Map((catData.products || []).map((p) => [p.id, p]));
+            overrideSnap.docs.forEach((d) => {
+              const ov = d.data();
+              const prod = productsById.get(d.id);
+              if (prod && Boolean(prod.featured) !== Boolean(ov.featured)) {
+                visibleItems.unshift({
+                  queueNumber: "FEAT",
+                  productData: { displayName: prod.displayName },
+                  repoOwner: prod.repoOwner,
+                  repoName: prod.repoName,
+                  assetName: ov.featured ? "Set Featured: true" : "Set Featured: false",
+                  status: "queued",
+                  isFeaturedSync: true
+                });
+              }
+            });
+          } catch {}
+        }
+
+        const hasQueued = visibleItems.some((i) => ["queued", "approved_for_batch", "removal_queued"].includes(i.status));
         if (hasQueued) {
           ensureActiveTimer();
         } else {
@@ -187,11 +212,14 @@
 
             if (item.status === "published" && item.publishedProductId) {
               noteHtml = `<span class="text-green">Live on GitStore</span>`;
-              actionsHtml = `<a class="btn btn-sm btn-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">View &nearr;</a>`;
+              actionsHtml = `<button type="button" class="btn btn-sm" data-copy-badge="${escapeHtml(item.publishedProductId)}" title="Copy Markdown README badge">Badge</button> <a class="btn btn-sm btn-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">View &nearr;</a>`;
             } else if (item.status === "rejected") {
               noteHtml = `<span class="text-pink" style="font-size:0.85rem;">${escapeHtml(item.rejectionReason || "Rejected")}</span>`;
-            } else if (item.status === "queued" || item.status === "approved_for_batch") {
+            } else if (["queued", "approved_for_batch", "removal_queued"].includes(item.status)) {
               noteHtml = `<span class="text-cyan" data-live-batch-eta>Going live in ${escapeHtml(countdownEl.textContent)}</span>`;
+              if (item.isFeaturedSync) {
+                actionsHtml = `<a class="btn btn-sm" href="./admin.html">Manage</a>`;
+              }
             }
 
             if (item.status === "published" || item.status === "rejected") {
@@ -218,6 +246,18 @@
       } catch (err) {
         statusEl.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
       }
+    });
+
+    tbody.addEventListener("click", async (e) => {
+      const badgeBtn = e.target.closest("button[data-copy-badge]");
+      if (!badgeBtn) return;
+      try {
+        await navigator.clipboard.writeText(buildGitStoreBadgeMarkdown(badgeBtn.dataset.copyBadge));
+        badgeBtn.textContent = "Copied!";
+        setTimeout(() => {
+          badgeBtn.textContent = "Badge";
+        }, 2000);
+      } catch {}
     });
   </script>
 </body>

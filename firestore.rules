@@ -31,6 +31,16 @@ service cloud.firestore {
       allow update: if isOwner(uid)
         && request.resource.data.uid == uid
         && request.resource.data.role == resource.data.role;
+
+      match /bookmarks/{productId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.productId == productId
+          && request.resource.data.keys().hasOnly([
+            'productId', 'displayName', 'repoOwner', 'repoName', 'assetName', 'category', 'iconUrl', 'savedAt'
+          ]);
+        allow delete: if isOwner(uid);
+      }
     }
 
     // Sequential queue counter: authenticated users can increment by exactly +1.
@@ -65,15 +75,16 @@ service cloud.firestore {
       allow create: if isRegisteredDeveloper()
         && request.resource.data.developerUid == request.auth.uid
         && request.resource.data.submitterGithubId == request.auth.token.firebase.identities['github.com'][0]
-        && request.resource.data.status == 'queued'
+        && request.resource.data.status in ['queued', 'removal_queued']
         && isValidSubmissionFields(request.resource.data)
         && request.resource.data.keys().hasOnly([
           'id', 'queueNumber', 'developerUid', 'submitterGithubId',
           'repoUrl', 'repoOwner', 'repoName', 'assetName', 'releaseTag',
-          'productData', 'status', 'createdAt', 'updatedAt'
+          'productData', 'status', 'publishedProductId', 'createdAt', 'updatedAt'
         ]);
 
-      // Owners can edit & re-queue their own published or rejected submissions
+      // Owners can edit & re-queue their own published or rejected submissions,
+      // or queue removal of their own published submissions
       allow update: if (
         isOwner(resource.data.developerUid)
         && resource.data.status in ['published', 'rejected']
@@ -87,6 +98,15 @@ service cloud.firestore {
           'productData', 'status', 'queueNumber', 'rejectionReason', 'updatedAt'
         ])
       ) || (
+        isOwner(resource.data.developerUid)
+        && resource.data.status == 'published'
+        && request.resource.data.developerUid == resource.data.developerUid
+        && request.resource.data.status == 'removal_queued'
+        && request.resource.data.queueNumber is int
+        && request.resource.data.queueNumber > resource.data.queueNumber
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'queueNumber', 'updatedAt', 'publishedProductId'])
+      ) || (
         // Admins can approve/reject items in needs_review; batch worker uses Admin SDK.
         isAdmin()
         && resource.data.status == 'needs_review'
@@ -95,7 +115,8 @@ service cloud.firestore {
           .hasOnly(['status', 'rejectionReason', 'updatedAt'])
       );
 
-      allow delete: if false;
+      allow delete: if (isOwner(resource.data.developerUid) && resource.data.status == 'rejected')
+        || isAdmin();
     }
 
     function isRegisteredDeveloper() {
@@ -129,6 +150,42 @@ service cloud.firestore {
 
       allow update: if false;
       allow delete: if isOwner(resource.data.authorUid) || isAdmin();
+    }
+
+    // Broken link / abuse reports submitted by verified users and reviewed by admins
+    match /reports/{reportId} {
+      allow read: if isAdmin();
+
+      allow create: if isRegisteredDeveloper()
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.productId is string
+        && request.resource.data.productId.size() >= 1
+        && request.resource.data.productId.size() <= 150
+        && reportId == request.resource.data.productId + '_' + request.auth.uid
+        && request.resource.data.reason in ['broken_link', 'malware_abuse', 'spam_misleading', 'copyright_other']
+        && request.resource.data.details is string
+        && request.resource.data.details.size() <= 500
+        && request.resource.data.status == 'open'
+        && request.resource.data.keys().hasOnly([
+          'id', 'productId', 'displayName', 'repoOwner', 'repoName',
+          'repoUrl', 'downloadUrl', 'reason', 'details',
+          'reporterUid', 'reporterUsername', 'status', 'createdAt', 'updatedAt'
+        ]);
+
+      allow update: if isAdmin()
+        && request.resource.data.status in ['open', 'resolved', 'dismissed']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+      allow delete: if isAdmin();
+    }
+
+    // Admin featured product overrides applied during the 20-minute batch
+    match /featured_overrides/{productId} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.productId == productId
+        && request.resource.data.featured is bool
+        && request.resource.data.keys().hasOnly(['productId', 'featured', 'updatedAt', 'updatedBy']);
     }
   }
 }

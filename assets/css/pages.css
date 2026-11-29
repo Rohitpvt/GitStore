@@ -174,9 +174,13 @@ main,
 /* Product Detail Page */
 .product-hero {
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: var(--space-lg);
   margin-top: var(--space-md);
+}
+
+.product-hero > * {
+  min-width: 0;
 }
 
 .promo-gallery {

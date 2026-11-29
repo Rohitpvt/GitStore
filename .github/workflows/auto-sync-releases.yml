@@ -1,0 +1,36 @@
+name: GitStore Daily Release Auto-Sync
+
+on:
+  schedule:
+    - cron: '15 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-releases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sync latest GitHub Releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-releases.mjs
+
+      - name: Commit updated release manifests
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "gitstore-bot"
+            git config user.email "gitstore-bot@users.noreply.github.com"
+            git add data/
+            git commit -m "chore(sync): auto-update latest GitHub releases"
+            git push origin main
+          fi

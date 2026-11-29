@@ -48,7 +48,7 @@
       <label class="sr-only" for="search-input">Search apps</label>
       <input id="search-input" class="input" type="search" placeholder="Search by app name, repo, or .exe / .apk..." />
       <label class="sr-only" for="platform-filter">Filter by platform</label>
-      <select id="platform-filter" class="select" style="max-width: 220px;">
+      <select id="platform-filter" class="select" style="max-width: 200px;">
         <option value="all">All Platforms</option>
         <option value="windows">Windows</option>
         <option value="macos">macOS</option>
@@ -58,9 +58,17 @@
         <option value="ai-agent">AI Agent / Skill</option>
         <option value="plugin">Plugin / Extension</option>
       </select>
+      <label class="sr-only" for="sort-select">Sort releases</label>
+      <select id="sort-select" class="select" style="max-width: 200px;">
+        <option value="newest">Sort: Newest</option>
+        <option value="stars">Sort: Most Starred</option>
+        <option value="rating">Sort: Top Rated</option>
+        <option value="updated">Sort: Recently Updated</option>
+      </select>
     </div>
 
     <div id="category-pills" class="filter-pills"></div>
+    <div id="topic-tags" class="filter-pills" style="display:none; margin-top:-6px;"></div>
     <div id="explore-grid" class="catalog-grid">
       <div class="glass-panel text-muted">Loading releases...</div>
     </div>
@@ -76,17 +84,65 @@
   <script type="module">
     import { loadCatalog, loadCategories, renderProductCard, escapeHtml } from "./assets/js/catalog.js";
     import { syncNavAuth } from "./assets/js/auth.js";
+    import { fetchProductReviews } from "./assets/js/reviews.js";
 
     syncNavAuth();
 
     const searchInput = document.getElementById("search-input");
     const platformSelect = document.getElementById("platform-filter");
+    const sortSelect = document.getElementById("sort-select");
     const categoryPills = document.getElementById("category-pills");
+    const topicTagsEl = document.getElementById("topic-tags");
     const grid = document.getElementById("explore-grid");
     const countLabel = document.getElementById("result-count");
 
     let allProducts = [];
     let activeCategory = "all";
+    let activeTag = "all";
+    const ratingsCache = new Map();
+
+    function renderTopicTags() {
+      const counts = new Map();
+      for (const p of allProducts) {
+        const tags = Array.isArray(p.topics) && p.topics.length ? p.topics : (p.platforms || []);
+        for (const t of tags) {
+          const clean = String(t).toLowerCase();
+          counts.set(clean, (counts.get(clean) || 0) + 1);
+        }
+      }
+      const topTags = [...counts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 12)
+        .map(([tag]) => tag);
+
+      if (topTags.length === 0) {
+        topicTagsEl.style.display = "none";
+        return;
+      }
+      topicTagsEl.style.display = "flex";
+      topicTagsEl.innerHTML = [
+        `<button type="button" class="badge ${activeTag === "all" ? "badge-cyan" : ""}" style="cursor:pointer;" data-tag="all">ALL_TAGS</button>`,
+        ...topTags.map(
+          (t) => `<button type="button" class="badge ${activeTag === t ? "badge-cyan" : ""}" style="cursor:pointer;" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`
+        )
+      ].join("");
+    }
+
+    function sortProducts(list) {
+      const mode = sortSelect.value;
+      return [...list].sort((a, b) => {
+        if (mode === "stars") return (b.stars || 0) - (a.stars || 0);
+        if (mode === "rating") return (ratingsCache.get(b.id) || 0) - (ratingsCache.get(a.id) || 0);
+        if (mode === "updated") {
+          const tb = Date.parse(b.pushedAt || b.publishedAt || 0) || 0;
+          const ta = Date.parse(a.pushedAt || a.publishedAt || 0) || 0;
+          return tb - ta;
+        }
+        const pb = Date.parse(b.publishedAt || 0) || 0;
+        const pa = Date.parse(a.publishedAt || 0) || 0;
+        return pb - pa;
+      });
+    }
 
     function renderFiltered() {
       const q = searchInput.value.trim().toLowerCase();
@@ -95,17 +151,78 @@
       const filtered = allProducts.filter((p) => {
         const matchCat = activeCategory === "all" || p.category === activeCategory;
         const matchPlat = platform === "all" || (p.platforms || []).includes(platform);
-        const haystack = `${p.displayName} ${p.tagline} ${p.repoOwner} ${p.repoName} ${p.assetName}`.toLowerCase();
+        const tags = (Array.isArray(p.topics) && p.topics.length ? p.topics : (p.platforms || [])).map((t) => String(t).toLowerCase());
+        const matchTag = activeTag === "all" || tags.includes(activeTag);
+        const haystack = `${p.displayName} ${p.tagline} ${p.repoOwner} ${p.repoName} ${p.assetName} ${tags.join(" ")}`.toLowerCase();
         const matchQuery = !q || haystack.includes(q);
-        return matchCat && matchPlat && matchQuery;
+        return matchCat && matchPlat && matchTag && matchQuery;
       });
 
-      countLabel.textContent = `${filtered.length} ITEM${filtered.length === 1 ? "" : "S"}`;
-      if (filtered.length === 0) {
+      const sorted = sortProducts(filtered);
+      countLabel.textContent = `${sorted.length} ITEM${sorted.length === 1 ? "" : "S"}`;
+      if (sorted.length === 0) {
         grid.innerHTML = `<div class="glass-panel text-muted">No matching releases found. Try clearing filters.</div>`;
         return;
       }
-      grid.innerHTML = filtered.map(renderProductCard).join("");
+      grid.innerHTML = sorted.map(renderProductCard).join("");
+    }
+
+    async function enrichRepoMetaInBackground() {
+      let changed = false;
+      await Promise.all(
+        allProducts.map(async (p) => {
+          if (typeof p.stars === "number" && Array.isArray(p.topics) && p.pushedAt) return;
+          const key = `gh-telemetry:${p.repoOwner}/${p.repoName}`;
+          let repoInfo = null;
+          try {
+            const raw = sessionStorage.getItem(key);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (Date.now() - parsed.ts < 10 * 60 * 1000) repoInfo = parsed.repoInfo;
+            }
+          } catch {}
+          if (!repoInfo) {
+            try {
+              const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(p.repoOwner)}/${encodeURIComponent(p.repoName)}`);
+              if (res.ok) {
+                repoInfo = await res.json();
+                try {
+                  sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), repoInfo, contributors: null }));
+                } catch {}
+              }
+            } catch {}
+          }
+          if (repoInfo) {
+            p.stars = repoInfo.stargazers_count ?? 0;
+            p.pushedAt = repoInfo.pushed_at || p.publishedAt;
+            p.topics = Array.isArray(repoInfo.topics) ? repoInfo.topics.slice(0, 8) : [];
+            changed = true;
+          }
+        })
+      );
+      if (changed) {
+        renderTopicTags();
+        if (sortSelect.value === "stars" || sortSelect.value === "updated" || activeTag !== "all") {
+          renderFiltered();
+        }
+      }
+    }
+
+    async function loadRatingsIfNeeded() {
+      const missing = allProducts.filter((p) => !ratingsCache.has(p.id));
+      if (missing.length === 0) return;
+      await Promise.all(
+        missing.map(async (p) => {
+          try {
+            const reviews = await fetchProductReviews(p.id);
+            const top = reviews.filter((r) => !r.parentId && r.rating);
+            const avg = top.length ? top.reduce((s, r) => s + Number(r.rating), 0) / top.length : 0;
+            ratingsCache.set(p.id, avg);
+          } catch {
+            ratingsCache.set(p.id, 0);
+          }
+        })
+      );
     }
 
     Promise.all([loadCatalog(), loadCategories()])
@@ -129,9 +246,27 @@
           renderFiltered();
         });
 
+        topicTagsEl.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-tag]");
+          if (!btn) return;
+          const tag = btn.dataset.tag;
+          activeTag = activeTag === tag && tag !== "all" ? "all" : tag;
+          renderTopicTags();
+          renderFiltered();
+        });
+
         searchInput.addEventListener("input", renderFiltered);
         platformSelect.addEventListener("change", renderFiltered);
+        sortSelect.addEventListener("change", async () => {
+          if (sortSelect.value === "rating") {
+            await loadRatingsIfNeeded();
+          }
+          renderFiltered();
+        });
+
+        renderTopicTags();
         renderFiltered();
+        enrichRepoMetaInBackground();
       })
       .catch((err) => {
         grid.innerHTML = `<div class="status-banner error">Error loading catalog: ${escapeHtml(err.message)}</div>`;

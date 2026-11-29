@@ -95,7 +95,7 @@
       </section>
 
       <!-- Edit Profile + Recent Drops Grid -->
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:24px;">
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:24px;">
         <form id="profile-form" class="glass-panel crosshair-box">
           <span class="tech-label">PROFILE_SETTINGS</span>
           <h3 class="font-display" style="font-size:1.3rem; margin:6px 0 18px;">Edit Developer Info</h3>
@@ -144,6 +144,20 @@
           </div>
         </section>
       </div>
+
+      <!-- Saved Library (Bookmarks) -->
+      <section class="glass-panel crosshair-box" style="margin-top:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <div>
+            <span class="tech-label">BOOKMARKS // SAVED_LIBRARY</span>
+            <h3 class="font-display" style="font-size:1.3rem; margin-top:4px;">Saved Apps</h3>
+          </div>
+          <span id="saved-count-label" class="tech-label">0 SAVED</span>
+        </div>
+        <div id="saved-library-list" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:12px;">
+          <p class="text-muted">Loading saved apps...</p>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -159,9 +173,10 @@
 
   <script type="module">
     import { watchAuth, syncNavAuth, logoutUser, getGithubProviderInfo } from "./assets/js/auth.js";
-    import { loadUserProfile, saveUserProfile } from "./assets/js/profile.js";
+    import { loadUserProfile, saveUserProfile, fetchBookmarks, removeBookmark } from "./assets/js/profile.js";
     import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
-    import { loadCatalog, escapeHtml } from "./assets/js/catalog.js";
+    import { loadCatalog, escapeHtml, buildGitStoreBadgeMarkdown } from "./assets/js/catalog.js";
+    import { deleteRejectedSubmission, queueProductRemoval } from "./assets/js/submit.js";
 
     syncNavAuth();
 
@@ -242,12 +257,16 @@
             status: "published",
             publishedProductId: p.id,
             assetName: p.assetName,
+            repoOwner: p.repoOwner,
             repoName: p.repoName,
+            repoUrl: p.repoUrl,
+            version: p.version,
             queueNumber: "LIVE",
             productData: { displayName: p.displayName }
           }));
 
-        const allReleases = [...subs, ...catalogMatches];
+        let allReleases = [...subs, ...catalogMatches];
+        let activeFilterKey = "all";
         const pub = allReleases.filter((s) => s.status === "published").length;
         const queued = allReleases.filter((s) => s.status === "queued" || s.status === "approved_for_batch").length;
         const other = allReleases.length - pub - queued;
@@ -288,9 +307,14 @@
               item.status === "published" ? "badge-green" : item.status === "rejected" ? "badge-pink" : "badge-cyan";
             const link =
               item.status === "published" && item.publishedProductId
-                ? `<a class="btn btn-sm btn-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">View &nearr;</a>`
+                ? `<button type="button" class="btn btn-sm" data-copy-badge="${escapeHtml(item.publishedProductId)}" title="Copy Markdown README badge">Badge</button><a class="btn btn-sm btn-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">View &nearr;</a>`
                 : `<span class="tech-label">QUEUE #${escapeHtml(item.queueNumber)}</span>`;
             let editLink = "";
+            let deleteBtn = "";
+            const itemKey = item.id || item.catalogId || "";
+            if (item.status === "published" || item.status === "rejected") {
+              deleteBtn = `<button type="button" class="btn btn-sm btn-primary" style="padding: 7px 10px;" data-delete-release="${escapeHtml(itemKey)}" title="${item.status === "rejected" ? "Delete rejected submission" : "Remove from GitStore"}" aria-label="Delete or remove release"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4h6v2"></path></svg></button>`;
+            }
             if (item.id && (item.status === "published" || item.status === "rejected")) {
               editLink = `<a class="btn btn-sm" href="./submit.html?edit=${encodeURIComponent(item.id)}">Edit &amp; Re-Queue</a>`;
             } else if (item.catalogId) {
@@ -305,7 +329,8 @@
                 <div class="tech-label" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(item.assetName)}">
                   ${escapeHtml(item.assetName)}
                 </div>
-                <div style="display:flex; justify-content:flex-end; align-items:center; gap:8px; padding-top:8px; border-top:1px dashed var(--glass-border);">
+                <div style="display:flex; justify-content:flex-end; align-items:center; gap:8px; padding-top:8px; border-top:1px dashed var(--glass-border); flex-wrap:wrap;">
+                  ${deleteBtn}
                   ${editLink}
                   ${link}
                 </div>
@@ -314,9 +339,54 @@
           }).join("");
         }
 
+        listEl.addEventListener("click", async (e) => {
+          const badgeBtn = e.target.closest("button[data-copy-badge]");
+          if (badgeBtn) {
+            try {
+              await navigator.clipboard.writeText(buildGitStoreBadgeMarkdown(badgeBtn.dataset.copyBadge));
+              badgeBtn.textContent = "Copied!";
+              setTimeout(() => {
+                badgeBtn.textContent = "Badge";
+              }, 2000);
+            } catch {}
+            return;
+          }
+          const btn = e.target.closest("button[data-delete-release]");
+          if (!btn || !activeUser) return;
+          const key = btn.dataset.deleteRelease;
+          const target = allReleases.find((r) => (r.id || r.catalogId) === key);
+          if (!target) return;
+
+          const name = target.productData?.displayName || target.repoName || "this release";
+          const isRejected = target.status === "rejected" && target.id;
+          const msg = isRejected
+            ? `Permanently delete rejected submission "${name}"?`
+            : `Remove "${name}" from GitStore? It will be unpublished in the next 20-minute batch.`;
+          if (!window.confirm(msg)) return;
+
+          btn.disabled = true;
+          try {
+            if (isRejected) {
+              await deleteRejectedSubmission(target.id);
+              allReleases = allReleases.filter((r) => r.id !== target.id);
+              alertBox.innerHTML = `<div class="status-banner success">Deleted rejected submission <strong>${escapeHtml(name)}</strong>.</div>`;
+            } else {
+              const res = await queueProductRemoval(activeUser, target);
+              target.status = "removal_queued";
+              target.queueNumber = res.queueNumber;
+              alertBox.innerHTML = `<div class="status-banner success">Queued removal #${escapeHtml(res.queueNumber)} for <strong>${escapeHtml(name)}</strong>. It will be removed from the live store in the next 20-minute batch.</div>`;
+            }
+            renderReleases(activeFilterKey);
+          } catch (err) {
+            alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+            btn.disabled = false;
+          }
+        });
+
         filterBtns.forEach((btn) => {
           btn.addEventListener("click", () => {
             const key = btn.dataset.releaseFilter;
+            activeFilterKey = key;
             filterBtns.forEach((b) => {
               const active = b === btn;
               b.setAttribute("aria-pressed", String(active));
@@ -327,6 +397,48 @@
         });
 
         renderReleases("all");
+
+        const savedListEl = document.getElementById("saved-library-list");
+        const savedCountEl = document.getElementById("saved-count-label");
+        let bookmarks = await fetchBookmarks(user.uid).catch(() => []);
+
+        function renderBookmarks() {
+          savedCountEl.textContent = `${bookmarks.length} SAVED`;
+          if (bookmarks.length === 0) {
+            savedListEl.innerHTML = `<p class="text-muted">No saved apps yet. Click <strong>Save to Library</strong> on any product page.</p>`;
+            return;
+          }
+          savedListEl.innerHTML = bookmarks.map((b) => `
+            <div style="display:flex; flex-direction:column; gap:10px; padding:14px; border:1px solid var(--glass-border); background:var(--bg-secondary);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong style="font-family:var(--font-display); font-size:1.02rem;">${escapeHtml(b.displayName || b.repoName)}</strong>
+                ${b.category ? `<span class="badge badge-cyan">${escapeHtml(b.category)}</span>` : ""}
+              </div>
+              <div class="tech-label">@${escapeHtml(b.repoOwner)}/${escapeHtml(b.repoName)}</div>
+              <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:8px; border-top:1px dashed var(--glass-border);">
+                <button type="button" class="btn btn-sm btn-primary" data-remove-bookmark="${escapeHtml(b.productId || b.id)}">Remove</button>
+                <a class="btn btn-sm btn-green" href="./product.html?id=${encodeURIComponent(b.productId || b.id)}">View &nearr;</a>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        savedListEl.addEventListener("click", async (e) => {
+          const btn = e.target.closest("button[data-remove-bookmark]");
+          if (!btn || !activeUser) return;
+          const pid = btn.dataset.removeBookmark;
+          btn.disabled = true;
+          try {
+            await removeBookmark(activeUser.uid, pid);
+            bookmarks = bookmarks.filter((b) => (b.productId || b.id) !== pid);
+            renderBookmarks();
+          } catch (err) {
+            alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+            btn.disabled = false;
+          }
+        });
+
+        renderBookmarks();
       } catch (err) {
         alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
       }

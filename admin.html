@@ -44,7 +44,7 @@
 
     <div id="admin-alert"></div>
 
-    <div class="glass-panel crosshair-box queue-table-wrap">
+    <div class="glass-panel crosshair-box queue-table-wrap" style="margin-bottom: 36px;">
       <table class="queue-table">
         <thead>
           <tr>
@@ -59,6 +59,50 @@
         </tbody>
       </table>
     </div>
+
+    <span class="tech-label">MODERATION_MONITOR // USER_REPORTS</span>
+    <h2 class="section-title" style="margin: 8px 0 12px; font-size: 1.75rem;">Published Repo Reports</h2>
+    <p class="text-muted" style="margin-bottom: 20px;">
+      Broken link (404) and abuse reports flagged by users on live product pages.
+    </p>
+
+    <div class="glass-panel crosshair-box queue-table-wrap" style="margin-bottom: 36px;">
+      <table class="queue-table">
+        <thead>
+          <tr>
+            <th>Product &amp; Links</th>
+            <th>Reason &amp; Details</th>
+            <th>Reporter</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="reports-tbody">
+          <tr><td colspan="4" class="text-muted">Checking admin permissions...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="tech-label">HOMEPAGE_CURATION // FEATURED_DROPS</span>
+    <h2 class="section-title" style="margin: 8px 0 12px; font-size: 1.75rem;">Featured Homepage Toggle</h2>
+    <p class="text-muted" style="margin-bottom: 20px;">
+      Toggle <code>featured: true</code> on standout drops. Changes sync to <code>catalog.json</code> in the next 20-minute batch.
+    </p>
+
+    <div class="glass-panel crosshair-box queue-table-wrap">
+      <table class="queue-table">
+        <thead>
+          <tr>
+            <th>App Name</th>
+            <th>Category &amp; Repo</th>
+            <th>Featured Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="featured-tbody">
+          <tr><td colspan="4" class="text-muted">Checking admin permissions...</td></tr>
+        </tbody>
+      </table>
+    </div>
   </main>
 
   <script type="module">
@@ -68,17 +112,21 @@
       where,
       getDocs,
       doc,
+      setDoc,
       updateDoc,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import { db } from "./assets/js/firebase-config.js";
     import { watchAuth, syncNavAuth } from "./assets/js/auth.js";
-    import { escapeHtml, safeUrl } from "./assets/js/catalog.js";
+    import { escapeHtml, safeUrl, loadCatalog } from "./assets/js/catalog.js";
 
     syncNavAuth();
 
     const alertBox = document.getElementById("admin-alert");
     const tbody = document.getElementById("admin-tbody");
+    const reportsTbody = document.getElementById("reports-tbody");
+    const featuredTbody = document.getElementById("featured-tbody");
+    let currentAdminUid = null;
 
     async function loadReviewQueue() {
       const q = query(
@@ -146,21 +194,142 @@
       }
     });
 
+    async function loadUserReports() {
+      const q = query(
+        collection(db, "reports"),
+        where("status", "==", "open")
+      );
+      const snap = await getDocs(q);
+      if (snap.empty) {
+        reportsTbody.innerHTML = `<tr><td colspan="4" class="text-muted">No open broken-link or abuse reports.</td></tr>`;
+        return;
+      }
+
+      reportsTbody.innerHTML = snap.docs
+        .map((d) => {
+          const r = d.data();
+          const reasonLabel = String(r.reason || "report").toUpperCase();
+          return `
+            <tr data-report-id="${escapeHtml(d.id)}">
+              <td>
+                <a class="text-green" href="./product.html?id=${encodeURIComponent(r.productId || "")}"><strong>${escapeHtml(r.displayName || r.repoName || r.productId)}</strong> &nearr;</a><br />
+                <a class="text-cyan" href="${escapeHtml(safeUrl(r.repoUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.repoOwner)}/${escapeHtml(r.repoName)} &nearr;</a><br />
+                <a class="tech-label" href="${escapeHtml(safeUrl(r.downloadUrl))}" target="_blank" rel="noopener noreferrer">Download URL &nearr;</a>
+              </td>
+              <td style="max-width:280px;">
+                <span class="badge badge-pink">${escapeHtml(reasonLabel)}</span>
+                <p style="margin-top:6px; font-size:0.85rem;">${escapeHtml(r.details || "No additional details provided.")}</p>
+              </td>
+              <td><span class="tech-label">@${escapeHtml(r.reporterUsername || "developer")}</span></td>
+              <td style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-green" data-report-action="resolved">Resolve</button>
+                <button type="button" class="btn btn-sm" data-report-action="dismissed">Dismiss</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    reportsTbody.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-report-action]");
+      if (!btn) return;
+      const row = btn.closest("tr[data-report-id]");
+      const id = row?.dataset.reportId;
+      if (!id) return;
+      try {
+        await updateDoc(doc(db, "reports", id), {
+          status: btn.dataset.reportAction,
+          updatedAt: serverTimestamp()
+        });
+        await loadUserReports();
+      } catch (err) {
+        alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    async function loadFeaturedManager() {
+      const [catData, overrideSnap] = await Promise.all([
+        loadCatalog(),
+        getDocs(collection(db, "featured_overrides"))
+      ]);
+      const overrides = new Map(overrideSnap.docs.map((d) => [d.id, Boolean(d.data().featured)]));
+      const products = catData.products || [];
+      if (products.length === 0) {
+        featuredTbody.innerHTML = `<tr><td colspan="4" class="text-muted">No live products in catalog yet.</td></tr>`;
+        return;
+      }
+
+      featuredTbody.innerHTML = products
+        .map((p) => {
+          const isFeat = overrides.has(p.id) ? overrides.get(p.id) : Boolean(p.featured);
+          const pendingSync = overrides.has(p.id) && overrides.get(p.id) !== Boolean(p.featured);
+          const badge = isFeat
+            ? `<span class="badge badge-green">&#9733; FEATURED${pendingSync ? " (QUEUED)" : ""}</span>`
+            : `<span class="badge">STANDARD${pendingSync ? " (QUEUED)" : ""}</span>`;
+          return `
+            <tr data-feat-id="${escapeHtml(p.id)}" data-feat-next="${String(!isFeat)}">
+              <td><strong>${escapeHtml(p.displayName)}</strong></td>
+              <td>
+                <span class="badge badge-cyan">${escapeHtml(p.category)}</span>
+                <span class="tech-label" style="margin-left:6px;">${escapeHtml(p.repoOwner)}/${escapeHtml(p.repoName)}</span>
+              </td>
+              <td>${badge}</td>
+              <td>
+                <button type="button" class="btn btn-sm ${isFeat ? "btn-primary" : "btn-green"}" data-toggle-featured>
+                  ${isFeat ? "Unfeature" : "Set Featured"}
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    featuredTbody.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-toggle-featured]");
+      if (!btn || !currentAdminUid) return;
+      const row = btn.closest("tr[data-feat-id]");
+      const productId = row?.dataset.featId;
+      const nextFeatured = row?.dataset.featNext === "true";
+      if (!productId) return;
+      btn.disabled = true;
+      try {
+        await setDoc(doc(db, "featured_overrides", productId), {
+          productId,
+          featured: nextFeatured,
+          updatedAt: serverTimestamp(),
+          updatedBy: currentAdminUid
+        });
+        await loadFeaturedManager();
+      } catch (err) {
+        alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+        btn.disabled = false;
+      }
+    });
+
     watchAuth(async (user, configured) => {
+      currentAdminUid = user?.uid || null;
       if (!configured) {
         alertBox.innerHTML = `<div class="status-banner error">Firebase is not configured yet.</div>`;
         tbody.innerHTML = `<tr><td colspan="4" class="text-muted">Configure Firebase first.</td></tr>`;
+        reportsTbody.innerHTML = `<tr><td colspan="4" class="text-muted">Configure Firebase first.</td></tr>`;
+        featuredTbody.innerHTML = `<tr><td colspan="4" class="text-muted">Configure Firebase first.</td></tr>`;
         return;
       }
       if (!user) {
         tbody.innerHTML = `<tr><td colspan="4"><a class="text-cyan" href="./login.html?next=./admin.html">Sign in with GitHub</a> to access moderation.</td></tr>`;
+        reportsTbody.innerHTML = `<tr><td colspan="4"><a class="text-cyan" href="./login.html?next=./admin.html">Sign in with GitHub</a> to view reports.</td></tr>`;
+        featuredTbody.innerHTML = `<tr><td colspan="4"><a class="text-cyan" href="./login.html?next=./admin.html">Sign in with GitHub</a> to manage featured drops.</td></tr>`;
         return;
       }
       try {
-        await loadReviewQueue();
+        await Promise.all([loadReviewQueue(), loadUserReports(), loadFeaturedManager()]);
       } catch (err) {
         alertBox.innerHTML = `<div class="status-banner error">Admin access required (set <code>role: "admin"</code> on your <code>/users/{uid}</code> doc in Firestore Console): ${escapeHtml(err.message)}</div>`;
         tbody.innerHTML = `<tr><td colspan="4" class="text-muted">Access denied.</td></tr>`;
+        reportsTbody.innerHTML = `<tr><td colspan="4" class="text-muted">Access denied.</td></tr>`;
+        featuredTbody.innerHTML = `<tr><td colspan="4" class="text-muted">Access denied.</td></tr>`;
       }
     });
   </script>

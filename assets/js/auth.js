@@ -61,6 +61,9 @@ export async function signInWithGitHub() {
 }
 
 export async function logoutUser() {
+  try {
+    localStorage.removeItem("gitstore_auth_hint");
+  } catch {}
   if (!auth) return;
   await signOut(auth);
 }
@@ -108,14 +111,31 @@ function ensureMobileNav() {
   }
 }
 
+function applyNavAuthState(isSignedIn) {
+  document.querySelectorAll("[data-auth-guest]").forEach((el) => {
+    el.style.display = isSignedIn ? "none" : "";
+  });
+  document.querySelectorAll("[data-auth-user]").forEach((el) => {
+    el.style.display = isSignedIn ? "inline-flex" : "none";
+  });
+}
+
 export function syncNavAuth() {
   ensureMobileNav();
+  try {
+    if (localStorage.getItem("gitstore_auth_hint") === "1") {
+      applyNavAuthState(true);
+    }
+  } catch {}
+
   watchAuth((user) => {
-    document.querySelectorAll("[data-auth-guest]").forEach((el) => {
-      el.style.display = user ? "none" : "";
-    });
-    document.querySelectorAll("[data-auth-user]").forEach((el) => {
-      el.style.display = user ? "inline-flex" : "none";
-    });
+    try {
+      if (user) {
+        localStorage.setItem("gitstore_auth_hint", "1");
+      } else {
+        localStorage.removeItem("gitstore_auth_hint");
+      }
+    } catch {}
+    applyNavAuthState(Boolean(user));
   });
 }
