@@ -294,15 +294,27 @@ export async function detectRepoSubmissionPayload(rawUrl) {
     assetName = assets[0].name;
     releaseTag = assets[0].tag;
     const lower = assetName.toLowerCase();
-    if (lower.endsWith(".apk")) {
+    if (lower.endsWith(".apk") || lower.endsWith(".aab")) {
       category = "android-apk";
       platforms = ["android"];
-    } else if (lower.endsWith(".dmg")) {
+    } else if (lower.endsWith(".dmg") || lower.endsWith(".pkg")) {
       category = "desktop-app";
       platforms = ["macos"];
-    } else if (lower.endsWith(".appimage")) {
+    } else if (lower.endsWith(".appimage") || lower.endsWith(".deb") || lower.endsWith(".rpm")) {
       category = "desktop-app";
       platforms = ["linux"];
+    } else if (lower.endsWith(".mcpb") || lower.endsWith(".vsix") || lower.endsWith(".crx") || lower.endsWith(".xpi")) {
+      category = "plugin";
+      platforms = ["plugin"];
+    } else if (lower.endsWith(".exe") || lower.endsWith(".msi") || lower.endsWith(".msix") || lower.endsWith(".appx")) {
+      category = "desktop-app";
+      platforms = ["windows"];
+    } else if ((repoData.topics || []).some((t) => /plugin|mcp/i.test(t)) || /mcp|plugin/i.test(repo)) {
+      category = "plugin";
+      platforms = ["plugin"];
+    } else if ((repoData.topics || []).some((t) => /skill|agent/i.test(t)) || /skill|agent/i.test(repo)) {
+      category = "agent-skill";
+      platforms = ["ai-agent"];
     } else {
       category = "desktop-app";
       platforms = ["windows"];

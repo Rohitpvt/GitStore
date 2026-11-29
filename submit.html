@@ -299,15 +299,27 @@
           document.getElementById("release-tag").value = assets[0].tag;
 
           const lower = assets[0].name.toLowerCase();
-          if (lower.endsWith(".apk")) {
+          if (lower.endsWith(".apk") || lower.endsWith(".aab")) {
             categoryEl.value = "android-apk";
             setPlatforms(["android"]);
-          } else if (lower.endsWith(".dmg")) {
+          } else if (lower.endsWith(".dmg") || lower.endsWith(".pkg")) {
             categoryEl.value = "desktop-app";
             setPlatforms(["macos"]);
-          } else if (lower.endsWith(".appimage")) {
+          } else if (lower.endsWith(".appimage") || lower.endsWith(".deb") || lower.endsWith(".rpm")) {
             categoryEl.value = "desktop-app";
             setPlatforms(["linux"]);
+          } else if (lower.endsWith(".mcpb") || lower.endsWith(".vsix") || lower.endsWith(".crx") || lower.endsWith(".xpi")) {
+            categoryEl.value = "plugin";
+            setPlatforms(["plugin"]);
+          } else if (lower.endsWith(".exe") || lower.endsWith(".msi") || lower.endsWith(".msix") || lower.endsWith(".appx")) {
+            categoryEl.value = "desktop-app";
+            setPlatforms(["windows"]);
+          } else if ((repoData.topics || []).some((t) => /plugin|mcp/i.test(t)) || /mcp|plugin/i.test(repo)) {
+            categoryEl.value = "plugin";
+            setPlatforms(["plugin"]);
+          } else if ((repoData.topics || []).some((t) => /skill|agent/i.test(t)) || /skill|agent/i.test(repo)) {
+            categoryEl.value = "agent-skill";
+            setPlatforms(["ai-agent"]);
           } else {
             categoryEl.value = "desktop-app";
             setPlatforms(["windows"]);

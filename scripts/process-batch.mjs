@@ -10,7 +10,20 @@ import {
   extractAssetSha256
 } from "./lib/github.mjs";
 
-const ALLOWED_EXTENSIONS = [".exe", ".apk", ".zip", ".dmg", ".msi", ".appimage", ".tar.gz", ".md", ".json"];
+const ALLOWED_EXTENSIONS = [
+  // Desktop Executables & Installers
+  ".exe", ".msi", ".msix", ".appx",
+  ".dmg", ".pkg",
+  ".apk", ".aab",
+  ".appimage", ".deb", ".rpm", ".snap", ".flatpak",
+  // Compressed Archives & Packages
+  ".zip", ".tar.gz", ".tgz", ".tar.xz", ".txz", ".tar.bz2", ".tbz2", ".7z", ".tar", ".gz",
+  // AI, Plugins & Extension Bundles
+  ".mcpb", ".vsix", ".crx", ".xpi",
+  // Runtimes, Modules & Manifests
+  ".whl", ".jar", ".bin", ".wasm", ".iso", ".img",
+  ".md", ".json"
+];
 
 function hasAllowedExtension(filename = "") {
   const lower = filename.toLowerCase();
