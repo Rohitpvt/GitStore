@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-29T09:07:32.150Z",
-  "batchNumber": 4,
+  "generatedAt": "2026-11-29T13:27:25.746Z",
+  "batchNumber": 5,
   "totalProducts": 3,
   "products": [
     {
@@ -19,7 +19,7 @@
       "repoUrl": "https://github.com/Rohitpvt/FairTab",
       "downloadUrl": "https://rohitpvt.github.io/FairTab/",
       "iconUrl": "https://avatars.githubusercontent.com/u/78869336?v=4",
-      "featured": false,
+      "featured": true,
       "verifiedOwner": true,
       "publishedAt": "2026-11-29T09:07:32.150Z"
     },
@@ -39,7 +39,7 @@
       "repoUrl": "https://github.com/Rohitpvt/Study-Portal",
       "downloadUrl": "https://study-portal-final-123.vercel.app",
       "iconUrl": "https://avatars.githubusercontent.com/u/78869336?v=4",
-      "featured": false,
+      "featured": true,
       "verifiedOwner": true,
       "publishedAt": "2026-11-28T16:54:51.134Z"
     },
