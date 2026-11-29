@@ -120,6 +120,15 @@
           const installCmd = installMap[p.category] || "";
 
           const devShelfUrl = `./developer.html?u=${encodeURIComponent(p.repoOwner)}`;
+          const isLiveWeb = /^https?:\/\//i.test(p.downloadUrl || "") &&
+            !/^https?:\/\/github\.com\/[^/]+\/[^/]+\/(releases|archive)\//i.test(p.downloadUrl || "");
+          let liveHostLabel = p.assetName;
+          if (isLiveWeb) {
+            try {
+              const u = new URL(p.downloadUrl);
+              liveHostLabel = `${u.host}${u.pathname === "/" ? "" : u.pathname}`.replace(/\/$/, "");
+            } catch {}
+          }
 
           root.innerHTML = `
             <div class="product-hero">
@@ -176,8 +185,8 @@
               </div>
 
               <aside class="glass-panel crosshair-box" style="height: fit-content; min-width: 0;">
-                <span class="tech-label">DIRECT_BINARY_RELEASE</span>
-                <h2 class="font-display" style="font-size:1.35rem; margin: 8px 0 18px; overflow-wrap: anywhere; word-break: break-word;">${escapeHtml(p.assetName)}</h2>
+                <span class="tech-label">${isLiveWeb ? "LIVE_WEB_DEPLOYMENT" : "DIRECT_BINARY_RELEASE"}</span>
+                <h2 class="font-display" style="font-size:${isLiveWeb ? "1.08rem" : "1.35rem"}; margin: 8px 0 18px; overflow-wrap: anywhere; word-break: break-word;">${escapeHtml(liveHostLabel)}</h2>
                 <div style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem; margin-bottom:24px;">
                   <div style="display:flex; justify-content:space-between;">
                     <span class="text-muted">Developer</span>
@@ -188,8 +197,8 @@
                     <span class="text-green">${escapeHtml(p.version || "latest")}</span>
                   </div>
                   <div style="display:flex; justify-content:space-between;">
-                    <span class="text-muted">Size</span>
-                    <span>${formatBytes(p.assetSizeBytes)}</span>
+                    <span class="text-muted">${isLiveWeb ? "Type" : "Size"}</span>
+                    <span>${isLiveWeb ? "Live Web App" : formatBytes(p.assetSizeBytes)}</span>
                   </div>
                   <div style="display:flex; justify-content:space-between;">
                     <span class="text-muted">Updated</span>
@@ -216,7 +225,7 @@
                 ` : ""}
                 <div style="display:flex; flex-direction:column; gap:10px;">
                   <a class="btn btn-primary" style="width:100%;" href="${escapeHtml(safeUrl(p.downloadUrl))}" target="_blank" rel="noopener noreferrer">
-                    Download Release
+                    ${isLiveWeb ? "Live Webpage &nearr;" : "Download Release"}
                   </a>
                   <a class="btn btn-green" style="width:100%;" href="${escapeHtml(safeUrl(p.repoUrl))}" target="_blank" rel="noopener noreferrer">
                     View Original Git Repo &nearr;
@@ -250,7 +259,7 @@
                   </div>
                 </form>
                 <p class="tech-label" style="margin-top:12px; text-align:center;">
-                  SERVED DIRECTLY FROM GITHUB.COM
+                  ${isLiveWeb ? "LIVE WEB DEPLOYMENT" : "SERVED DIRECTLY FROM GITHUB.COM"}
                 </p>
               </aside>
             </div>
