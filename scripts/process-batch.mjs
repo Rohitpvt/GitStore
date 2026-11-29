@@ -8,7 +8,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const DATA_DIR = path.join(ROOT_DIR, "data");
 const PRODUCTS_DIR = path.join(DATA_DIR, "products");
 
-const ALLOWED_EXTENSIONS = [".exe", ".apk", ".zip", ".dmg", ".msi", ".appimage", ".tar.gz", ".md"];
+const ALLOWED_EXTENSIONS = [".exe", ".apk", ".zip", ".dmg", ".msi", ".appimage", ".tar.gz", ".md", ".json"];
 
 function getGitHubHeaders() {
   const headers = {
@@ -34,10 +34,32 @@ function hasAllowedExtension(filename = "") {
   return ALLOWED_EXTENSIONS.some((ext) => lower.endsWith(ext));
 }
 
+function safeHttpsUrl(raw, fallback = "") {
+  if (!raw || typeof raw !== "string") return fallback;
+  try {
+    const u = new URL(raw.trim());
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function sanitizeSlug(raw, fallback = "app") {
+  return String(raw || fallback)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 48) || "app";
+}
+
 async function verifySubmission(sub) {
   const { repoOwner, repoName, assetName, releaseTag } = sub;
   if (!repoOwner || !repoName || !assetName) {
     throw new Error("Missing repository owner, name, or asset filename.");
+  }
+  if (!/^[A-Za-z0-9_.-]+$/.test(repoOwner) || !/^[A-Za-z0-9_.-]+$/.test(repoName)) {
+    throw new Error("Invalid repository owner or name.");
   }
   const isHttpUrl = /^https?:\/\//i.test(assetName);
   if (!isHttpUrl && sub.productData?.category !== "web-template" && !hasAllowedExtension(assetName)) {
@@ -68,6 +90,20 @@ async function verifySubmission(sub) {
       repoData,
       releaseTag: branch,
       downloadUrl: isHttpUrl ? assetName : (repoData.homepage || `https://github.com/${repoOwner}/${repoName}/archive/refs/heads/${branch}.zip`),
+      assetSizeBytes: null
+    };
+  }
+
+  // Plugin-based repos (plugin.json / manifest.json / source archive) publish directly from default branch
+  if (sub.productData?.category === "plugin" && (assetName.toLowerCase().endsWith(".json") || assetName === "source-archive.zip")) {
+    const branch = repoData.default_branch || "main";
+    if (assetName.toLowerCase().endsWith(".json")) {
+      await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}/contents/${encodeURIComponent(assetName)}?ref=${encodeURIComponent(branch)}`);
+    }
+    return {
+      repoData,
+      releaseTag: branch,
+      downloadUrl: `https://github.com/${repoOwner}/${repoName}/archive/refs/heads/${branch}.zip`,
       assetSizeBytes: null
     };
   }
@@ -119,6 +155,7 @@ async function main() {
   const snap = await db
     .collection("submissions")
     .where("status", "in", ["queued", "approved_for_batch"])
+    .limit(50)
     .get();
 
   if (snap.empty) {
@@ -164,22 +201,28 @@ async function main() {
         continue;
       }
 
-      const slug = sub.productData?.slug || sub.repoName.toLowerCase();
+      const slug = sanitizeSlug(sub.productData?.slug, sub.repoName);
       const productId = `prod-${verified.repoData.id}-${slug}`;
+      const canonicalRepoUrl = `https://github.com/${sub.repoOwner}/${sub.repoName}`;
+      const safeDownloadUrl = safeHttpsUrl(verified.downloadUrl, canonicalRepoUrl);
+      const safeIconUrl = safeHttpsUrl(sub.productData?.iconUrl, verified.repoData.owner?.avatar_url || "");
+      const safePromoImages = Array.isArray(sub.productData?.promoImages)
+        ? sub.productData.promoImages.map((u) => safeHttpsUrl(u)).filter(Boolean).slice(0, 8)
+        : [];
       const productSummary = {
         id: productId,
         slug,
-        displayName: sub.productData?.displayName || sub.repoName,
-        tagline: sub.productData?.tagline || "",
+        displayName: String(sub.productData?.displayName || sub.repoName).slice(0, 120),
+        tagline: String(sub.productData?.tagline || "").slice(0, 180),
         category: sub.productData?.category || "desktop-app",
-        platforms: sub.productData?.platforms || ["windows"],
+        platforms: Array.isArray(sub.productData?.platforms) ? sub.productData.platforms : ["windows"],
         version: verified.releaseTag,
         assetName: sub.assetName,
         repoOwner: sub.repoOwner,
         repoName: sub.repoName,
-        repoUrl: sub.repoUrl,
-        downloadUrl: verified.downloadUrl,
-        iconUrl: sub.productData?.iconUrl || verified.repoData.owner?.avatar_url || "",
+        repoUrl: canonicalRepoUrl,
+        downloadUrl: safeDownloadUrl,
+        iconUrl: safeIconUrl,
         featured: false,
         verifiedOwner: isRepoOwner,
         publishedAt: nowIso
@@ -187,13 +230,18 @@ async function main() {
 
       const productDetail = {
         ...productSummary,
-        description: sub.productData?.description || productSummary.tagline,
+        description: String(sub.productData?.description || productSummary.tagline).slice(0, 5000),
         assetSizeBytes: verified.assetSizeBytes,
-        promoImages: sub.productData?.promoImages || []
+        promoImages: safePromoImages
       };
 
+      const outPath = path.resolve(PRODUCTS_DIR, `${productId}.json`);
+      if (!outPath.startsWith(PRODUCTS_DIR + path.sep)) {
+        throw new Error("Invalid product output path.");
+      }
+
       await fs.writeFile(
-        path.join(PRODUCTS_DIR, `${productId}.json`),
+        outPath,
         JSON.stringify(productDetail, null, 2) + "\n",
         "utf8"
       );
@@ -234,7 +282,8 @@ async function main() {
       ["android-apk", "Android APK"],
       ["cli-tool", "CLI Tools"],
       ["web-template", "Web Templates"],
-      ["agent-skill", "Agent Skills"]
+      ["agent-skill", "Agent Skills"],
+      ["plugin", "Plugins"]
     ]);
     const counts = Object.fromEntries([...catMap.keys()].map((k) => [k, 0]));
     for (const p of catalog.products) {

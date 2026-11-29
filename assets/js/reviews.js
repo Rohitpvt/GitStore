@@ -3,6 +3,8 @@ import {
   doc,
   getDoc,
   getDocs,
+  query,
+  limit,
   setDoc,
   deleteDoc,
   serverTimestamp
@@ -20,7 +22,8 @@ export async function isVerifiedRegisteredUser(user) {
 
 export async function fetchProductReviews(productId) {
   if (!isFirebaseConfigured() || !db) return [];
-  const snap = await getDocs(collection(db, "products", productId, "reviews"));
+  const q = query(collection(db, "products", productId, "reviews"), limit(100));
+  const snap = await getDocs(q);
   return snap.docs
     .map((d) => ({ id: d.id, ...d.data() }))
     .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));

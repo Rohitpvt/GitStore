@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://github.com; object-src 'none'; base-uri 'self';" />
   <title>Sign In // GitStore</title>
   <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -67,6 +69,7 @@
   <script type="module">
     import { watchAuth, syncNavAuth, signInWithGitHub, logoutUser } from "./assets/js/auth.js";
     import { isFirebaseConfigured } from "./assets/js/firebase-config.js";
+    import { escapeHtml } from "./assets/js/catalog.js";
 
     syncNavAuth();
 
@@ -98,9 +101,9 @@
       try {
         await signInWithGitHub();
         const next = new URLSearchParams(window.location.search).get("next");
-        if (next) window.location.href = next;
+        if (next && /^(\.\/|\/[^/])/.test(next)) window.location.href = next;
       } catch (err) {
-        statusBox.innerHTML = `<div class="status-banner error">${err.message}</div>`;
+        statusBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
       }
     });
 

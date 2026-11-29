@@ -286,15 +286,6 @@
   gap: var(--space-md);
 }
 
-@media (max-width: 768px) {
-  .nav-links {
-    display: none;
-  }
-  .nav-toggle {
-    display: inline-flex;
-  }
-}
-
 /* Mobile Nav Toggle & Drawer */
 .nav-toggle {
   display: none;
@@ -328,10 +319,47 @@
   display: flex;
 }
 
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .nav-actions .btn-sm:not(.btn-primary) {
+    display: none !important;
+  }
+  .nav-inner {
+    gap: 8px;
+  }
+  .brand-logo {
+    font-size: 1rem;
+    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .brand-logo img {
+    width: 22px;
+    height: 22px;
+  }
+  .nav-actions .btn-primary {
+    padding: 7px 11px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
 /* Capability Cards (Left-border hover indicator) */
 .capability-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: var(--space-md);
 }
 
@@ -376,6 +404,11 @@
   filter: grayscale(0%);
 }
 
+.menu-item > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .menu-item-leader {
   height: 1px;
   border-bottom: 1px dotted rgba(255, 255, 255, 0.22);
@@ -395,7 +428,7 @@
 
 @media (max-width: 700px) {
   .menu-item {
-    grid-template-columns: 44px 1fr;
+    grid-template-columns: 44px minmax(0, 1fr);
   }
   .menu-item-leader {
     display: none;

@@ -9,6 +9,16 @@ export function escapeHtml(str = "") {
     .replaceAll("'", "&#39;");
 }
 
+export function safeUrl(raw = "") {
+  if (!raw) return "#";
+  try {
+    const parsed = new URL(String(raw));
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "#";
+  } catch {
+    return "#";
+  }
+}
+
 export async function loadCatalog() {
   const res = await fetch("./data/catalog.json", { cache: "no-store" });
   if (!res.ok) throw new Error(`Failed to load catalog (${res.status})`);
@@ -22,6 +32,9 @@ export async function loadCategories() {
 }
 
 export async function loadProductById(productId) {
+  if (!/^[A-Za-z0-9_-]+$/.test(String(productId || ""))) {
+    throw new Error("Invalid product ID.");
+  }
   const safeId = encodeURIComponent(productId);
   const res = await fetch(`./data/products/${safeId}.json`, { cache: "no-store" });
   if (!res.ok) throw new Error(`Product not found (${res.status})`);
@@ -38,7 +51,7 @@ export function renderProductCard(product) {
     : `<span class="badge">COMMUNITY</span>`;
 
   const fallbackIcon = `https://avatars.githubusercontent.com/${encodeURIComponent(product.repoOwner || "github")}?size=120`;
-  const iconUrl = product.iconUrl || fallbackIcon;
+  const iconUrl = safeUrl(product.iconUrl || fallbackIcon);
 
   return `
     <article class="product-card crosshair-box">
@@ -66,7 +79,7 @@ export function renderProductCard(product) {
 
 export function renderMenuItemRow(product) {
   const fallbackIcon = `https://avatars.githubusercontent.com/${encodeURIComponent(product.repoOwner || "github")}?size=120`;
-  const iconUrl = product.iconUrl || fallbackIcon;
+  const iconUrl = safeUrl(product.iconUrl || fallbackIcon);
   return `
     <div class="menu-item">
       <img class="product-icon" style="width:44px;height:44px;" src="${escapeHtml(iconUrl)}" alt="${escapeHtml(product.displayName)} icon" loading="lazy" />

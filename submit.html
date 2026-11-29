@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://github.com; object-src 'none'; base-uri 'self';" />
   <title>Submit Release // GitStore</title>
   <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,7 +48,7 @@
     <form id="submit-form" class="glass-panel crosshair-box">
       <div class="field-group">
         <label class="field-label" for="repo-url">GitHub Repository URL *</label>
-        <div style="display:flex; gap:10px;">
+        <div class="input-action-row">
           <input id="repo-url" class="input" type="url" required placeholder="https://github.com/Rohitpvt/Cocoa-Notch.git" />
           <button id="inspect-repo-btn" type="button" class="btn btn-sm">Fetch Releases</button>
         </div>
@@ -57,7 +59,7 @@
         <select id="release-asset-select" class="select"></select>
       </div>
 
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+      <div class="form-grid-2">
         <div class="field-group">
           <label class="field-label" for="asset-name">Release File Name *</label>
           <input id="asset-name" class="input" type="text" required placeholder="Cocoa-Notch-Setup.exe" />
@@ -68,7 +70,7 @@
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+      <div class="form-grid-2">
         <div class="field-group">
           <label class="field-label" for="display-name">Store Display Name *</label>
           <input id="display-name" class="input" type="text" required placeholder="Cocoa Notch" />
@@ -81,6 +83,7 @@
             <option value="cli-tool">CLI Tool</option>
             <option value="web-template">Web App / Template</option>
             <option value="agent-skill">Agent Skill / Skill Repo</option>
+            <option value="plugin">Plugin / Extension</option>
           </select>
         </div>
       </div>
@@ -104,6 +107,7 @@
           <label><input type="checkbox" name="platform" value="android" /> Android</label>
           <label><input type="checkbox" name="platform" value="web" /> Web</label>
           <label><input type="checkbox" name="platform" value="ai-agent" /> AI Agent / Skill</label>
+          <label><input type="checkbox" name="platform" value="plugin" /> Plugin / Extension</label>
         </div>
       </div>
 
@@ -128,7 +132,7 @@
     import { isFirebaseConfigured } from "./assets/js/firebase-config.js";
     import { parseGitHubRepoUrl, fetchRepoAndReleases, extractMetadataFromMarkdown, enqueueSubmission, getSubmissionById, updateAndRequeueSubmission, slugify } from "./assets/js/submit.js?v=2";
     import { getNextBatchCountdown } from "./assets/js/dashboard.js?v=2";
-    import { loadProductById } from "./assets/js/catalog.js?v=2";
+    import { loadProductById, escapeHtml } from "./assets/js/catalog.js?v=2";
 
     syncNavAuth();
 
@@ -182,7 +186,7 @@
             const existing = await getSubmissionById(editId);
             if (existing.developerUid !== user.uid) throw new Error("You can only edit your own submissions.");
             populateFormFields(existing);
-            alertBox.innerHTML = `<div class="status-banner">Editing <strong>${existing.productData?.displayName || existing.repoName}</strong> (currently <code>${existing.status}</code>). Saving will re-queue it for the next 20-minute batch.</div>`;
+            alertBox.innerHTML = `<div class="status-banner">Editing <strong>${escapeHtml(existing.productData?.displayName || existing.repoName)}</strong> (currently <code>${escapeHtml(existing.status)}</code>). Saving will re-queue it for the next 20-minute batch.</div>`;
           } else {
             const prod = await loadProductById(editCatalogId);
             populateFormFields({
@@ -191,17 +195,17 @@
               releaseTag: prod.version,
               productData: prod
             });
-            alertBox.innerHTML = `<div class="status-banner">Editing live app <strong>${prod.displayName}</strong>. Saving will queue your update for the next 20-minute batch.</div>`;
+            alertBox.innerHTML = `<div class="status-banner">Editing live app <strong>${escapeHtml(prod.displayName)}</strong>. Saving will queue your update for the next 20-minute batch.</div>`;
           }
           document.querySelector("h1.section-title").textContent = "Edit & Re-Queue Release";
           submitBtn.textContent = "Save & Re-Queue for 20-Min Batch";
           submitBtn.disabled = false;
         } catch (err) {
-          alertBox.innerHTML = `<div class="status-banner error">${err.message}</div>`;
+          alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
           submitBtn.disabled = true;
         }
       } else if (!editId && !editCatalogId) {
-        alertBox.innerHTML = `<div class="status-banner success">Signed in as <strong>${user.displayName || "Developer"}</strong>. Ready to queue.</div>`;
+        alertBox.innerHTML = `<div class="status-banner success">Signed in as <strong>${escapeHtml(user.displayName || "Developer")}</strong>. Ready to queue.</div>`;
         submitBtn.disabled = false;
       }
     });
@@ -210,8 +214,9 @@
       alertBox.innerHTML = "";
       try {
         const { owner, repo } = parseGitHubRepoUrl(document.getElementById("repo-url").value);
+        inspectBtn.disabled = true;
         inspectBtn.textContent = "Fetching...";
-        const { repoData, releases, fileNames, hasSkillMd, readmeText } = await fetchRepoAndReleases(owner, repo);
+        const { repoData, releases, fileNames, hasSkillMd, hasPluginManifest, readmeText } = await fetchRepoAndReleases(owner, repo);
         const branch = repoData.default_branch || "main";
         const parsedMd = extractMetadataFromMarkdown(readmeText, owner, repo, branch);
 
@@ -250,7 +255,7 @@
         if (assets.length > 0) {
           pickerWrap.style.display = "flex";
           assetSelect.innerHTML = assets
-            .map((a) => `<option value="${a.name}" data-tag="${a.tag}">${a.tag} — ${a.name}</option>`)
+            .map((a) => `<option value="${escapeHtml(a.name)}" data-tag="${escapeHtml(a.tag)}">${escapeHtml(a.tag)} — ${escapeHtml(a.name)}</option>`)
             .join("");
           document.getElementById("asset-name").value = assets[0].name;
           document.getElementById("release-tag").value = assets[0].tag;
@@ -269,14 +274,21 @@
             categoryEl.value = "desktop-app";
             setPlatforms(["windows"]);
           }
-          alertBox.innerHTML = `<div class="status-banner success">Auto-filled metadata &amp; detected ${assets.length} release asset(s) from <strong>${owner}/${repo}</strong>!</div>`;
+          alertBox.innerHTML = `<div class="status-banner success">Auto-filled metadata &amp; detected ${assets.length} release asset(s) from <strong>${escapeHtml(owner)}/${escapeHtml(repo)}</strong>!</div>`;
         } else if (hasSkillMd) {
           pickerWrap.style.display = "none";
           categoryEl.value = "agent-skill";
           setPlatforms(["ai-agent"]);
           document.getElementById("asset-name").value = hasSkillMd;
           document.getElementById("release-tag").value = branch;
-          alertBox.innerHTML = `<div class="status-banner success">Detected Skill Repo (<code>${hasSkillMd}</code>) in <strong>${owner}/${repo}</strong> and auto-filled all fields!</div>`;
+          alertBox.innerHTML = `<div class="status-banner success">Detected Skill Repo (<code>${escapeHtml(hasSkillMd)}</code>) in <strong>${escapeHtml(owner)}/${escapeHtml(repo)}</strong> and auto-filled all fields!</div>`;
+        } else if (hasPluginManifest || (repoData.topics || []).some((t) => /plugin|extension|addon/i.test(t))) {
+          pickerWrap.style.display = "none";
+          categoryEl.value = "plugin";
+          setPlatforms(["plugin"]);
+          document.getElementById("asset-name").value = hasPluginManifest || "source-archive.zip";
+          document.getElementById("release-tag").value = branch;
+          alertBox.innerHTML = `<div class="status-banner success">Detected Plugin Repo in <strong>${escapeHtml(owner)}/${escapeHtml(repo)}</strong> and auto-filled all fields!</div>`;
         } else {
           pickerWrap.style.display = "none";
           const ghPagesUrl = repoData.has_pages
@@ -295,11 +307,12 @@
             document.getElementById("asset-name").value = liveWebUrl || "source-archive.zip";
             document.getElementById("release-tag").value = branch;
           }
-          alertBox.innerHTML = `<div class="status-banner success">Repo found (${owner}/${repo}) and all fields auto-filled! Ready to push to queue.</div>`;
+          alertBox.innerHTML = `<div class="status-banner success">Repo found (${escapeHtml(owner)}/${escapeHtml(repo)}) and all fields auto-filled! Ready to push to queue.</div>`;
         }
       } catch (err) {
-        alertBox.innerHTML = `<div class="status-banner error">${err.message}</div>`;
+        alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
       } finally {
+        inspectBtn.disabled = false;
         inspectBtn.textContent = "Fetch Releases";
       }
     });
@@ -366,7 +379,7 @@
           window.location.href = "./dashboard.html";
         }, 1200);
       } catch (err) {
-        alertBox.innerHTML = `<div class="status-banner error">${err.message}</div>`;
+        alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
         submitBtn.disabled = false;
         submitBtn.textContent = editId ? "Save & Re-Queue for 20-Min Batch" : "Push to 20-Min Batch Queue";
       }

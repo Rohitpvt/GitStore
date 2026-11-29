@@ -73,7 +73,43 @@ export function watchAuth(callback) {
   return onAuthStateChanged(auth, (user) => callback(user, true));
 }
 
+function ensureMobileNav() {
+  const nav = document.querySelector(".site-nav");
+  if (!nav || document.getElementById("nav-toggle")) return;
+
+  const actions = nav.querySelector(".nav-actions");
+  if (actions) {
+    const toggle = document.createElement("button");
+    toggle.id = "nav-toggle";
+    toggle.className = "nav-toggle";
+    toggle.type = "button";
+    toggle.setAttribute("aria-label", "Toggle navigation menu");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.innerHTML = "&#9776;";
+    actions.appendChild(toggle);
+
+    const drawer = document.createElement("nav");
+    drawer.id = "mobile-drawer";
+    drawer.className = "mobile-drawer";
+    drawer.setAttribute("aria-label", "Mobile navigation");
+    drawer.innerHTML = `
+      <a class="btn btn-sm" href="./explore.html">Explore Catalog</a>
+      <a class="btn btn-sm" href="./submit.html">Submit Release</a>
+      <a class="btn btn-sm" href="./dashboard.html">Queue Status</a>
+      <a class="btn btn-sm" href="./profile.html" data-auth-user style="display:none;">Developer Profile</a>
+      <a class="btn btn-sm" href="./login.html" data-auth-guest>Developer Sign In</a>
+    `;
+    nav.insertAdjacentElement("afterend", drawer);
+
+    toggle.addEventListener("click", () => {
+      const open = drawer.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+  }
+}
+
 export function syncNavAuth() {
+  ensureMobileNav();
   watchAuth((user) => {
     document.querySelectorAll("[data-auth-guest]").forEach((el) => {
       el.style.display = user ? "none" : "";

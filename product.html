@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://github.com; object-src 'none'; base-uri 'self';" />
   <title>Product // GitStore</title>
   <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,7 +48,7 @@
   </footer>
 
   <script type="module">
-    import { loadProductById, escapeHtml } from "./assets/js/catalog.js";
+    import { loadProductById, escapeHtml, safeUrl } from "./assets/js/catalog.js";
     import { syncNavAuth, watchAuth } from "./assets/js/auth.js";
     import { isVerifiedRegisteredUser, fetchProductReviews, postProductReview, deleteProductReview } from "./assets/js/reviews.js";
 
@@ -83,17 +85,18 @@
                    ${p.promoImages
                      .map(
                        (img) =>
-                         `<img class="promo-shot" src="${escapeHtml(img)}" alt="${escapeHtml(p.displayName)} screenshot" loading="lazy" />`
+                         `<img class="promo-shot" src="${escapeHtml(safeUrl(img))}" alt="${escapeHtml(p.displayName)} screenshot" loading="lazy" />`
                      )
                      .join("")}
                  </div>
                </section>`
             : "";
 
-          const iconUrl =
+          const iconUrl = safeUrl(
             p.iconUrl ||
-            `https://avatars.githubusercontent.com/${encodeURIComponent(p.repoOwner)}?size=160`;
-          const ownerUrl = `https://github.com/${encodeURIComponent(p.repoOwner)}`;
+            `https://avatars.githubusercontent.com/${encodeURIComponent(p.repoOwner)}?size=160`
+          );
+          const ownerUrl = safeUrl(`https://github.com/${encodeURIComponent(p.repoOwner)}`);
 
           root.innerHTML = `
             <div class="product-hero">
@@ -159,10 +162,10 @@
                   </div>
                 </div>
                 <div style="display:flex; flex-direction:column; gap:10px;">
-                  <a class="btn btn-primary" style="width:100%;" href="${escapeHtml(p.downloadUrl)}" target="_blank" rel="noopener noreferrer">
+                  <a class="btn btn-primary" style="width:100%;" href="${escapeHtml(safeUrl(p.downloadUrl))}" target="_blank" rel="noopener noreferrer">
                     Download Release
                   </a>
-                  <a class="btn btn-green" style="width:100%;" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">
+                  <a class="btn btn-green" style="width:100%;" href="${escapeHtml(safeUrl(p.repoUrl))}" target="_blank" rel="noopener noreferrer">
                     View Original Git Repo &nearr;
                   </a>
                 </div>
@@ -275,7 +278,7 @@
               const replies = (repliesByParent.get(item.id) || []).slice().reverse();
               const canDelete = activeUser && activeUser.uid === item.authorUid;
               const dateStr = item.createdAtMs ? new Date(item.createdAtMs).toLocaleDateString() : "Just now";
-              const avatar = item.authorAvatar || `https://avatars.githubusercontent.com/${encodeURIComponent(item.authorUsername || "github")}?size=64`;
+              const avatar = safeUrl(item.authorAvatar || `https://avatars.githubusercontent.com/${encodeURIComponent(item.authorUsername || "github")}?size=64`);
               const borderStyle = isReply
                 ? "margin-left:24px; border-left:2px solid var(--accent-cyan); padding-left:14px; margin-top:10px;"
                 : "padding:16px; border:1px solid var(--glass-border); background:var(--bg-secondary);";
@@ -386,12 +389,33 @@
             }
           });
 
-          // Enrich with live GitHub repository stats & contributors
-          const apiBase = `https://api.github.com/repos/${encodeURIComponent(p.repoOwner)}/${encodeURIComponent(p.repoName)}`;
-          Promise.all([
-            fetch(apiBase).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-            fetch(`${apiBase}/contributors?per_page=8`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-          ]).then(([repoInfo, contributors]) => {
+          // Enrich with live GitHub repository stats & contributors (cached 10m in sessionStorage)
+          const cacheKey = `gh-telemetry:${p.repoOwner}/${p.repoName}`;
+          const cachedRaw = sessionStorage.getItem(cacheKey);
+          let telemetryPromise;
+          if (cachedRaw) {
+            try {
+              const cached = JSON.parse(cachedRaw);
+              if (Date.now() - cached.ts < 10 * 60 * 1000) {
+                telemetryPromise = Promise.resolve([cached.repoInfo, cached.contributors]);
+              }
+            } catch {}
+          }
+          if (!telemetryPromise) {
+            const apiBase = `https://api.github.com/repos/${encodeURIComponent(p.repoOwner)}/${encodeURIComponent(p.repoName)}`;
+            telemetryPromise = Promise.all([
+              fetch(apiBase).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+              fetch(`${apiBase}/contributors?per_page=8`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+            ]).then(([repoInfo, contributors]) => {
+              if (repoInfo) {
+                try {
+                  sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), repoInfo, contributors }));
+                } catch {}
+              }
+              return [repoInfo, contributors];
+            });
+          }
+          telemetryPromise.then(([repoInfo, contributors]) => {
             if (repoInfo) {
               document.getElementById("gh-stars").textContent = String(repoInfo.stargazers_count ?? 0);
               document.getElementById("gh-forks").textContent = String(repoInfo.forks_count ?? 0);
@@ -409,8 +433,8 @@
               list.innerHTML = contributors
                 .map(
                   (c) => `
-                  <a class="badge" style="gap:8px; padding:5px 10px;" href="${escapeHtml(c.html_url)}" target="_blank" rel="noopener noreferrer">
-                    <img src="${escapeHtml(c.avatar_url)}" alt="${escapeHtml(c.login)}" width="20" height="20" style="border-radius:2px;" />
+                  <a class="badge" style="gap:8px; padding:5px 10px;" href="${escapeHtml(safeUrl(c.html_url))}" target="_blank" rel="noopener noreferrer">
+                    <img src="${escapeHtml(safeUrl(c.avatar_url))}" alt="${escapeHtml(c.login)}" width="20" height="20" style="border-radius:2px;" />
                     <span>@${escapeHtml(c.login)}</span>
                     <span class="text-muted">(${c.contributions})</span>
                   </a>

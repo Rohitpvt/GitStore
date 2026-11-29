@@ -40,6 +40,7 @@ export async function fetchRepoAndReleases(owner, repo) {
   const fileNames = Array.isArray(rootFiles) ? rootFiles.map((f) => f.name) : [];
 
   const hasSkillMd = fileNames.find((n) => n.toLowerCase() === "skill.md");
+  const hasPluginManifest = fileNames.find((n) => ["plugin.json", "manifest.json"].includes(n.toLowerCase()));
   const readmeName = fileNames.find((n) => n.toLowerCase() === "readme.md") || hasSkillMd;
 
   let readmeText = "";
@@ -50,7 +51,7 @@ export async function fetchRepoAndReleases(owner, repo) {
     } catch {}
   }
 
-  return { repoData, releases, fileNames, hasSkillMd, readmeText };
+  return { repoData, releases, fileNames, hasSkillMd, hasPluginManifest, readmeText };
 }
 
 export function extractMetadataFromMarkdown(md, owner, repo, branch) {

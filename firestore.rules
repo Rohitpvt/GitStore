@@ -44,11 +44,29 @@ service cloud.firestore {
 
     // Submissions queue stack
     match /submissions/{submissionId} {
+      function isValidSubmissionFields(data) {
+        return data.repoOwner is string
+          && data.repoOwner.size() >= 1
+          && data.repoOwner.size() <= 100
+          && data.repoName is string
+          && data.repoName.size() >= 1
+          && data.repoName.size() <= 100
+          && data.assetName is string
+          && data.assetName.size() >= 1
+          && data.assetName.size() <= 300
+          && data.repoUrl is string
+          && data.repoUrl.size() <= 300
+          && data.repoUrl.matches('^https://github\\.com/[^/]+/[^/]+$')
+          && data.productData is map;
+      }
+
       allow read: if (isSignedIn() && resource.data.developerUid == request.auth.uid) || isAdmin();
 
-      allow create: if isSignedIn()
+      allow create: if isRegisteredDeveloper()
         && request.resource.data.developerUid == request.auth.uid
+        && request.resource.data.submitterGithubId == request.auth.token.firebase.identities['github.com'][0]
         && request.resource.data.status == 'queued'
+        && isValidSubmissionFields(request.resource.data)
         && request.resource.data.keys().hasOnly([
           'id', 'queueNumber', 'developerUid', 'submitterGithubId',
           'repoUrl', 'repoOwner', 'repoName', 'assetName', 'releaseTag',
@@ -63,6 +81,7 @@ service cloud.firestore {
         && request.resource.data.status == 'queued'
         && request.resource.data.queueNumber is int
         && request.resource.data.queueNumber > resource.data.queueNumber
+        && isValidSubmissionFields(request.resource.data)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           'repoUrl', 'repoOwner', 'repoName', 'assetName', 'releaseTag',
           'productData', 'status', 'queueNumber', 'rejectionReason', 'updatedAt'

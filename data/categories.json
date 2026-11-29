@@ -30,6 +30,11 @@
       "id": "agent-skill",
       "label": "Agent Skills",
       "count": 0
+    },
+    {
+      "id": "plugin",
+      "label": "Plugins",
+      "count": 0
     }
   ]
 }

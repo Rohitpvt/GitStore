@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://github.com; object-src 'none'; base-uri 'self';" />
   <title>Admin Moderation // GitStore</title>
   <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,7 +73,7 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import { db } from "./assets/js/firebase-config.js";
     import { watchAuth, syncNavAuth } from "./assets/js/auth.js";
-    import { escapeHtml } from "./assets/js/catalog.js";
+    import { escapeHtml, safeUrl } from "./assets/js/catalog.js";
 
     syncNavAuth();
 
@@ -100,7 +102,7 @@
               <td><strong>#${escapeHtml(item.queueNumber)}</strong></td>
               <td>
                 <strong>${escapeHtml(item.productData?.displayName || item.repoName)}</strong><br />
-                <a class="text-cyan" href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noopener noreferrer">
+                <a class="text-cyan" href="${escapeHtml(safeUrl(item.repoUrl))}" target="_blank" rel="noopener noreferrer">
                   ${escapeHtml(item.repoOwner)}/${escapeHtml(item.repoName)} &nearr;
                 </a>
               </td>

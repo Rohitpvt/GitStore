@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://github.com; object-src 'none'; base-uri 'self';" />
   <title>Explore // GitStore</title>
   <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,6 +56,7 @@
         <option value="android">Android</option>
         <option value="web">Web</option>
         <option value="ai-agent">AI Agent / Skill</option>
+        <option value="plugin">Plugin / Extension</option>
       </select>
     </div>
 
@@ -131,7 +134,7 @@
         renderFiltered();
       })
       .catch((err) => {
-        grid.innerHTML = `<div class="status-banner error">Error loading catalog: ${err.message}</div>`;
+        grid.innerHTML = `<div class="status-banner error">Error loading catalog: ${escapeHtml(err.message)}</div>`;
       });
   </script>
 </body>

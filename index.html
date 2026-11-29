@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://github.com; object-src 'none'; base-uri 'self';" />
   <title>GitStore // Open Software &amp; Release Depot</title>
   <meta name="description" content="A Play Store–style storefront for GitHub Releases (.exe, .apk, .zip, .dmg) hosted 100% on GitHub Pages." />
   <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
@@ -154,7 +156,7 @@
   </footer>
 
   <script type="module">
-    import { loadCatalog, renderProductCard, renderMenuItemRow } from "./assets/js/catalog.js";
+    import { loadCatalog, renderProductCard, renderMenuItemRow, escapeHtml } from "./assets/js/catalog.js";
     import { initDesignSystem } from "./assets/js/motion.js";
     import { syncNavAuth } from "./assets/js/auth.js";
 
@@ -186,7 +188,7 @@
         feed.innerHTML = products.slice(0, 6).map(renderMenuItemRow).join("");
       })
       .catch((err) => {
-        grid.innerHTML = `<div class="status-banner error">Failed to load catalog: ${err.message}</div>`;
+        grid.innerHTML = `<div class="status-banner error">Failed to load catalog: ${escapeHtml(err.message)}</div>`;
       });
   </script>
 </body>

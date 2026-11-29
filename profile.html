@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://github.com; object-src 'none'; base-uri 'self';" />
   <title>Developer Profile // GitStore</title>
   <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -135,7 +137,7 @@
               <span class="tech-label">RECENT_ACTIVITY</span>
               <h3 class="font-display" style="font-size:1.3rem; margin-top:4px;">Your Releases</h3>
             </div>
-            <a class="btn btn-sm" href="./dashboard.html">All &rarr;</a>
+            <a class="btn btn-sm" href="./dashboard.html?all=1">All &rarr;</a>
           </div>
           <div id="recent-releases-list" style="display:flex; flex-direction:column; gap:10px;">
             <p class="text-muted">Loading your submissions...</p>
