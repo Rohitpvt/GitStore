@@ -139,7 +139,7 @@
             </div>
             <a class="btn btn-sm" href="./dashboard.html?all=1">All &rarr;</a>
           </div>
-          <div id="recent-releases-list" style="display:flex; flex-direction:column; gap:10px; max-height:520px; overflow-y:auto; padding-right:4px;">
+          <div id="recent-releases-list" style="display:flex; flex-direction:column; gap:10px;">
             <p class="text-muted">Loading your submissions...</p>
           </div>
           <button id="toggle-all-releases-btn" type="button" class="btn btn-sm" style="display:none; width:100%; margin-top:12px;"></button>
@@ -287,7 +287,7 @@
         const listEl = document.getElementById("recent-releases-list");
         const toggleAllBtn = document.getElementById("toggle-all-releases-btn");
         const filterBtns = document.querySelectorAll("[data-release-filter]");
-        const RECENT_LIMIT = 5;
+        const RECENT_LIMIT = 4;
         let showAllReleases = false;
 
         function renderReleases(filterKey = "all") {
@@ -337,8 +337,8 @@
             return `
               <div style="display:flex; flex-direction:column; gap:10px; padding:14px; border:1px solid var(--glass-border); background:var(--bg-secondary);">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-                  <strong style="font-family:var(--font-display); font-size:1.05rem;">${escapeHtml(item.productData?.displayName || item.repoName)}</strong>
-                  <span class="badge ${badgeClass}">${escapeHtml(item.status)}</span>
+                  <strong style="font-family:var(--font-display); font-size:1.05rem; min-width:0; overflow-wrap:anywhere;">${escapeHtml(item.productData?.displayName || item.repoName)}</strong>
+                  <span class="badge ${badgeClass}" style="white-space:nowrap; flex-shrink:0;">${escapeHtml(item.status)}</span>
                 </div>
                 <div class="tech-label" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(item.assetName)}">
                   ${escapeHtml(item.assetName)}
