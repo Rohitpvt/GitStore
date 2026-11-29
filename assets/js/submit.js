@@ -24,35 +24,77 @@ export function parseGitHubRepoUrl(rawUrl) {
 
 export async function fetchRepoAndReleases(owner, repo) {
   const base = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
-  const repoRes = await fetch(base);
-  if (!repoRes.ok) {
-    throw new Error(`Repository ${owner}/${repo} not found or private (${repoRes.status})`);
+  const rawBase = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+  const repoRes = await fetch(base).catch(() => null);
+
+  if (repoRes && repoRes.ok) {
+    const repoData = await repoRes.json();
+    const branch = repoData.default_branch || "main";
+
+    const [relRes, contentsRes] = await Promise.all([
+      fetch(`${base}/releases?per_page=5`).catch(() => null),
+      fetch(`${base}/contents?ref=${encodeURIComponent(branch)}`).catch(() => null)
+    ]);
+
+    const releases = relRes && relRes.ok ? await relRes.json() : [];
+    const rootFiles = contentsRes && contentsRes.ok ? await contentsRes.json() : [];
+    const fileNames = Array.isArray(rootFiles) ? rootFiles.map((f) => f.name) : [];
+
+    const hasSkillMd = fileNames.find((n) => n.toLowerCase() === "skill.md");
+    const hasPluginManifest = fileNames.find((n) => ["plugin.json", "manifest.json"].includes(n.toLowerCase()));
+    const readmeName = fileNames.find((n) => n.toLowerCase() === "readme.md") || hasSkillMd;
+
+    let readmeText = "";
+    if (readmeName) {
+      try {
+        const rawRes = await fetch(`${rawBase}/${encodeURIComponent(branch)}/${encodeURIComponent(readmeName)}`);
+        if (rawRes.ok) readmeText = await rawRes.text();
+      } catch {}
+    }
+
+    return { repoData, releases, fileNames, hasSkillMd, hasPluginManifest, readmeText };
   }
-  const repoData = await repoRes.json();
-  const branch = repoData.default_branch || "main";
 
-  const [relRes, contentsRes] = await Promise.all([
-    fetch(`${base}/releases?per_page=5`).catch(() => null),
-    fetch(`${base}/contents?ref=${encodeURIComponent(branch)}`).catch(() => null)
-  ]);
+  // Fallback to raw.githubusercontent.com when GitHub API is rate-limited (403/429)
+  if (!repoRes || repoRes.status === 403 || repoRes.status === 429) {
+    const [readmeRes, skillRes, pluginRes, claudePluginRes] = await Promise.all([
+      fetch(`${rawBase}/HEAD/README.md`).catch(() => null),
+      fetch(`${rawBase}/HEAD/SKILL.md`).catch(() => null),
+      fetch(`${rawBase}/HEAD/plugin.json`).catch(() => null),
+      fetch(`${rawBase}/HEAD/.claude-plugin/plugin.json`).catch(() => null)
+    ]);
 
-  const releases = relRes && relRes.ok ? await relRes.json() : [];
-  const rootFiles = contentsRes && contentsRes.ok ? await contentsRes.json() : [];
-  const fileNames = Array.isArray(rootFiles) ? rootFiles.map((f) => f.name) : [];
+    const readmeText = readmeRes?.ok
+      ? await readmeRes.text()
+      : (skillRes?.ok ? await skillRes.text() : "");
+    const hasSkillMd = skillRes?.ok ? "SKILL.md" : undefined;
+    const hasPluginManifest = pluginRes?.ok ? "plugin.json" : undefined;
+    const fileNames = claudePluginRes?.ok ? [".claude-plugin"] : [];
+    const lowerName = repo.toLowerCase();
+    const topics = /skill|agent|humanizer|hallmark|unslop/.test(lowerName)
+      ? ["agent-skill"]
+      : (/plugin|mcp|context7|gravitas|ponytail|rea|scrapling|understand-anything|canva|devtools/.test(lowerName) ? ["plugin"] : []);
 
-  const hasSkillMd = fileNames.find((n) => n.toLowerCase() === "skill.md");
-  const hasPluginManifest = fileNames.find((n) => ["plugin.json", "manifest.json"].includes(n.toLowerCase()));
-  const readmeName = fileNames.find((n) => n.toLowerCase() === "readme.md") || hasSkillMd;
-
-  let readmeText = "";
-  if (readmeName) {
-    try {
-      const rawRes = await fetch(`https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${encodeURIComponent(readmeName)}`);
-      if (rawRes.ok) readmeText = await rawRes.text();
-    } catch {}
+    return {
+      repoData: {
+        name: repo,
+        default_branch: "main",
+        description: "",
+        topics,
+        owner: {
+          login: owner,
+          avatar_url: `https://avatars.githubusercontent.com/${encodeURIComponent(owner)}?size=160`
+        }
+      },
+      releases: [],
+      fileNames,
+      hasSkillMd,
+      hasPluginManifest,
+      readmeText
+    };
   }
 
-  return { repoData, releases, fileNames, hasSkillMd, hasPluginManifest, readmeText };
+  throw new Error(`Repository ${owner}/${repo} not found or private (${repoRes.status})`);
 }
 
 export function extractMetadataFromMarkdown(md, owner, repo, branch) {
@@ -228,4 +270,83 @@ export async function queueProductRemoval(user, item) {
     return nextNumber;
   });
   return { id: subRef.id, queueNumber };
+}
+
+export async function detectRepoSubmissionPayload(rawUrl) {
+  const { owner, repo, canonicalUrl } = parseGitHubRepoUrl(rawUrl);
+  const { repoData, releases, fileNames, hasSkillMd, hasPluginManifest, readmeText } = await fetchRepoAndReleases(owner, repo);
+  const branch = repoData.default_branch || "main";
+  const parsedMd = extractMetadataFromMarkdown(readmeText, owner, repo, branch);
+
+  const assets = [];
+  for (const rel of releases) {
+    for (const asset of rel.assets || []) {
+      assets.push({ tag: rel.tag_name, name: asset.name });
+    }
+  }
+
+  let assetName = "source-archive.zip";
+  let releaseTag = branch;
+  let category = "web-template";
+  let platforms = ["web"];
+
+  if (assets.length > 0) {
+    assetName = assets[0].name;
+    releaseTag = assets[0].tag;
+    const lower = assetName.toLowerCase();
+    if (lower.endsWith(".apk")) {
+      category = "android-apk";
+      platforms = ["android"];
+    } else if (lower.endsWith(".dmg")) {
+      category = "desktop-app";
+      platforms = ["macos"];
+    } else if (lower.endsWith(".appimage")) {
+      category = "desktop-app";
+      platforms = ["linux"];
+    } else {
+      category = "desktop-app";
+      platforms = ["windows"];
+    }
+  } else if (hasSkillMd || fileNames.some((n) => n.toLowerCase() === "skills") || (repoData.topics || []).some((t) => /skill|agent/i.test(t))) {
+    category = "agent-skill";
+    platforms = ["ai-agent"];
+    assetName = hasSkillMd || "source-archive.zip";
+  } else if (hasPluginManifest || fileNames.some((n) => [".claude-plugin", ".gemini"].includes(n.toLowerCase())) || (repoData.topics || []).some((t) => /plugin|extension|addon/i.test(t))) {
+    category = "plugin";
+    platforms = ["plugin"];
+    assetName = hasPluginManifest || "source-archive.zip";
+  } else {
+    const ghPagesUrl = repoData.has_pages ? `https://${owner.toLowerCase()}.github.io/${repo}/` : "";
+    const liveWebUrl = (repoData.homepage || "").trim() || ghPagesUrl || parsedMd.liveUrl || "";
+    assetName = liveWebUrl || "source-archive.zip";
+  }
+
+  const displayName = repoData.name || repo;
+  const tagline = (repoData.description || parsedMd.tagline || `${displayName} on GitHub`).slice(0, 140);
+  const releaseNotes = releases[0]?.body ? releases[0].body.trim() : "";
+  const description = parsedMd.description || releaseNotes || repoData.description || tagline;
+
+  return {
+    owner,
+    repo,
+    branch,
+    assets,
+    payload: {
+      repoUrl: canonicalUrl,
+      repoOwner: owner,
+      repoName: repo,
+      assetName,
+      releaseTag,
+      productData: {
+        displayName,
+        slug: slugify(displayName),
+        tagline,
+        description,
+        category,
+        platforms,
+        iconUrl: repoData.owner?.avatar_url || "",
+        promoImages: parsedMd.promoImages
+      }
+    }
+  };
 }

@@ -13,7 +13,7 @@ html {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -25,12 +25,12 @@ body {
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 30px 30px;
-  overflow-x: hidden;
 }
 
 main {
   flex: 1;
   padding-top: 104px;
+  padding-bottom: var(--space-xl);
 }
 
 img {

@@ -125,14 +125,30 @@
         Push to 20-Min Batch Queue
       </button>
     </form>
+
+    <form id="bulk-form" class="glass-panel crosshair-box" style="margin-top: 28px;">
+      <span class="tech-label">BULK_INGESTION // MULTI_REPO_QUEUE</span>
+      <h2 class="font-display" style="font-size: 1.35rem; margin: 6px 0 8px;">Bulk URL Queue</h2>
+      <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 14px;">
+        Paste multiple public GitHub repository URLs (one per line) to auto-detect metadata and queue them all through the standard submission flow.
+      </p>
+      <div class="field-group">
+        <label class="field-label" for="bulk-urls">GitHub Repository URLs (one per line)</label>
+        <textarea id="bulk-urls" class="textarea" rows="5" placeholder="https://github.com/owner/repo-one&#10;https://github.com/owner/repo-two"></textarea>
+      </div>
+      <div id="bulk-status" style="margin-bottom: 12px;"></div>
+      <button id="bulk-submit-btn" type="submit" class="btn btn-green" style="width:100%;">
+        Queue All Repos
+      </button>
+    </form>
   </main>
 
   <script type="module">
     import { watchAuth, syncNavAuth } from "./assets/js/auth.js";
     import { isFirebaseConfigured } from "./assets/js/firebase-config.js";
-    import { parseGitHubRepoUrl, fetchRepoAndReleases, extractMetadataFromMarkdown, enqueueSubmission, getSubmissionById, updateAndRequeueSubmission, slugify } from "./assets/js/submit.js";
-    import { getNextBatchCountdown } from "./assets/js/dashboard.js";
-    import { loadProductById, escapeHtml } from "./assets/js/catalog.js";
+    import { parseGitHubRepoUrl, fetchRepoAndReleases, extractMetadataFromMarkdown, enqueueSubmission, getSubmissionById, updateAndRequeueSubmission, detectRepoSubmissionPayload, slugify } from "./assets/js/submit.js";
+    import { getNextBatchCountdown, fetchUserSubmissions } from "./assets/js/dashboard.js";
+    import { loadCatalog, loadProductById, escapeHtml } from "./assets/js/catalog.js";
 
     syncNavAuth();
 
@@ -148,6 +164,28 @@
 
     let currentUser = null;
     let editLoaded = false;
+
+    async function getExistingRepoMap(user) {
+      const [catData, userSubs] = await Promise.all([
+        loadCatalog().catch(() => ({ products: [] })),
+        user ? fetchUserSubmissions(user.uid).catch(() => []) : Promise.resolve([])
+      ]);
+      const existing = new Map();
+      for (const p of catData.products || []) {
+        if (p.repoOwner && p.repoName) {
+          existing.set(`${p.repoOwner}/${p.repoName}`.toLowerCase(), { type: "live", id: p.id, name: p.displayName });
+        }
+      }
+      for (const s of userSubs) {
+        if (["queued", "approved_for_batch", "needs_review"].includes(s.status) && s.repoOwner && s.repoName) {
+          const k = `${s.repoOwner}/${s.repoName}`.toLowerCase();
+          if (!existing.has(k)) {
+            existing.set(k, { type: "queued", queueNumber: s.queueNumber, name: s.productData?.displayName || s.repoName });
+          }
+        }
+      }
+      return existing;
+    }
 
     function populateFormFields({ repoUrl, assetName, releaseTag, productData }) {
       document.getElementById("repo-url").value = repoUrl || "";
@@ -339,6 +377,23 @@
 
       try {
         const { owner, repo, canonicalUrl } = parseGitHubRepoUrl(document.getElementById("repo-url").value);
+        if (!editId && !editCatalogId) {
+          const existingMap = await getExistingRepoMap(currentUser);
+          const match = existingMap.get(`${owner}/${repo}`.toLowerCase());
+          if (match) {
+            const msg = match.type === "live"
+              ? `${owner}/${repo} is already live on GitStore!`
+              : `${owner}/${repo} is already in the queue (#${match.queueNumber})!`;
+            window.alert(msg);
+            const linkHtml = match.type === "live"
+              ? `<a class="text-cyan" href="./product.html?id=${encodeURIComponent(match.id)}">View existing listing &rarr;</a>`
+              : `<a class="text-cyan" href="./dashboard.html">View in Queue &rarr;</a>`;
+            alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(msg)} ${linkHtml}</div>`;
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Push to 20-Min Batch Queue";
+            return;
+          }
+        }
         const displayName = document.getElementById("display-name").value.trim();
         const assetNameVal = document.getElementById("asset-name").value.trim();
         let categoryVal = document.getElementById("category").value;
@@ -383,6 +438,88 @@
         submitBtn.disabled = false;
         submitBtn.textContent = editId ? "Save & Re-Queue for 20-Min Batch" : "Push to 20-Min Batch Queue";
       }
+    });
+
+    const bulkForm = document.getElementById("bulk-form");
+    const bulkBtn = document.getElementById("bulk-submit-btn");
+    const bulkStatus = document.getElementById("bulk-status");
+
+    bulkForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        bulkStatus.innerHTML = `<div class="status-banner error">Sign in with GitHub first.</div>`;
+        return;
+      }
+      const urls = [...new Set(
+        document.getElementById("bulk-urls").value
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean)
+      )];
+      if (urls.length === 0) {
+        bulkStatus.innerHTML = `<div class="status-banner error">Paste at least one GitHub repository URL.</div>`;
+        return;
+      }
+
+      bulkBtn.disabled = true;
+      let queuedCount = 0;
+      const results = [];
+      const existingMap = await getExistingRepoMap(currentUser);
+      const batchSeen = new Set();
+
+      const renderBulkResults = () => {
+        const dupCount = results.filter((r) => r.duplicate).length;
+        const failCount = results.filter((r) => !r.ok && !r.duplicate).length;
+        const summaryClass = failCount === 0 && dupCount === 0 ? "success" : (queuedCount > 0 ? "" : "error");
+        const parts = [`Queued <strong>${queuedCount}</strong> of <strong>${urls.length}</strong> repos`];
+        if (dupCount) parts.push(`<span class="text-cyan">${dupCount} already on GitStore</span>`);
+        if (failCount) parts.push(`<span class="text-pink">${failCount} failed</span>`);
+        const summary = `<div class="status-banner ${summaryClass}" style="margin-bottom:8px;">${parts.join(" · ")}.</div>`;
+        const rows = results.map((r) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--glass-border); background:var(--bg-secondary); font-size:0.84rem;">
+            <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(r.label)}</span>
+            ${r.ok
+              ? `<span class="badge badge-green">QUEUED #${escapeHtml(r.queueNumber)}</span>`
+              : (r.duplicate
+                ? `<span class="badge badge-cyan" title="${escapeHtml(r.error)}">ALREADY EXISTS</span>`
+                : `<span class="badge badge-pink" title="${escapeHtml(r.error)}">FAILED</span>`)}
+          </div>
+        `).join("");
+        bulkStatus.innerHTML = `${summary}<div style="display:flex; flex-direction:column; gap:6px; max-height:220px; overflow-y:auto;">${rows}</div>`;
+      };
+
+      for (let i = 0; i < urls.length; i += 1) {
+        const rawUrl = urls[i];
+        bulkBtn.textContent = `Queueing ${i + 1} / ${urls.length}...`;
+        try {
+          const { owner, repo } = parseGitHubRepoUrl(rawUrl);
+          const key = `${owner}/${repo}`.toLowerCase();
+          const match = existingMap.get(key);
+          if (match || batchSeen.has(key)) {
+            const reason = match?.type === "queued"
+              ? `Already in queue (#${match.queueNumber})`
+              : "Already live on GitStore";
+            results.push({ ok: false, duplicate: true, label: `${owner}/${repo}`, error: reason });
+          } else {
+            const { payload } = await detectRepoSubmissionPayload(rawUrl);
+            const res = await enqueueSubmission(currentUser, payload);
+            batchSeen.add(key);
+            queuedCount += 1;
+            results.push({ ok: true, label: `${owner}/${repo}`, queueNumber: res.queueNumber });
+          }
+        } catch (err) {
+          results.push({ ok: false, label: rawUrl.replace(/^https?:\/\/github\.com\//i, ""), error: err.message });
+        }
+        renderBulkResults();
+      }
+
+      const dupes = results.filter((r) => r.duplicate).map((r) => r.label);
+      if (dupes.length > 0) {
+        window.alert(`Skipped ${dupes.length} duplicate repo(s) already in GitStore:\n\n${dupes.join("\n")}`);
+      }
+
+      bulkBtn.disabled = false;
+      bulkBtn.textContent = "Queue All Repos";
     });
   </script>
 </body>

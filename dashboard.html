@@ -41,7 +41,10 @@
         <span class="tech-label">BATCH_STACK_TRACKER // 20M_DEPLOY</span>
         <h1 class="section-title">Developer Queue</h1>
       </div>
-      <a id="admin-panel-link" class="btn btn-sm" href="./admin.html" style="display:none;">Admin Panel</a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="requeue-rejected-btn" type="button" class="btn btn-sm btn-green" style="display:none;">Re-Queue Rejected</button>
+        <a id="admin-panel-link" class="btn btn-sm" href="./admin.html" style="display:none;">Admin Panel</a>
+      </div>
     </div>
 
     <div id="dash-status"></div>
@@ -84,6 +87,7 @@
     import { watchAuth, syncNavAuth, isAdminUser } from "./assets/js/auth.js";
     import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
     import { escapeHtml, buildGitStoreBadgeMarkdown, copyWithFeedback } from "./assets/js/catalog.js";
+    import { updateAndRequeueSubmission } from "./assets/js/submit.js";
 
     syncNavAuth();
 
@@ -92,6 +96,7 @@
     const countdownEl = document.getElementById("batch-countdown");
     const targetTimeEl = document.getElementById("batch-target-time");
     const adminLink = document.getElementById("admin-panel-link");
+    const requeueRejectedBtn = document.getElementById("requeue-rejected-btn");
     let countdownTimerId = null;
 
     function setIdleTimer() {
@@ -160,6 +165,28 @@
         } else {
           setIdleTimer();
         }
+
+        const rejectedItems = visibleItems.filter((i) => i.status === "rejected" && i.id);
+        requeueRejectedBtn.style.display = rejectedItems.length > 0 ? "inline-flex" : "none";
+        requeueRejectedBtn.onclick = async () => {
+          requeueRejectedBtn.disabled = true;
+          let count = 0;
+          for (const item of rejectedItems) {
+            requeueRejectedBtn.textContent = `Re-queueing ${count + 1}/${rejectedItems.length}...`;
+            try {
+              await updateAndRequeueSubmission(user, item.id, {
+                repoUrl: item.repoUrl,
+                repoOwner: item.repoOwner,
+                repoName: item.repoName,
+                assetName: item.assetName,
+                releaseTag: item.releaseTag || "latest",
+                productData: item.productData
+              });
+              count += 1;
+            } catch {}
+          }
+          window.location.reload();
+        };
 
         if (visibleItems.length === 0) {
           tbody.innerHTML = `<tr><td colspan="6" class="text-muted">No active items in your queue. <a class="text-cyan" href="./dashboard.html?all=1">View all history</a> or <a class="text-cyan" href="./profile.html">go to Profile &rarr;</a></td></tr>`;

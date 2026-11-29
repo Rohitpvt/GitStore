@@ -44,10 +44,16 @@ async function verifySubmission(sub) {
     throw new Error("Private repositories are not supported.");
   }
 
-  // Skill-based repos (e.g. SKILL.md) can publish directly from default branch without a binary Release
-  if (sub.productData?.category === "agent-skill" && assetName.toLowerCase().endsWith(".md")) {
+  // Source-archive, skill-based, and plugin-based repos can publish directly from default branch without a binary Release
+  if (
+    assetName === "source-archive.zip" ||
+    (sub.productData?.category === "agent-skill" && assetName.toLowerCase().endsWith(".md")) ||
+    (sub.productData?.category === "plugin" && assetName.toLowerCase().endsWith(".json"))
+  ) {
     const branch = repoData.default_branch || "main";
-    await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}/contents/${encodeURIComponent(assetName)}?ref=${encodeURIComponent(branch)}`);
+    if (assetName.toLowerCase().endsWith(".md") || assetName.toLowerCase().endsWith(".json")) {
+      await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}/contents/${encodeURIComponent(assetName)}?ref=${encodeURIComponent(branch)}`);
+    }
     return {
       repoData,
       releaseTag: branch,
@@ -63,20 +69,6 @@ async function verifySubmission(sub) {
       repoData,
       releaseTag: branch,
       downloadUrl: isHttpUrl ? assetName : (repoData.homepage || `https://github.com/${repoOwner}/${repoName}/archive/refs/heads/${branch}.zip`),
-      assetSizeBytes: null
-    };
-  }
-
-  // Plugin-based repos (plugin.json / manifest.json / source archive) publish directly from default branch
-  if (sub.productData?.category === "plugin" && (assetName.toLowerCase().endsWith(".json") || assetName === "source-archive.zip")) {
-    const branch = repoData.default_branch || "main";
-    if (assetName.toLowerCase().endsWith(".json")) {
-      await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}/contents/${encodeURIComponent(assetName)}?ref=${encodeURIComponent(branch)}`);
-    }
-    return {
-      repoData,
-      releaseTag: branch,
-      downloadUrl: `https://github.com/${repoOwner}/${repoName}/archive/refs/heads/${branch}.zip`,
       assetSizeBytes: null
     };
   }
