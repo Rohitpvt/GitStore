@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-29T18:07:29.456Z",
+  "generatedAt": "2026-11-29T19:27:29.347Z",
   "categories": [
     {
       "id": "all",
       "label": "All Drops",
-      "count": 25
+      "count": 28
     },
     {
       "id": "desktop-app",
       "label": "Desktop Apps",
-      "count": 3
+      "count": 5
     },
     {
       "id": "android-apk",
@@ -24,7 +24,7 @@
     {
       "id": "web-template",
       "label": "Web Templates",
-      "count": 4
+      "count": 5
     },
     {
       "id": "agent-skill",

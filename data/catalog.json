@@ -1,8 +1,91 @@
 {
-  "generatedAt": "2026-11-29T18:07:29.456Z",
-  "batchNumber": 7,
-  "totalProducts": 25,
+  "generatedAt": "2026-11-29T19:27:29.347Z",
+  "batchNumber": 8,
+  "totalProducts": 28,
   "products": [
+    {
+      "id": "prod-1439406376-gitstore",
+      "slug": "gitstore",
+      "displayName": "GitStore",
+      "tagline": "A Play Store–grade storefront for GitHub Releases, AI Agent Skills, and Plugins — hosted 100% on GitHub Pages with a $0/month Firebase + Git",
+      "category": "web-template",
+      "platforms": [
+        "web"
+      ],
+      "version": "main",
+      "assetName": "https://rohitpvt.github.io/GitStore/",
+      "repoOwner": "Rohitpvt",
+      "repoName": "GitStore",
+      "repoUrl": "https://github.com/Rohitpvt/GitStore",
+      "downloadUrl": "https://rohitpvt.github.io/GitStore/",
+      "iconUrl": "https://avatars.githubusercontent.com/u/78869336?v=4",
+      "featured": false,
+      "verifiedOwner": true,
+      "stars": 0,
+      "pushedAt": "2026-11-29T19:20:49Z",
+      "topics": [],
+      "publishedAt": "2026-11-29T19:27:29.347Z"
+    },
+    {
+      "id": "prod-955620917-context7",
+      "slug": "context7",
+      "displayName": "context7",
+      "tagline": "Context7 Platform -- Up-to-date docs for AI agents",
+      "category": "desktop-app",
+      "platforms": [
+        "windows"
+      ],
+      "version": "mcpb-v4.9.1",
+      "assetName": "context7.mcpb",
+      "repoOwner": "upstash",
+      "repoName": "context7",
+      "repoUrl": "https://github.com/upstash/context7",
+      "downloadUrl": "https://github.com/upstash/context7/releases/download/mcpb-v4.9.1/context7.mcpb",
+      "iconUrl": "https://avatars.githubusercontent.com/u/74989412?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 65638,
+      "pushedAt": "2026-11-28T20:11:19Z",
+      "topics": [
+        "llm",
+        "mcp",
+        "mcp-server",
+        "vibe-coding"
+      ],
+      "publishedAt": "2026-11-29T19:27:29.347Z"
+    },
+    {
+      "id": "prod-1182081931-understand-anything",
+      "slug": "understand-anything",
+      "displayName": "Understand-Anything",
+      "tagline": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about.",
+      "category": "desktop-app",
+      "platforms": [
+        "windows"
+      ],
+      "version": "v2.9.8",
+      "assetName": "understand-anything-viewer.tgz",
+      "repoOwner": "Egonex-AI",
+      "repoName": "Understand-Anything",
+      "repoUrl": "https://github.com/Egonex-AI/Understand-Anything",
+      "downloadUrl": "https://github.com/Egonex-AI/Understand-Anything/releases/download/v2.9.8/understand-anything-viewer.tgz",
+      "iconUrl": "https://avatars.githubusercontent.com/u/257477979?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 94901,
+      "pushedAt": "2026-11-25T06:30:57Z",
+      "topics": [
+        "antigravity-skills",
+        "business-knowledge",
+        "claude-code",
+        "claude-skills",
+        "codebase-analysis",
+        "codex",
+        "codex-skills",
+        "developer-tools-ai-agent"
+      ],
+      "publishedAt": "2026-11-29T19:27:29.347Z"
+    },
     {
       "id": "prod-1158722119-agent-skills",
       "slug": "agent-skills",
