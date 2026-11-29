@@ -105,11 +105,13 @@
 
     function ensureActiveTimer() {
       if (countdownTimerId) return;
-      countdownTimerId = startBatchCountdown(({ formatted, targetLocalTime }) => {
+      countdownTimerId = startBatchCountdown(({ isDeploying, formatted, targetLocalTime }) => {
         countdownEl.textContent = formatted;
         targetTimeEl.textContent = targetLocalTime;
         document.querySelectorAll("[data-live-batch-eta]").forEach((el) => {
-          el.textContent = `Going live in ${formatted} (~${targetLocalTime})`;
+          el.textContent = isDeploying
+            ? "Batch deploying now..."
+            : `Going live in ${formatted} (~${targetLocalTime})`;
         });
       });
     }

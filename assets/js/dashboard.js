@@ -21,6 +21,13 @@ export function getNextBatchCountdown(now = new Date()) {
   const slots = [7, 27, 47];
   const utcMin = now.getUTCMinutes();
   const utcSec = now.getUTCSeconds();
+
+  // Check if we are within 2 minutes after a batch slot (:07, :27, :47) while GitHub Actions runs
+  const justPassed = slots.some((m) => {
+    const diffMin = (utcMin - m + 60) % 60;
+    return diffMin === 0 || diffMin === 1;
+  });
+
   const next = new Date(now);
   const nextSlot = slots.find((m) => m > utcMin || (m === utcMin && utcSec === 0));
 
@@ -35,8 +42,9 @@ export function getNextBatchCountdown(now = new Date()) {
   const secs = String(diffSec % 60).padStart(2, "0");
 
   return {
-    formatted: `${mins}:${secs}`,
-    targetLocalTime: next.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    isDeploying: justPassed,
+    formatted: justPassed ? "DEPLOYING..." : `${mins}:${secs}`,
+    targetLocalTime: justPassed ? "IN PROGRESS" : next.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     remainingSeconds: diffSec
   };
 }

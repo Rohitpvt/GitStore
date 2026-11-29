@@ -258,8 +258,8 @@
         if (queued > 0) {
           const timerEl = document.getElementById("prof-batch-timer");
           timerEl.style.display = "block";
-          startBatchCountdown(({ formatted }) => {
-            timerEl.textContent = `GO LIVE IN ${formatted}`;
+          startBatchCountdown(({ isDeploying, formatted }) => {
+            timerEl.textContent = isDeploying ? "BATCH DEPLOYING..." : `GO LIVE IN ${formatted}`;
           });
         }
 
