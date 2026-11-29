@@ -1,0 +1,28 @@
+{
+  "id": "prod-1172750294-vercel-plugin",
+  "slug": "vercel-plugin",
+  "displayName": "vercel-plugin",
+  "tagline": "Comprehensive Vercel ecosystem plugin — relational knowledge graph, skills for every major product, specialized agents, and Vercel conventio",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "source-archive.zip",
+  "repoOwner": "vercel",
+  "repoName": "vercel-plugin",
+  "repoUrl": "https://github.com/vercel/vercel-plugin",
+  "downloadUrl": "https://github.com/vercel/vercel-plugin/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/14985020?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 353,
+  "pushedAt": "2026-11-27T14:52:29Z",
+  "topics": [],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "| Tool                                                          | Status    |\n\n| ------------------------------------------------------------- | --------- |\n\n| Claude Code | Supported |\n\n| Cursor                              | Supported |\n\n| GitHub Copilot CLI   | Supported |\n\n| OpenAI Codex               | Supported |\n\n| Grok Build                | Supported |\n\n| Kimi Code                                 | Supported |",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}

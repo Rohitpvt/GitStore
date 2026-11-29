@@ -1,0 +1,37 @@
+{
+  "id": "prod-1158722119-agent-skills",
+  "slug": "agent-skills",
+  "displayName": "agent-skills",
+  "tagline": "Production-grade engineering skills for AI coding agents.",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "source-archive.zip",
+  "repoOwner": "addyosmani",
+  "repoName": "agent-skills",
+  "repoUrl": "https://github.com/addyosmani/agent-skills",
+  "downloadUrl": "https://github.com/addyosmani/agent-skills/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/110953?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 121274,
+  "pushedAt": "2026-11-24T07:11:17Z",
+  "topics": [
+    "agent-skills",
+    "antigravity",
+    "claude-code",
+    "codex",
+    "cursor",
+    "skills"
+  ],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "**Production-grade engineering skills for AI coding agents.**\n\nSkills encode the workflows, quality gates, and best practices that senior engineers use when building software. These ones are packaged so AI agents follow them consistently across every phase of development.\n\n----------------|---------|---------------|\n\n| Define what to build | `/spec` | Spec before code |\n\n| Plan how to build it | `/plan` | Small, atomic tasks |\n\n| Build incrementally | `/build` | One slice at a time |\n\n| Prove it works | `/test` | Tests are proof |\n\n| Set the quality bar | `/constraints` | Decide it once, enforce it everywhere |",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": [
+    "https://addyosmani.com/assets/images/addys-agent-skills.jpg"
+  ]
+}

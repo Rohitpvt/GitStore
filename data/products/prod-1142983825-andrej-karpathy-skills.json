@@ -1,0 +1,28 @@
+{
+  "id": "prod-1142983825-andrej-karpathy-skills",
+  "slug": "andrej-karpathy-skills",
+  "displayName": "andrej-karpathy-skills",
+  "tagline": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "source-archive.zip",
+  "repoOwner": "multica-ai",
+  "repoName": "andrej-karpathy-skills",
+  "repoUrl": "https://github.com/multica-ai/andrej-karpathy-skills",
+  "downloadUrl": "https://github.com/multica-ai/andrej-karpathy-skills/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/254743058?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 237090,
+  "pushedAt": "2026-04-20T10:05:04Z",
+  "topics": [],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "Karpathy-Inspired Claude Code Guidelines\n\nCheck out my new project Multica — an open-source platform for running and managing coding agents with reusable skills.\n\nFollow me on X: https://x.com/jiayuan_jy\n\nA single `CLAUDE.md` file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.\n\nFrom Andrej's post:\n\n\"The models make wrong assumptions on your behalf and just run along with them without checking. They don't manage their confusion, don't seek clarifications, don't surface inconsistencies, don't present tradeoffs, don't push back when they should.\"\n\n\"They really like to overcomplicate code and APIs, bloat abstractions, don't clean up dead code... implement a bloated construction over 1000 lines when 100 would do.\"\n\n\"They still sometimes change/remove comments and code they don't sufficiently understand as side effects, even if orthogonal to the task.\"",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}

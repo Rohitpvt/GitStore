@@ -1,0 +1,40 @@
+{
+  "id": "prod-1212769188-diagram-design",
+  "slug": "diagram-design",
+  "displayName": "diagram-design",
+  "tagline": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "source-archive.zip",
+  "repoOwner": "cathrynlavery",
+  "repoName": "diagram-design",
+  "repoUrl": "https://github.com/cathrynlavery/diagram-design",
+  "downloadUrl": "https://github.com/cathrynlavery/diagram-design/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/50469282?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 75347,
+  "pushedAt": "2026-11-26T19:48:58Z",
+  "topics": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "data-visualization",
+    "diagrams",
+    "drawio",
+    "mermaid",
+    "svg"
+  ],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "**An agent skill that draws diagrams as one self-contained HTML + SVG file, in your brand.52 diagram types. No shadows. No Mermaid slop.**\n\nhttps://github.com/cathrynlavery/diagram-design/stargazers\n\nhttps://skills.sh/cathrynlavery/diagram-design/diagram-design\n\nhttps://github.com/cathrynlavery/diagram-design/actions/workflows/ci.yml\n\n**Website · Gallery · Changelog**\n\nInstall · What it makes · Quickstart · Match your brand · Import · Export · Contributing\n\nnpx skills add cathrynlavery/diagram-design\n\nAsk your agent in plain words:",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": [
+    "https://skills.sh/b/cathrynlavery/diagram-design?style=flat-square",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/docs/screenshots/thumbs/import-drawio.webp"
+  ]
+}

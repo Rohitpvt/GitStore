@@ -1,0 +1,34 @@
+{
+  "id": "prod-1460429608-robotics-antigravity-plugin",
+  "slug": "robotics-antigravity-plugin",
+  "displayName": "robotics-antigravity-plugin",
+  "tagline": "GDM Robotics Skills for agentic robotics workflows across simulation and real robots.",
+  "category": "web-template",
+  "platforms": [
+    "web"
+  ],
+  "version": "main",
+  "assetName": "https://deepmind.google/models/gemini-robotics/",
+  "repoOwner": "google-deepmind",
+  "repoName": "robotics-antigravity-plugin",
+  "repoUrl": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+  "downloadUrl": "https://deepmind.google/models/gemini-robotics/",
+  "iconUrl": "https://avatars.githubusercontent.com/u/8596759?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 439,
+  "pushedAt": "2026-11-25T02:50:22Z",
+  "topics": [
+    "ai",
+    "antigravity",
+    "gemini",
+    "mujoco",
+    "robotics"
+  ],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "Robotics (`robotics-antigravity-plugin`)\n\nAdvancing accessible robotics\n\nThe Robotics plugin brings frontier spatial reasoning, multimodal perception,\n\nand code generation directly into the real-time robot loop. Your agent writes\n\nthe controller, tests it in MuJoCo simulation, and runs\n\nthe same code on a real robot arm. You can also work in simulation only, with\n\nno robot hardware. This makes closed-loop control, rapid hardware bring-up, and\n\ncontinuous robotics applications fast and affordable enough for everyday use.",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}

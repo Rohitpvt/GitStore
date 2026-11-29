@@ -1,0 +1,32 @@
+{
+  "id": "prod-1127614661-railway-skills",
+  "slug": "railway-skills",
+  "displayName": "railway-skills",
+  "tagline": "Agent skills for interacting with Railway",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "source-archive.zip",
+  "repoOwner": "railwayapp",
+  "repoName": "railway-skills",
+  "repoUrl": "https://github.com/railwayapp/railway-skills",
+  "downloadUrl": "https://github.com/railwayapp/railway-skills/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/66716858?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 346,
+  "pushedAt": "2026-11-27T16:21:41Z",
+  "topics": [
+    "agents",
+    "infrastructure",
+    "railway"
+  ],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "Agent skills for Railway, following the Agent Skills format.\n\nThis repository also includes Railway plugin packaging for ChatGPT, OpenAI Codex,\n\nClaude Code, Grok Build, Cursor, and Google Antigravity. Each plugin package includes the\n\n`use-railway` Agent Skill and Railway's hosted MCP server. Railway is also\n\navailable as a connector for Claude.\n\nRailway agent setup\n\nTo install the Railway CLI and configure agent support, run:\n\nThis installs the Railway CLI and skills, configures the Railway MCP server for",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}

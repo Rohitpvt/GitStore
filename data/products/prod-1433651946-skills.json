@@ -1,0 +1,28 @@
+{
+  "id": "prod-1433651946-skills",
+  "slug": "skills",
+  "displayName": "skills",
+  "tagline": "Caldo's skills",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "source-archive.zip",
+  "repoOwner": "caldoai",
+  "repoName": "skills",
+  "repoUrl": "https://github.com/caldoai/skills",
+  "downloadUrl": "https://github.com/caldoai/skills/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/334614683?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 1589,
+  "pushedAt": "2026-11-18T06:39:49Z",
+  "topics": [],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "Install with the skills CLI, which works with Claude Code, Cursor, Codex and other agents:\n\nTo install a single skill:\n\nOr, in Claude Code, add this repo as a plugin marketplace:\n\nThen install a skill with the command in its row of the table below.\n\nTo install by hand instead, copy a skill's folder into `~/.claude/skills/`.\n\n| Skill | Description | Install |\n\n| --- | --- | --- |\n\n| untangle-codebase | Untangle a codebase for agents. | `/plugin install untangle-codebase@caldo-skills` |",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}

@@ -1,0 +1,37 @@
+{
+  "id": "prod-872119017-scrapling",
+  "slug": "scrapling",
+  "displayName": "Scrapling",
+  "tagline": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://di",
+  "category": "web-template",
+  "platforms": [
+    "web"
+  ],
+  "version": "main",
+  "assetName": "https://scrapling.readthedocs.io/en/latest/",
+  "repoOwner": "D4Vinci",
+  "repoName": "Scrapling",
+  "repoUrl": "https://github.com/D4Vinci/Scrapling",
+  "downloadUrl": "https://scrapling.readthedocs.io/en/latest/",
+  "iconUrl": "https://avatars.githubusercontent.com/u/20604835?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 107029,
+  "pushedAt": "2026-11-29T12:38:06Z",
+  "topics": [
+    "ai",
+    "ai-scraping",
+    "automation",
+    "crawler",
+    "crawling",
+    "crawling-python",
+    "data",
+    "data-extraction"
+  ],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "Effortless Web Scraping for the Modern Web\n\nSelection methods\n\nScrapling is a Python Web Scraping framework that brings fast HTTP requests, stealth browsers, powerful parsing, and concurrent crawling into one library.\n\nScrape static pages, render JavaScript, interact with websites, and extract data from the API calls behind them. Build crawlers with reusable sessions, proxy rotation, automatic retries, pause/resume, and built-in data exports.\n\nUse it from Python, the terminal, or your AI agent through its MCP server and Agent Skill. From extracting a few fields to collecting a whole website as clean Markdown, Scrapling covers the full scraping workflow.\n\nWhat you can do with Scrapling\n\n**Fetch & interact**: Fast HTTP requests, stealth browsers, JavaScript rendering, Cloudflare Turnstile/Interstitial handling, persistent sessions, and background API capture.\n\n**Parse & extract**: CSS, XPath, text and regex search, adaptive element tracking, similar-element matching, and clean Markdown output.",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}

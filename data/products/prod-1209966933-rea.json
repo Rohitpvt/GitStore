@@ -1,0 +1,40 @@
+{
+  "id": "prod-1209966933-rea",
+  "slug": "rea",
+  "displayName": "rea",
+  "tagline": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "source-archive.zip",
+  "repoOwner": "morluto",
+  "repoName": "rea",
+  "repoUrl": "https://github.com/morluto/rea",
+  "downloadUrl": "https://github.com/morluto/rea/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/76467478?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 483099,
+  "pushedAt": "2026-11-29T18:06:46Z",
+  "topics": [
+    "agent-skills",
+    "ai",
+    "android",
+    "claude-code",
+    "cli",
+    "cpp",
+    "dsh-plugin",
+    "html"
+  ],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "**English** · 简体中文 · 繁體中文 · 日本語 · 한국어 · Türkçe · Русский · Tiếng Việt · ไทย · Deutsch · Español · Français · Українська · Polski · Português (Brasil) · العربية · فارسی · Bahasa Indonesia · Italiano\n\n· Ελληνικά · മലയാളം · Roman Urdu · Română · Български\n\nREA: Reverse Engineer Anything\n\nOne MCP for reverse engineering across binaries, applications, and runtime behavior.\n\n**See a feature you like. Understand how it works, down to the binary level.**\n\nhttps://github.com/morluto/rea/stargazers\n\nhttps://www.npmjs.com/package/rea-agents\n\nhttps://discord.gg/GkcryMnJDM",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": [
+    "https://skills.sh/b/morluto/rea?style=flat-square",
+    "https://raw.githubusercontent.com/morluto/rea/main/website/public/assets/figures/rea-investigation-flow.svg"
+  ]
+}

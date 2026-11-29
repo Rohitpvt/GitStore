@@ -1,0 +1,41 @@
+{
+  "id": "prod-1361022343-gravitas",
+  "slug": "gravitas",
+  "displayName": "Gravitas",
+  "tagline": "Make Gemini code like Claude Models. Forces it to inspect files before editing, plan changes, test its work, and back up every “done” with a",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "source-archive.zip",
+  "repoOwner": "udaysharmadev",
+  "repoName": "Gravitas",
+  "repoUrl": "https://github.com/udaysharmadev/Gravitas",
+  "downloadUrl": "https://github.com/udaysharmadev/Gravitas/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/164750393?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 797,
+  "pushedAt": "2026-11-03T14:09:22Z",
+  "topics": [
+    "agent-skills",
+    "antigravity-skills",
+    "gemini",
+    "prompt-engineering",
+    "skills"
+  ],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "Gives Gemini Claude-grade engineering discipline: read before writing, plan in proportion to risk, verify against executed evidence, and report only what the evidence supports.\n\nGRAVITAS is an open-source reliability runtime for AI coding agents. It ships as portable Agent Skills plus optional host enforcement (an Antigravity plugin and an OpenCode shim) backed by one policy engine. The goal is a coding workflow whose claims can be checked after the fact: scoped changes, executed validators, tamper-evident records, and a completion gate that refuses to pass on stale or missing proof.\n\nGRAVITAS changes the engineering process, not model weights.\n\nhttps://github.com/udaysharmadev/Gravitas/actions/workflows/gravitas.yml https://skills.sh/udaysharmadev/gravitas LICENSE docs/production-readiness.md\n\nResearch preview: comparative performance is not yet measured.\n\nCoding agents fail in predictable ways. They edit files they never read. They make broad changes for narrow tasks. They run no tests, or run them before the final edit and report the old green result. They retry the exact call that just failed. And they announce completion that no record supports. Each of these is a process failure, not a capability failure: the model could have done the right thing, but nothing in the loop required it.\n\nGravitas puts those requirements into the loop. Six invariants state them. Skills teach them. Hooks and guards enforce the subset that can be checked mechanically. Validators produce the e",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": [
+    "https://skills.sh/b/udaysharmadev/gravitas",
+    "https://api.star-history.com/svg?repos=udaysharmadev/Gravitas&type=timeline",
+    "https://github.com/udaysharmadev.png?size=100",
+    "https://github.com/devuuuxd.png?size=100",
+    "https://github.com/mananbharti.png?size=100",
+    "https://github.com/RudraMakwana257.png?size=100"
+  ]
+}

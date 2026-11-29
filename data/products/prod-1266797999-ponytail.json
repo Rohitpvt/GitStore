@@ -1,0 +1,37 @@
+{
+  "id": "prod-1266797999-ponytail",
+  "slug": "ponytail",
+  "displayName": "ponytail",
+  "tagline": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "source-archive.zip",
+  "repoOwner": "DietrichGebert",
+  "repoName": "ponytail",
+  "repoUrl": "https://github.com/DietrichGebert/ponytail",
+  "downloadUrl": "https://github.com/DietrichGebert/ponytail/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/137048761?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 201293,
+  "pushedAt": "2026-11-22T02:31:58Z",
+  "topics": [
+    "agent-skills",
+    "ai-agents",
+    "claude",
+    "claude-code",
+    "claude-code-plugin",
+    "cursor-rules",
+    "developer-tools",
+    "llm"
+  ],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "He says nothing. He writes one line. It works.\n\nPonytail 5: rebuilt from the ground up.\n\n-53% code &middot; -41% time &middot; -26% cost &middot; -45% tokens\n\nAnd yet: 98% of risky logic ships with a test. Without Ponytail: 68%.\n\nBenchmarked in Claude Code, the same agent with and without the skill: 39 tasks including a real FastAPI + React repo, Opus 5.5, 5 runs each. Details.\n\nEspañol &middot; 한국어 &middot; 简体中文 &middot; 日本語\n\nYou know him. Long ponytail. Oval glasses. Has been at the company longer than the version control. You show him fifty lines; he looks at them, says nothing, and replaces them with one.\n\nPonytail puts him inside your AI agent.",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}

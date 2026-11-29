@@ -14,7 +14,7 @@
   "repoUrl": "https://github.com/Rohitpvt/Study-Portal",
   "downloadUrl": "https://study-portal-final-123.vercel.app",
   "iconUrl": "https://avatars.githubusercontent.com/u/78869336?v=4",
-  "featured": true,
+  "featured": false,
   "verifiedOwner": true,
   "publishedAt": "2026-11-28T16:54:51.134Z",
   "description": "A production-grade, full-stack academic resource hub for Christ University students and faculty — built with **FastAPI**, **React (Vite + Tailwind CSS)**, and an **AI-powered RAG engine** for intelligent syllabus querying.\n\nhttps://study-portal-final-123.vercel.app\n\nhttps://intel-ai-backend-zk22.onrender.com\n\nhttps://intel-ai-backend-zk22.onrender.com/docs\n\n| :--- | :--- | :--- |\n\n| **Frontend Portal** | Vercel | study-portal-final-123.vercel.app | `Live (200 OK)` |\n\n| **Backend API** | Render | intel-ai-backend-zk22.onrender.com | `Live (200 OK)` |\n\n| **Interactive API Docs** | Render / Swagger | intel-ai-backend-zk22.onrender.com/docs | `Live (200 OK)` |",

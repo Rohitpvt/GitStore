@@ -1,0 +1,30 @@
+{
+  "id": "prod-1438623288-unslop",
+  "slug": "unslop",
+  "displayName": "unslop",
+  "tagline": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "source-archive.zip",
+  "repoOwner": "heydamir",
+  "repoName": "unslop",
+  "repoUrl": "https://github.com/heydamir/unslop",
+  "downloadUrl": "https://github.com/heydamir/unslop/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/97800728?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 23466,
+  "pushedAt": "2026-11-15T00:55:20Z",
+  "topics": [],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "Created by Damir Sokolovsky (@heydamir), who started the Unslopping series on X.\n\nunslop is a skill for Claude Code, Codex and Google Antigravity that turns vibecoded, AI-looking UI into a designed interface with its own character. It finds the slop first, the purple gradients, glows, emoji labels, shouty copy and uneven spacing, then sets a direction from your product and fixes the screen pass by pass like a designer doing a redline review. It works in whatever your screen is built with, like Next.js, React, Vue, Svelte, Tailwind or plain HTML and CSS, on dashboards, apps and landing pages, and even on a live site when all you have is a link.\n\nFor Claude Code, install it as a plugin. Run this in a terminal to get it in every project:\n\nOn an older Claude Code without `--marketplace`, the same in two steps:\n\nTo get it in a single project only, run the install from that project's root folder, the one you start Claude Code in, and add `--scope local`. To turn it on for everyone who works in the project, add `--scope project` instead and commit `.claude/settings.json`. Each teammate then runs this once in their own copy of the project:\n\nThen start a new Claude Code session, or run `/reload-plugins` in one that is already open.\n\nTo update, run `claude plugin update unslop@heydamir`, or turn on auto-update for the heydamir marketplace under Marketplaces in `/plugin`.\n\nIf you copied unslop into `~/.claude/skills/` or a project's `.claude/skills/` before, delete that copy, or `/unslo",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": [
+    "https://raw.githubusercontent.com/heydamir/unslop/main/skills/unslop/references/refs/story-dashboard-frames.webp"
+  ]
+}

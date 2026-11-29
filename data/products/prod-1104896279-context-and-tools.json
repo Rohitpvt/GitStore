@@ -1,0 +1,28 @@
+{
+  "id": "prod-1104896279-context-and-tools",
+  "slug": "context-and-tools",
+  "displayName": "context-and-tools",
+  "tagline": "Netlify Context and Tools",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "source-archive.zip",
+  "repoOwner": "netlify",
+  "repoName": "context-and-tools",
+  "repoUrl": "https://github.com/netlify/context-and-tools",
+  "downloadUrl": "https://github.com/netlify/context-and-tools/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/7892489?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 57,
+  "pushedAt": "2026-11-27T13:32:37Z",
+  "topics": [],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "Netlify Context and Tools\n\nPublic Netlify skills for AI coding agents. Each skill is a focused, factual reference for a Netlify platform primitive — designed to help agents build correctly on Netlify without needing to search docs.\n\n| Skill | What it covers |\n\n| netlify-functions | Serverless functions — modern syntax, routing, background/scheduled/streaming |\n\n| netlify-edge-functions | Edge compute — Deno runtime, middleware, geolocation |\n\n| netlify-blobs | Object storage — key-value and binary data |\n\n| netlify-database | Managed Postgres (Neon) with Drizzle ORM and migrations |\n\n| netlify-image-cdn | Image transformation and optimization via CDN |",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}

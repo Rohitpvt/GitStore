@@ -1,0 +1,28 @@
+{
+  "id": "prod-1222917575-hallmark",
+  "slug": "hallmark",
+  "displayName": "hallmark",
+  "tagline": "Anti-AI-slop design skill for Claude Code, Cursor, and Codex.",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "source-archive.zip",
+  "repoOwner": "Nutlope",
+  "repoName": "hallmark",
+  "repoUrl": "https://github.com/Nutlope/hallmark",
+  "downloadUrl": "https://github.com/Nutlope/hallmark/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/63742054?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 62838,
+  "pushedAt": "2026-11-11T11:56:16Z",
+  "topics": [],
+  "publishedAt": "2026-11-29T18:07:29.456Z",
+  "description": "**A design skill for Claude Code, Codex, Cursor and OpenCode that refuses to look AI-generated.**\n\nusehallmark.com &nbsp;·&nbsp; fifty themes &nbsp;·&nbsp; custom on request &nbsp;·&nbsp; redesign and audit by name\n\nMade by Together AI.\n\nHallmark holds a hard floor and then gets out of the way. It deals three themes from a catalog of fifty materials, builds the page around what the visitor came to do, and lints the result in a real browser against the tells that read as machine-made: the eyebrow above every heading, tracked-capital labels, one coloured word in a headline, a page of empty frames or nothing but photographs, a hero that misses its screen, an email sign-up at the end of every page, a form that says thanks without sending anything. A fresh-context reviewer gets the last word.\n\nThe gates come in tiers. The **Floor** never ships (contrast, focus, reduced motion, invented facts, a broken phone layout). **Reflex** gates are the defaults a model falls into; a build with a reason may overrule one on the record. **Finish** checks are craft detail that never blocks a ship.\n\n**Fifty themes.** Each is a material (paper, type, colour, surfaces, its own components and texture) with a picture of a finished page, and the build lays out its own page in it.\n\n**Built from the job.** A booking page books, a shop sells, a newsletter subscribes: the action sits where the category puts it, and the page ends on it.\n\n**Custom.** Ask for a custom page and Hallmark designs from your promp",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}
