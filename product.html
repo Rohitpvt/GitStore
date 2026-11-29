@@ -189,11 +189,11 @@
                     <span id="gh-updated">--</span>
                   </div>
                   ${p.sha256 ? `
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px dashed var(--glass-border);">
-                      <span class="text-muted">SHA-256</span>
-                      <div style="display:flex; align-items:center; gap:6px; min-width:0;">
-                        <code class="tech-label" style="font-size:0.75rem;" title="${escapeHtml(p.sha256)}">${escapeHtml(p.sha256.slice(0, 10))}...${escapeHtml(p.sha256.slice(-8))}</code>
-                        <button type="button" class="btn btn-sm" style="padding:3px 8px; font-size:0.68rem;" data-copy-text="${escapeHtml(p.sha256)}">Copy</button>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:10px; border-top:1px dashed var(--glass-border);">
+                      <span class="text-muted" style="white-space:nowrap; flex-shrink:0;">SHA-256</span>
+                      <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                        <code style="font-family:var(--font-tech); font-size:0.78rem; color:var(--text-primary); letter-spacing:0.02em; white-space:nowrap;" title="${escapeHtml(p.sha256)}">${escapeHtml(p.sha256.slice(0, 6))}...${escapeHtml(p.sha256.slice(-6))}</code>
+                        <button type="button" class="btn btn-sm" style="padding:4px 10px; font-size:0.68rem; white-space:nowrap; flex-shrink:0;" data-copy-text="${escapeHtml(p.sha256)}">Copy</button>
                       </div>
                     </div>
                   ` : ""}
@@ -202,7 +202,7 @@
                   <div style="margin-bottom:18px; padding:12px; border:1px solid var(--glass-border); background:var(--bg-secondary);">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
                       <span class="tech-label">ONE_CLICK_INSTALL</span>
-                      <button type="button" class="btn btn-sm" style="padding:3px 8px; font-size:0.68rem;" data-copy-text="${escapeHtml(installCmd)}">Copy</button>
+                      <button type="button" class="btn btn-sm" style="padding:4px 10px; font-size:0.68rem; white-space:nowrap; flex-shrink:0;" data-copy-text="${escapeHtml(installCmd)}">Copy</button>
                     </div>
                     <code style="display:block; font-size:0.78rem; color:var(--accent-green); overflow-x:auto; white-space:nowrap; padding-bottom:2px;">${escapeHtml(installCmd)}</code>
                   </div>
