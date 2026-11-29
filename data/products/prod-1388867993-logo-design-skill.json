@@ -1,0 +1,44 @@
+{
+  "id": "prod-1388867993-logo-design-skill",
+  "slug": "logo-design-skill",
+  "displayName": "logo-design-skill",
+  "tagline": "A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,4",
+  "category": "desktop-app",
+  "platforms": [
+    "windows"
+  ],
+  "version": "v1.4.5",
+  "assetName": "logo-design-lite.zip",
+  "repoOwner": "kaankiziltug",
+  "repoName": "logo-design-skill",
+  "repoUrl": "https://github.com/kaankiziltug/logo-design-skill",
+  "downloadUrl": "https://github.com/kaankiziltug/logo-design-skill/releases/download/v1.4.5/logo-design-lite.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/119437067?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 8073,
+  "pushedAt": "2026-11-13T16:32:36Z",
+  "topics": [
+    "agent-skills",
+    "branding",
+    "claude",
+    "claude-skills",
+    "codex",
+    "gemini-cli",
+    "logo-design",
+    "svg"
+  ],
+  "publishedAt": "2026-11-29T16:47:27.772Z",
+  "description": "Logo Design Skill for Claude & AI Agents\n\nhttps://github.com/sponsors/kaankiziltug https://github.com/kaankiziltug/logo-design-skill/actions/workflows/test.yml #\n\nA comprehensive **logo-design skill** that turns Claude — or any agent that supports Agent Skills, such as Gemini\n\nCLI, Codex CLI, Cursor or GitHub Copilot — into a disciplined identity designer, from the first brief to\n\nproduction-ready SVG files and brand guidelines.\n\n**Principles & process** — discovery and briefs, word mapping, choosing the right mark type, concepting,\n\ngeometric construction, optical corrections (overshoot, bone effect, irradiation…), colour, typography, lockups,\n\ntesting, presentation, delivery, redesigns and identity systems.",
+  "assetSizeBytes": 301529,
+  "sha256": "d852505386c460de4b9891a96b85dfc433f74f7a0ad25fb5a40910df355fb95b",
+  "releaseNotes": "**Bug fixes for exports and presentation boards.**\n\n- **Exported SVG titles are escaped.** A `--title` with an ampersand, such as \"Marlow & Finch\", produced SVG files that wouldn't open, and markup in a title could turn into SVG elements. Titles are now escaped in every exported variant. Thanks @andromia3 (#6)!\n- **Mockup handles are clean.** Presentation boards turned brand names with punctuation into handles like `alex@marlow&finch.com`. Handles, e-mail addresses and domains now keep only letters and digits, with accents folded (\"Café\" → \"cafe\").\n- **More tests in CI.** Unit tests now run on Windows, macOS and Linux on every pull request, alongside the end-to-end smoke test.\n\nUpdate in Claude Code: `/plugin marketplace update logo-design-skill`\nClaude.ai / Desktop: download `logo-design.zip` (or `logo-design-lite.zip`) and re-upload it under Settings → Capabilities → Skills.\nCursor, Copilot, Codex, Gemini CLI and other agents: `npx skills add kaankiziltug/logo-design-skill`, or copy `skills/logo-design/` into your agent's skills folder.",
+  "promoImages": [
+    "https://raw.githubusercontent.com/kaankiziltug/logo-design-skill/main/docs/images/hero.png",
+    "https://raw.githubusercontent.com/kaankiziltug/logo-design-skill/main/docs/images/covers-28.png",
+    "https://raw.githubusercontent.com/kaankiziltug/logo-design-skill/main/docs/images/kiln-concepts.png",
+    "https://raw.githubusercontent.com/kaankiziltug/logo-design-skill/main/docs/images/kiln-board.png",
+    "https://raw.githubusercontent.com/kaankiziltug/logo-design-skill/main/docs/images/zestly-concepts.png",
+    "https://raw.githubusercontent.com/kaankiziltug/logo-design-skill/main/docs/images/zestly-board.png"
+  ]
+}

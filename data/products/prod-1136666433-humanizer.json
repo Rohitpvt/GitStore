@@ -1,0 +1,39 @@
+{
+  "id": "prod-1136666433-humanizer",
+  "slug": "humanizer",
+  "displayName": "humanizer",
+  "tagline": "Agent skill that removes signs of AI-generated writing from text",
+  "category": "desktop-app",
+  "platforms": [
+    "windows"
+  ],
+  "version": "v2.11.1",
+  "assetName": "humanizer-skill.zip",
+  "repoOwner": "blader",
+  "repoName": "humanizer",
+  "repoUrl": "https://github.com/blader/humanizer",
+  "downloadUrl": "https://github.com/blader/humanizer/releases/download/v2.11.1/humanizer-skill.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/1672?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 74920,
+  "pushedAt": "2026-11-19T18:53:14Z",
+  "topics": [
+    "agent-skills",
+    "ai-humanizer",
+    "ai-writing",
+    "chatgpt",
+    "claude",
+    "claude-code",
+    "codex",
+    "cursor"
+  ],
+  "publishedAt": "2026-11-29T16:47:27.772Z",
+  "description": "sponsored by cfo.ai\n\nhttps://github.com/blader/humanizer/stargazers https://skills.sh/blader/humanizer\n\nHumanizer makes AI-written text sound like a person wrote it, without changing what it says. It is built on Wikipedia's Signs of AI writing, the guide Wikipedia editors use to catch AI-generated text, and it works in Claude Code, Codex, and any other agent that supports skills.\n\nI'm thrilled to announce that shared drafts are finally here! 🚀 For months, our own team was drowning in files named final_v7.docx — and we knew there had to be a better way. Now two people can edit the same doc at once, with every change appearing live for both of them. It's not just a feature; it's a whole new way to collaborate. Comments stay anchored to the exact sentence they reference, even as the text around them evolves. And the best part? It's available today on every plan, completely free. Let that sink in.\n\nShared drafts are out today. For months our own team passed around files named final_v7.docx, and we got sick of it. Now two people can edit the same doc at once and see each other's changes as they type. Comments stay attached to the sentence they're about, even when the text around it changes. It's free on every plan.\n\nIn a blind test, judges preferred Humanizer's rewrite over the original AI text 16 times out of 16 (#229).\n\nHumanizer edits for human readers. It does not try to get past AI detectors, and detectors still flag most of its output.\n\nThe five strongest tells",
+  "assetSizeBytes": 11877,
+  "sha256": "dc8fa1fde55af77107b49213a628461e8a27ee7b07a7c054786030a6ff720c3c",
+  "releaseNotes": "Claude Desktop can now install or replace Humanizer from the `humanizer-skill.zip` release asset. The archive contains one regular `humanizer/SKILL.md` file and no symbolic links, while the plugin package keeps its single canonical prompt.\n\nFixes #224.",
+  "promoImages": [
+    "https://skills.sh/b/blader/humanizer"
+  ]
+}

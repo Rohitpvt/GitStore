@@ -1,8 +1,72 @@
 {
-  "generatedAt": "2026-11-29T13:27:25.746Z",
-  "batchNumber": 5,
-  "totalProducts": 3,
+  "generatedAt": "2026-11-29T16:47:27.772Z",
+  "batchNumber": 6,
+  "totalProducts": 5,
   "products": [
+    {
+      "id": "prod-1388867993-logo-design-skill",
+      "slug": "logo-design-skill",
+      "displayName": "logo-design-skill",
+      "tagline": "A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,4",
+      "category": "desktop-app",
+      "platforms": [
+        "windows"
+      ],
+      "version": "v1.4.5",
+      "assetName": "logo-design-lite.zip",
+      "repoOwner": "kaankiziltug",
+      "repoName": "logo-design-skill",
+      "repoUrl": "https://github.com/kaankiziltug/logo-design-skill",
+      "downloadUrl": "https://github.com/kaankiziltug/logo-design-skill/releases/download/v1.4.5/logo-design-lite.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/119437067?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 8073,
+      "pushedAt": "2026-11-13T16:32:36Z",
+      "topics": [
+        "agent-skills",
+        "branding",
+        "claude",
+        "claude-skills",
+        "codex",
+        "gemini-cli",
+        "logo-design",
+        "svg"
+      ],
+      "publishedAt": "2026-11-29T16:47:27.772Z"
+    },
+    {
+      "id": "prod-1136666433-humanizer",
+      "slug": "humanizer",
+      "displayName": "humanizer",
+      "tagline": "Agent skill that removes signs of AI-generated writing from text",
+      "category": "desktop-app",
+      "platforms": [
+        "windows"
+      ],
+      "version": "v2.11.1",
+      "assetName": "humanizer-skill.zip",
+      "repoOwner": "blader",
+      "repoName": "humanizer",
+      "repoUrl": "https://github.com/blader/humanizer",
+      "downloadUrl": "https://github.com/blader/humanizer/releases/download/v2.11.1/humanizer-skill.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/1672?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 74920,
+      "pushedAt": "2026-11-19T18:53:14Z",
+      "topics": [
+        "agent-skills",
+        "ai-humanizer",
+        "ai-writing",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "publishedAt": "2026-11-29T16:47:27.772Z"
+    },
     {
       "id": "prod-1329069034-fairtab",
       "slug": "fairtab",
