@@ -52,6 +52,7 @@
     import { syncNavAuth, watchAuth, getGithubProviderInfo } from "./assets/js/auth.js";
     import { isVerifiedRegisteredUser, fetchProductReviews, postProductReview, deleteProductReview } from "./assets/js/reviews.js";
     import { isBookmarked, toggleBookmark } from "./assets/js/profile.js";
+    import { fetchGitHubReadme, renderGitHubReadme } from "./assets/js/readme.js";
     import { db } from "./assets/js/firebase-config.js";
     import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -151,9 +152,15 @@
                   <div class="stat-tile"><div class="tech-label">ISSUES</div><div id="gh-issues" class="stat-tile-value text-pink" style="font-size:1.25rem;">--</div></div>
                 </div>
 
-                <hr style="border:none; border-top:1px solid var(--glass-border); margin:20px 0;" />
-                <span class="tech-label">ABOUT_THIS_RELEASE</span>
-                <p style="margin-top:10px; white-space:pre-line; color:var(--text-primary);">${escapeHtml(p.description || p.tagline)}</p>
+                <div class="readme-box">
+                  <div class="readme-box-header">
+                    <span class="tech-label text-cyan">README.md // REPOSITORY_OVERVIEW</span>
+                    <a class="tech-label" href="${escapeHtml(safeUrl(p.repoUrl))}#readme" target="_blank" rel="noopener noreferrer" style="color:var(--text-muted);">VIEW ON GITHUB &nearr;</a>
+                  </div>
+                  <div id="repo-readme-body" class="github-readme">
+                    ${renderGitHubReadme(p.description || p.tagline, { owner: p.repoOwner, repo: p.repoName })}
+                  </div>
+                </div>
 
                 ${p.releaseNotes ? `
                   <hr style="border:none; border-top:1px solid var(--glass-border); margin:20px 0;" />
@@ -593,12 +600,23 @@
             }
           });
 
-          // Enrich with live GitHub repository stats & contributors (cached 10m in sessionStorage)
+          // Enrich with live GitHub repository stats, README.md & contributors (cached 10m in sessionStorage)
           const repoSlug = `${encodeURIComponent(p.repoOwner)}/${encodeURIComponent(p.repoName)}`;
           Promise.all([
             fetchGitHubCached(`gh-repo:${p.repoOwner}/${p.repoName}`, `repos/${repoSlug}`),
-            fetchGitHubCached(`gh-contrib:${p.repoOwner}/${p.repoName}`, `repos/${repoSlug}/contributors?per_page=8`)
-          ]).then(([repoInfo, contributors]) => {
+            fetchGitHubCached(`gh-contrib:${p.repoOwner}/${p.repoName}`, `repos/${repoSlug}/contributors?per_page=8`),
+            fetchGitHubReadme(p.repoOwner, p.repoName)
+          ]).then(([repoInfo, contributors, liveReadme]) => {
+            if (liveReadme) {
+              const readmeEl = document.getElementById("repo-readme-body");
+              if (readmeEl) {
+                readmeEl.innerHTML = renderGitHubReadme(liveReadme, {
+                  owner: p.repoOwner,
+                  repo: p.repoName,
+                  branch: repoInfo?.default_branch || "HEAD"
+                });
+              }
+            }
             if (repoInfo) {
               document.getElementById("gh-stars").textContent = String(repoInfo.stargazers_count ?? 0);
               document.getElementById("gh-forks").textContent = String(repoInfo.forks_count ?? 0);

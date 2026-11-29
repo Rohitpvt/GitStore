@@ -285,3 +285,221 @@ main,
     padding: var(--space-md);
   }
 }
+
+/* GitHub README Viewer (Product Page) */
+.readme-box {
+  margin-top: 20px;
+  border: 1px solid var(--glass-border);
+  background: rgba(4, 4, 5, 0.72);
+  overflow: hidden;
+}
+
+.readme-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.github-readme {
+  padding: 22px 24px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.github-readme > :first-child {
+  margin-top: 0;
+}
+
+.github-readme > :last-child {
+  margin-bottom: 0;
+}
+
+.github-readme h1,
+.github-readme h2,
+.github-readme h3,
+.github-readme h4,
+.github-readme h5,
+.github-readme h6 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin: 1.4em 0 0.65em;
+  line-height: 1.3;
+}
+
+.github-readme h1 {
+  font-size: 1.6rem;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.github-readme h2 {
+  font-size: 1.3rem;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.github-readme h3 { font-size: 1.12rem; }
+.github-readme h4 { font-size: 1rem; color: var(--accent-cyan); }
+
+.github-readme p {
+  margin: 0 0 1em;
+}
+
+.github-readme a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+.github-readme a:hover {
+  text-decoration: underline;
+}
+
+.github-readme hr {
+  border: none;
+  border-top: 1px solid var(--glass-border);
+  margin: 20px 0;
+}
+
+.github-readme ul,
+.github-readme ol {
+  margin: 0 0 1em;
+  padding-left: 1.5em;
+}
+
+.github-readme li {
+  margin: 0.35em 0;
+}
+
+.github-readme li.readme-task {
+  list-style: none;
+  margin-left: -1.2em;
+}
+
+.github-readme code {
+  font-family: var(--font-tech);
+  font-size: 0.85em;
+  padding: 0.15em 0.4em;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--accent-green);
+}
+
+.github-readme pre {
+  margin: 0 0 1.1em;
+  padding: 14px 16px;
+  background: #040405;
+  border: 1px solid var(--glass-border);
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+.github-readme pre code {
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+}
+
+.github-readme blockquote {
+  margin: 0 0 1em;
+  padding: 8px 16px;
+  border-left: 3px solid var(--accent-cyan);
+  background: rgba(5, 217, 232, 0.05);
+  color: var(--text-muted);
+}
+
+.github-readme blockquote.readme-alert-tip {
+  border-left-color: var(--accent-green);
+  background: rgba(0, 255, 102, 0.05);
+}
+
+.github-readme blockquote.readme-alert-important {
+  border-left-color: var(--accent-cyan);
+  background: rgba(5, 217, 232, 0.06);
+}
+
+.github-readme blockquote.readme-alert-warning,
+.github-readme blockquote.readme-alert-caution {
+  border-left-color: var(--accent-pink);
+  background: rgba(255, 42, 109, 0.06);
+}
+
+.github-readme .readme-alert-title {
+  display: block;
+  font-family: var(--font-tech);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.github-readme .readme-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 1em;
+}
+
+.github-readme table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1em;
+  font-size: 0.88rem;
+}
+
+.github-readme th,
+.github-readme td {
+  padding: 10px 12px;
+  border: 1px solid var(--glass-border);
+  vertical-align: top;
+}
+
+.github-readme th {
+  background: var(--bg-secondary);
+  font-family: var(--font-tech);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.github-readme img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.github-readme img.readme-badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 2px 3px;
+  border-radius: 2px;
+}
+
+.github-readme details {
+  margin: 0 0 1em;
+  padding: 10px 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--bg-secondary);
+}
+
+.github-readme summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-cyan);
+}
+
+.github-readme [align="center"] {
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .github-readme {
+    padding: 16px;
+  }
+}
