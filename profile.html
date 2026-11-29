@@ -139,9 +139,10 @@
             </div>
             <a class="btn btn-sm" href="./dashboard.html?all=1">All &rarr;</a>
           </div>
-          <div id="recent-releases-list" style="display:flex; flex-direction:column; gap:10px;">
+          <div id="recent-releases-list" style="display:flex; flex-direction:column; gap:10px; max-height:520px; overflow-y:auto; padding-right:4px;">
             <p class="text-muted">Loading your submissions...</p>
           </div>
+          <button id="toggle-all-releases-btn" type="button" class="btn btn-sm" style="display:none; width:100%; margin-top:12px;"></button>
         </section>
       </div>
 
@@ -284,7 +285,10 @@
         }
 
         const listEl = document.getElementById("recent-releases-list");
+        const toggleAllBtn = document.getElementById("toggle-all-releases-btn");
         const filterBtns = document.querySelectorAll("[data-release-filter]");
+        const RECENT_LIMIT = 5;
+        let showAllReleases = false;
 
         function renderReleases(filterKey = "all") {
           const filtered = allReleases.filter((item) => {
@@ -295,13 +299,24 @@
           });
 
           if (filtered.length === 0) {
+            toggleAllBtn.style.display = "none";
             listEl.innerHTML = allReleases.length === 0
               ? `<p class="text-muted">No releases submitted yet. <a class="text-cyan" href="./submit.html">Drop your first app &rarr;</a></p>`
               : `<p class="text-muted">No releases in this category.</p>`;
             return;
           }
 
-          listEl.innerHTML = filtered.map((item) => {
+          const visible = showAllReleases ? filtered : filtered.slice(0, RECENT_LIMIT);
+          if (filtered.length > RECENT_LIMIT) {
+            toggleAllBtn.style.display = "inline-flex";
+            toggleAllBtn.textContent = showAllReleases
+              ? `Show Recent (${RECENT_LIMIT})`
+              : `Show All (${filtered.length})`;
+          } else {
+            toggleAllBtn.style.display = "none";
+          }
+
+          listEl.innerHTML = visible.map((item) => {
             const badgeClass =
               item.status === "published" ? "badge-green" : item.status === "rejected" ? "badge-pink" : "badge-cyan";
             const link =
@@ -376,10 +391,16 @@
           }
         });
 
+        toggleAllBtn.addEventListener("click", () => {
+          showAllReleases = !showAllReleases;
+          renderReleases(activeFilterKey);
+        });
+
         filterBtns.forEach((btn) => {
           btn.addEventListener("click", () => {
             const key = btn.dataset.releaseFilter;
             activeFilterKey = key;
+            showAllReleases = false;
             filterBtns.forEach((b) => {
               const active = b === btn;
               b.setAttribute("aria-pressed", String(active));
