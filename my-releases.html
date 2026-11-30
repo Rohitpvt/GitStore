@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://github.com; object-src 'none'; base-uri 'self';" />
+  <title>All Releases // GitStore</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./explore.html">Explore</a></li>
+        <li><a href="./submit.html">Submit</a></li>
+        <li><a href="./dashboard.html">Queue</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="./profile.html">&larr; Profile</a>
+        <a class="btn btn-sm" href="./login.html" data-auth-guest>Sign In</a>
+        <a class="btn btn-sm" href="./profile.html" data-auth-user style="display:none;">Profile</a>
+        <a class="btn btn-sm btn-primary" href="./submit.html">+ Drop App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-top: 28px; margin-bottom: 20px;">
+      <div>
+        <span class="tech-label">DEVELOPER_ARCHIVE // ALL_SUBMISSIONS</span>
+        <h1 class="section-title">All Your Releases</h1>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn btn-sm" href="./dashboard.html">Active Queue</a>
+        <a class="btn btn-sm btn-green" href="./submit.html">+ Drop Repo</a>
+      </div>
+    </div>
+
+    <div id="releases-alert"></div>
+
+    <div class="filter-bar" style="margin-bottom:20px;">
+      <input id="releases-search" class="input" type="search" placeholder="Search by app name, repo, or asset..." style="flex:1; min-width:220px;" />
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-green" data-filter="all">All (<span id="cnt-all">0</span>)</button>
+        <button type="button" class="btn btn-sm" data-filter="published">Published (<span id="cnt-pub">0</span>)</button>
+        <button type="button" class="btn btn-sm" data-filter="queued">In Queue (<span id="cnt-queue">0</span>)</button>
+        <button type="button" class="btn btn-sm" data-filter="other">Rejected / Review (<span id="cnt-other">0</span>)</button>
+      </div>
+    </div>
+
+    <div id="releases-grid" class="card-grid">
+      <div class="glass-panel text-muted">Loading all your repositories...</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="20" height="20" />
+        <span>GITSTORE // ALL RELEASES</span>
+      </div>
+      <span>POWERED BY GITHUB PAGES + ACTIONS + FIREBASE</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { watchAuth, syncNavAuth, getGithubProviderInfo } from "./assets/js/auth.js";
+    import { fetchUserSubmissions } from "./assets/js/dashboard.js";
+    import { loadCatalog, escapeHtml, buildGitStoreBadgeMarkdown, copyWithFeedback } from "./assets/js/catalog.js";
+    import { deleteRejectedSubmission, queueProductRemoval } from "./assets/js/submit.js";
+
+    syncNavAuth();
+
+    const alertBox = document.getElementById("releases-alert");
+    const gridEl = document.getElementById("releases-grid");
+    const searchEl = document.getElementById("releases-search");
+    const filterBtns = document.querySelectorAll("[data-filter]");
+
+    let activeUser = null;
+    let allReleases = [];
+    let currentFilter = new URLSearchParams(window.location.search).get("filter") || "all";
+
+    function renderGrid() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = allReleases.filter((item) => {
+        if (currentFilter === "published" && item.status !== "published") return false;
+        if (currentFilter === "queued" && !["queued", "approved_for_batch", "removal_queued"].includes(item.status)) return false;
+        if (currentFilter === "other" && ["published", "queued", "approved_for_batch", "removal_queued"].includes(item.status)) return false;
+        if (!q) return true;
+        const hay = `${item.productData?.displayName || ""} ${item.repoOwner || ""} ${item.repoName || ""} ${item.assetName || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      filterBtns.forEach((b) => {
+        b.classList.toggle("btn-green", b.dataset.filter === currentFilter);
+      });
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = allReleases.length === 0
+          ? `<div class="glass-panel text-muted">No repositories submitted yet. <a class="text-cyan" href="./submit.html">Drop your first app &rarr;</a></div>`
+          : `<div class="glass-panel text-muted">No repositories match this filter.</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map((item, idx) => {
+        const seqNum = filtered.length - idx;
+        const badgeClass =
+          item.status === "published" ? "badge-green" : item.status === "rejected" ? "badge-pink" : "badge-cyan";
+        const linkHtml =
+          item.status === "published" && item.publishedProductId
+            ? `<button type="button" class="btn btn-sm" data-copy-badge="${escapeHtml(item.publishedProductId)}" title="Copy Markdown README badge">Badge</button><a class="btn btn-sm btn-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">View &nearr;</a>`
+            : `<span class="tech-label">QUEUE #${escapeHtml(item.queueNumber)}</span>`;
+
+        const itemKey = item.id || item.catalogId || "";
+        let deleteBtn = "";
+        if (item.status === "published" || item.status === "rejected") {
+          deleteBtn = `<button type="button" class="btn btn-sm btn-primary" style="padding:7px 10px;" data-delete-release="${escapeHtml(itemKey)}" title="${item.status === "rejected" ? "Delete rejected submission" : "Remove from GitStore"}" aria-label="Delete or remove release"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4h6v2"></path></svg></button>`;
+        }
+
+        let editLink = "";
+        if (item.id && (item.status === "published" || item.status === "rejected")) {
+          editLink = `<a class="btn btn-sm" href="./submit.html?edit=${encodeURIComponent(item.id)}">Edit &amp; Re-Queue</a>`;
+        } else if (item.catalogId) {
+          editLink = `<a class="btn btn-sm" href="./submit.html?editCatalog=${encodeURIComponent(item.catalogId)}">Edit &amp; Re-Queue</a>`;
+        }
+
+        return `
+          <article class="glass-panel crosshair-box" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
+                <span class="tech-label text-cyan">#${seqNum}${item.queueNumber && item.queueNumber !== "LIVE" ? ` · Q#${escapeHtml(item.queueNumber)}` : ""}</span>
+                <span class="badge ${badgeClass}" style="white-space:nowrap; flex-shrink:0;">${escapeHtml(item.status)}</span>
+              </div>
+              <h3 class="font-display" style="font-size:1.15rem; margin-bottom:4px; overflow-wrap:anywhere;">${escapeHtml(item.productData?.displayName || item.repoName)}</h3>
+              <div class="tech-label" style="color:var(--text-muted); margin-bottom:6px;">${escapeHtml(item.repoOwner)}/${escapeHtml(item.repoName)}</div>
+              <div class="tech-label" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(item.assetName)}">${escapeHtml(item.assetName)}</div>
+              ${item.status === "rejected" && item.rejectionReason ? `<div class="text-pink" style="font-size:0.82rem; margin-top:8px;">${escapeHtml(item.rejectionReason)}</div>` : ""}
+            </div>
+            <div style="display:flex; justify-content:flex-end; align-items:center; gap:8px; padding-top:10px; border-top:1px dashed var(--glass-border); flex-wrap:wrap;">
+              ${deleteBtn}
+              ${editLink}
+              ${linkHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateCounts() {
+      const pub = allReleases.filter((s) => s.status === "published").length;
+      const queued = allReleases.filter((s) => ["queued", "approved_for_batch", "removal_queued"].includes(s.status)).length;
+      const other = allReleases.length - pub - queued;
+      document.getElementById("cnt-all").textContent = String(allReleases.length);
+      document.getElementById("cnt-pub").textContent = String(pub);
+      document.getElementById("cnt-queue").textContent = String(queued);
+      document.getElementById("cnt-other").textContent = String(other);
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        renderGrid();
+      });
+    });
+
+    searchEl.addEventListener("input", renderGrid);
+
+    gridEl.addEventListener("click", async (e) => {
+      const badgeBtn = e.target.closest("button[data-copy-badge]");
+      if (badgeBtn) {
+        await copyWithFeedback(badgeBtn, buildGitStoreBadgeMarkdown(badgeBtn.dataset.copyBadge));
+        return;
+      }
+      const btn = e.target.closest("button[data-delete-release]");
+      if (!btn || !activeUser) return;
+      const key = btn.dataset.deleteRelease;
+      const target = allReleases.find((r) => (r.id || r.catalogId) === key);
+      if (!target) return;
+
+      const name = target.productData?.displayName || target.repoName || "this release";
+      const isRejected = target.status === "rejected" && target.id;
+      const msg = isRejected
+        ? `Permanently delete rejected submission "${name}"?`
+        : `Remove "${name}" from GitStore? It will be unpublished in the next 20-minute batch.`;
+      if (!window.confirm(msg)) return;
+
+      btn.disabled = true;
+      try {
+        if (isRejected) {
+          await deleteRejectedSubmission(target.id);
+          allReleases = allReleases.filter((r) => r.id !== target.id);
+          alertBox.innerHTML = `<div class="status-banner success">Deleted rejected submission <strong>${escapeHtml(name)}</strong>.</div>`;
+        } else {
+          const res = await queueProductRemoval(activeUser, target);
+          target.status = "removal_queued";
+          target.queueNumber = res.queueNumber;
+          alertBox.innerHTML = `<div class="status-banner success">Queued removal #${escapeHtml(res.queueNumber)} for <strong>${escapeHtml(name)}</strong>.</div>`;
+        }
+        updateCounts();
+        renderGrid();
+      } catch (err) {
+        alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+        btn.disabled = false;
+      }
+    });
+
+    watchAuth(async (user, configured) => {
+      activeUser = user;
+      if (!configured) {
+        alertBox.innerHTML = `<div class="status-banner error">Firebase is not configured.</div>`;
+        return;
+      }
+      if (!user) {
+        gridEl.innerHTML = `<div class="glass-panel"><a class="text-cyan" href="./login.html?next=./my-releases.html">Sign in with GitHub</a> to view all your releases.</div>`;
+        return;
+      }
+
+      const ghInfo = getGithubProviderInfo(user);
+      const username = ghInfo?.username || "";
+
+      const [subs, catalogData] = await Promise.all([
+        fetchUserSubmissions(user.uid),
+        loadCatalog().catch(() => ({ products: [] }))
+      ]);
+
+      const seenProductIds = new Set(subs.map((s) => s.publishedProductId).filter(Boolean));
+      const catalogMatches = (catalogData.products || [])
+        .filter((p) => username && p.repoOwner && p.repoOwner.toLowerCase() === username.toLowerCase() && !seenProductIds.has(p.id))
+        .map((p) => ({
+          catalogId: p.id,
+          status: "published",
+          publishedProductId: p.id,
+          assetName: p.assetName,
+          repoOwner: p.repoOwner,
+          repoName: p.repoName,
+          repoUrl: p.repoUrl,
+          version: p.version,
+          queueNumber: "LIVE",
+          productData: { displayName: p.displayName }
+        }));
+
+      allReleases = [...subs, ...catalogMatches];
+      updateCounts();
+      renderGrid();
+    });
+  </script>
+</body>
+</html>

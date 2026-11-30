@@ -84,9 +84,9 @@
   </main>
 
   <script type="module">
-    import { watchAuth, syncNavAuth, isAdminUser } from "./assets/js/auth.js";
+    import { watchAuth, syncNavAuth, isAdminUser, getGithubProviderInfo } from "./assets/js/auth.js";
     import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
-    import { escapeHtml, buildGitStoreBadgeMarkdown, copyWithFeedback } from "./assets/js/catalog.js";
+    import { loadCatalog, escapeHtml, buildGitStoreBadgeMarkdown, copyWithFeedback } from "./assets/js/catalog.js";
     import { updateAndRequeueSubmission } from "./assets/js/submit.js";
 
     syncNavAuth();
@@ -145,7 +145,28 @@
       adminLink.style.display = (await isAdminUser(user)) ? "inline-flex" : "none";
 
       try {
-        const items = await fetchUserSubmissions(user.uid);
+        const [subs, catalogData] = await Promise.all([
+          fetchUserSubmissions(user.uid),
+          loadCatalog().catch(() => ({ products: [] }))
+        ]);
+        const ghUsername = getGithubProviderInfo(user)?.username || "";
+        const seenProductIds = new Set(subs.map((s) => s.publishedProductId).filter(Boolean));
+        const catalogMatches = (catalogData.products || [])
+          .filter((p) => ghUsername && p.repoOwner && p.repoOwner.toLowerCase() === ghUsername.toLowerCase() && !seenProductIds.has(p.id))
+          .map((p) => ({
+            catalogId: p.id,
+            status: "published",
+            publishedProductId: p.id,
+            assetName: p.assetName,
+            repoOwner: p.repoOwner,
+            repoName: p.repoName,
+            repoUrl: p.repoUrl,
+            version: p.version,
+            queueNumber: "LIVE",
+            updatedAt: { toMillis: () => Date.parse(p.publishedAt || "") || 0 },
+            productData: { displayName: p.displayName }
+          }));
+        const items = [...subs, ...catalogMatches];
         const showAll = new URLSearchParams(window.location.search).get("all") === "1";
         const ONE_HOUR_MS = 60 * 60 * 1000;
         const nowMs = Date.now();
@@ -193,7 +214,8 @@
           return;
         }
         tbody.innerHTML = visibleItems
-          .map((item) => {
+          .map((item, idx) => {
+            const seqNum = visibleItems.length - idx;
             let noteHtml = `<span class="text-muted">Waiting for 20-min batch</span>`;
             let actionsHtml = "";
 
@@ -206,13 +228,18 @@
               noteHtml = `<span class="text-cyan" data-live-batch-eta>Going live in ${escapeHtml(countdownEl.textContent)}</span>`;
             }
 
-            if (item.status === "published" || item.status === "rejected") {
+            if (item.id && (item.status === "published" || item.status === "rejected")) {
               actionsHtml = `<a class="btn btn-sm" href="./submit.html?edit=${encodeURIComponent(item.id)}">Edit</a>` + (actionsHtml ? ` ${actionsHtml}` : "");
+            } else if (item.catalogId) {
+              actionsHtml = `<a class="btn btn-sm" href="./submit.html?editCatalog=${encodeURIComponent(item.catalogId)}">Edit</a>` + (actionsHtml ? ` ${actionsHtml}` : "");
             }
 
             return `
               <tr>
-                <td style="white-space:nowrap;"><strong>#${escapeHtml(item.queueNumber)}</strong></td>
+                <td style="white-space:nowrap;">
+                  <strong>#${seqNum}</strong>
+                  ${item.queueNumber && item.queueNumber !== "LIVE" ? `<div class="tech-label" style="font-size:0.68rem;">Q#${escapeHtml(item.queueNumber)}</div>` : ""}
+                </td>
                 <td style="white-space:nowrap;"><strong>${escapeHtml(item.productData?.displayName || item.repoName)}</strong></td>
                 <td style="max-width:260px;">
                   <div>${escapeHtml(item.repoOwner)}/${escapeHtml(item.repoName)}</div>

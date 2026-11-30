@@ -137,12 +137,12 @@
               <span class="tech-label">RECENT_ACTIVITY</span>
               <h3 class="font-display" style="font-size:1.3rem; margin-top:4px;">Your Releases</h3>
             </div>
-            <a class="btn btn-sm" href="./dashboard.html?all=1">All &rarr;</a>
+            <a class="btn btn-sm" href="./my-releases.html">All &rarr;</a>
           </div>
           <div id="recent-releases-list" style="display:flex; flex-direction:column; gap:10px;">
             <p class="text-muted">Loading your submissions...</p>
           </div>
-          <button id="toggle-all-releases-btn" type="button" class="btn btn-sm" style="display:none; width:100%; margin-top:12px;"></button>
+          <a id="toggle-all-releases-btn" href="./my-releases.html" class="btn btn-sm" style="display:none; width:100%; margin-top:12px;"></a>
         </section>
       </div>
 
@@ -288,7 +288,6 @@
         const toggleAllBtn = document.getElementById("toggle-all-releases-btn");
         const filterBtns = document.querySelectorAll("[data-release-filter]");
         const RECENT_LIMIT = 4;
-        let showAllReleases = false;
 
         function renderReleases(filterKey = "all") {
           const filtered = allReleases.filter((item) => {
@@ -306,12 +305,11 @@
             return;
           }
 
-          const visible = showAllReleases ? filtered : filtered.slice(0, RECENT_LIMIT);
+          const visible = filtered.slice(0, RECENT_LIMIT);
           if (filtered.length > RECENT_LIMIT) {
             toggleAllBtn.style.display = "inline-flex";
-            toggleAllBtn.textContent = showAllReleases
-              ? `Show Recent (${RECENT_LIMIT})`
-              : `Show All (${filtered.length})`;
+            toggleAllBtn.href = filterKey === "all" ? "./my-releases.html" : `./my-releases.html?filter=${encodeURIComponent(filterKey)}`;
+            toggleAllBtn.textContent = `Show All (${filtered.length}) →`;
           } else {
             toggleAllBtn.style.display = "none";
           }
@@ -391,16 +389,10 @@
           }
         });
 
-        toggleAllBtn.addEventListener("click", () => {
-          showAllReleases = !showAllReleases;
-          renderReleases(activeFilterKey);
-        });
-
         filterBtns.forEach((btn) => {
           btn.addEventListener("click", () => {
             const key = btn.dataset.releaseFilter;
             activeFilterKey = key;
-            showAllReleases = false;
             filterBtns.forEach((b) => {
               const active = b === btn;
               b.setAttribute("aria-pressed", String(active));
