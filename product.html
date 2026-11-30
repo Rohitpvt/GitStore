@@ -199,11 +199,12 @@
                     <span id="gh-updated">--</span>
                   </div>
                   ${p.sha256 ? `
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:10px; border-top:1px dashed var(--glass-border);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding-top:10px; border-top:1px dashed var(--glass-border);">
                       <span class="text-muted" style="white-space:nowrap; flex-shrink:0;">SHA-256</span>
-                      <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                        <code style="font-family:var(--font-tech); font-size:0.78rem; color:var(--text-primary); letter-spacing:0.02em; white-space:nowrap;" title="${escapeHtml(p.sha256)}">${escapeHtml(p.sha256.slice(0, 6))}...${escapeHtml(p.sha256.slice(-6))}</code>
-                        <button type="button" class="btn btn-sm" style="padding:4px 10px; font-size:0.68rem; white-space:nowrap; flex-shrink:0;" data-copy-text="${escapeHtml(p.sha256)}">Copy</button>
+                      <div style="display:flex; align-items:center; gap:6px; min-width:0; flex-wrap:wrap; justify-content:flex-end;">
+                        <code style="font-family:var(--font-tech); font-size:0.75rem; color:var(--text-primary); letter-spacing:0.02em; white-space:nowrap;" title="${escapeHtml(p.sha256)}">${escapeHtml(p.sha256.slice(0, 6))}...${escapeHtml(p.sha256.slice(-6))}</code>
+                        <button type="button" class="btn btn-sm" style="padding:4px 8px; font-size:0.66rem; white-space:nowrap; flex-shrink:0;" data-copy-text="${escapeHtml(p.sha256)}">Copy</button>
+                        ${/^[a-fA-F0-9]{64}$/.test(p.sha256) ? `<a class="btn btn-sm btn-green" style="padding:4px 8px; font-size:0.66rem; white-space:nowrap; flex-shrink:0;" href="https://www.virustotal.com/gui/file/${encodeURIComponent(p.sha256)}" target="_blank" rel="noopener noreferrer" title="Verify SHA-256 on VirusTotal">VT Scan &nearr;</a>` : ""}
                       </div>
                     </div>
                   ` : ""}
