@@ -140,8 +140,71 @@ function applyNavAuthState(isSignedIn) {
   });
 }
 
+function ensureSharedFooter() {
+  if (typeof document === "undefined") return;
+  let footer = document.querySelector("footer.site-footer");
+  if (!footer) {
+    footer = document.createElement("footer");
+    footer.className = "site-footer";
+    document.body.appendChild(footer);
+  }
+  if (footer.dataset.enhanced === "1") return;
+  footer.dataset.enhanced = "1";
+  footer.innerHTML = `
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand-logo" href="./index.html" style="width:fit-content;">
+            <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="24" height="24" style="display:inline-block;" />
+            <span>GITSTORE</span>
+          </a>
+          <p class="footer-brand-desc">
+            Play Store-grade storefront for GitHub Releases, AI Agent Skills, Plugins &amp; Web Apps. Zero middleman hosting.
+          </p>
+          <div class="footer-status">
+            <span class="footer-status-dot" aria-hidden="true"></span>
+            <span>BATCH_SYNC // EVERY 20 MIN</span>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Storefront</div>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home Depot</a></li>
+            <li><a href="./explore.html">Explore Catalog</a></li>
+            <li><a href="./explore.html#featured">Featured Drops</a></li>
+            <li><a href="./login.html">Developer Sign In</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Developers</div>
+          <ul class="footer-links">
+            <li><a href="./submit.html">Drop a Release</a></li>
+            <li><a href="./dashboard.html">Batch Queue</a></li>
+            <li><a href="./my-releases.html">All Releases</a></li>
+            <li><a href="./profile.html">Developer Profile</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Resources</div>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Rohitpvt/GitStore" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a></li>
+            <li><a href="https://github.com/Rohitpvt/GitStore/tree/main/docs" target="_blank" rel="noopener noreferrer">Documentation &nearr;</a></li>
+            <li><a href="https://github.com/Rohitpvt/GitStore/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing &nearr;</a></li>
+            <li><a href="https://github.com/Rohitpvt/GitStore/issues" target="_blank" rel="noopener noreferrer">Report Issue &nearr;</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 GITSTORE // OPEN SOFTWARE DEPOT</span>
+        <span>POWERED BY GITHUB PAGES + ACTIONS + FIREBASE</span>
+      </div>
+    </div>
+  `;
+}
+
 export function syncNavAuth() {
   ensureMobileNav();
+  ensureSharedFooter();
   try {
     if (localStorage.getItem("gitstore_auth_hint") === "1") {
       applyNavAuthState(true);
