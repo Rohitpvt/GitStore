@@ -195,7 +195,7 @@ function ensureSharedFooter() {
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 GITSTORE // OPEN SOFTWARE DEPOT</span>
+        <span>&copy; 2026 GITSTORE // BUILT BY <a href="https://github.com/Rohitpvt" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan); text-decoration:none;">ROHIT GHOSH (@ROHITPVT) &nearr;</a> &middot; <a href="./developer.html?u=Rohitpvt" style="color:var(--accent-green); text-decoration:none;">DEVELOPER SHELF</a></span>
         <span>POWERED BY GITHUB PAGES + ACTIONS + FIREBASE</span>
       </div>
     </div>
