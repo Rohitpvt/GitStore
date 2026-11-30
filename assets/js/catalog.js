@@ -25,6 +25,76 @@ export function buildGitStoreBadgeMarkdown(productId) {
   return `[![Available on GitStore](https://img.shields.io/badge/Available%20on-GitStore-00FF66?style=for-the-badge&logo=github&logoColor=white&labelColor=0A0A0D)](${pageUrl})`;
 }
 
+export function buildInstallSnippets(product = {}, isLiveWeb = false) {
+  const owner = product.repoOwner || "";
+  const repo = product.repoName || "";
+  if (!owner || !repo) return [];
+
+  const slug = product.slug || repo.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+  const assetName = product.assetName || "source-archive.zip";
+  const assetLower = assetName.toLowerCase();
+  const downloadUrl = safeUrl(product.downloadUrl || "");
+  const hasReleaseDownload = /\/releases\/download\//i.test(downloadUrl);
+  const tag = product.version && product.version !== "main" && product.version !== "master"
+    ? product.version
+    : "";
+  const isMcp = assetLower.endsWith(".mcpb") ||
+    /mcp/i.test(repo) ||
+    (Array.isArray(product.topics) && product.topics.some((t) => /mcp/i.test(t)));
+
+  const snippets = [];
+
+  if (product.category === "agent-skill") {
+    snippets.push({
+      id: "skill",
+      label: "SKILL CLONE",
+      code: `git clone https://github.com/${owner}/${repo}.git ~/.agents/skills/${slug}`
+    });
+  }
+
+  if (isMcp || product.category === "plugin") {
+    const mcpConfig = JSON.stringify({
+      mcpServers: {
+        [slug]: {
+          command: "npx",
+          args: ["-y", `github:${owner}/${repo}`]
+        }
+      }
+    }, null, 2);
+    if (isMcp) {
+      snippets.push({ id: "mcp-json", label: "MCP JSON", code: mcpConfig, multiline: true });
+    }
+    snippets.push({ id: "npx", label: "NPX", code: `npx -y github:${owner}/${repo}` });
+  }
+
+  if (hasReleaseDownload && downloadUrl !== "#") {
+    const isWinBinary = /\.(exe|msi|msix|appx|zip)$/i.test(assetLower);
+    if (isWinBinary) {
+      const psCmd = /\.(exe|msi)$/i.test(assetLower)
+        ? `irm "${downloadUrl}" -OutFile "${assetName}"; Start-Process ".\\${assetName}"`
+        : `irm "${downloadUrl}" -OutFile "${assetName}"`;
+      snippets.push({ id: "ps", label: "POWERSHELL", code: psCmd });
+    }
+    snippets.push({ id: "curl", label: "CURL", code: `curl -fSL -o "${assetName}" "${downloadUrl}"` });
+    const ghFlag = tag ? ` ${tag}` : "";
+    snippets.push({
+      id: "gh",
+      label: "GH CLI",
+      code: `gh release download${ghFlag} -R ${owner}/${repo} -p "${assetName}"`
+    });
+  }
+
+  if (product.category === "cli-tool" && !snippets.some((s) => s.id === "npx")) {
+    snippets.push({ id: "npx", label: "NPX", code: `npx -y github:${owner}/${repo}` });
+  }
+
+  if (isLiveWeb || snippets.length === 0 || product.category === "plugin") {
+    snippets.push({ id: "clone", label: "GIT CLONE", code: `git clone https://github.com/${owner}/${repo}.git` });
+  }
+
+  return snippets;
+}
+
 export async function copyWithFeedback(button, text, copiedLabel = "Copied!") {
   if (!button) return;
   const original = button.textContent;

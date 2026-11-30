@@ -48,7 +48,7 @@
   </footer>
 
   <script type="module">
-    import { loadProductById, escapeHtml, safeUrl, copyWithFeedback, fetchGitHubCached } from "./assets/js/catalog.js";
+    import { loadProductById, escapeHtml, safeUrl, copyWithFeedback, fetchGitHubCached, buildInstallSnippets } from "./assets/js/catalog.js";
     import { syncNavAuth, watchAuth, getGithubProviderInfo } from "./assets/js/auth.js";
     import { isVerifiedRegisteredUser, fetchProductReviews, postProductReview, deleteProductReview } from "./assets/js/reviews.js";
     import { isBookmarked, toggleBookmark } from "./assets/js/profile.js";
@@ -112,16 +112,10 @@
             `https://avatars.githubusercontent.com/${encodeURIComponent(p.repoOwner)}?size=160`
           );
           const ownerUrl = safeUrl(`https://github.com/${encodeURIComponent(p.repoOwner)}`);
-          const installMap = {
-            "agent-skill": `git clone https://github.com/${p.repoOwner}/${p.repoName}.git ~/.agents/skills/${p.slug || p.repoName}`,
-            "plugin": `git clone https://github.com/${p.repoOwner}/${p.repoName}.git`,
-            "cli-tool": `npx github:${p.repoOwner}/${p.repoName}`
-          };
-          const installCmd = installMap[p.category] || "";
-
           const devShelfUrl = `./developer.html?u=${encodeURIComponent(p.repoOwner)}`;
           const isLiveWeb = /^https?:\/\//i.test(p.downloadUrl || "") &&
             !/^https?:\/\/github\.com\/[^/]+\/[^/]+\/(releases|archive)\//i.test(p.downloadUrl || "");
+          const installSnippets = buildInstallSnippets(p, isLiveWeb);
           let liveHostLabel = p.assetName;
           if (isLiveWeb) {
             try {
@@ -214,13 +208,20 @@
                     </div>
                   ` : ""}
                 </div>
-                ${installCmd ? `
-                  <div style="margin-bottom:18px; padding:12px; border:1px solid var(--glass-border); background:var(--bg-secondary);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                ${installSnippets.length > 0 ? `
+                  <div id="install-snippets-box" style="margin-bottom:18px; padding:12px; border:1px solid var(--glass-border); background:var(--bg-secondary);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
                       <span class="tech-label">ONE_CLICK_INSTALL</span>
-                      <button type="button" class="btn btn-sm" style="padding:4px 10px; font-size:0.68rem; white-space:nowrap; flex-shrink:0;" data-copy-text="${escapeHtml(installCmd)}">Copy</button>
+                      <button id="install-copy-btn" type="button" class="btn btn-sm" style="padding:4px 10px; font-size:0.68rem; white-space:nowrap; flex-shrink:0;" data-copy-text="${escapeHtml(installSnippets[0].code)}">Copy</button>
                     </div>
-                    <code style="display:block; font-size:0.78rem; color:var(--accent-green); overflow-x:auto; white-space:nowrap; padding-bottom:2px;">${escapeHtml(installCmd)}</code>
+                    ${installSnippets.length > 1 ? `
+                      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+                        ${installSnippets.map((s, idx) => `
+                          <button type="button" class="btn btn-sm ${idx === 0 ? "btn-green" : ""}" style="padding:3px 8px; font-size:0.65rem;" data-install-tab="${escapeHtml(s.id)}">${escapeHtml(s.label)}</button>
+                        `).join("")}
+                      </div>
+                    ` : ""}
+                    <pre style="margin:0; overflow-x:auto; padding-bottom:2px;"><code id="install-snippet-code" style="display:block; font-family:var(--font-tech); font-size:0.78rem; color:var(--accent-green); white-space:${installSnippets[0].multiline ? "pre" : "nowrap"};">${escapeHtml(installSnippets[0].code)}</code></pre>
                   </div>
                 ` : ""}
                 <div style="display:flex; flex-direction:column; gap:10px;">
@@ -306,6 +307,28 @@
           document.querySelectorAll("button[data-copy-text]").forEach((btn) => {
             btn.addEventListener("click", () => copyWithFeedback(btn, btn.dataset.copyText || "", "Copied"));
           });
+
+          const installBox = document.getElementById("install-snippets-box");
+          if (installBox) {
+            installBox.addEventListener("click", (e) => {
+              const tabBtn = e.target.closest("button[data-install-tab]");
+              if (!tabBtn) return;
+              const selected = installSnippets.find((s) => s.id === tabBtn.dataset.installTab);
+              if (!selected) return;
+              installBox.querySelectorAll("button[data-install-tab]").forEach((b) => {
+                b.classList.toggle("btn-green", b === tabBtn);
+              });
+              const codeEl = document.getElementById("install-snippet-code");
+              const copyBtn = document.getElementById("install-copy-btn");
+              if (codeEl) {
+                codeEl.textContent = selected.code;
+                codeEl.style.whiteSpace = selected.multiline ? "pre" : "nowrap";
+              }
+              if (copyBtn) {
+                copyBtn.dataset.copyText = selected.code;
+              }
+            });
+          }
 
           const lightbox = document.getElementById("promo-lightbox");
           if (lightbox && promoList.length > 0) {
