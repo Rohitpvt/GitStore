@@ -62,6 +62,30 @@
       </table>
     </div>
 
+    <span class="tech-label">HEALTH_MONITOR // LIVE_WEB_URLS</span>
+    <h2 class="section-title" style="margin: 8px 0 12px; font-size: 1.75rem;">
+      Live Web Link Health <span id="dead-links-badge" class="badge badge-pink" style="display:none; vertical-align:middle; margin-left:8px;">0 DEAD</span>
+    </h2>
+    <p class="text-muted" style="margin-bottom: 20px;">
+      Automated daily <code>HEAD</code> health checks for live web deployments (404 / unreachable sites are flagged automatically).
+    </p>
+
+    <div class="glass-panel crosshair-box queue-table-wrap" style="margin-bottom: 36px;">
+      <table class="queue-table">
+        <thead>
+          <tr>
+            <th>Web App &amp; URL</th>
+            <th>Health Status</th>
+            <th>Last Checked</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="link-health-tbody">
+          <tr><td colspan="4" class="text-muted">Checking admin permissions...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <span class="tech-label">MODERATION_MONITOR // USER_REPORTS</span>
     <h2 class="section-title" style="margin: 8px 0 12px; font-size: 1.75rem;">Published Repo Reports</h2>
     <p class="text-muted" style="margin-bottom: 20px;">
@@ -129,6 +153,8 @@
 
     const alertBox = document.getElementById("admin-alert");
     const tbody = document.getElementById("admin-tbody");
+    const linkHealthTbody = document.getElementById("link-health-tbody");
+    const deadLinksBadge = document.getElementById("dead-links-badge");
     const reportsTbody = document.getElementById("reports-tbody");
     const featuredTbody = document.getElementById("featured-tbody");
     const featuredEtaEl = document.getElementById("featured-batch-eta");
@@ -309,6 +335,52 @@
       }
     });
 
+    function renderLinkHealthTable(products) {
+      const liveApps = products.filter((p) => {
+        const url = String(p.downloadUrl || "");
+        return /^https?:\/\//i.test(url) && !/^https?:\/\/github\.com\/[^/]+\/[^/]+\/(releases|archive)\//i.test(url);
+      });
+      if (liveApps.length === 0) {
+        deadLinksBadge.style.display = "none";
+        linkHealthTbody.innerHTML = `<tr><td colspan="4" class="text-muted">No live web deployment URLs in catalog.</td></tr>`;
+        return;
+      }
+
+      const sorted = [...liveApps].sort((a, b) => {
+        const aDead = a.linkHealth && a.linkHealth.ok === false ? 0 : 1;
+        const bDead = b.linkHealth && b.linkHealth.ok === false ? 0 : 1;
+        return aDead - bDead;
+      });
+      const deadCount = sorted.filter((p) => p.linkHealth && p.linkHealth.ok === false).length;
+      deadLinksBadge.style.display = deadCount > 0 ? "inline-flex" : "none";
+      deadLinksBadge.textContent = `${deadCount} DEAD`;
+
+      linkHealthTbody.innerHTML = sorted.map((p) => {
+        const h = p.linkHealth;
+        let statusHtml = `<span class="badge badge-cyan">PENDING SYNC</span>`;
+        if (h) {
+          statusHtml = h.ok
+            ? `<span class="badge badge-green">ONLINE // ${escapeHtml(h.status || 200)}</span>`
+            : `<span class="badge badge-pink">DEAD // ${escapeHtml(h.error || `HTTP ${h.status || "ERR"}`)}</span>`;
+        }
+        const checkedStr = h?.checkedAt ? new Date(h.checkedAt).toLocaleString() : "Awaiting daily sync";
+        return `
+          <tr>
+            <td>
+              <strong>${escapeHtml(p.displayName)}</strong><br />
+              <a class="tech-label text-cyan" href="${escapeHtml(safeUrl(p.downloadUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.downloadUrl)} &nearr;</a>
+            </td>
+            <td>${statusHtml}</td>
+            <td><span class="tech-label">${escapeHtml(checkedStr)}</span></td>
+            <td style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn btn-sm" href="./product.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener noreferrer">Listing &nearr;</a>
+              <a class="btn btn-sm btn-primary" href="./submit.html?editCatalog=${encodeURIComponent(p.id)}">Edit URL</a>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
     async function loadFeaturedManager() {
       const [catData, overrideSnap] = await Promise.all([
         loadCatalog(),
@@ -316,6 +388,7 @@
       ]);
       const overrides = new Map(overrideSnap.docs.map((d) => [d.id, Boolean(d.data().featured)]));
       const products = catData.products || [];
+      renderLinkHealthTable(products);
       if (products.length === 0) {
         featuredTbody.innerHTML = `<tr><td colspan="4" class="text-muted">No live products in catalog yet.</td></tr>`;
         return;

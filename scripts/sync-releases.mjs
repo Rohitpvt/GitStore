@@ -40,6 +40,37 @@ function isReleaseBackedProduct(p) {
   return isValidRepoPart(p.repoOwner) && isValidRepoPart(p.repoName);
 }
 
+function isLiveWebProduct(p) {
+  const url = String(p?.downloadUrl || "");
+  return /^https?:\/\//i.test(url) && !/^https?:\/\/github\.com\/[^/]+\/[^/]+\/(releases|archive)\//i.test(url);
+}
+
+async function checkLiveUrlHealth(url) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    let res = await fetch(url, { method: "HEAD", redirect: "follow", signal: controller.signal });
+    if (res.status === 405 || res.status === 501) {
+      res = await fetch(url, { method: "GET", redirect: "follow", signal: controller.signal });
+    }
+    return {
+      ok: res.ok,
+      status: res.status,
+      checkedAt: new Date().toISOString(),
+      error: res.ok ? "" : `HTTP ${res.status}`
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      status: 0,
+      checkedAt: new Date().toISOString(),
+      error: err?.name === "AbortError" ? "Timeout (8s)" : (err?.message || "Unreachable")
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function computeTrendingScore({ stars = 0, starDelta7d = 0, releaseDownloads = 0, pushedAt = "" }) {
   const pushedMs = Date.parse(pushedAt || "");
   const ageDays = Number.isFinite(pushedMs) ? Math.max(0, (Date.now() - pushedMs) / 86400000) : 999;
@@ -171,6 +202,20 @@ async function main() {
 
         detailChanged = true;
         telemetryUpdatedCount += 1;
+      }
+
+      if (isLiveWebProduct(product)) {
+        const health = await checkLiveUrlHealth(product.downloadUrl);
+        const prevHealth = product.linkHealth || {};
+        if (prevHealth.ok !== health.ok || prevHealth.status !== health.status || prevHealth.error !== health.error) {
+          telemetryUpdatedCount += 1;
+        }
+        product.linkHealth = health;
+        detail.linkHealth = health;
+        detailChanged = true;
+        if (!health.ok) {
+          console.warn(`DEAD_WEB_LINK: ${product.id} (${product.downloadUrl}) -> ${health.error}`);
+        }
       }
 
       if (detailChanged) {
