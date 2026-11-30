@@ -81,6 +81,25 @@ export async function loadProductById(productId) {
   return res.json();
 }
 
+export function computeProductTrendingScore(product = {}) {
+  if (typeof product.trendingScore === "number") return product.trendingScore;
+  const pushedMs = Date.parse(product.pushedAt || product.publishedAt || "");
+  const ageDays = Number.isFinite(pushedMs) ? Math.max(0, (Date.now() - pushedMs) / 86400000) : 999;
+  const recencyBoost = ageDays <= 7 ? 20 : (ageDays <= 30 ? 8 : 0);
+  const velocityScore = Math.max(0, Number(product.starDelta7d) || 0) * 3;
+  const dlScore = Math.log10(Math.max(0, Number(product.releaseDownloads) || 0) + 1) * 5;
+  const starBase = Math.log10(Math.max(0, Number(product.stars) || 0) + 1) * 4;
+  return velocityScore + dlScore + starBase + recencyBoost;
+}
+
+export function sortTrendingProducts(products = []) {
+  return [...products].sort((a, b) => {
+    const scoreDiff = computeProductTrendingScore(b) - computeProductTrendingScore(a);
+    if (scoreDiff !== 0) return scoreDiff;
+    return (b.stars || 0) - (a.stars || 0);
+  });
+}
+
 export function renderProductCard(product) {
   const platforms = (product.platforms || [])
     .map((p) => `<span class="badge badge-cyan">${escapeHtml(p)}</span>`)
@@ -89,6 +108,10 @@ export function renderProductCard(product) {
   const verifiedBadge = product.verifiedOwner
     ? `<span class="badge badge-green">VERIFIED_OWNER</span>`
     : `<span class="badge">COMMUNITY</span>`;
+
+  const risingBadge = product.starDelta7d > 0
+    ? `<span class="badge badge-pink">+${escapeHtml(product.starDelta7d)} &#9733; / 7D</span>`
+    : (product.showRisingBadge ? `<span class="badge badge-pink">RISING</span>` : "");
 
   const fallbackIcon = `https://avatars.githubusercontent.com/${encodeURIComponent(product.repoOwner || "github")}?size=120`;
   const iconUrl = safeUrl(product.iconUrl || fallbackIcon);
@@ -106,6 +129,7 @@ export function renderProductCard(product) {
         <p class="product-tagline" style="margin-top: 12px;">${escapeHtml(product.tagline)}</p>
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top: 12px;">
           ${verifiedBadge}
+          ${risingBadge}
           ${platforms}
         </div>
       </div>

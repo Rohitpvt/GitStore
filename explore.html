@@ -61,6 +61,7 @@
       <label class="sr-only" for="sort-select">Sort releases</label>
       <select id="sort-select" class="select" style="max-width: 200px;">
         <option value="newest">Sort: Newest</option>
+        <option value="trending">Sort: Weekly Rising</option>
         <option value="stars">Sort: Most Starred</option>
         <option value="rating">Sort: Top Rated</option>
         <option value="updated">Sort: Recently Updated</option>
@@ -82,7 +83,7 @@
   </footer>
 
   <script type="module">
-    import { loadCatalog, loadCategories, renderProductCard, escapeHtml, fetchGitHubCached } from "./assets/js/catalog.js";
+    import { loadCatalog, loadCategories, renderProductCard, sortTrendingProducts, escapeHtml, fetchGitHubCached } from "./assets/js/catalog.js";
     import { syncNavAuth } from "./assets/js/auth.js";
     import { fetchProductReviews } from "./assets/js/reviews.js";
 
@@ -130,6 +131,7 @@
 
     function sortProducts(list) {
       const mode = sortSelect.value;
+      if (mode === "trending") return sortTrendingProducts(list);
       return [...list].sort((a, b) => {
         if (mode === "stars") return (b.stars || 0) - (a.stars || 0);
         if (mode === "rating") return (ratingsCache.get(b.id) || 0) - (ratingsCache.get(a.id) || 0);
@@ -247,6 +249,11 @@
           }
           renderFiltered();
         });
+
+        const initialSort = new URLSearchParams(window.location.search).get("sort");
+        if (initialSort && [...sortSelect.options].some((o) => o.value === initialSort)) {
+          sortSelect.value = initialSort;
+        }
 
         renderTopicTags();
         renderFiltered();

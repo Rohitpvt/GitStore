@@ -123,6 +123,19 @@
       </div>
     </section>
 
+    <section aria-labelledby="rising-heading">
+      <div class="section-header">
+        <div>
+          <span class="tech-label text-pink">VELOCITY_RADAR // 急上昇</span>
+          <h2 id="rising-heading" class="section-title">Weekly Rising</h2>
+        </div>
+        <a class="btn btn-sm" href="./explore.html?sort=trending">View Trending &rarr;</a>
+      </div>
+      <div id="rising-grid" class="catalog-grid">
+        <div class="glass-panel text-muted">Computing weekly velocity...</div>
+      </div>
+    </section>
+
     <section aria-labelledby="feed-heading">
       <div class="section-header">
         <div>
@@ -156,7 +169,7 @@
   </footer>
 
   <script type="module">
-    import { loadCatalog, renderProductCard, renderMenuItemRow, escapeHtml } from "./assets/js/catalog.js";
+    import { loadCatalog, renderProductCard, renderMenuItemRow, sortTrendingProducts, escapeHtml } from "./assets/js/catalog.js";
     import { initDesignSystem } from "./assets/js/motion.js";
     import { syncNavAuth } from "./assets/js/auth.js";
 
@@ -164,6 +177,7 @@
     syncNavAuth();
 
     const grid = document.getElementById("featured-grid");
+    const risingGrid = document.getElementById("rising-grid");
     const feed = document.getElementById("release-feed");
     const statTotal = document.getElementById("stat-total");
     const statSync = document.getElementById("stat-sync");
@@ -185,10 +199,15 @@
 
         if (list.length === 0) {
           grid.innerHTML = `<div class="glass-panel">No apps published yet. <a class="text-cyan" href="./submit.html">Submit the first one!</a></div>`;
+          risingGrid.innerHTML = "";
           feed.innerHTML = "";
           return;
         }
         grid.innerHTML = list.map(renderProductCard).join("");
+        const risingList = sortTrendingProducts(products)
+          .slice(0, 6)
+          .map((p) => ({ ...p, showRisingBadge: true }));
+        risingGrid.innerHTML = risingList.map(renderProductCard).join("");
         feed.innerHTML = products.slice(0, 6).map(renderMenuItemRow).join("");
       })
       .catch((err) => {

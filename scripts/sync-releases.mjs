@@ -10,6 +10,7 @@ import {
 } from "./lib/github.mjs";
 
 const CATALOG_PATH = path.join(DATA_DIR, "catalog.json");
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
 function getExtension(filename = "") {
   const lower = filename.toLowerCase();
@@ -38,70 +39,156 @@ function isReleaseBackedProduct(p) {
   return isValidRepoPart(p.repoOwner) && isValidRepoPart(p.repoName);
 }
 
+function computeTrendingScore({ stars = 0, starDelta7d = 0, releaseDownloads = 0, pushedAt = "" }) {
+  const pushedMs = Date.parse(pushedAt || "");
+  const ageDays = Number.isFinite(pushedMs) ? Math.max(0, (Date.now() - pushedMs) / 86400000) : 999;
+  const recencyBoost = ageDays <= 7 ? 20 : (ageDays <= 30 ? 8 : 0);
+  const velocityScore = Math.max(0, starDelta7d) * 3;
+  const dlScore = Math.log10(Math.max(0, releaseDownloads) + 1) * 5;
+  const starBase = Math.log10(Math.max(0, stars) + 1) * 4;
+  return Math.round((velocityScore + dlScore + starBase + recencyBoost) * 100) / 100;
+}
+
+function updateStarsHistory(history, currentStars, nowIso) {
+  const today = nowIso.slice(0, 10);
+  const cutoffMs = Date.now() - SEVEN_DAYS_MS;
+  const list = Array.isArray(history) ? history.filter((h) => h && h.date && Date.parse(h.date) >= cutoffMs) : [];
+  const existingIdx = list.findIndex((h) => h.date === today);
+  if (existingIdx >= 0) {
+    list[existingIdx].stars = currentStars;
+  } else {
+    list.push({ date: today, stars: currentStars });
+  }
+  list.sort((a, b) => a.date.localeCompare(b.date));
+  const baseline = list[0]?.stars ?? currentStars;
+  return {
+    history: list.slice(-8),
+    starDelta7d: Math.max(0, currentStars - baseline)
+  };
+}
+
 async function main() {
   const catalogRaw = await fs.readFile(CATALOG_PATH, "utf8");
   const catalog = JSON.parse(catalogRaw);
   const products = Array.isArray(catalog.products) ? catalog.products : [];
   const nowIso = new Date().toISOString();
-  let updatedCount = 0;
+  let releaseUpdatedCount = 0;
+  let telemetryUpdatedCount = 0;
 
   for (const product of products) {
-    if (!isReleaseBackedProduct(product)) continue;
+    if (!isValidRepoPart(product?.repoOwner) || !isValidRepoPart(product?.repoName)) continue;
+
+    const detailPath = path.resolve(PRODUCTS_DIR, `${product.id}.json`);
+    if (!detailPath.startsWith(PRODUCTS_DIR + path.sep)) continue;
 
     try {
-      const releases = await fetchJson(
-        `https://api.github.com/repos/${encodeURIComponent(product.repoOwner)}/${encodeURIComponent(product.repoName)}/releases?per_page=5`
-      );
-      if (!Array.isArray(releases) || releases.length === 0) continue;
-
-      const latest = releases.find((r) => !r.draft && !r.prerelease) || releases[0];
-      if (!latest?.tag_name || latest.tag_name === product.version) continue;
-
-      const asset = findMatchingAsset(latest.assets, product.assetName);
-      if (!asset) {
-        console.log(`Skipping ${product.id}: no matching asset for ${product.assetName} in ${latest.tag_name}`);
-        continue;
-      }
-
-      const detailPath = path.resolve(PRODUCTS_DIR, `${product.id}.json`);
-      if (!detailPath.startsWith(PRODUCTS_DIR + path.sep)) continue;
-
       const detailRaw = await fs.readFile(detailPath, "utf8");
       const detail = JSON.parse(detailRaw);
+      let detailChanged = false;
 
-      const sha256 = await extractAssetSha256(latest, asset);
-      const releaseNotes = typeof latest.body === "string" ? latest.body.trim().slice(0, 4000) : "";
-      const safeDownloadUrl = safeHttpsUrl(asset.browser_download_url, product.downloadUrl);
+      // 1. Fetch live GitHub repo stats for star-delta velocity & activity
+      const repoData = await fetchJson(
+        `https://api.github.com/repos/${encodeURIComponent(product.repoOwner)}/${encodeURIComponent(product.repoName)}`
+      );
 
-      product.version = latest.tag_name;
-      product.assetName = asset.name;
-      product.downloadUrl = safeDownloadUrl;
-      product.pushedAt = latest.published_at || nowIso;
-      product.publishedAt = nowIso;
+      const currentStars = typeof repoData?.stargazers_count === "number"
+        ? repoData.stargazers_count
+        : (product.stars || 0);
+      const pushedAt = repoData?.pushed_at || product.pushedAt || product.publishedAt || nowIso;
 
-      detail.version = latest.tag_name;
-      detail.assetName = asset.name;
-      detail.downloadUrl = safeDownloadUrl;
-      detail.assetSizeBytes = asset.size;
-      detail.sha256 = sha256 || detail.sha256 || null;
-      detail.releaseNotes = releaseNotes || detail.releaseNotes || "";
-      detail.publishedAt = nowIso;
+      const { history, starDelta7d } = updateStarsHistory(detail.starsHistory, currentStars, nowIso);
+      let releaseDownloads = product.releaseDownloads || detail.releaseDownloads || 0;
 
-      await fs.writeFile(detailPath, JSON.stringify(detail, null, 2) + "\n", "utf8");
-      updatedCount += 1;
-      console.log(`Updated ${product.id} -> ${latest.tag_name} (${asset.name})`);
+      // 2. Check latest GitHub Releases & asset download counts for release-backed products
+      if (isReleaseBackedProduct(product)) {
+        const releases = await fetchJson(
+          `https://api.github.com/repos/${encodeURIComponent(product.repoOwner)}/${encodeURIComponent(product.repoName)}/releases?per_page=5`
+        );
+        if (Array.isArray(releases) && releases.length > 0) {
+          releaseDownloads = releases.reduce(
+            (sum, rel) => sum + (rel.assets || []).reduce((aSum, a) => aSum + (Number(a.download_count) || 0), 0),
+            0
+          );
+
+          const latest = releases.find((r) => !r.draft && !r.prerelease) || releases[0];
+          if (latest?.tag_name && latest.tag_name !== product.version) {
+            const asset = findMatchingAsset(latest.assets, product.assetName);
+            if (asset) {
+              const sha256 = await extractAssetSha256(latest, asset);
+              const releaseNotes = typeof latest.body === "string" ? latest.body.trim().slice(0, 4000) : "";
+              const safeDownloadUrl = safeHttpsUrl(asset.browser_download_url, product.downloadUrl);
+
+              product.version = latest.tag_name;
+              product.assetName = asset.name;
+              product.downloadUrl = safeDownloadUrl;
+              product.publishedAt = nowIso;
+
+              detail.version = latest.tag_name;
+              detail.assetName = asset.name;
+              detail.downloadUrl = safeDownloadUrl;
+              detail.assetSizeBytes = asset.size;
+              detail.sha256 = sha256 || detail.sha256 || null;
+              detail.releaseNotes = releaseNotes || detail.releaseNotes || "";
+              detail.publishedAt = nowIso;
+
+              releaseUpdatedCount += 1;
+              detailChanged = true;
+              console.log(`Updated ${product.id} -> ${latest.tag_name} (${asset.name})`);
+            } else {
+              console.log(`Skipping release bump for ${product.id}: no matching asset for ${product.assetName} in ${latest.tag_name}`);
+            }
+          }
+        }
+      }
+
+      const trendingScore = computeTrendingScore({
+        stars: currentStars,
+        starDelta7d,
+        releaseDownloads,
+        pushedAt
+      });
+
+      if (
+        product.stars !== currentStars ||
+        product.starDelta7d !== starDelta7d ||
+        product.releaseDownloads !== releaseDownloads ||
+        product.trendingScore !== trendingScore ||
+        product.pushedAt !== pushedAt
+      ) {
+        product.stars = currentStars;
+        product.starDelta7d = starDelta7d;
+        product.releaseDownloads = releaseDownloads;
+        product.trendingScore = trendingScore;
+        product.pushedAt = pushedAt;
+
+        detail.stars = currentStars;
+        detail.starDelta7d = starDelta7d;
+        detail.releaseDownloads = releaseDownloads;
+        detail.trendingScore = trendingScore;
+        detail.pushedAt = pushedAt;
+        detail.starsHistory = history;
+
+        detailChanged = true;
+        telemetryUpdatedCount += 1;
+      }
+
+      if (detailChanged) {
+        await fs.writeFile(detailPath, JSON.stringify(detail, null, 2) + "\n", "utf8");
+      }
     } catch (err) {
-      console.warn(`Failed checking ${product.repoOwner}/${product.repoName}: ${err.message}`);
+      console.warn(`Failed syncing ${product.repoOwner}/${product.repoName}: ${err.message}`);
     }
   }
 
-  if (updatedCount > 0) {
+  if (releaseUpdatedCount > 0 || telemetryUpdatedCount > 0) {
     catalog.generatedAt = nowIso;
-    catalog.batchNumber = (catalog.batchNumber || 0) + 1;
+    if (releaseUpdatedCount > 0) {
+      catalog.batchNumber = (catalog.batchNumber || 0) + 1;
+    }
     await fs.writeFile(CATALOG_PATH, JSON.stringify(catalog, null, 2) + "\n", "utf8");
   }
 
-  console.log(`Auto-sync complete. Updated ${updatedCount} product(s).`);
+  console.log(`Auto-sync complete. Releases updated: ${releaseUpdatedCount}, telemetry updated: ${telemetryUpdatedCount}.`);
 }
 
 main().catch((err) => {
