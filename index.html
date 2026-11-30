@@ -177,7 +177,11 @@
           : "STATIC";
 
         const featured = products.filter((p) => p.featured);
-        const list = featured.length > 0 ? featured : products.slice(0, 6);
+        const featuredIds = new Set(featured.map((p) => p.id));
+        const topFill = products
+          .filter((p) => !featuredIds.has(p.id))
+          .sort((a, b) => (b.stars || 0) - (a.stars || 0));
+        const list = [...featured, ...topFill].slice(0, 6);
 
         if (list.length === 0) {
           grid.innerHTML = `<div class="glass-panel">No apps published yet. <a class="text-cyan" href="./submit.html">Submit the first one!</a></div>`;
