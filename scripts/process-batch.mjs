@@ -9,6 +9,7 @@ import {
   safeHttpsUrl,
   extractAssetSha256
 } from "./lib/github.mjs";
+import { writeProductBadge } from "./lib/badge.mjs";
 
 const ALLOWED_EXTENSIONS = [
   // Desktop Executables & Installers
@@ -273,6 +274,7 @@ async function main() {
         JSON.stringify(productDetail, null, 2) + "\n",
         "utf8"
       );
+      await writeProductBadge(productSummary);
 
       const idx = catalog.products.findIndex((p) => p.id === productId);
       if (idx >= 0) {

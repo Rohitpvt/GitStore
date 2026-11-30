@@ -21,8 +21,10 @@ export function safeUrl(raw = "") {
 
 export function buildGitStoreBadgeMarkdown(productId) {
   const basePath = window.location.pathname.replace(/[^/]*$/, "");
-  const pageUrl = `${window.location.origin}${basePath}product.html?id=${encodeURIComponent(productId)}`;
-  return `[![Available on GitStore](https://img.shields.io/badge/Available%20on-GitStore-00FF66?style=for-the-badge&logo=github&logoColor=white&labelColor=0A0A0D)](${pageUrl})`;
+  const originBase = `${window.location.origin}${basePath}`;
+  const pageUrl = `${originBase}product.html?id=${encodeURIComponent(productId)}`;
+  const badgeUrl = `${originBase}data/badges/${encodeURIComponent(productId)}.svg`;
+  return `[![Verified on GitStore](${badgeUrl})](${pageUrl})`;
 }
 
 export function buildInstallSnippets(product = {}, isLiveWeb = false) {

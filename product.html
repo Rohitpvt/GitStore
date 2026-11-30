@@ -48,7 +48,7 @@
   </footer>
 
   <script type="module">
-    import { loadProductById, escapeHtml, safeUrl, copyWithFeedback, fetchGitHubCached, buildInstallSnippets } from "./assets/js/catalog.js";
+    import { loadProductById, escapeHtml, safeUrl, copyWithFeedback, fetchGitHubCached, buildInstallSnippets, buildGitStoreBadgeMarkdown } from "./assets/js/catalog.js";
     import { syncNavAuth, watchAuth, getGithubProviderInfo } from "./assets/js/auth.js";
     import { isVerifiedRegisteredUser, fetchProductReviews, postProductReview, deleteProductReview } from "./assets/js/reviews.js";
     import { isBookmarked, toggleBookmark } from "./assets/js/profile.js";
@@ -224,6 +224,13 @@
                     <pre style="margin:0; overflow-x:auto; padding-bottom:2px;"><code id="install-snippet-code" style="display:block; font-family:var(--font-tech); font-size:0.78rem; color:var(--accent-green); white-space:${installSnippets[0].multiline ? "pre" : "nowrap"};">${escapeHtml(installSnippets[0].code)}</code></pre>
                   </div>
                 ` : ""}
+                <div style="margin-bottom:18px; padding:12px; border:1px solid var(--glass-border); background:var(--bg-secondary);">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                    <span class="tech-label">README_BADGE_SVG</span>
+                    <button type="button" class="btn btn-sm" style="padding:4px 10px; font-size:0.68rem; white-space:nowrap; flex-shrink:0;" data-copy-text="${escapeHtml(buildGitStoreBadgeMarkdown(p.id))}">Copy MD</button>
+                  </div>
+                  <img src="./data/badges/${escapeHtml(p.id)}.svg" alt="${escapeHtml(p.displayName)} GitStore badge" height="24" style="display:block; max-width:100%;" />
+                </div>
                 <div style="display:flex; flex-direction:column; gap:10px;">
                   <a class="btn btn-primary" style="width:100%;" href="${escapeHtml(safeUrl(p.downloadUrl))}" target="_blank" rel="noopener noreferrer">
                     ${isLiveWeb ? "Live Webpage &nearr;" : "Download Release"}

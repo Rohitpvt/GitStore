@@ -8,6 +8,7 @@ import {
   safeHttpsUrl,
   extractAssetSha256
 } from "./lib/github.mjs";
+import { writeProductBadge } from "./lib/badge.mjs";
 
 const CATALOG_PATH = path.join(DATA_DIR, "catalog.json");
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -174,6 +175,7 @@ async function main() {
 
       if (detailChanged) {
         await fs.writeFile(detailPath, JSON.stringify(detail, null, 2) + "\n", "utf8");
+        await writeProductBadge(product);
       }
     } catch (err) {
       console.warn(`Failed syncing ${product.repoOwner}/${product.repoName}: ${err.message}`);
