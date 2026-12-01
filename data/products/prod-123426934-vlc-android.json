@@ -1,0 +1,37 @@
+{
+  "id": "prod-123426934-vlc-android",
+  "slug": "vlc-android",
+  "displayName": "vlc-android",
+  "tagline": "This is the official **Android** port of VLC.",
+  "category": "web-template",
+  "platforms": [
+    "web"
+  ],
+  "version": "master",
+  "assetName": "https://videolan.org/vlc/",
+  "repoOwner": "videolan",
+  "repoName": "vlc-android",
+  "repoUrl": "https://github.com/videolan/vlc-android",
+  "downloadUrl": "https://videolan.org/vlc/",
+  "iconUrl": "https://avatars.githubusercontent.com/videolan?size=160",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 4194,
+  "pushedAt": "2026-11-30T15:43:38Z",
+  "topics": [
+    "android",
+    "libvlc",
+    "multimedia",
+    "player",
+    "videolan",
+    "vlc"
+  ],
+  "publishedAt": "2026-12-01T07:47:32.033Z",
+  "description": "This is the official **Android** port of VLC.\n\nVLC on Android plays all the same files as the classical version of VLC, and features a media database\n\nfor Audio and Video files and stream.\n\nProject Structure\n\n- Build Application\n\nIssues and feature requests\n\nProject Structure\n\nHere are the current folders of vlc-android project:",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": [
+    "https://images.videolan.org/images/libvlc_stack.png"
+  ]
+}

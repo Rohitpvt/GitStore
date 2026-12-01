@@ -16,12 +16,12 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 202926,
+  "stars": 202932,
   "pushedAt": "2026-11-16T14:22:50Z",
   "topics": [
     "agent-skills"
   ],
-  "publishedAt": "2026-12-01T07:27:32.536Z",
+  "publishedAt": "2026-12-01T07:47:32.033Z",
   "description": "**Note:** This repository contains Anthropic's implementation of skills for Claude. For information about the Agent Skills standard, see agentskills.io.\n\nhttps://skills.sh/anthropics/skills\n\nSkills are folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks. Skills teach Claude how to complete specific tasks in a repeatable way, whether that's creating documents with your company's brand guidelines, analyzing data using your organization's specific workflows, or automating personal tasks.\n\nFor more information, check out:\n\nWhat are skills?\n\nUsing skills in Claude\n\nHow to create custom skills\n\nEquipping agents for the real world with Agent Skills",
   "assetSizeBytes": null,
   "sha256": null,

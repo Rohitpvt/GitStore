@@ -1,0 +1,39 @@
+{
+  "id": "prod-523534328-obtainium",
+  "slug": "obtainium",
+  "displayName": "Obtainium",
+  "tagline": "Get Android app updates straight from the source.",
+  "category": "web-template",
+  "platforms": [
+    "web"
+  ],
+  "version": "main",
+  "assetName": "https://wiki.obtainium.imranr.dev/",
+  "repoOwner": "ImranR98",
+  "repoName": "Obtainium",
+  "repoUrl": "https://github.com/ImranR98/Obtainium",
+  "downloadUrl": "https://wiki.obtainium.imranr.dev/",
+  "iconUrl": "https://avatars.githubusercontent.com/ImranR98?size=160",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 22136,
+  "pushedAt": "2026-11-23T20:00:26Z",
+  "topics": [
+    "android",
+    "apk",
+    "apk-update",
+    "apk-updater",
+    "app-updater",
+    "automation",
+    "foss",
+    "github"
+  ],
+  "publishedAt": "2026-12-01T07:47:32.033Z",
+  "description": "Get Android app updates straight from the source.\n\nObtainium allows you to install and update apps directly from their releases pages, and receive notifications when new releases are made available.\n\nObtainium Wiki (repository)\n\nDeep Links - link straight to an import, or add a badge to your own project\n\nObtainium 101 - Tutorial video\n\n\"Verified Apps\" - App verification tool (recommended, integrates with Obtainium)\n\napps.obtainium.imranr.dev - Crowdsourced app configurations (repository)\n\nSide Of Burritos - You should use this instead of F-Droid | How to use app RSS feed - Original motivation for this app",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": [
+    "https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/icon_small.png"
+  ]
+}

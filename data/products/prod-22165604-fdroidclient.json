@@ -1,0 +1,35 @@
+{
+  "id": "prod-22165604-fdroidclient",
+  "slug": "fdroidclient",
+  "displayName": "fdroidclient",
+  "tagline": "https://gitlab.com/fdroid/fdroidclient/-/jobs",
+  "category": "web-template",
+  "platforms": [
+    "web"
+  ],
+  "version": "master",
+  "assetName": "https://gitlab.com/fdroid/fdroidclient/badges/master/pipeline.svg",
+  "repoOwner": "f-droid",
+  "repoName": "fdroidclient",
+  "repoUrl": "https://github.com/f-droid/fdroidclient",
+  "downloadUrl": "https://gitlab.com/fdroid/fdroidclient/badges/master/pipeline.svg",
+  "iconUrl": "https://avatars.githubusercontent.com/f-droid?size=160",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 3353,
+  "pushedAt": "2026-11-26T19:05:39Z",
+  "topics": [
+    "android",
+    "installer",
+    "package-manager",
+    "store"
+  ],
+  "publishedAt": "2026-12-01T07:47:32.033Z",
+  "description": "https://gitlab.com/fdroid/fdroidclient/-/jobs\n\nhttps://hosted.weblate.org/engage/f-droid/\n\nClient for F-Droid, the Free Software repository system\n\nBuilding with Gradle\n\n./gradlew assembleRelease\n\nYou can download the application directly\n\nfrom our site or browse it in the repo.\n\nThis project uses ktfmt and enforces it via CI.",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": [
+    "https://hosted.weblate.org/widgets/f-droid/-/f-droid/multi-auto.svg"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "prod-5244445-antennapod",
+  "slug": "antennapod",
+  "displayName": "AntennaPod",
+  "tagline": "https://github.com/AntennaPod/AntennaPod/actions/workflows/checks.yml?query=branch%3Adevelop",
+  "category": "web-template",
+  "platforms": [
+    "web"
+  ],
+  "version": "develop",
+  "assetName": "https://www.gnu.org/licenses/gpl-3.0",
+  "repoOwner": "AntennaPod",
+  "repoName": "AntennaPod",
+  "repoUrl": "https://github.com/AntennaPod/AntennaPod",
+  "downloadUrl": "https://www.gnu.org/licenses/gpl-3.0",
+  "iconUrl": "https://avatars.githubusercontent.com/AntennaPod?size=160",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 8392,
+  "pushedAt": "2026-11-29T22:57:01Z",
+  "topics": [
+    "android",
+    "apps",
+    "podcast-manager",
+    "podcasting20"
+  ],
+  "publishedAt": "2026-12-01T07:47:32.033Z",
+  "description": "https://github.com/AntennaPod/AntennaPod/actions/workflows/checks.yml?query=branch%3Adevelop\n\nhttps://www.gnu.org/licenses/gpl-3.0\n\nhttps://github.com/AntennaPod/AntennaPod/releases\n\nhttps://github.com/AntennaPod/AntennaPod/commits/develop/\n\nhttps://hosted.weblate.org/engage/antennapod/\n\nhttps://github.com/AntennaPod/AntennaPod/labels/Good%20first%20issue\n\nThis is the official repository of AntennaPod, the easy-to-use, flexible and open-source podcast manager for Android.\n\nYou can use the AntennaPod Forum for discussions about the app or just podcasting in general.",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}

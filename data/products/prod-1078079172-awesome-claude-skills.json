@@ -28,7 +28,7 @@
     "codex",
     "composio"
   ],
-  "publishedAt": "2026-12-01T07:27:32.536Z",
+  "publishedAt": "2026-12-01T07:47:32.033Z",
   "description": "Awesome Claude Skills\n\nA comprehensive and curated list of 1000+ production ready and practical Claude Skills and Plugins for enhancing productivity across usecases on not just Claude.ai, Claude Code, but also across coding agents like Codex, Cursor, Gemini CLI, Antigravity and more.\n\nGive your skills real-world actions\n\nSkills tell your agent **how** to work. An MCP Gateway gives it secure access to the tools it needs.\n\nComposio MCP Gateway provides a single MCP endpoint for 1,000+ integrations with built-in authentication, team-based access controls, audit logs, and production-ready reliability.\n\nWhat Are Claude Skills?\n\n- Document Processing\n\n- Development & Code Tools",
   "assetSizeBytes": null,
   "sha256": null,

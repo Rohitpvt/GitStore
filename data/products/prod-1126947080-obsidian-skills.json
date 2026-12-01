@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/65011256?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 55428,
+  "stars": 55430,
   "pushedAt": "2026-11-26T17:50:16Z",
   "topics": [
     "agents",
@@ -28,7 +28,7 @@
     "claude-skills",
     "cli"
   ],
-  "publishedAt": "2026-12-01T07:27:32.536Z",
+  "publishedAt": "2026-12-01T07:47:32.033Z",
   "description": "Agent Skills for use with Obsidian.\n\nThese skills follow the Agent Skills specification, so they work with any agent that supports skills, including Claude Code, Claude, ChatGPT, Antigravity, Cursor, GitHub Copilot, Grok Bot, Hermes Agent, Kiro, Muse, OpenCode, and many more.\n\nObsidian is an official plugin for Claude, ChatGPT, Dots, Cursor, Grok Bot, Hermes, and Kiro. Most other agents can install the skills from GitHub.\n\nAdd Obsidian from the official Claude plugin directory.\n\nFor the Claude Code CLI use:\n\nFrom within a Claude Code session:\n\nTo get new skills later, run `claude plugin update obsidian@obsidian-skills`.\n\nAdd Obsidian from the ChatGPT plugin directory. The plugin works in ChatGPT, Codex, and Dots.",
   "assetSizeBytes": 22354,
   "sha256": "34d5061c2dd1b4d7d411ed2e2e6d562272d508154e7e5fb41792fedc0161adf1",

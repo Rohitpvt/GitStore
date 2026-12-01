@@ -1,8 +1,306 @@
 {
-  "generatedAt": "2026-12-01T07:27:32.536Z",
-  "batchNumber": 9,
-  "totalProducts": 36,
+  "generatedAt": "2026-12-01T07:47:32.033Z",
+  "batchNumber": 10,
+  "totalProducts": 46,
   "products": [
+    {
+      "id": "prod-21833183-amazefilemanager",
+      "slug": "amazefilemanager",
+      "displayName": "AmazeFileManager",
+      "tagline": "https://app.codacy.com/gh/TeamAmaze/AmazeFileManager?utm_source=github.com&utm_medium=referral&utm_content=TeamAmaze/AmazeFileManager&utm_ca",
+      "category": "web-template",
+      "platforms": [
+        "web"
+      ],
+      "version": "release/4.0",
+      "assetName": "https://api.codacy.com/project/badge/Grade/9ea2667dabaa4e8c98dbf0876ebacd3e",
+      "repoOwner": "TeamAmaze",
+      "repoName": "AmazeFileManager",
+      "repoUrl": "https://github.com/TeamAmaze/AmazeFileManager",
+      "downloadUrl": "https://api.codacy.com/project/badge/Grade/9ea2667dabaa4e8c98dbf0876ebacd3e",
+      "iconUrl": "https://avatars.githubusercontent.com/TeamAmaze?size=160",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 6487,
+      "pushedAt": "2026-11-30T21:44:54Z",
+      "topics": [
+        "android",
+        "fdroid",
+        "filemanager",
+        "frontend",
+        "java",
+        "kotlin",
+        "material-design",
+        "mobile"
+      ],
+      "publishedAt": "2026-12-01T07:47:32.033Z"
+    },
+    {
+      "id": "prod-5244445-antennapod",
+      "slug": "antennapod",
+      "displayName": "AntennaPod",
+      "tagline": "https://github.com/AntennaPod/AntennaPod/actions/workflows/checks.yml?query=branch%3Adevelop",
+      "category": "web-template",
+      "platforms": [
+        "web"
+      ],
+      "version": "develop",
+      "assetName": "https://www.gnu.org/licenses/gpl-3.0",
+      "repoOwner": "AntennaPod",
+      "repoName": "AntennaPod",
+      "repoUrl": "https://github.com/AntennaPod/AntennaPod",
+      "downloadUrl": "https://www.gnu.org/licenses/gpl-3.0",
+      "iconUrl": "https://avatars.githubusercontent.com/AntennaPod?size=160",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 8392,
+      "pushedAt": "2026-11-29T22:57:01Z",
+      "topics": [
+        "android",
+        "apps",
+        "podcast-manager",
+        "podcasting20"
+      ],
+      "publishedAt": "2026-12-01T07:47:32.033Z"
+    },
+    {
+      "id": "prod-123426934-vlc-android",
+      "slug": "vlc-android",
+      "displayName": "vlc-android",
+      "tagline": "This is the official **Android** port of VLC.",
+      "category": "web-template",
+      "platforms": [
+        "web"
+      ],
+      "version": "master",
+      "assetName": "https://videolan.org/vlc/",
+      "repoOwner": "videolan",
+      "repoName": "vlc-android",
+      "repoUrl": "https://github.com/videolan/vlc-android",
+      "downloadUrl": "https://videolan.org/vlc/",
+      "iconUrl": "https://avatars.githubusercontent.com/videolan?size=160",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 4194,
+      "pushedAt": "2026-11-30T15:43:38Z",
+      "topics": [
+        "android",
+        "libvlc",
+        "multimedia",
+        "player",
+        "videolan",
+        "vlc"
+      ],
+      "publishedAt": "2026-12-01T07:47:32.033Z"
+    },
+    {
+      "id": "prod-324829379-organicmaps",
+      "slug": "organicmaps",
+      "displayName": "organicmaps",
+      "tagline": "**Organic Maps** is a privacy-first offline maps & GPS app for hiking, cycling, biking, and driving. Absolutely free. No ads. No tracking. C",
+      "category": "web-template",
+      "platforms": [
+        "web"
+      ],
+      "version": "master",
+      "assetName": "https://www.openstreetmap.org",
+      "repoOwner": "organicmaps",
+      "repoName": "organicmaps",
+      "repoUrl": "https://github.com/organicmaps/organicmaps",
+      "downloadUrl": "https://www.openstreetmap.org/",
+      "iconUrl": "https://avatars.githubusercontent.com/organicmaps?size=160",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 16221,
+      "pushedAt": "2026-12-01T01:22:37Z",
+      "topics": [
+        "android",
+        "app",
+        "cpp",
+        "cyclists",
+        "hacktoberfest",
+        "hikers",
+        "ios",
+        "java"
+      ],
+      "publishedAt": "2026-12-01T07:47:32.033Z"
+    },
+    {
+      "id": "prod-42728401-kdeconnect-android",
+      "slug": "kdeconnect-android",
+      "displayName": "kdeconnect-android",
+      "tagline": "KDE Connect - Android app",
+      "category": "web-template",
+      "platforms": [
+        "web"
+      ],
+      "version": "master",
+      "assetName": "https://invent.kde.org/network/kdeconnect-kde/",
+      "repoOwner": "KDE",
+      "repoName": "kdeconnect-android",
+      "repoUrl": "https://github.com/KDE/kdeconnect-android",
+      "downloadUrl": "https://invent.kde.org/network/kdeconnect-kde/",
+      "iconUrl": "https://avatars.githubusercontent.com/KDE?size=160",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 1538,
+      "pushedAt": "2026-12-01T02:20:04Z",
+      "topics": [],
+      "publishedAt": "2026-12-01T07:47:32.033Z"
+    },
+    {
+      "id": "prod-22165604-fdroidclient",
+      "slug": "fdroidclient",
+      "displayName": "fdroidclient",
+      "tagline": "https://gitlab.com/fdroid/fdroidclient/-/jobs",
+      "category": "web-template",
+      "platforms": [
+        "web"
+      ],
+      "version": "master",
+      "assetName": "https://gitlab.com/fdroid/fdroidclient/badges/master/pipeline.svg",
+      "repoOwner": "f-droid",
+      "repoName": "fdroidclient",
+      "repoUrl": "https://github.com/f-droid/fdroidclient",
+      "downloadUrl": "https://gitlab.com/fdroid/fdroidclient/badges/master/pipeline.svg",
+      "iconUrl": "https://avatars.githubusercontent.com/f-droid?size=160",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 3353,
+      "pushedAt": "2026-11-26T19:05:39Z",
+      "topics": [
+        "android",
+        "installer",
+        "package-manager",
+        "store"
+      ],
+      "publishedAt": "2026-12-01T07:47:32.033Z"
+    },
+    {
+      "id": "prod-523534328-obtainium",
+      "slug": "obtainium",
+      "displayName": "Obtainium",
+      "tagline": "Get Android app updates straight from the source.",
+      "category": "web-template",
+      "platforms": [
+        "web"
+      ],
+      "version": "main",
+      "assetName": "https://wiki.obtainium.imranr.dev/",
+      "repoOwner": "ImranR98",
+      "repoName": "Obtainium",
+      "repoUrl": "https://github.com/ImranR98/Obtainium",
+      "downloadUrl": "https://wiki.obtainium.imranr.dev/",
+      "iconUrl": "https://avatars.githubusercontent.com/ImranR98?size=160",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 22136,
+      "pushedAt": "2026-11-23T20:00:26Z",
+      "topics": [
+        "android",
+        "apk",
+        "apk-update",
+        "apk-updater",
+        "app-updater",
+        "automation",
+        "foss",
+        "github"
+      ],
+      "publishedAt": "2026-12-01T07:47:32.033Z"
+    },
+    {
+      "id": "prod-44804216-termux-app",
+      "slug": "termux-app",
+      "displayName": "termux-app",
+      "tagline": "Termux application",
+      "category": "web-template",
+      "platforms": [
+        "web"
+      ],
+      "version": "master",
+      "assetName": "https://gitter.im/termux/termux](https://badges.gitter.im/termux/termux.svg",
+      "repoOwner": "termux",
+      "repoName": "termux-app",
+      "repoUrl": "https://github.com/termux/termux-app",
+      "downloadUrl": "https://gitter.im/termux/termux](https://badges.gitter.im/termux/termux.svg",
+      "iconUrl": "https://avatars.githubusercontent.com/termux?size=160",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 66085,
+      "pushedAt": "2026-11-05T09:38:22Z",
+      "topics": [
+        "android",
+        "hacktoberfest",
+        "linux",
+        "terminal",
+        "termux"
+      ],
+      "publishedAt": "2026-12-01T07:47:32.033Z"
+    },
+    {
+      "id": "prod-41889031-newpipe",
+      "slug": "newpipe",
+      "displayName": "NewPipe",
+      "tagline": "NewPipe on GitHub",
+      "category": "web-template",
+      "platforms": [
+        "web"
+      ],
+      "version": "dev",
+      "assetName": "source-archive.zip",
+      "repoOwner": "TeamNewPipe",
+      "repoName": "NewPipe",
+      "repoUrl": "https://github.com/TeamNewPipe/NewPipe",
+      "downloadUrl": "https://github.com/TeamNewPipe/NewPipe/archive/refs/heads/dev.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/TeamNewPipe?size=160",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 41052,
+      "pushedAt": "2026-11-30T22:29:14Z",
+      "topics": [
+        "4k",
+        "android",
+        "bandcamp",
+        "download-videos",
+        "newpipe",
+        "peertube",
+        "soundcloud",
+        "translation"
+      ],
+      "publishedAt": "2026-12-01T07:47:32.033Z"
+    },
+    {
+      "id": "prod-1134426800-agentic-awesome-skills",
+      "slug": "agentic-awesome-skills",
+      "displayName": "agentic-awesome-skills",
+      "tagline": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection ",
+      "category": "agent-skill",
+      "platforms": [
+        "ai-agent"
+      ],
+      "version": "main",
+      "assetName": "source-archive.zip",
+      "repoOwner": "sickn33",
+      "repoName": "agentic-awesome-skills",
+      "repoUrl": "https://github.com/sickn33/agentic-awesome-skills",
+      "downloadUrl": "https://github.com/sickn33/agentic-awesome-skills/archive/refs/heads/main.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/184072420?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 50637,
+      "pushedAt": "2026-12-01T07:10:21Z",
+      "topics": [
+        "agent-skills",
+        "agentic-skills",
+        "ai-agent-skills",
+        "ai-agents",
+        "ai-coding",
+        "ai-workflows",
+        "antigravity",
+        "antigravity-skills"
+      ],
+      "publishedAt": "2026-12-01T07:47:32.033Z"
+    },
     {
       "id": "prod-1126947080-obsidian-skills",
       "slug": "obsidian-skills",
@@ -21,7 +319,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/65011256?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 55428,
+      "stars": 55430,
       "pushedAt": "2026-11-26T17:50:16Z",
       "topics": [
         "agents",
@@ -33,7 +331,7 @@
         "claude-skills",
         "cli"
       ],
-      "publishedAt": "2026-12-01T07:27:32.536Z"
+      "publishedAt": "2026-12-01T07:47:32.033Z"
     },
     {
       "id": "prod-1000362065-awesome-copilot",
@@ -65,7 +363,7 @@
         "hacktoberfest",
         "prompt-engineering"
       ],
-      "publishedAt": "2026-12-01T07:27:32.536Z"
+      "publishedAt": "2026-12-01T07:47:32.033Z"
     },
     {
       "id": "prod-1078079172-awesome-claude-skills",
@@ -97,7 +395,7 @@
         "codex",
         "composio"
       ],
-      "publishedAt": "2026-12-01T07:27:32.536Z"
+      "publishedAt": "2026-12-01T07:47:32.033Z"
     },
     {
       "id": "prod-1200597263-graphify",
@@ -117,7 +415,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/297659074?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 155564,
+      "stars": 155573,
       "pushedAt": "2026-11-30T16:56:24Z",
       "topics": [
         "ai-agents",
@@ -129,7 +427,7 @@
         "codex",
         "cursor"
       ],
-      "publishedAt": "2026-12-01T07:27:32.536Z"
+      "publishedAt": "2026-12-01T07:47:32.033Z"
     },
     {
       "id": "prod-1106996539-ui-ux-pro-max-skill",
@@ -149,7 +447,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/246974152?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 156546,
+      "stars": 156561,
       "pushedAt": "2026-11-30T07:04:38Z",
       "topics": [
         "ai-skills",
@@ -161,7 +459,7 @@
         "copilot",
         "cursor-ai"
       ],
-      "publishedAt": "2026-12-01T07:27:32.536Z"
+      "publishedAt": "2026-12-01T07:47:32.033Z"
     },
     {
       "id": "prod-1061953414-skills",
@@ -181,12 +479,12 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 202926,
+      "stars": 202932,
       "pushedAt": "2026-11-16T14:22:50Z",
       "topics": [
         "agent-skills"
       ],
-      "publishedAt": "2026-12-01T07:27:32.536Z"
+      "publishedAt": "2026-12-01T07:47:32.033Z"
     },
     {
       "id": "prod-1073224795-superpowers",
@@ -206,7 +504,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/45416?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 331077,
+      "stars": 331089,
       "pushedAt": "2026-11-28T05:13:56Z",
       "topics": [
         "ai",
@@ -218,7 +516,7 @@
         "subagent-driven-development",
         "superpowers"
       ],
-      "publishedAt": "2026-12-01T07:27:32.536Z"
+      "publishedAt": "2026-12-01T07:47:32.033Z"
     },
     {
       "id": "prod-1148788086-skills",
@@ -238,10 +536,10 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/28293365?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 336589,
+      "stars": 336600,
       "pushedAt": "2026-11-30T22:42:24Z",
       "topics": [],
-      "publishedAt": "2026-12-01T07:27:32.536Z"
+      "publishedAt": "2026-12-01T07:47:32.033Z"
     },
     {
       "id": "prod-1439406376-gitstore",

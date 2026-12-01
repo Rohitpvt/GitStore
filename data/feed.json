@@ -6,13 +6,293 @@
   "description": "Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.",
   "items": [
     {
+      "id": "prod-21833183-amazefilemanager",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-21833183-amazefilemanager",
+      "external_url": "https://api.codacy.com/project/badge/Grade/9ea2667dabaa4e8c98dbf0876ebacd3e",
+      "title": "AmazeFileManager (release/4.0)",
+      "summary": "https://app.codacy.com/gh/TeamAmaze/AmazeFileManager?utm_source=github.com&utm_medium=referral&utm_content=TeamAmaze/AmazeFileManager&utm_ca",
+      "image": "https://avatars.githubusercontent.com/TeamAmaze?size=160",
+      "date_published": "2026-12-01T07:47:32.033Z",
+      "authors": [
+        {
+          "name": "@TeamAmaze",
+          "url": "https://github.com/TeamAmaze"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "TeamAmaze",
+        "repoName": "AmazeFileManager",
+        "version": "release/4.0",
+        "assetName": "https://api.codacy.com/project/badge/Grade/9ea2667dabaa4e8c98dbf0876ebacd3e",
+        "stars": 6487,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-5244445-antennapod",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-5244445-antennapod",
+      "external_url": "https://www.gnu.org/licenses/gpl-3.0",
+      "title": "AntennaPod (develop)",
+      "summary": "https://github.com/AntennaPod/AntennaPod/actions/workflows/checks.yml?query=branch%3Adevelop",
+      "image": "https://avatars.githubusercontent.com/AntennaPod?size=160",
+      "date_published": "2026-12-01T07:47:32.033Z",
+      "authors": [
+        {
+          "name": "@AntennaPod",
+          "url": "https://github.com/AntennaPod"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "AntennaPod",
+        "repoName": "AntennaPod",
+        "version": "develop",
+        "assetName": "https://www.gnu.org/licenses/gpl-3.0",
+        "stars": 8392,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-123426934-vlc-android",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-123426934-vlc-android",
+      "external_url": "https://videolan.org/vlc/",
+      "title": "vlc-android (master)",
+      "summary": "This is the official **Android** port of VLC.",
+      "image": "https://avatars.githubusercontent.com/videolan?size=160",
+      "date_published": "2026-12-01T07:47:32.033Z",
+      "authors": [
+        {
+          "name": "@videolan",
+          "url": "https://github.com/videolan"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "videolan",
+        "repoName": "vlc-android",
+        "version": "master",
+        "assetName": "https://videolan.org/vlc/",
+        "stars": 4194,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-324829379-organicmaps",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-324829379-organicmaps",
+      "external_url": "https://www.openstreetmap.org/",
+      "title": "organicmaps (master)",
+      "summary": "**Organic Maps** is a privacy-first offline maps & GPS app for hiking, cycling, biking, and driving. Absolutely free. No ads. No tracking. C",
+      "image": "https://avatars.githubusercontent.com/organicmaps?size=160",
+      "date_published": "2026-12-01T07:47:32.033Z",
+      "authors": [
+        {
+          "name": "@organicmaps",
+          "url": "https://github.com/organicmaps"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "organicmaps",
+        "repoName": "organicmaps",
+        "version": "master",
+        "assetName": "https://www.openstreetmap.org",
+        "stars": 16221,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-42728401-kdeconnect-android",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-42728401-kdeconnect-android",
+      "external_url": "https://invent.kde.org/network/kdeconnect-kde/",
+      "title": "kdeconnect-android (master)",
+      "summary": "KDE Connect - Android app",
+      "image": "https://avatars.githubusercontent.com/KDE?size=160",
+      "date_published": "2026-12-01T07:47:32.033Z",
+      "authors": [
+        {
+          "name": "@KDE",
+          "url": "https://github.com/KDE"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "KDE",
+        "repoName": "kdeconnect-android",
+        "version": "master",
+        "assetName": "https://invent.kde.org/network/kdeconnect-kde/",
+        "stars": 1538,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-22165604-fdroidclient",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-22165604-fdroidclient",
+      "external_url": "https://gitlab.com/fdroid/fdroidclient/badges/master/pipeline.svg",
+      "title": "fdroidclient (master)",
+      "summary": "https://gitlab.com/fdroid/fdroidclient/-/jobs",
+      "image": "https://avatars.githubusercontent.com/f-droid?size=160",
+      "date_published": "2026-12-01T07:47:32.033Z",
+      "authors": [
+        {
+          "name": "@f-droid",
+          "url": "https://github.com/f-droid"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "f-droid",
+        "repoName": "fdroidclient",
+        "version": "master",
+        "assetName": "https://gitlab.com/fdroid/fdroidclient/badges/master/pipeline.svg",
+        "stars": 3353,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-523534328-obtainium",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-523534328-obtainium",
+      "external_url": "https://wiki.obtainium.imranr.dev/",
+      "title": "Obtainium (main)",
+      "summary": "Get Android app updates straight from the source.",
+      "image": "https://avatars.githubusercontent.com/ImranR98?size=160",
+      "date_published": "2026-12-01T07:47:32.033Z",
+      "authors": [
+        {
+          "name": "@ImranR98",
+          "url": "https://github.com/ImranR98"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "ImranR98",
+        "repoName": "Obtainium",
+        "version": "main",
+        "assetName": "https://wiki.obtainium.imranr.dev/",
+        "stars": 22136,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-44804216-termux-app",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-44804216-termux-app",
+      "external_url": "https://gitter.im/termux/termux](https://badges.gitter.im/termux/termux.svg",
+      "title": "termux-app (master)",
+      "summary": "Termux application",
+      "image": "https://avatars.githubusercontent.com/termux?size=160",
+      "date_published": "2026-12-01T07:47:32.033Z",
+      "authors": [
+        {
+          "name": "@termux",
+          "url": "https://github.com/termux"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "termux",
+        "repoName": "termux-app",
+        "version": "master",
+        "assetName": "https://gitter.im/termux/termux](https://badges.gitter.im/termux/termux.svg",
+        "stars": 66085,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-41889031-newpipe",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-41889031-newpipe",
+      "external_url": "https://github.com/TeamNewPipe/NewPipe/archive/refs/heads/dev.zip",
+      "title": "NewPipe (dev)",
+      "summary": "NewPipe on GitHub",
+      "image": "https://avatars.githubusercontent.com/TeamNewPipe?size=160",
+      "date_published": "2026-12-01T07:47:32.033Z",
+      "authors": [
+        {
+          "name": "@TeamNewPipe",
+          "url": "https://github.com/TeamNewPipe"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "TeamNewPipe",
+        "repoName": "NewPipe",
+        "version": "dev",
+        "assetName": "source-archive.zip",
+        "stars": 41052,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1134426800-agentic-awesome-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1134426800-agentic-awesome-skills",
+      "external_url": "https://github.com/sickn33/agentic-awesome-skills/archive/refs/heads/main.zip",
+      "title": "agentic-awesome-skills (main)",
+      "summary": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection ",
+      "image": "https://avatars.githubusercontent.com/u/184072420?v=4",
+      "date_published": "2026-12-01T07:47:32.033Z",
+      "authors": [
+        {
+          "name": "@sickn33",
+          "url": "https://github.com/sickn33"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "sickn33",
+        "repoName": "agentic-awesome-skills",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 50637,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
       "id": "prod-1126947080-obsidian-skills",
       "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1126947080-obsidian-skills",
       "external_url": "https://github.com/obsidianmd/obsidian-skills/releases/download/1.2.3/obsidian-gemini.tar.gz",
       "title": "obsidian-skills (1.2.3)",
       "summary": "Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.",
       "image": "https://avatars.githubusercontent.com/u/65011256?v=4",
-      "date_published": "2026-12-01T07:27:32.536Z",
+      "date_published": "2026-12-01T07:47:32.033Z",
       "authors": [
         {
           "name": "@obsidianmd",
@@ -28,7 +308,7 @@
         "repoName": "obsidian-skills",
         "version": "1.2.3",
         "assetName": "obsidian-gemini.tar.gz",
-        "stars": 55428,
+        "stars": 55430,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -40,7 +320,7 @@
       "title": "awesome-copilot (main)",
       "summary": "Community-contributed instructions, agents, skills, and configurations to help you make the most of GitHub Copilot.",
       "image": "https://avatars.githubusercontent.com/u/9919?v=4",
-      "date_published": "2026-12-01T07:27:32.536Z",
+      "date_published": "2026-12-01T07:47:32.033Z",
       "authors": [
         {
           "name": "@github",
@@ -68,7 +348,7 @@
       "title": "awesome-claude-skills (master)",
       "summary": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
       "image": "https://avatars.githubusercontent.com/u/128464815?v=4",
-      "date_published": "2026-12-01T07:27:32.536Z",
+      "date_published": "2026-12-01T07:47:32.033Z",
       "authors": [
         {
           "name": "@ComposioHQ",
@@ -96,7 +376,7 @@
       "title": "graphify (v0.9.124)",
       "summary": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso",
       "image": "https://avatars.githubusercontent.com/u/297659074?v=4",
-      "date_published": "2026-12-01T07:27:32.536Z",
+      "date_published": "2026-12-01T07:47:32.033Z",
       "authors": [
         {
           "name": "@Graphify-Labs",
@@ -112,7 +392,7 @@
         "repoName": "graphify",
         "version": "v0.9.124",
         "assetName": "graphify-self-graph.tar.gz",
-        "stars": 155564,
+        "stars": 155573,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -124,7 +404,7 @@
       "title": "ui-ux-pro-max-skill (main)",
       "summary": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
       "image": "https://avatars.githubusercontent.com/u/246974152?v=4",
-      "date_published": "2026-12-01T07:27:32.536Z",
+      "date_published": "2026-12-01T07:47:32.033Z",
       "authors": [
         {
           "name": "@nextlevelbuilder",
@@ -140,7 +420,7 @@
         "repoName": "ui-ux-pro-max-skill",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 156546,
+        "stars": 156561,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -152,7 +432,7 @@
       "title": "skills (main)",
       "summary": "Public repository for Agent Skills",
       "image": "https://avatars.githubusercontent.com/u/76263028?v=4",
-      "date_published": "2026-12-01T07:27:32.536Z",
+      "date_published": "2026-12-01T07:47:32.033Z",
       "authors": [
         {
           "name": "@anthropics",
@@ -168,7 +448,7 @@
         "repoName": "skills",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 202926,
+        "stars": 202932,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -180,7 +460,7 @@
       "title": "superpowers (main)",
       "summary": "An agentic skills framework & software development methodology that works.",
       "image": "https://avatars.githubusercontent.com/u/45416?v=4",
-      "date_published": "2026-12-01T07:27:32.536Z",
+      "date_published": "2026-12-01T07:47:32.033Z",
       "authors": [
         {
           "name": "@obra",
@@ -196,7 +476,7 @@
         "repoName": "superpowers",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 331077,
+        "stars": 331089,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -208,7 +488,7 @@
       "title": "skills (main)",
       "summary": "Skills for Real Engineers. Straight from my .agents directory.",
       "image": "https://avatars.githubusercontent.com/u/28293365?v=4",
-      "date_published": "2026-12-01T07:27:32.536Z",
+      "date_published": "2026-12-01T07:47:32.033Z",
       "authors": [
         {
           "name": "@mattpocock",
@@ -224,7 +504,7 @@
         "repoName": "skills",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 336589,
+        "stars": 336600,
         "starDelta7d": 0,
         "verifiedOwner": false
       }

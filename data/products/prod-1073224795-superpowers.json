@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/45416?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 331077,
+  "stars": 331089,
   "pushedAt": "2026-11-28T05:13:56Z",
   "topics": [
     "ai",
@@ -28,7 +28,7 @@
     "subagent-driven-development",
     "superpowers"
   ],
-  "publishedAt": "2026-12-01T07:27:32.536Z",
+  "publishedAt": "2026-12-01T07:47:32.033Z",
   "description": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.\n\nTable of Contents\n\nCommercial Services\n\n- GitHub Copilot CLI\n\n- Grok Build CLI\n\nThe Basic Workflow\n\nWhen Something Goes Wrong\n\nVisual companion telemetry",
   "assetSizeBytes": null,
   "sha256": null,

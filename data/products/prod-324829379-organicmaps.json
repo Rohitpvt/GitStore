@@ -1,0 +1,37 @@
+{
+  "id": "prod-324829379-organicmaps",
+  "slug": "organicmaps",
+  "displayName": "organicmaps",
+  "tagline": "**Organic Maps** is a privacy-first offline maps & GPS app for hiking, cycling, biking, and driving. Absolutely free. No ads. No tracking. C",
+  "category": "web-template",
+  "platforms": [
+    "web"
+  ],
+  "version": "master",
+  "assetName": "https://www.openstreetmap.org",
+  "repoOwner": "organicmaps",
+  "repoName": "organicmaps",
+  "repoUrl": "https://github.com/organicmaps/organicmaps",
+  "downloadUrl": "https://www.openstreetmap.org/",
+  "iconUrl": "https://avatars.githubusercontent.com/organicmaps?size=160",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 16221,
+  "pushedAt": "2026-12-01T01:22:37Z",
+  "topics": [
+    "android",
+    "app",
+    "cpp",
+    "cyclists",
+    "hacktoberfest",
+    "hikers",
+    "ios",
+    "java"
+  ],
+  "publishedAt": "2026-12-01T07:47:32.033Z",
+  "description": "**Organic Maps** is a privacy-first offline maps & GPS app for hiking, cycling, biking, and driving. Absolutely free. No ads. No tracking. Created and maintained by MapsWithMe (MAPS.ME) founders, developed with love by the open-source community. Powered by OpenStreetMap data. Installed by over 6 million users worldwide.\n\nOrganic Maps is the ultimate companion app for travellers, tourists, hikers, and cyclists:\n\nDetailed offline maps with places that don't exist on other maps, thanks to OpenStreetMap\n\nCycling routes, hiking trails, and walking paths\n\nContour lines, elevation profiles, peaks, and slopes\n\nTurn-by-turn walking, cycling, and car navigation with voice guidance\n\nSubway maps and public transport routes\n\nFast offline search on the map",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}

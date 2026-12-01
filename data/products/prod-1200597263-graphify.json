@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/297659074?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 155564,
+  "stars": 155573,
   "pushedAt": "2026-11-30T16:56:24Z",
   "topics": [
     "ai-agents",
@@ -28,7 +28,7 @@
     "codex",
     "cursor"
   ],
-  "publishedAt": "2026-12-01T07:27:32.536Z",
+  "publishedAt": "2026-12-01T07:47:32.033Z",
   "description": "Website: graphify.com &nbsp;&middot;&nbsp; Docs: docs.graphify.com\n\nRead this in other languages\n\nEnglish | 简体中文 | 日本語 | 한국어 | Deutsch | Français | Español | हिन्दी | Português | Русский | العربية | فارسی | Italiano | Polski | Nederlands | Türkçe | Українська | Tiếng Việt | Bahasa Indonesia | Svenska | Ελληνικά | Română | Čeština | Suomi | Dansk | Norsk | Magyar | ภาษาไทย | Oʻzbekcha | 繁體中文 | Filipino | עברית\n\nShared codebase context for agents and humans.\n\nTurn your codebase into a queryable knowledge graph. Trace dependencies, understand how components connect, and give your coding agent reusable context across sessions.\n\nStart free, no card required &rarr; &nbsp;&middot;&nbsp; Graphify keeps that graph always-on across your whole SDLC.\n\nType `/graphify` in your AI coding assistant and it maps your entire project (code, docs, PDFs, images, videos) into a **knowledge graph** you can **query instead of grepping** through files.\n\n**Code maps for free, fully local.** Code is parsed with tree-sitter AST: deterministic, no LLM, nothing leaves your machine. (Docs, PDFs, images and video use your assistant's model, or a configured API key, for a semantic pass.)",
   "assetSizeBytes": 378183,
   "sha256": "3367ce570c8e6e2bb6a5168e2f4f169806a07a579a4e8893fcffbcb37f43e18b",

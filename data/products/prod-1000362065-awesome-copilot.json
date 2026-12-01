@@ -28,7 +28,7 @@
     "hacktoberfest",
     "prompt-engineering"
   ],
-  "publishedAt": "2026-12-01T07:27:32.536Z",
+  "publishedAt": "2026-12-01T07:47:32.033Z",
   "description": "🤖 Awesome GitHub Copilot\n\nhttps://aka.ms/awesome-github-copilot #contributors-\n\nA community-created collection of custom agents, instructions, skills, hooks, workflows, and plugins to supercharge your GitHub Copilot experience.\n\n**Explore the full collection on the website →** awesome-copilot.github.com\n\nThe website offers full-text search and filtering across hundreds of resources, plus the Learning Hub for guides and tutorials.\n\n**Using this collection in an AI agent?** A machine-readable `llms.txt` is available with structured listings of all agents, instructions, and skills.\n\nNew to GitHub Copilot customization? The **Learning Hub** on the website offers curated articles, walkthroughs, and reference material — covering everything from core concepts like agents, skills, and instructions to hands-on guides for hooks, agentic workflows, MCP servers, and the Copilot coding agent.\n\nWhat's in this repo",
   "assetSizeBytes": null,
   "sha256": null,
