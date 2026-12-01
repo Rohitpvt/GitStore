@@ -1,0 +1,30 @@
+{
+  "id": "prod-1148788086-skills",
+  "slug": "skills",
+  "displayName": "skills",
+  "tagline": "Skills for Real Engineers. Straight from my .agents directory.",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "source-archive.zip",
+  "repoOwner": "mattpocock",
+  "repoName": "skills",
+  "repoUrl": "https://github.com/mattpocock/skills",
+  "downloadUrl": "https://github.com/mattpocock/skills/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/28293365?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 336589,
+  "pushedAt": "2026-11-30T22:42:24Z",
+  "topics": [],
+  "publishedAt": "2026-12-01T07:27:32.536Z",
+  "description": "Skills For Real Engineers\n\nhttps://skills.sh/mattpocock/skills\n\nMy agent skills that I use every day to do real engineering - not vibe coding.\n\nDeveloping real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve.\n\nThese skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.\n\nIf you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter:\n\nSign Up To The Newsletter\n\nInstallation (30-second setup)",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": [
+    "https://skills.sh/b/mattpocock/skills"
+  ]
+}

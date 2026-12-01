@@ -1,8 +1,248 @@
 {
-  "generatedAt": "2026-11-29T19:27:29.347Z",
-  "batchNumber": 8,
-  "totalProducts": 28,
+  "generatedAt": "2026-12-01T07:27:32.536Z",
+  "batchNumber": 9,
+  "totalProducts": 36,
   "products": [
+    {
+      "id": "prod-1126947080-obsidian-skills",
+      "slug": "obsidian-skills",
+      "displayName": "obsidian-skills",
+      "tagline": "Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.",
+      "category": "agent-skill",
+      "platforms": [
+        "ai-agent"
+      ],
+      "version": "1.2.3",
+      "assetName": "obsidian-gemini.tar.gz",
+      "repoOwner": "obsidianmd",
+      "repoName": "obsidian-skills",
+      "repoUrl": "https://github.com/obsidianmd/obsidian-skills",
+      "downloadUrl": "https://github.com/obsidianmd/obsidian-skills/releases/download/1.2.3/obsidian-gemini.tar.gz",
+      "iconUrl": "https://avatars.githubusercontent.com/u/65011256?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 55428,
+      "pushedAt": "2026-11-26T17:50:16Z",
+      "topics": [
+        "agents",
+        "agentskills",
+        "bases",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "claude-skills",
+        "cli"
+      ],
+      "publishedAt": "2026-12-01T07:27:32.536Z"
+    },
+    {
+      "id": "prod-1000362065-awesome-copilot",
+      "slug": "awesome-copilot",
+      "displayName": "awesome-copilot",
+      "tagline": "Community-contributed instructions, agents, skills, and configurations to help you make the most of GitHub Copilot.",
+      "category": "agent-skill",
+      "platforms": [
+        "ai-agent"
+      ],
+      "version": "main",
+      "assetName": "source-archive.zip",
+      "repoOwner": "github",
+      "repoName": "awesome-copilot",
+      "repoUrl": "https://github.com/github/awesome-copilot",
+      "downloadUrl": "https://github.com/github/awesome-copilot/archive/refs/heads/main.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/9919?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 41720,
+      "pushedAt": "2026-12-01T01:43:40Z",
+      "topics": [
+        "agent-skills",
+        "agents",
+        "ai",
+        "awesome",
+        "custom-agents",
+        "github-copilot",
+        "hacktoberfest",
+        "prompt-engineering"
+      ],
+      "publishedAt": "2026-12-01T07:27:32.536Z"
+    },
+    {
+      "id": "prod-1078079172-awesome-claude-skills",
+      "slug": "awesome-claude-skills",
+      "displayName": "awesome-claude-skills",
+      "tagline": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+      "category": "agent-skill",
+      "platforms": [
+        "ai-agent"
+      ],
+      "version": "master",
+      "assetName": "source-archive.zip",
+      "repoOwner": "ComposioHQ",
+      "repoName": "awesome-claude-skills",
+      "repoUrl": "https://github.com/ComposioHQ/awesome-claude-skills",
+      "downloadUrl": "https://github.com/ComposioHQ/awesome-claude-skills/archive/refs/heads/master.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/128464815?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 80744,
+      "pushedAt": "2026-09-18T07:16:11Z",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "antigravity",
+        "automation",
+        "claude",
+        "claude-code",
+        "codex",
+        "composio"
+      ],
+      "publishedAt": "2026-12-01T07:27:32.536Z"
+    },
+    {
+      "id": "prod-1200597263-graphify",
+      "slug": "graphify",
+      "displayName": "graphify",
+      "tagline": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso",
+      "category": "plugin",
+      "platforms": [
+        "plugin"
+      ],
+      "version": "v0.9.124",
+      "assetName": "graphify-self-graph.tar.gz",
+      "repoOwner": "Graphify-Labs",
+      "repoName": "graphify",
+      "repoUrl": "https://github.com/Graphify-Labs/graphify",
+      "downloadUrl": "https://github.com/Graphify-Labs/graphify/releases/download/v0.9.124/graphify-self-graph.tar.gz",
+      "iconUrl": "https://avatars.githubusercontent.com/u/297659074?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 155564,
+      "pushedAt": "2026-11-30T16:56:24Z",
+      "topics": [
+        "ai-agents",
+        "antigravity",
+        "ast",
+        "claude-code",
+        "code-analysis",
+        "code-search",
+        "codex",
+        "cursor"
+      ],
+      "publishedAt": "2026-12-01T07:27:32.536Z"
+    },
+    {
+      "id": "prod-1106996539-ui-ux-pro-max-skill",
+      "slug": "ui-ux-pro-max-skill",
+      "displayName": "ui-ux-pro-max-skill",
+      "tagline": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "category": "agent-skill",
+      "platforms": [
+        "ai-agent"
+      ],
+      "version": "main",
+      "assetName": "source-archive.zip",
+      "repoOwner": "nextlevelbuilder",
+      "repoName": "ui-ux-pro-max-skill",
+      "repoUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "downloadUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/archive/refs/heads/main.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/246974152?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 156546,
+      "pushedAt": "2026-11-30T07:04:38Z",
+      "topics": [
+        "ai-skills",
+        "antigravity",
+        "claude",
+        "claude-code",
+        "codex",
+        "command-line",
+        "copilot",
+        "cursor-ai"
+      ],
+      "publishedAt": "2026-12-01T07:27:32.536Z"
+    },
+    {
+      "id": "prod-1061953414-skills",
+      "slug": "skills",
+      "displayName": "skills",
+      "tagline": "Public repository for Agent Skills",
+      "category": "agent-skill",
+      "platforms": [
+        "ai-agent"
+      ],
+      "version": "main",
+      "assetName": "source-archive.zip",
+      "repoOwner": "anthropics",
+      "repoName": "skills",
+      "repoUrl": "https://github.com/anthropics/skills",
+      "downloadUrl": "https://github.com/anthropics/skills/archive/refs/heads/main.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 202926,
+      "pushedAt": "2026-11-16T14:22:50Z",
+      "topics": [
+        "agent-skills"
+      ],
+      "publishedAt": "2026-12-01T07:27:32.536Z"
+    },
+    {
+      "id": "prod-1073224795-superpowers",
+      "slug": "superpowers",
+      "displayName": "superpowers",
+      "tagline": "An agentic skills framework & software development methodology that works.",
+      "category": "agent-skill",
+      "platforms": [
+        "ai-agent"
+      ],
+      "version": "main",
+      "assetName": "source-archive.zip",
+      "repoOwner": "obra",
+      "repoName": "superpowers",
+      "repoUrl": "https://github.com/obra/superpowers",
+      "downloadUrl": "https://github.com/obra/superpowers/archive/refs/heads/main.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/45416?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 331077,
+      "pushedAt": "2026-11-28T05:13:56Z",
+      "topics": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "obra",
+        "sdlc",
+        "skills",
+        "subagent-driven-development",
+        "superpowers"
+      ],
+      "publishedAt": "2026-12-01T07:27:32.536Z"
+    },
+    {
+      "id": "prod-1148788086-skills",
+      "slug": "skills",
+      "displayName": "skills",
+      "tagline": "Skills for Real Engineers. Straight from my .agents directory.",
+      "category": "agent-skill",
+      "platforms": [
+        "ai-agent"
+      ],
+      "version": "main",
+      "assetName": "source-archive.zip",
+      "repoOwner": "mattpocock",
+      "repoName": "skills",
+      "repoUrl": "https://github.com/mattpocock/skills",
+      "downloadUrl": "https://github.com/mattpocock/skills/archive/refs/heads/main.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/28293365?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 336589,
+      "pushedAt": "2026-11-30T22:42:24Z",
+      "topics": [],
+      "publishedAt": "2026-12-01T07:27:32.536Z"
+    },
     {
       "id": "prod-1439406376-gitstore",
       "slug": "gitstore",

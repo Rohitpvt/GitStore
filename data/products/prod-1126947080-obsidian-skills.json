@@ -1,0 +1,37 @@
+{
+  "id": "prod-1126947080-obsidian-skills",
+  "slug": "obsidian-skills",
+  "displayName": "obsidian-skills",
+  "tagline": "Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "1.2.3",
+  "assetName": "obsidian-gemini.tar.gz",
+  "repoOwner": "obsidianmd",
+  "repoName": "obsidian-skills",
+  "repoUrl": "https://github.com/obsidianmd/obsidian-skills",
+  "downloadUrl": "https://github.com/obsidianmd/obsidian-skills/releases/download/1.2.3/obsidian-gemini.tar.gz",
+  "iconUrl": "https://avatars.githubusercontent.com/u/65011256?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 55428,
+  "pushedAt": "2026-11-26T17:50:16Z",
+  "topics": [
+    "agents",
+    "agentskills",
+    "bases",
+    "chatgpt",
+    "claude",
+    "claude-code",
+    "claude-skills",
+    "cli"
+  ],
+  "publishedAt": "2026-12-01T07:27:32.536Z",
+  "description": "Agent Skills for use with Obsidian.\n\nThese skills follow the Agent Skills specification, so they work with any agent that supports skills, including Claude Code, Claude, ChatGPT, Antigravity, Cursor, GitHub Copilot, Grok Bot, Hermes Agent, Kiro, Muse, OpenCode, and many more.\n\nObsidian is an official plugin for Claude, ChatGPT, Dots, Cursor, Grok Bot, Hermes, and Kiro. Most other agents can install the skills from GitHub.\n\nAdd Obsidian from the official Claude plugin directory.\n\nFor the Claude Code CLI use:\n\nFrom within a Claude Code session:\n\nTo get new skills later, run `claude plugin update obsidian@obsidian-skills`.\n\nAdd Obsidian from the ChatGPT plugin directory. The plugin works in ChatGPT, Codex, and Dots.",
+  "assetSizeBytes": 22354,
+  "sha256": "34d5061c2dd1b4d7d411ed2e2e6d562272d508154e7e5fb41792fedc0161adf1",
+  "releaseNotes": "The plugin now has a manifest for Google Antigravity.\n\n### Plugin\n\n- Added `.antigravity-plugin/plugin.json` with a display name, logo and suggested prompts for the Antigravity Marketplace.",
+  "promoImages": []
+}

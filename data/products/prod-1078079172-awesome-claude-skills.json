@@ -1,0 +1,37 @@
+{
+  "id": "prod-1078079172-awesome-claude-skills",
+  "slug": "awesome-claude-skills",
+  "displayName": "awesome-claude-skills",
+  "tagline": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "master",
+  "assetName": "source-archive.zip",
+  "repoOwner": "ComposioHQ",
+  "repoName": "awesome-claude-skills",
+  "repoUrl": "https://github.com/ComposioHQ/awesome-claude-skills",
+  "downloadUrl": "https://github.com/ComposioHQ/awesome-claude-skills/archive/refs/heads/master.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/128464815?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 80744,
+  "pushedAt": "2026-09-18T07:16:11Z",
+  "topics": [
+    "agent-skills",
+    "ai-agents",
+    "antigravity",
+    "automation",
+    "claude",
+    "claude-code",
+    "codex",
+    "composio"
+  ],
+  "publishedAt": "2026-12-01T07:27:32.536Z",
+  "description": "Awesome Claude Skills\n\nA comprehensive and curated list of 1000+ production ready and practical Claude Skills and Plugins for enhancing productivity across usecases on not just Claude.ai, Claude Code, but also across coding agents like Codex, Cursor, Gemini CLI, Antigravity and more.\n\nGive your skills real-world actions\n\nSkills tell your agent **how** to work. An MCP Gateway gives it secure access to the tools it needs.\n\nComposio MCP Gateway provides a single MCP endpoint for 1,000+ integrations with built-in authentication, team-based access controls, audit logs, and production-ready reliability.\n\nWhat Are Claude Skills?\n\n- Document Processing\n\n- Development & Code Tools",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}

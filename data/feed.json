@@ -6,6 +6,230 @@
   "description": "Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.",
   "items": [
     {
+      "id": "prod-1126947080-obsidian-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1126947080-obsidian-skills",
+      "external_url": "https://github.com/obsidianmd/obsidian-skills/releases/download/1.2.3/obsidian-gemini.tar.gz",
+      "title": "obsidian-skills (1.2.3)",
+      "summary": "Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.",
+      "image": "https://avatars.githubusercontent.com/u/65011256?v=4",
+      "date_published": "2026-12-01T07:27:32.536Z",
+      "authors": [
+        {
+          "name": "@obsidianmd",
+          "url": "https://github.com/obsidianmd"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "obsidianmd",
+        "repoName": "obsidian-skills",
+        "version": "1.2.3",
+        "assetName": "obsidian-gemini.tar.gz",
+        "stars": 55428,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1000362065-awesome-copilot",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1000362065-awesome-copilot",
+      "external_url": "https://github.com/github/awesome-copilot/archive/refs/heads/main.zip",
+      "title": "awesome-copilot (main)",
+      "summary": "Community-contributed instructions, agents, skills, and configurations to help you make the most of GitHub Copilot.",
+      "image": "https://avatars.githubusercontent.com/u/9919?v=4",
+      "date_published": "2026-12-01T07:27:32.536Z",
+      "authors": [
+        {
+          "name": "@github",
+          "url": "https://github.com/github"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "github",
+        "repoName": "awesome-copilot",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 41720,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1078079172-awesome-claude-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1078079172-awesome-claude-skills",
+      "external_url": "https://github.com/ComposioHQ/awesome-claude-skills/archive/refs/heads/master.zip",
+      "title": "awesome-claude-skills (master)",
+      "summary": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+      "image": "https://avatars.githubusercontent.com/u/128464815?v=4",
+      "date_published": "2026-12-01T07:27:32.536Z",
+      "authors": [
+        {
+          "name": "@ComposioHQ",
+          "url": "https://github.com/ComposioHQ"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "ComposioHQ",
+        "repoName": "awesome-claude-skills",
+        "version": "master",
+        "assetName": "source-archive.zip",
+        "stars": 80744,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1200597263-graphify",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify",
+      "external_url": "https://github.com/Graphify-Labs/graphify/releases/download/v0.9.124/graphify-self-graph.tar.gz",
+      "title": "graphify (v0.9.124)",
+      "summary": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso",
+      "image": "https://avatars.githubusercontent.com/u/297659074?v=4",
+      "date_published": "2026-12-01T07:27:32.536Z",
+      "authors": [
+        {
+          "name": "@Graphify-Labs",
+          "url": "https://github.com/Graphify-Labs"
+        }
+      ],
+      "tags": [
+        "plugin",
+        "plugin"
+      ],
+      "_gitstore": {
+        "repoOwner": "Graphify-Labs",
+        "repoName": "graphify",
+        "version": "v0.9.124",
+        "assetName": "graphify-self-graph.tar.gz",
+        "stars": 155564,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1106996539-ui-ux-pro-max-skill",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1106996539-ui-ux-pro-max-skill",
+      "external_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/archive/refs/heads/main.zip",
+      "title": "ui-ux-pro-max-skill (main)",
+      "summary": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "image": "https://avatars.githubusercontent.com/u/246974152?v=4",
+      "date_published": "2026-12-01T07:27:32.536Z",
+      "authors": [
+        {
+          "name": "@nextlevelbuilder",
+          "url": "https://github.com/nextlevelbuilder"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "nextlevelbuilder",
+        "repoName": "ui-ux-pro-max-skill",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 156546,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1061953414-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1061953414-skills",
+      "external_url": "https://github.com/anthropics/skills/archive/refs/heads/main.zip",
+      "title": "skills (main)",
+      "summary": "Public repository for Agent Skills",
+      "image": "https://avatars.githubusercontent.com/u/76263028?v=4",
+      "date_published": "2026-12-01T07:27:32.536Z",
+      "authors": [
+        {
+          "name": "@anthropics",
+          "url": "https://github.com/anthropics"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "anthropics",
+        "repoName": "skills",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 202926,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1073224795-superpowers",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1073224795-superpowers",
+      "external_url": "https://github.com/obra/superpowers/archive/refs/heads/main.zip",
+      "title": "superpowers (main)",
+      "summary": "An agentic skills framework & software development methodology that works.",
+      "image": "https://avatars.githubusercontent.com/u/45416?v=4",
+      "date_published": "2026-12-01T07:27:32.536Z",
+      "authors": [
+        {
+          "name": "@obra",
+          "url": "https://github.com/obra"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "obra",
+        "repoName": "superpowers",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 331077,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1148788086-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1148788086-skills",
+      "external_url": "https://github.com/mattpocock/skills/archive/refs/heads/main.zip",
+      "title": "skills (main)",
+      "summary": "Skills for Real Engineers. Straight from my .agents directory.",
+      "image": "https://avatars.githubusercontent.com/u/28293365?v=4",
+      "date_published": "2026-12-01T07:27:32.536Z",
+      "authors": [
+        {
+          "name": "@mattpocock",
+          "url": "https://github.com/mattpocock"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "mattpocock",
+        "repoName": "skills",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 336589,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
       "id": "prod-1439406376-gitstore",
       "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1439406376-gitstore",
       "external_url": "https://rohitpvt.github.io/GitStore/",
