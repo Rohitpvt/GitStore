@@ -6,6 +6,174 @@
   "description": "Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.",
   "items": [
     {
+      "id": "prod-13807606-fzf",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-13807606-fzf",
+      "external_url": "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-android_arm64.tar.gz",
+      "title": "fzf (v0.75.0)",
+      "summary": ":cherry_blossom: A command-line fuzzy finder",
+      "image": "https://avatars.githubusercontent.com/u/700826?v=4",
+      "date_published": "2026-12-01T08:27:27.410Z",
+      "authors": [
+        {
+          "name": "@junegunn",
+          "url": "https://github.com/junegunn"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "junegunn",
+        "repoName": "fzf",
+        "version": "v0.75.0",
+        "assetName": "fzf-0.75.0-android_arm64.tar.gz",
+        "stars": 84685,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-53631945-ripgrep",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-53631945-ripgrep",
+      "external_url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-apple-darwin.tar.gz",
+      "title": "ripgrep (16.0.0)",
+      "summary": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
+      "image": "https://avatars.githubusercontent.com/u/456674?v=4",
+      "date_published": "2026-12-01T08:27:27.410Z",
+      "authors": [
+        {
+          "name": "@BurntSushi",
+          "url": "https://github.com/BurntSushi"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "BurntSushi",
+        "repoName": "ripgrep",
+        "version": "16.0.0",
+        "assetName": "ripgrep-16.0.0-aarch64-apple-darwin.tar.gz",
+        "stars": 70590,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-968197216-gemini-cli",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli",
+      "external_url": "https://github.com/google-gemini/gemini-cli/releases/download/v0.73.0-nightly.20261201.g60f8082b1/gemini-cli-bundle.zip",
+      "title": "gemini-cli (v0.73.0-nightly.20261201.g60f8082b1)",
+      "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+      "image": "https://avatars.githubusercontent.com/u/161781182?v=4",
+      "date_published": "2026-12-01T08:27:27.410Z",
+      "authors": [
+        {
+          "name": "@google-gemini",
+          "url": "https://github.com/google-gemini"
+        }
+      ],
+      "tags": [
+        "plugin",
+        "plugin"
+      ],
+      "_gitstore": {
+        "repoOwner": "google-gemini",
+        "repoName": "gemini-cli",
+        "version": "v0.73.0-nightly.20261201.g60f8082b1",
+        "assetName": "gemini-cli-bundle.zip",
+        "stars": 109468,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-345346677-neo-store",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-345346677-neo-store",
+      "external_url": "https://github.com/NeoApplications/Neo-Store/releases/download/1.3.3/Neo_Store_1.3.3_release.apk",
+      "title": "Neo-Store (1.3.3)",
+      "summary": "An F-Droid client with modern UI and an arsenal of extra features.",
+      "image": "https://avatars.githubusercontent.com/u/101910870?v=4",
+      "date_published": "2026-12-01T08:27:27.410Z",
+      "authors": [
+        {
+          "name": "@NeoApplications",
+          "url": "https://github.com/NeoApplications"
+        }
+      ],
+      "tags": [
+        "android-apk",
+        "android"
+      ],
+      "_gitstore": {
+        "repoOwner": "NeoApplications",
+        "repoName": "Neo-Store",
+        "version": "1.3.3",
+        "assetName": "Neo_Store_1.3.3_release.apk",
+        "stars": 5778,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-143298715-fairemail",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-143298715-fairemail",
+      "external_url": "https://github.com/M66B/FairEmail/releases/download/1.2343/FairEmail-v1.2343a-github-release.apk",
+      "title": "FairEmail (1.2343)",
+      "summary": "Fully featured, open source, privacy friendly email app for Android",
+      "image": "https://avatars.githubusercontent.com/u/259573?v=4",
+      "date_published": "2026-12-01T08:27:27.410Z",
+      "authors": [
+        {
+          "name": "@M66B",
+          "url": "https://github.com/M66B"
+        }
+      ],
+      "tags": [
+        "android-apk",
+        "android"
+      ],
+      "_gitstore": {
+        "repoOwner": "M66B",
+        "repoName": "FairEmail",
+        "version": "1.2343",
+        "assetName": "FairEmail-v1.2343a-github-release.apk",
+        "stars": 4843,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-57452143-android",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-57452143-android",
+      "external_url": "https://github.com/bitwarden/android/releases/download/v2026.11.1-bwpm/com.x8bit.bitwarden-fdroid.apk",
+      "title": "android (v2026.11.1-bwpm)",
+      "summary": "Bitwarden mobile apps (Password Manager and Authenticator) for Android.",
+      "image": "https://avatars.githubusercontent.com/u/15990069?v=4",
+      "date_published": "2026-12-01T08:27:27.410Z",
+      "authors": [
+        {
+          "name": "@bitwarden",
+          "url": "https://github.com/bitwarden"
+        }
+      ],
+      "tags": [
+        "android-apk",
+        "android"
+      ],
+      "_gitstore": {
+        "repoOwner": "bitwarden",
+        "repoName": "android",
+        "version": "v2026.11.1-bwpm",
+        "assetName": "com.x8bit.bitwarden-fdroid.apk",
+        "stars": 9725,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
       "id": "prod-21833183-amazefilemanager",
       "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-21833183-amazefilemanager",
       "external_url": "https://api.codacy.com/project/badge/Grade/9ea2667dabaa4e8c98dbf0876ebacd3e",
@@ -1232,62 +1400,6 @@
         "repoName": "FairTab",
         "version": "main",
         "assetName": "https://rohitpvt.github.io/FairTab/",
-        "stars": 0,
-        "starDelta7d": 0,
-        "verifiedOwner": true
-      }
-    },
-    {
-      "id": "prod-1214605333-study-portal",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1214605333-study-portal",
-      "external_url": "https://study-portal-final-123.vercel.app",
-      "title": "Study-Portal (main)",
-      "summary": "AI Academic Portal  A smart platform for Christ University students to access and share study materials, powered by AI for content validatio",
-      "image": "https://avatars.githubusercontent.com/u/78869336?v=4",
-      "date_published": "2026-11-28T16:54:51.134Z",
-      "authors": [
-        {
-          "name": "@Rohitpvt",
-          "url": "https://github.com/Rohitpvt"
-        }
-      ],
-      "tags": [
-        "web-template",
-        "web"
-      ],
-      "_gitstore": {
-        "repoOwner": "Rohitpvt",
-        "repoName": "Study-Portal",
-        "version": "main",
-        "assetName": "https://study-portal-final-123.vercel.app",
-        "stars": 0,
-        "starDelta7d": 0,
-        "verifiedOwner": true
-      }
-    },
-    {
-      "id": "prod-1410738138-cocoa-notch",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1410738138-cocoa-notch",
-      "external_url": "https://github.com/Rohitpvt/Cocoa-Notch/releases/download/windows-v0.2.7/Cocoa-Windows-0.2.7-setup.exe",
-      "title": "Cocoa Notch (windows-v0.2.7)",
-      "summary": "Interactive Dynamic Island–style notch utility for Windows desktops.",
-      "image": "https://avatars.githubusercontent.com/u/78869336?v=4",
-      "date_published": "2026-11-28T08:20:00Z",
-      "authors": [
-        {
-          "name": "@Rohitpvt",
-          "url": "https://github.com/Rohitpvt"
-        }
-      ],
-      "tags": [
-        "desktop-app",
-        "windows"
-      ],
-      "_gitstore": {
-        "repoOwner": "Rohitpvt",
-        "repoName": "Cocoa-Notch",
-        "version": "windows-v0.2.7",
-        "assetName": "Cocoa-Windows-0.2.7-setup.exe",
         "stars": 0,
         "starDelta7d": 0,
         "verifiedOwner": true

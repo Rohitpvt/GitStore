@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-01T08:07:28.505Z",
+  "generatedAt": "2026-12-01T08:27:27.410Z",
   "categories": [
     {
       "id": "all",
       "label": "All Drops",
-      "count": 46
+      "count": 52
     },
     {
       "id": "desktop-app",
       "label": "Desktop Apps",
-      "count": 5
+      "count": 7
     },
     {
       "id": "android-apk",
       "label": "Android APK",
-      "count": 0
+      "count": 3
     },
     {
       "id": "cli-tool",
@@ -34,7 +34,7 @@
     {
       "id": "plugin",
       "label": "Plugins",
-      "count": 2
+      "count": 3
     }
   ]
 }

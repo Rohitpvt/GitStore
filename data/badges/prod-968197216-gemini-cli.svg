@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="379" height="24" role="img" aria-label="AVAILABLE ON GITSTORE: v0.73.0-nightly. · ★ 109k">
+  <title>AVAILABLE ON GITSTORE: v0.73.0-nightly. · ★ 109k</title>
+  <rect width="179" height="24" fill="#0a0a0d"/>
+  <rect x="179" width="200" height="24" fill="#05d9e8"/>
+  <rect x="0.5" y="0.5" width="378" height="23" fill="none" stroke="#22252a"/>
+  <g transform="translate(7, 5)">
+    <rect x="1" y="1" width="12" height="12" fill="none" stroke="#05d9e8" stroke-width="1.6"/>
+    <path d="M4.5 7L6.3 8.8L9.8 5.2" fill="none" stroke="#05d9e8" stroke-width="1.6" stroke-linecap="square"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">
+    <text x="101.5" y="15.5" fill="#f4f4f6" letter-spacing="0.4">AVAILABLE ON GITSTORE</text>
+    <text x="279" y="15.5" fill="#040405" letter-spacing="0.3">v0.73.0-nightly. · ★ 109k</text>
+  </g>
+</svg>

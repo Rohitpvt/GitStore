@@ -1,0 +1,36 @@
+{
+  "id": "prod-143298715-fairemail",
+  "slug": "fairemail",
+  "displayName": "FairEmail",
+  "tagline": "Fully featured, open source, privacy friendly email app for Android",
+  "category": "android-apk",
+  "platforms": [
+    "android"
+  ],
+  "version": "1.2343",
+  "assetName": "FairEmail-v1.2343a-github-release.apk",
+  "repoOwner": "M66B",
+  "repoName": "FairEmail",
+  "repoUrl": "https://github.com/M66B/FairEmail",
+  "downloadUrl": "https://github.com/M66B/FairEmail/releases/download/1.2343/FairEmail-v1.2343a-github-release.apk",
+  "iconUrl": "https://avatars.githubusercontent.com/u/259573?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 4843,
+  "pushedAt": "2026-12-01T07:22:51Z",
+  "topics": [
+    "android",
+    "app",
+    "email",
+    "privacy",
+    "security"
+  ],
+  "publishedAt": "2026-12-01T08:27:27.410Z",
+  "description": "Downloads &bull;\n\nProvided by FairCode B.V.\n\nhttps://github.com/M66B/FairEmail/blob/master/LICENSE\n\nhttps://github.com/M66B/FairEmail/releases/latest\n\nhttps://github.com/M66B/FairEmail/commits/\n\n*Fully featured, open source, privacy oriented email app for Android*\n\nFairEmail is easy to set up and works with virtually all email providers, including Gmail, Outlook and Yahoo!\n\nFairEmail might be for you if you value your privacy.",
+  "assetSizeBytes": 29513167,
+  "sha256": "438bdd8e0d653f485e440a298c4367779eca62be2de435ec71516e8f57161c4c",
+  "releaseNotes": "<a href=\"https://en.wikipedia.org/wiki/Elopteryx\">\r\n<img src=\"https://upload.wikimedia.org/wikipedia/commons/4/43/Stamps_of_Romania%2C_2005-011.jpg\" width=\"194\" height=\"133\" alt=\"Elopteryx\" />\r\n<p><strong>Elopteryx</strong></p>\r\n</a>\r\n\r\n<br>\r\n\r\n**Changelog**\r\n\r\nMain changes: https://github.com/M66B/FairEmail/blob/master/CHANGELOG.md\r\n\r\nAll changes: https://github.com/M66B/FairEmail/compare/1.2342...1.2343?w=1\r\n\r\n<br>\r\n\r\n[Feedback](https://contact.faircode.eu/?product=fairemailsupport) &#x1F5E8;, [reviews](https://play.google.com/store/apps/details?id=eu.faircode.email) &#x2B50;, thanks &#x1F44D;, [donations](https://email.faircode.eu/donate/) and [purchases](https://play.google.com/store/apps/details?id=eu.faircode.email) &#x1f4b2; are appreciated.\r\n\r\n<br>\r\n\r\n*You might need to expand the **Assets** section below to download the **APK file**, which can be installed as an update.*\r\n\r\n*Möglicherweise müssen Sie den nun folgenden Abschnitt **Assets** aufklappen, um die **APK-Datei** herunterzuladen, die dann als Update installiert werden kann.*\r\n\r\n<br>\r\n\r\n<sup>The \"[large](https://developer.android.com/guide/topics/manifest/application-element#largeHeap)\" version will request more working memory from Android, which may be necessary when more than 10-20 accounts are configured.</sup>\r\n\r\n<p align=\"right\"><sup>4.790</sup></p>",
+  "promoImages": [
+    "https://raw.githubusercontent.com/M66B/FairEmail/master/images/localization-at-white-rounded-bordered@1x.png"
+  ]
+}
