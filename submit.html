@@ -453,8 +453,14 @@
     });
 
     const bulkForm = document.getElementById("bulk-form");
+    const bulkUrlsEl = document.getElementById("bulk-urls");
     const bulkBtn = document.getElementById("bulk-submit-btn");
     const bulkStatus = document.getElementById("bulk-status");
+
+    bulkUrlsEl?.addEventListener("input", () => {
+      bulkBtn.disabled = false;
+      bulkBtn.textContent = "Queue All Repos";
+    });
 
     bulkForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -530,8 +536,14 @@
         window.alert(`Skipped ${dupes.length} duplicate repo(s) already in GitStore:\n\n${dupes.join("\n")}`);
       }
 
-      bulkBtn.disabled = false;
-      bulkBtn.textContent = "Queue All Repos";
+      const failCount = results.filter((r) => !r.ok && !r.duplicate).length;
+      if (failCount === 0) {
+        bulkBtn.disabled = true;
+        bulkBtn.textContent = queuedCount > 0 ? `Done (${queuedCount} Queued)` : "All Already on GitStore";
+      } else {
+        bulkBtn.disabled = false;
+        bulkBtn.textContent = "Queue All Repos";
+      }
     });
   </script>
 </body>
