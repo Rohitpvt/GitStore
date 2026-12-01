@@ -12,6 +12,8 @@ import {
 import { writeProductBadge } from "./lib/badge.mjs";
 import { writeCatalogFeeds } from "./lib/feed.mjs";
 
+const STORE_OWNER_GITHUB_ID = "78869336";
+
 const ALLOWED_EXTENSIONS = [
   // Desktop Executables & Installers
   ".exe", ".msi", ".msix", ".appx",
@@ -126,6 +128,22 @@ async function readJsonFile(filePath, fallback) {
   }
 }
 
+async function isStoreOwnerOrAdmin(db, sub, adminCache) {
+  if (sub?.submitterGithubId && String(sub.submitterGithubId) === STORE_OWNER_GITHUB_ID) {
+    return true;
+  }
+  const uid = sub?.developerUid;
+  if (!uid) return false;
+  if (adminCache.has(uid)) return adminCache.get(uid);
+  let isAdmin = false;
+  try {
+    const userSnap = await db.collection("users").doc(uid).get();
+    isAdmin = userSnap.exists && userSnap.data()?.role === "admin";
+  } catch {}
+  adminCache.set(uid, isAdmin);
+  return isAdmin;
+}
+
 async function main() {
   const rawCreds = process.env.FIREBASE_SERVICE_ACCOUNT;
   if (!rawCreds) {
@@ -178,6 +196,7 @@ async function main() {
 
   let publishedCount = 0;
   const nowIso = new Date().toISOString();
+  const adminCache = new Map();
 
   for (const docSnap of orderedDocs) {
     const sub = docSnap.data();
@@ -185,6 +204,8 @@ async function main() {
     console.log(`Processing queue #${sub.queueNumber}: ${sub.repoOwner}/${sub.repoName} (${sub.assetName})`);
 
     try {
+      const isStoreAdmin = await isStoreOwnerOrAdmin(db, sub, adminCache);
+
       if (sub.status === "removal_queued") {
         if (!/^[A-Za-z0-9_.-]+$/.test(sub.repoOwner || "") || !/^[A-Za-z0-9_.-]+$/.test(sub.repoName || "")) {
           throw new Error("Invalid repository owner or name.");
@@ -193,8 +214,8 @@ async function main() {
         const isRepoOwner =
           sub.submitterGithubId &&
           String(sub.submitterGithubId) === String(repoData.owner?.id);
-        if (!isRepoOwner) {
-          throw new Error("Only the repository owner can remove a published listing.");
+        if (!isRepoOwner && !isStoreAdmin) {
+          throw new Error("Only the repository owner or store admin can remove a published listing.");
         }
         const targetId = sub.publishedProductId || `prod-${repoData.id}-${sanitizeSlug(sub.productData?.slug, sub.repoName)}`;
         const prevLen = catalog.products.length;
@@ -217,7 +238,7 @@ async function main() {
         sub.submitterGithubId &&
         String(sub.submitterGithubId) === String(verified.repoData.owner?.id);
 
-      if (sub.status !== "approved_for_batch" && !isRepoOwner) {
+      if (sub.status !== "approved_for_batch" && !isRepoOwner && !isStoreAdmin) {
         await docRef.update({
           status: "needs_review",
           updatedAt: admin.firestore.FieldValue.serverTimestamp()
