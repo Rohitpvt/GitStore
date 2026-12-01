@@ -7,29 +7,38 @@
   "platforms": [
     "windows"
   ],
-  "version": "mcpb-v4.9.1",
+  "version": "mcpb-v4.9.2",
   "assetName": "context7.mcpb",
   "repoOwner": "upstash",
   "repoName": "context7",
   "repoUrl": "https://github.com/upstash/context7",
-  "downloadUrl": "https://github.com/upstash/context7/releases/download/mcpb-v4.9.1/context7.mcpb",
+  "downloadUrl": "https://github.com/upstash/context7/releases/download/mcpb-v4.9.2/context7.mcpb",
   "iconUrl": "https://avatars.githubusercontent.com/u/74989412?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 65638,
-  "pushedAt": "2026-11-28T20:11:19Z",
+  "stars": 65750,
+  "pushedAt": "2026-12-01T14:02:22Z",
   "topics": [
     "llm",
     "mcp",
     "mcp-server",
     "vibe-coding"
   ],
-  "publishedAt": "2026-11-29T19:27:29.347Z",
+  "publishedAt": "2026-12-01T19:20:06.057Z",
   "description": "https://claude.ai/directory/37153cd7-b17c-470e-8b46-007e2859e0f3 https://chatgpt.com/plugins/plugin_asdk_app_69ef18c674308191a2f952431f91ea61 https://cursor.com/marketplace/upstash/context7 https://marketplace.visualstudio.com/items?itemName=Upstash.context7-mcp\n\nContext7 - Up-to-date Docs for AI Agents\n\nhttps://context7.com https://www.npmjs.com/package/@upstash/context7-mcp ./LICENSE\n\n./i18n/README.zh-TW.md ./i18n/README.zh-CN.md ./i18n/README.ja.md ./i18n/README.ko.md ./i18n/README.es.md ./i18n/README.fr.md -purple>) ./i18n/README.it.md ./i18n/README.id-ID.md ./i18n/README.de.md ./i18n/README.ru.md ./i18n/README.uk.md ./i18n/README.tr.md ./i18n/README.ar.md ./i18n/README.vi.md\n\n❌ Without Context7\n\nLLMs rely on outdated or generic information about the libraries you use. You get:\n\n❌ Code examples are outdated and based on year-old training data\n\n❌ Hallucinated APIs that don't even exist",
-  "assetSizeBytes": 1058451,
-  "sha256": "d2238ddfa5a5a6eb51c66d7ced1f1fdef510e7771a41f2124f0f055c626a3d91",
-  "releaseNotes": "MCP Bundle for [@upstash/context7-mcp@4.9.1](https://github.com/upstash/context7/releases/tag/%40upstash%2Fcontext7-mcp%404.9.1)",
+  "assetSizeBytes": 1062031,
+  "sha256": "512c49938092456462eed24cec11c7cc51e67c01f3156d0dbf4124b025980275",
+  "releaseNotes": "MCP Bundle for [@upstash/context7-mcp@4.9.2](https://github.com/upstash/context7/releases/tag/%40upstash%2Fcontext7-mcp%404.9.2)",
   "promoImages": [
     "https://github.com/upstash/context7/blob/master/public/cover.png?raw=true"
+  ],
+  "starDelta7d": 0,
+  "releaseDownloads": 54,
+  "trendingScore": 47.97,
+  "starsHistory": [
+    {
+      "date": "2026-12-01",
+      "stars": 65750
+    }
   ]
 }

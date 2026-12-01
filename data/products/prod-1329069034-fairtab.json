@@ -21,5 +21,22 @@
   "assetSizeBytes": null,
   "promoImages": [
     "https://raw.githubusercontent.com/Rohitpvt/FairTab/main/Docs/assets/demo.png"
-  ]
+  ],
+  "stars": 2,
+  "starDelta7d": 0,
+  "releaseDownloads": 0,
+  "trendingScore": 21.91,
+  "pushedAt": "2026-11-30T06:05:26Z",
+  "starsHistory": [
+    {
+      "date": "2026-12-01",
+      "stars": 2
+    }
+  ],
+  "linkHealth": {
+    "ok": true,
+    "status": 200,
+    "checkedAt": "2026-12-01T19:20:30.914Z",
+    "error": ""
+  }
 }

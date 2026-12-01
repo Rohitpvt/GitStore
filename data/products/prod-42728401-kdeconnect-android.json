@@ -16,13 +16,28 @@
   "iconUrl": "https://avatars.githubusercontent.com/KDE?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 1538,
-  "pushedAt": "2026-12-01T02:20:04Z",
+  "stars": 1539,
+  "pushedAt": "2026-12-01T15:45:59Z",
   "topics": [],
   "publishedAt": "2026-12-01T08:07:28.505Z",
   "description": "KDE Connect - Android app\n\nKDE Connect is a multi-platform app that allows your devices to communicate (eg: your phone and your computer).\n\n**Shared clipboard**: copy and paste between your phone and your computer (or any other device).\n\n**Notification sync**: Read and reply to your Android notifications from the desktop.\n\n**Share files and URLs** instantly from one device to another.\n\n**Multimedia remote control**: Use your phone as a remote for Linux media players.\n\n**Virtual touchpad**: Use your phone screen as your computer's touchpad and keyboard.\n\nAll this without wires, over the already existing Wi-Fi network, and using TLS encryption.",
   "assetSizeBytes": null,
   "sha256": null,
   "releaseNotes": "",
-  "promoImages": []
+  "promoImages": [],
+  "starDelta7d": 0,
+  "releaseDownloads": 0,
+  "trendingScore": 32.75,
+  "starsHistory": [
+    {
+      "date": "2026-12-01",
+      "stars": 1539
+    }
+  ],
+  "linkHealth": {
+    "ok": true,
+    "status": 200,
+    "checkedAt": "2026-12-01T19:20:15.117Z",
+    "error": ""
+  }
 }

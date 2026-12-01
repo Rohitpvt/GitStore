@@ -17,7 +17,7 @@
   "featured": false,
   "verifiedOwner": false,
   "stars": 346,
-  "pushedAt": "2026-11-27T16:21:41Z",
+  "pushedAt": "2026-12-01T16:22:43Z",
   "topics": [
     "agents",
     "infrastructure",
@@ -28,5 +28,14 @@
   "assetSizeBytes": null,
   "sha256": null,
   "releaseNotes": "",
-  "promoImages": []
+  "promoImages": [],
+  "starDelta7d": 0,
+  "releaseDownloads": 0,
+  "trendingScore": 30.16,
+  "starsHistory": [
+    {
+      "date": "2026-12-01",
+      "stars": 346
+    }
+  ]
 }

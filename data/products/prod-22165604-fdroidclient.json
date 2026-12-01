@@ -17,7 +17,7 @@
   "featured": false,
   "verifiedOwner": false,
   "stars": 3353,
-  "pushedAt": "2026-11-26T19:05:39Z",
+  "pushedAt": "2026-12-01T11:58:11Z",
   "topics": [
     "android",
     "installer",
@@ -31,5 +31,20 @@
   "releaseNotes": "",
   "promoImages": [
     "https://hosted.weblate.org/widgets/f-droid/-/f-droid/multi-auto.svg"
-  ]
+  ],
+  "starDelta7d": 0,
+  "releaseDownloads": 0,
+  "trendingScore": 34.1,
+  "starsHistory": [
+    {
+      "date": "2026-12-01",
+      "stars": 3353
+    }
+  ],
+  "linkHealth": {
+    "ok": true,
+    "status": 200,
+    "checkedAt": "2026-12-01T19:20:15.577Z",
+    "error": ""
+  }
 }

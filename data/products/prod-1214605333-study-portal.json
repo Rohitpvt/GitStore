@@ -19,5 +19,22 @@
   "publishedAt": "2026-11-28T16:54:51.134Z",
   "description": "A production-grade, full-stack academic resource hub for Christ University students and faculty — built with **FastAPI**, **React (Vite + Tailwind CSS)**, and an **AI-powered RAG engine** for intelligent syllabus querying.\n\nhttps://study-portal-final-123.vercel.app\n\nhttps://intel-ai-backend-zk22.onrender.com\n\nhttps://intel-ai-backend-zk22.onrender.com/docs\n\n| :--- | :--- | :--- |\n\n| **Frontend Portal** | Vercel | study-portal-final-123.vercel.app | `Live (200 OK)` |\n\n| **Backend API** | Render | intel-ai-backend-zk22.onrender.com | `Live (200 OK)` |\n\n| **Interactive API Docs** | Render / Swagger | intel-ai-backend-zk22.onrender.com/docs | `Live (200 OK)` |",
   "assetSizeBytes": null,
-  "promoImages": []
+  "promoImages": [],
+  "stars": 2,
+  "starDelta7d": 0,
+  "releaseDownloads": 0,
+  "trendingScore": 9.91,
+  "pushedAt": "2026-11-19T21:43:25Z",
+  "starsHistory": [
+    {
+      "date": "2026-12-01",
+      "stars": 2
+    }
+  ],
+  "linkHealth": {
+    "ok": true,
+    "status": 200,
+    "checkedAt": "2026-12-01T19:20:31.257Z",
+    "error": ""
+  }
 }

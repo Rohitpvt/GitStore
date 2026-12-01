@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/108547162?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 35296,
+  "stars": 35305,
   "pushedAt": "2026-11-20T19:20:13Z",
   "topics": [],
   "publishedAt": "2026-12-01T16:27:32.215Z",
@@ -26,5 +26,14 @@
   "releaseNotes": "",
   "promoImages": [
     "https://skills.sh/b/vercel-labs/agent-skills"
+  ],
+  "starDelta7d": 0,
+  "releaseDownloads": 0,
+  "trendingScore": 26.19,
+  "starsHistory": [
+    {
+      "date": "2026-12-01",
+      "stars": 35305
+    }
   ]
 }

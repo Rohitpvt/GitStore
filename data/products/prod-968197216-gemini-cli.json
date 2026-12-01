@@ -7,17 +7,17 @@
   "platforms": [
     "plugin"
   ],
-  "version": "v0.73.0-nightly.20261201.g60f8082b1",
+  "version": "v0.71.1",
   "assetName": "gemini-cli-bundle.zip",
   "repoOwner": "google-gemini",
   "repoName": "gemini-cli",
   "repoUrl": "https://github.com/google-gemini/gemini-cli",
-  "downloadUrl": "https://github.com/google-gemini/gemini-cli/releases/download/v0.73.0-nightly.20261201.g60f8082b1/gemini-cli-bundle.zip",
+  "downloadUrl": "https://github.com/google-gemini/gemini-cli/releases/download/v0.71.1/gemini-cli-bundle.zip",
   "iconUrl": "https://avatars.githubusercontent.com/u/161781182?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 109468,
-  "pushedAt": "2026-12-01T01:36:53Z",
+  "stars": 109497,
+  "pushedAt": "2026-12-01T19:08:02Z",
   "topics": [
     "ai",
     "ai-agents",
@@ -27,10 +27,19 @@
     "mcp-client",
     "mcp-server"
   ],
-  "publishedAt": "2026-12-01T08:27:27.410Z",
+  "publishedAt": "2026-12-01T19:20:06.057Z",
   "description": "https://github.com/google-gemini/gemini-cli/actions/workflows/ci.yml\n\nhttps://github.com/google-gemini/gemini-cli/actions/workflows/chained_e2e.yml\n\nhttps://www.npmjs.com/package/@google/gemini-cli\n\nhttps://github.com/google-gemini/gemini-cli/blob/main/LICENSE\n\nhttps://codewiki.google/github.com/google-gemini/gemini-cli?utm_source=badge&utm_medium=github&utm_campaign=github.com/google-gemini/gemini-cli\n\n**Read before installing — Gemini CLI status & tool guide**\n\n- **Enterprise Code Assist only:** Designed for **Gemini Code Assist Standard / Enterprise** licenses and **Code Assist for GitHub** on Google Cloud (your access remains unchanged).\n\n- **No free tier or Google AI plans:** Free individual access and **Google AI Pro / Ultra** (Google One) moved to Antigravity CLI on June 18, 2026 (transition post).",
-  "assetSizeBytes": 25496827,
-  "sha256": "f61e39daf8d92b191c2e40721c57fd94d4934e9f6dba814096171327b14b0f7a",
-  "releaseNotes": "**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.73.0-nightly.20261130.g60f8082b1...v0.73.0-nightly.20261201.g60f8082b1",
-  "promoImages": []
+  "assetSizeBytes": 25418426,
+  "sha256": "2761ebcdf6a0e5610e80a6541596ba9c71cdcf13ce837f3a7cba8c3763ff7f62",
+  "releaseNotes": "## What's Changed\n* fix(patch): cherry-pick aafdfdf to release/v0.71.0-pr-30420 to patch version v0.71.0 and create version 0.71.1 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30429\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.71.0...v0.71.1",
+  "promoImages": [],
+  "starDelta7d": 0,
+  "releaseDownloads": 2546,
+  "trendingScore": 57.19,
+  "starsHistory": [
+    {
+      "date": "2026-12-01",
+      "stars": 109497
+    }
+  ]
 }

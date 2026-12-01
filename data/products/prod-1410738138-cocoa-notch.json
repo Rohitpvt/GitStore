@@ -19,5 +19,16 @@
   "promoImages": [],
   "verifiedOwner": true,
   "publishedAt": "2026-11-28T08:20:00Z",
-  "featured": false
+  "featured": false,
+  "stars": 3,
+  "starDelta7d": 0,
+  "releaseDownloads": 28,
+  "trendingScore": 17.72,
+  "pushedAt": "2026-11-18T19:38:54Z",
+  "starsHistory": [
+    {
+      "date": "2026-12-01",
+      "stars": 3
+    }
+  ]
 }

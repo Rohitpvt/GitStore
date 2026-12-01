@@ -6,7 +6,23 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 16:27:32 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 19:20:06 GMT</lastBuildDate>
+    <item>
+      <title>gemini-cli (v0.71.1)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
+      <pubDate>Tue, 01 Dec 2026 19:20:06 GMT</pubDate>
+      <category>plugin</category>
+      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.71.1 | Asset: gemini-cli-bundle.zip</description>
+    </item>
+    <item>
+      <title>context7 (mcpb-v4.9.2)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
+      <pubDate>Tue, 01 Dec 2026 19:20:06 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.2 | Asset: context7.mcpb</description>
+    </item>
     <item>
       <title>agent-skills (main)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1112540808-agent-skills</link>
@@ -30,14 +46,6 @@
       <pubDate>Tue, 01 Dec 2026 08:27:27 GMT</pubDate>
       <category>desktop-app</category>
       <description>ripgrep recursively searches directories for a regex pattern while respecting your gitignore | Repo: BurntSushi/ripgrep | Version: 16.0.0 | Asset: ripgrep-16.0.0-aarch64-apple-darwin.tar.gz</description>
-    </item>
-    <item>
-      <title>gemini-cli (v0.73.0-nightly.20261201.g60f8082b1)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
-      <pubDate>Tue, 01 Dec 2026 08:27:27 GMT</pubDate>
-      <category>plugin</category>
-      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.73.0-nightly.20261201.g60f8082b1 | Asset: gemini-cli-bundle.zip</description>
     </item>
     <item>
       <title>Neo-Store (1.3.3)</title>
@@ -214,14 +222,6 @@
       <pubDate>Sun, 29 Nov 2026 19:27:29 GMT</pubDate>
       <category>web-template</category>
       <description>A Play Store–grade storefront for GitHub Releases, AI Agent Skills, and Plugins — hosted 100% on GitHub Pages with a $0/month Firebase + Git | Repo: Rohitpvt/GitStore | Version: main | Asset: https://rohitpvt.github.io/GitStore/</description>
-    </item>
-    <item>
-      <title>context7 (mcpb-v4.9.1)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
-      <pubDate>Sun, 29 Nov 2026 19:27:29 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.1 | Asset: context7.mcpb</description>
     </item>
     <item>
       <title>Understand-Anything (v2.9.8)</title>

@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/28293365?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 336600,
+  "stars": 337053,
   "pushedAt": "2026-11-30T22:42:24Z",
   "topics": [],
   "publishedAt": "2026-12-01T07:47:32.033Z",
@@ -26,5 +26,14 @@
   "releaseNotes": "",
   "promoImages": [
     "https://skills.sh/b/mattpocock/skills"
+  ],
+  "starDelta7d": 0,
+  "releaseDownloads": 0,
+  "trendingScore": 42.11,
+  "starsHistory": [
+    {
+      "date": "2026-12-01",
+      "stars": 337053
+    }
   ]
 }

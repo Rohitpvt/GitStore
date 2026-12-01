@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/1672?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 74920,
+  "stars": 75825,
   "pushedAt": "2026-11-19T18:53:14Z",
   "topics": [
     "agent-skills",
@@ -35,5 +35,14 @@
   "releaseNotes": "Claude Desktop can now install or replace Humanizer from the `humanizer-skill.zip` release asset. The archive contains one regular `humanizer/SKILL.md` file and no symbolic links, while the plugin package keeps its single canonical prompt.\n\nFixes #224.",
   "promoImages": [
     "https://skills.sh/b/blader/humanizer"
+  ],
+  "starDelta7d": 0,
+  "releaseDownloads": 5567,
+  "trendingScore": 46.25,
+  "starsHistory": [
+    {
+      "date": "2026-12-01",
+      "stars": 75825
+    }
   ]
 }

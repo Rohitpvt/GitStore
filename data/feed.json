@@ -6,6 +6,62 @@
   "description": "Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.",
   "items": [
     {
+      "id": "prod-968197216-gemini-cli",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli",
+      "external_url": "https://github.com/google-gemini/gemini-cli/releases/download/v0.71.1/gemini-cli-bundle.zip",
+      "title": "gemini-cli (v0.71.1)",
+      "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+      "image": "https://avatars.githubusercontent.com/u/161781182?v=4",
+      "date_published": "2026-12-01T19:20:06.057Z",
+      "authors": [
+        {
+          "name": "@google-gemini",
+          "url": "https://github.com/google-gemini"
+        }
+      ],
+      "tags": [
+        "plugin",
+        "plugin"
+      ],
+      "_gitstore": {
+        "repoOwner": "google-gemini",
+        "repoName": "gemini-cli",
+        "version": "v0.71.1",
+        "assetName": "gemini-cli-bundle.zip",
+        "stars": 109497,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-955620917-context7",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7",
+      "external_url": "https://github.com/upstash/context7/releases/download/mcpb-v4.9.2/context7.mcpb",
+      "title": "context7 (mcpb-v4.9.2)",
+      "summary": "Context7 Platform -- Up-to-date docs for AI agents",
+      "image": "https://avatars.githubusercontent.com/u/74989412?v=4",
+      "date_published": "2026-12-01T19:20:06.057Z",
+      "authors": [
+        {
+          "name": "@upstash",
+          "url": "https://github.com/upstash"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "upstash",
+        "repoName": "context7",
+        "version": "mcpb-v4.9.2",
+        "assetName": "context7.mcpb",
+        "stars": 65750,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
       "id": "prod-1112540808-agent-skills",
       "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1112540808-agent-skills",
       "external_url": "https://github.com/vercel-labs/agent-skills/archive/refs/heads/main.zip",
@@ -28,7 +84,7 @@
         "repoName": "agent-skills",
         "version": "main",
         "assetName": "deploy-to-vercel.md",
-        "stars": 35296,
+        "stars": 35305,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -56,7 +112,7 @@
         "repoName": "fzf",
         "version": "v0.75.0",
         "assetName": "fzf-0.75.0-android_arm64.tar.gz",
-        "stars": 84685,
+        "stars": 84699,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -84,35 +140,7 @@
         "repoName": "ripgrep",
         "version": "16.0.0",
         "assetName": "ripgrep-16.0.0-aarch64-apple-darwin.tar.gz",
-        "stars": 70590,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-968197216-gemini-cli",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli",
-      "external_url": "https://github.com/google-gemini/gemini-cli/releases/download/v0.73.0-nightly.20261201.g60f8082b1/gemini-cli-bundle.zip",
-      "title": "gemini-cli (v0.73.0-nightly.20261201.g60f8082b1)",
-      "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
-      "image": "https://avatars.githubusercontent.com/u/161781182?v=4",
-      "date_published": "2026-12-01T08:27:27.410Z",
-      "authors": [
-        {
-          "name": "@google-gemini",
-          "url": "https://github.com/google-gemini"
-        }
-      ],
-      "tags": [
-        "plugin",
-        "plugin"
-      ],
-      "_gitstore": {
-        "repoOwner": "google-gemini",
-        "repoName": "gemini-cli",
-        "version": "v0.73.0-nightly.20261201.g60f8082b1",
-        "assetName": "gemini-cli-bundle.zip",
-        "stars": 109468,
+        "stars": 70618,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -140,7 +168,7 @@
         "repoName": "Neo-Store",
         "version": "1.3.3",
         "assetName": "Neo_Store_1.3.3_release.apk",
-        "stars": 5778,
+        "stars": 5782,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -168,7 +196,7 @@
         "repoName": "FairEmail",
         "version": "1.2343",
         "assetName": "FairEmail-v1.2343a-github-release.apk",
-        "stars": 4843,
+        "stars": 4845,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -196,7 +224,7 @@
         "repoName": "android",
         "version": "v2026.11.1-bwpm",
         "assetName": "com.x8bit.bitwarden-fdroid.apk",
-        "stars": 9725,
+        "stars": 9728,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -224,7 +252,7 @@
         "repoName": "AmazeFileManager",
         "version": "release/4.0",
         "assetName": "https://api.codacy.com/project/badge/Grade/9ea2667dabaa4e8c98dbf0876ebacd3e",
-        "stars": 6487,
+        "stars": 6488,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -252,7 +280,7 @@
         "repoName": "AntennaPod",
         "version": "develop",
         "assetName": "https://www.gnu.org/licenses/gpl-3.0",
-        "stars": 8392,
+        "stars": 8397,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -280,7 +308,7 @@
         "repoName": "vlc-android",
         "version": "master",
         "assetName": "https://videolan.org/vlc/",
-        "stars": 4194,
+        "stars": 4196,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -308,7 +336,7 @@
         "repoName": "organicmaps",
         "version": "master",
         "assetName": "https://www.openstreetmap.org",
-        "stars": 16221,
+        "stars": 16224,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -336,7 +364,7 @@
         "repoName": "kdeconnect-android",
         "version": "master",
         "assetName": "https://invent.kde.org/network/kdeconnect-kde/",
-        "stars": 1538,
+        "stars": 1539,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -392,7 +420,7 @@
         "repoName": "Obtainium",
         "version": "main",
         "assetName": "https://wiki.obtainium.imranr.dev/",
-        "stars": 22136,
+        "stars": 22158,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -420,7 +448,7 @@
         "repoName": "termux-app",
         "version": "master",
         "assetName": "https://gitter.im/termux/termux](https://badges.gitter.im/termux/termux.svg",
-        "stars": 66086,
+        "stars": 66126,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -448,7 +476,7 @@
         "repoName": "NewPipe",
         "version": "dev",
         "assetName": "source-archive.zip",
-        "stars": 41052,
+        "stars": 41060,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -476,7 +504,7 @@
         "repoName": "agentic-awesome-skills",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 50638,
+        "stars": 50672,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -504,7 +532,7 @@
         "repoName": "obsidian-skills",
         "version": "1.2.3",
         "assetName": "obsidian-gemini.tar.gz",
-        "stars": 55430,
+        "stars": 55559,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -532,7 +560,7 @@
         "repoName": "awesome-copilot",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 41720,
+        "stars": 41742,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -560,7 +588,7 @@
         "repoName": "awesome-claude-skills",
         "version": "master",
         "assetName": "source-archive.zip",
-        "stars": 80744,
+        "stars": 80785,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -588,7 +616,7 @@
         "repoName": "graphify",
         "version": "v0.9.124",
         "assetName": "graphify-self-graph.tar.gz",
-        "stars": 155573,
+        "stars": 155810,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -616,7 +644,7 @@
         "repoName": "ui-ux-pro-max-skill",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 156561,
+        "stars": 156888,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -644,7 +672,7 @@
         "repoName": "skills",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 202932,
+        "stars": 203175,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -672,7 +700,7 @@
         "repoName": "superpowers",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 331089,
+        "stars": 330762,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -700,7 +728,7 @@
         "repoName": "skills",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 336600,
+        "stars": 337053,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -734,34 +762,6 @@
       }
     },
     {
-      "id": "prod-955620917-context7",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7",
-      "external_url": "https://github.com/upstash/context7/releases/download/mcpb-v4.9.1/context7.mcpb",
-      "title": "context7 (mcpb-v4.9.1)",
-      "summary": "Context7 Platform -- Up-to-date docs for AI agents",
-      "image": "https://avatars.githubusercontent.com/u/74989412?v=4",
-      "date_published": "2026-11-29T19:27:29.347Z",
-      "authors": [
-        {
-          "name": "@upstash",
-          "url": "https://github.com/upstash"
-        }
-      ],
-      "tags": [
-        "desktop-app",
-        "windows"
-      ],
-      "_gitstore": {
-        "repoOwner": "upstash",
-        "repoName": "context7",
-        "version": "mcpb-v4.9.1",
-        "assetName": "context7.mcpb",
-        "stars": 65638,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
       "id": "prod-1182081931-understand-anything",
       "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1182081931-understand-anything",
       "external_url": "https://github.com/Egonex-AI/Understand-Anything/releases/download/v2.9.8/understand-anything-viewer.tgz",
@@ -784,7 +784,7 @@
         "repoName": "Understand-Anything",
         "version": "v2.9.8",
         "assetName": "understand-anything-viewer.tgz",
-        "stars": 94901,
+        "stars": 95090,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -812,7 +812,7 @@
         "repoName": "agent-skills",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 121274,
+        "stars": 121817,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -840,7 +840,7 @@
         "repoName": "andrej-karpathy-skills",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 237090,
+        "stars": 237782,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -868,7 +868,7 @@
         "repoName": "skills",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 1589,
+        "stars": 1610,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -896,7 +896,7 @@
         "repoName": "diagram-design",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 75347,
+        "stars": 77040,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -952,7 +952,7 @@
         "repoName": "gemini-skills",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 4906,
+        "stars": 5005,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -980,7 +980,7 @@
         "repoName": "hallmark",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 62838,
+        "stars": 64243,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -1008,7 +1008,7 @@
         "repoName": "modern-web-guidance",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 27555,
+        "stars": 28339,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -1064,7 +1064,7 @@
         "repoName": "unslop",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 23466,
+        "stars": 24767,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -1092,7 +1092,7 @@
         "repoName": "vercel-plugin",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 353,
+        "stars": 356,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -1120,7 +1120,7 @@
         "repoName": "Scrapling",
         "version": "main",
         "assetName": "https://scrapling.readthedocs.io/en/latest/",
-        "stars": 107029,
+        "stars": 107461,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -1148,7 +1148,7 @@
         "repoName": "robotics-antigravity-plugin",
         "version": "main",
         "assetName": "https://deepmind.google/models/gemini-robotics/",
-        "stars": 439,
+        "stars": 484,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -1176,7 +1176,7 @@
         "repoName": "rea",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 483099,
+        "stars": 485914,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -1204,7 +1204,7 @@
         "repoName": "ponytail",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 201293,
+        "stars": 202823,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -1232,7 +1232,7 @@
         "repoName": "context-and-tools",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 57,
+        "stars": 58,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -1260,7 +1260,7 @@
         "repoName": "Gravitas",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 797,
+        "stars": 986,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -1288,7 +1288,7 @@
         "repoName": "chrome-devtools-mcp",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 59806,
+        "stars": 60077,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -1316,7 +1316,7 @@
         "repoName": "canva-skills",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 175,
+        "stars": 180,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -1372,7 +1372,7 @@
         "repoName": "logo-design-skill",
         "version": "v1.4.5",
         "assetName": "logo-design-lite.zip",
-        "stars": 8073,
+        "stars": 8261,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -1400,7 +1400,7 @@
         "repoName": "humanizer",
         "version": "v2.11.1",
         "assetName": "humanizer-skill.zip",
-        "stars": 74920,
+        "stars": 75825,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
