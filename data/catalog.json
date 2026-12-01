@@ -1,8 +1,31 @@
 {
-  "generatedAt": "2026-12-01T08:27:27.410Z",
-  "batchNumber": 12,
-  "totalProducts": 52,
+  "generatedAt": "2026-12-01T16:27:32.215Z",
+  "batchNumber": 13,
+  "totalProducts": 53,
   "products": [
+    {
+      "id": "prod-1112540808-agent-skills",
+      "slug": "agent-skills",
+      "displayName": "agent-skills",
+      "tagline": "Vercel's official collection of agent skills",
+      "category": "agent-skill",
+      "platforms": [
+        "ai-agent"
+      ],
+      "version": "main",
+      "assetName": "deploy-to-vercel.md",
+      "repoOwner": "vercel-labs",
+      "repoName": "agent-skills",
+      "repoUrl": "https://github.com/vercel-labs/agent-skills",
+      "downloadUrl": "https://github.com/vercel-labs/agent-skills/archive/refs/heads/main.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/108547162?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 35296,
+      "pushedAt": "2026-11-20T19:20:13Z",
+      "topics": [],
+      "publishedAt": "2026-12-01T16:27:32.215Z"
+    },
     {
       "id": "prod-13807606-fzf",
       "slug": "fzf",

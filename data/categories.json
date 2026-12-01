@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-01T08:27:27.410Z",
+  "generatedAt": "2026-12-01T16:27:32.215Z",
   "categories": [
     {
       "id": "all",
       "label": "All Drops",
-      "count": 52
+      "count": 53
     },
     {
       "id": "desktop-app",
@@ -29,7 +29,7 @@
     {
       "id": "agent-skill",
       "label": "Agent Skills",
-      "count": 25
+      "count": 26
     },
     {
       "id": "plugin",

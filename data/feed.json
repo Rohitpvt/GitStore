@@ -6,6 +6,34 @@
   "description": "Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.",
   "items": [
     {
+      "id": "prod-1112540808-agent-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1112540808-agent-skills",
+      "external_url": "https://github.com/vercel-labs/agent-skills/archive/refs/heads/main.zip",
+      "title": "agent-skills (main)",
+      "summary": "Vercel's official collection of agent skills",
+      "image": "https://avatars.githubusercontent.com/u/108547162?v=4",
+      "date_published": "2026-12-01T16:27:32.215Z",
+      "authors": [
+        {
+          "name": "@vercel-labs",
+          "url": "https://github.com/vercel-labs"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "vercel-labs",
+        "repoName": "agent-skills",
+        "version": "main",
+        "assetName": "deploy-to-vercel.md",
+        "stars": 35296,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
       "id": "prod-13807606-fzf",
       "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-13807606-fzf",
       "external_url": "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-android_arm64.tar.gz",
@@ -1375,34 +1403,6 @@
         "stars": 74920,
         "starDelta7d": 0,
         "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1329069034-fairtab",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1329069034-fairtab",
-      "external_url": "https://rohitpvt.github.io/FairTab/",
-      "title": "FairTab (main)",
-      "summary": "An offline-first group expense splitter for roommates, travelers, and friends that calculates fair shares and simplifies debts.",
-      "image": "https://avatars.githubusercontent.com/u/78869336?v=4",
-      "date_published": "2026-11-29T09:07:32.150Z",
-      "authors": [
-        {
-          "name": "@Rohitpvt",
-          "url": "https://github.com/Rohitpvt"
-        }
-      ],
-      "tags": [
-        "web-template",
-        "web"
-      ],
-      "_gitstore": {
-        "repoOwner": "Rohitpvt",
-        "repoName": "FairTab",
-        "version": "main",
-        "assetName": "https://rohitpvt.github.io/FairTab/",
-        "stars": 0,
-        "starDelta7d": 0,
-        "verifiedOwner": true
       }
     }
   ]
