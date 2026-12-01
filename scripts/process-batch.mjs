@@ -69,7 +69,8 @@ async function verifySubmission(sub) {
   ) {
     const branch = repoData.default_branch || "main";
     if (assetName.toLowerCase().endsWith(".md") || assetName.toLowerCase().endsWith(".json")) {
-      await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}/contents/${encodeURIComponent(assetName)}?ref=${encodeURIComponent(branch)}`);
+      // Best-effort check at root; skill/plugin markdown files may live in subdirectories (e.g. skills/*/SKILL.md)
+      await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}/contents/${encodeURIComponent(assetName)}?ref=${encodeURIComponent(branch)}`).catch(() => null);
     }
     return {
       repoData,

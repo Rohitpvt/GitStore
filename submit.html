@@ -146,7 +146,7 @@
   <script type="module">
     import { watchAuth, syncNavAuth } from "./assets/js/auth.js";
     import { isFirebaseConfigured } from "./assets/js/firebase-config.js";
-    import { parseGitHubRepoUrl, fetchRepoAndReleases, extractMetadataFromMarkdown, enqueueSubmission, getSubmissionById, updateAndRequeueSubmission, detectRepoSubmissionPayload, slugify } from "./assets/js/submit.js";
+    import { parseGitHubRepoUrl, fetchRepoAndReleases, extractMetadataFromMarkdown, enqueueSubmission, getSubmissionById, updateAndRequeueSubmission, detectRepoSubmissionPayload, pickBestReleaseAsset, slugify } from "./assets/js/submit.js";
     import { getNextBatchCountdown, fetchUserSubmissions } from "./assets/js/dashboard.js";
     import { loadCatalog, loadProductById, escapeHtml } from "./assets/js/catalog.js";
 
@@ -292,15 +292,18 @@
           });
         };
 
-        if (assets.length > 0) {
+        const bestAsset = pickBestReleaseAsset(assets);
+        if (bestAsset) {
           pickerWrap.style.display = "flex";
-          assetSelect.innerHTML = assets
-            .map((a) => `<option value="${escapeHtml(a.name)}" data-tag="${escapeHtml(a.tag)}">${escapeHtml(a.tag)} — ${escapeHtml(a.name)}</option>`)
+          const filteredAssets = assets.filter((a) => !/(checksum|sha256|sha512|sha1|md5|sums|\.sig$|\.asc$|\.txt$)/i.test(a.name));
+          const listForPicker = filteredAssets.length > 0 ? filteredAssets : assets;
+          assetSelect.innerHTML = listForPicker
+            .map((a) => `<option value="${escapeHtml(a.name)}" data-tag="${escapeHtml(a.tag)}" ${a.name === bestAsset.name && a.tag === bestAsset.tag ? "selected" : ""}>${escapeHtml(a.tag)} — ${escapeHtml(a.name)}</option>`)
             .join("");
-          document.getElementById("asset-name").value = assets[0].name;
-          document.getElementById("release-tag").value = assets[0].tag;
+          document.getElementById("asset-name").value = bestAsset.name;
+          document.getElementById("release-tag").value = bestAsset.tag;
 
-          const lower = assets[0].name.toLowerCase();
+          const lower = bestAsset.name.toLowerCase();
           if (lower.endsWith(".apk") || lower.endsWith(".aab")) {
             categoryEl.value = "android-apk";
             setPlatforms(["android"]);

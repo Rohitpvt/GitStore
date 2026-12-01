@@ -87,7 +87,7 @@
     import { watchAuth, syncNavAuth, isAdminUser, getGithubProviderInfo } from "./assets/js/auth.js";
     import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
     import { loadCatalog, escapeHtml, buildGitStoreBadgeMarkdown, copyWithFeedback } from "./assets/js/catalog.js";
-    import { updateAndRequeueSubmission, deleteRejectedSubmission } from "./assets/js/submit.js";
+    import { updateAndRequeueSubmission, deleteRejectedSubmission, detectRepoSubmissionPayload } from "./assets/js/submit.js";
 
     syncNavAuth();
 
@@ -196,14 +196,21 @@
           for (const item of rejectedItems) {
             requeueRejectedBtn.textContent = `Re-queueing ${count + 1}/${rejectedItems.length}...`;
             try {
-              await updateAndRequeueSubmission(user, item.id, {
+              let nextPayload = {
                 repoUrl: item.repoUrl,
                 repoOwner: item.repoOwner,
                 repoName: item.repoName,
                 assetName: item.assetName,
                 releaseTag: item.releaseTag || "latest",
                 productData: item.productData
-              });
+              };
+              try {
+                const detected = await detectRepoSubmissionPayload(item.repoUrl);
+                if (detected?.payload) {
+                  nextPayload = detected.payload;
+                }
+              } catch {}
+              await updateAndRequeueSubmission(user, item.id, nextPayload);
               count += 1;
             } catch {}
           }

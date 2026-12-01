@@ -272,6 +272,37 @@ export async function queueProductRemoval(user, item) {
   return { id: subRef.id, queueNumber };
 }
 
+const SKIP_ASSET_RE = /(checksum|sha256|sha512|sha1|md5|sums|\.sig$|\.asc$|\.minisig$|\.pem$|\.sbom|\.spdx|\.intoto|\.jsonl?$|\.txt$|\.blockmap$)/i;
+const VALID_BINARY_EXT_RE = /\.(exe|msi|msix|appx|dmg|pkg|apk|aab|appimage|deb|rpm|snap|flatpak|mcpb|vsix|crx|xpi|zip|tar\.gz|tgz|tar\.xz|txz|tar\.bz2|tbz2|7z|tar|gz|whl|jar|bin|wasm|iso|img)$/i;
+
+export function pickBestReleaseAsset(assets = []) {
+  if (!Array.isArray(assets) || assets.length === 0) return null;
+  const candidates = assets.filter((a) => {
+    const name = String(a?.name || "");
+    return name && !SKIP_ASSET_RE.test(name) && VALID_BINARY_EXT_RE.test(name);
+  });
+  if (candidates.length === 0) return null;
+
+  const scoreAsset = (name) => {
+    const lower = name.toLowerCase();
+    let score = 0;
+    if (/\.(exe|msi|msix|appx)$/.test(lower)) score += 100;
+    else if (/\.(apk|aab)$/.test(lower)) score += 95;
+    else if (/\.(dmg|pkg)$/.test(lower)) score += 90;
+    else if (/\.(appimage|deb|rpm)$/.test(lower)) score += 85;
+    else if (/\.(mcpb|vsix|crx|xpi)$/.test(lower)) score += 80;
+    else if (lower.endsWith(".zip")) score += 70;
+    else if (/\.(tar\.gz|tgz|tar\.xz|txz)$/.test(lower)) score += 60;
+    else score += 40;
+
+    if (/(x86_64|amd64|x64|win64|windows|universal)/i.test(lower)) score += 10;
+    if (/(debug|symbols|source|src|musl)/i.test(lower)) score -= 10;
+    return score;
+  };
+
+  return [...candidates].sort((a, b) => scoreAsset(b.name) - scoreAsset(a.name))[0];
+}
+
 export async function detectRepoSubmissionPayload(rawUrl) {
   const { owner, repo, canonicalUrl } = parseGitHubRepoUrl(rawUrl);
   const { repoData, releases, fileNames, hasSkillMd, hasPluginManifest, readmeText } = await fetchRepoAndReleases(owner, repo);
@@ -290,9 +321,10 @@ export async function detectRepoSubmissionPayload(rawUrl) {
   let category = "web-template";
   let platforms = ["web"];
 
-  if (assets.length > 0) {
-    assetName = assets[0].name;
-    releaseTag = assets[0].tag;
+  const bestAsset = pickBestReleaseAsset(assets);
+  if (bestAsset) {
+    assetName = bestAsset.name;
+    releaseTag = bestAsset.tag;
     const lower = assetName.toLowerCase();
     if (lower.endsWith(".apk") || lower.endsWith(".aab")) {
       category = "android-apk";
