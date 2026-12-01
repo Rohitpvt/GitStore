@@ -9,6 +9,7 @@ import {
   extractAssetSha256
 } from "./lib/github.mjs";
 import { writeProductBadge } from "./lib/badge.mjs";
+import { writeCatalogFeeds } from "./lib/feed.mjs";
 
 const CATALOG_PATH = path.join(DATA_DIR, "catalog.json");
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -233,6 +234,7 @@ async function main() {
       catalog.batchNumber = (catalog.batchNumber || 0) + 1;
     }
     await fs.writeFile(CATALOG_PATH, JSON.stringify(catalog, null, 2) + "\n", "utf8");
+    await writeCatalogFeeds(catalog);
   }
 
   console.log(`Auto-sync complete. Releases updated: ${releaseUpdatedCount}, telemetry updated: ${telemetryUpdatedCount}.`);

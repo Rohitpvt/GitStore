@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>GitStore // Open Software &amp; Release Feed</title>
+    <link>https://rohitpvt.github.io/GitStore/</link>
+    <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 29 Nov 2026 19:27:29 GMT</lastBuildDate>
+    <item>
+      <title>GitStore (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1439406376-gitstore</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1439406376-gitstore</guid>
+      <pubDate>Sun, 29 Nov 2026 19:27:29 GMT</pubDate>
+      <category>web-template</category>
+      <description>A Play Store–grade storefront for GitHub Releases, AI Agent Skills, and Plugins — hosted 100% on GitHub Pages with a $0/month Firebase + Git | Repo: Rohitpvt/GitStore | Version: main | Asset: https://rohitpvt.github.io/GitStore/</description>
+    </item>
+    <item>
+      <title>context7 (mcpb-v4.9.1)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
+      <pubDate>Sun, 29 Nov 2026 19:27:29 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.1 | Asset: context7.mcpb</description>
+    </item>
+    <item>
+      <title>Understand-Anything (v2.9.8)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1182081931-understand-anything</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1182081931-understand-anything</guid>
+      <pubDate>Sun, 29 Nov 2026 19:27:29 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Graphs that teach &gt; graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. | Repo: Egonex-AI/Understand-Anything | Version: v2.9.8 | Asset: understand-anything-viewer.tgz</description>
+    </item>
+    <item>
+      <title>agent-skills (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1158722119-agent-skills</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1158722119-agent-skills</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Production-grade engineering skills for AI coding agents. | Repo: addyosmani/agent-skills | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>andrej-karpathy-skills (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1142983825-andrej-karpathy-skills</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1142983825-andrej-karpathy-skills</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy&#39;s observations on LLM coding pitfalls. | Repo: multica-ai/andrej-karpathy-skills | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>skills (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1433651946-skills</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1433651946-skills</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Caldo&#39;s skills | Repo: caldoai/skills | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>diagram-design (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1212769188-diagram-design</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1212769188-diagram-design</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML | Repo: cathrynlavery/diagram-design | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>agent-skills (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1154880547-agent-skills</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1154880547-agent-skills</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Agent Skills for Firebase | Repo: firebase/agent-skills | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>gemini-skills (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1151113612-gemini-skills</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1151113612-gemini-skills</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Skills for the Gemini API, SDK and model/agent interactions | Repo: google-gemini/gemini-skills | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>hallmark (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1222917575-hallmark</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1222917575-hallmark</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Anti-AI-slop design skill for Claude Code, Cursor, and Codex. | Repo: Nutlope/hallmark | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>modern-web-guidance (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1189825116-modern-web-guidance</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1189825116-modern-web-guidance</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Keep your coding agent up to date with the latest web best practices | Repo: GoogleChrome/modern-web-guidance | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>railway-skills (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1127614661-railway-skills</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1127614661-railway-skills</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Agent skills for interacting with Railway | Repo: railwayapp/railway-skills | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>unslop (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1438623288-unslop</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1438623288-unslop</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>A Claude skill that turns vibecoded, AI-looking UI into a designed interface | Repo: heydamir/unslop | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>vercel-plugin (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1172750294-vercel-plugin</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1172750294-vercel-plugin</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Comprehensive Vercel ecosystem plugin — relational knowledge graph, skills for every major product, specialized agents, and Vercel conventio | Repo: vercel/vercel-plugin | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>Scrapling (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-872119017-scrapling</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-872119017-scrapling</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>web-template</category>
+      <description>🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don&#39;t be shy, join here: https://di | Repo: D4Vinci/Scrapling | Version: main | Asset: https://scrapling.readthedocs.io/en/latest/</description>
+    </item>
+    <item>
+      <title>robotics-antigravity-plugin (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1460429608-robotics-antigravity-plugin</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1460429608-robotics-antigravity-plugin</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>web-template</category>
+      <description>GDM Robotics Skills for agentic robotics workflows across simulation and real robots. | Repo: google-deepmind/robotics-antigravity-plugin | Version: main | Asset: https://deepmind.google/models/gemini-robotics/</description>
+    </item>
+    <item>
+      <title>rea (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1209966933-rea</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1209966933-rea</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Reverse engineer anything with agents, from app behavior down to native binaries. | Repo: morluto/rea | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>ponytail (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1266797999-ponytail</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1266797999-ponytail</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote. | Repo: DietrichGebert/ponytail | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>context-and-tools (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1104896279-context-and-tools</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1104896279-context-and-tools</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Netlify Context and Tools | Repo: netlify/context-and-tools | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>Gravitas (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1361022343-gravitas</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1361022343-gravitas</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Make Gemini code like Claude Models. Forces it to inspect files before editing, plan changes, test its work, and back up every “done” with a | Repo: udaysharmadev/Gravitas | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>chrome-devtools-mcp (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1054793726-chrome-devtools-mcp</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1054793726-chrome-devtools-mcp</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Chrome DevTools for coding agents | Repo: ChromeDevTools/chrome-devtools-mcp | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>canva-skills (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1114822980-canva-skills</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1114822980-canva-skills</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>plugin</category>
+      <description>Ready-to-use Canva Skills that improve creative workflows using the Canva Connector. | Repo: canva-sdks/canva-skills | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>skills (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1141663197-skills</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1141663197-skills</guid>
+      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>Skills for building on Wix with AI agents. Read-only mirror of wix-private/ax-skills: contribute there. | Repo: wix/skills | Version: main | Asset: source-archive.zip</description>
+    </item>
+    <item>
+      <title>logo-design-skill (v1.4.5)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1388867993-logo-design-skill</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1388867993-logo-design-skill</guid>
+      <pubDate>Sun, 29 Nov 2026 16:47:27 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,4 | Repo: kaankiziltug/logo-design-skill | Version: v1.4.5 | Asset: logo-design-lite.zip</description>
+    </item>
+    <item>
+      <title>humanizer (v2.11.1)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1136666433-humanizer</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1136666433-humanizer</guid>
+      <pubDate>Sun, 29 Nov 2026 16:47:27 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Agent skill that removes signs of AI-generated writing from text | Repo: blader/humanizer | Version: v2.11.1 | Asset: humanizer-skill.zip</description>
+    </item>
+    <item>
+      <title>FairTab (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1329069034-fairtab</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1329069034-fairtab</guid>
+      <pubDate>Sun, 29 Nov 2026 09:07:32 GMT</pubDate>
+      <category>web-template</category>
+      <description>An offline-first group expense splitter for roommates, travelers, and friends that calculates fair shares and simplifies debts. | Repo: Rohitpvt/FairTab | Version: main | Asset: https://rohitpvt.github.io/FairTab/</description>
+    </item>
+    <item>
+      <title>Study-Portal (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1214605333-study-portal</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1214605333-study-portal</guid>
+      <pubDate>Sat, 28 Nov 2026 16:54:51 GMT</pubDate>
+      <category>web-template</category>
+      <description>AI Academic Portal  A smart platform for Christ University students to access and share study materials, powered by AI for content validatio | Repo: Rohitpvt/Study-Portal | Version: main | Asset: https://study-portal-final-123.vercel.app</description>
+    </item>
+    <item>
+      <title>Cocoa Notch (windows-v0.2.7)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1410738138-cocoa-notch</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1410738138-cocoa-notch</guid>
+      <pubDate>Sat, 28 Nov 2026 08:20:00 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Interactive Dynamic Island–style notch utility for Windows desktops. | Repo: Rohitpvt/Cocoa-Notch | Version: windows-v0.2.7 | Asset: Cocoa-Windows-0.2.7-setup.exe</description>
+    </item>
+  </channel>
+</rss>

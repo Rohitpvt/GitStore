@@ -10,6 +10,7 @@ import {
   extractAssetSha256
 } from "./lib/github.mjs";
 import { writeProductBadge } from "./lib/badge.mjs";
+import { writeCatalogFeeds } from "./lib/feed.mjs";
 
 const ALLOWED_EXTENSIONS = [
   // Desktop Executables & Installers
@@ -345,6 +346,7 @@ async function main() {
       ]
     };
     await fs.writeFile(categoriesPath, JSON.stringify(categoriesJson, null, 2) + "\n", "utf8");
+    await writeCatalogFeeds(catalog);
   }
 
   await db.doc("system_config/queue_counter").set(

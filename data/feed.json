@@ -1,0 +1,793 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "GitStore // Open Software & Release Feed",
+  "home_page_url": "https://rohitpvt.github.io/GitStore/",
+  "feed_url": "https://rohitpvt.github.io/GitStore/data/feed.json",
+  "description": "Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.",
+  "items": [
+    {
+      "id": "prod-1439406376-gitstore",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1439406376-gitstore",
+      "external_url": "https://rohitpvt.github.io/GitStore/",
+      "title": "GitStore (main)",
+      "summary": "A Play Store–grade storefront for GitHub Releases, AI Agent Skills, and Plugins — hosted 100% on GitHub Pages with a $0/month Firebase + Git",
+      "image": "https://avatars.githubusercontent.com/u/78869336?v=4",
+      "date_published": "2026-11-29T19:27:29.347Z",
+      "authors": [
+        {
+          "name": "@Rohitpvt",
+          "url": "https://github.com/Rohitpvt"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "Rohitpvt",
+        "repoName": "GitStore",
+        "version": "main",
+        "assetName": "https://rohitpvt.github.io/GitStore/",
+        "stars": 0,
+        "starDelta7d": 0,
+        "verifiedOwner": true
+      }
+    },
+    {
+      "id": "prod-955620917-context7",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7",
+      "external_url": "https://github.com/upstash/context7/releases/download/mcpb-v4.9.1/context7.mcpb",
+      "title": "context7 (mcpb-v4.9.1)",
+      "summary": "Context7 Platform -- Up-to-date docs for AI agents",
+      "image": "https://avatars.githubusercontent.com/u/74989412?v=4",
+      "date_published": "2026-11-29T19:27:29.347Z",
+      "authors": [
+        {
+          "name": "@upstash",
+          "url": "https://github.com/upstash"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "upstash",
+        "repoName": "context7",
+        "version": "mcpb-v4.9.1",
+        "assetName": "context7.mcpb",
+        "stars": 65638,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1182081931-understand-anything",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1182081931-understand-anything",
+      "external_url": "https://github.com/Egonex-AI/Understand-Anything/releases/download/v2.9.8/understand-anything-viewer.tgz",
+      "title": "Understand-Anything (v2.9.8)",
+      "summary": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about.",
+      "image": "https://avatars.githubusercontent.com/u/257477979?v=4",
+      "date_published": "2026-11-29T19:27:29.347Z",
+      "authors": [
+        {
+          "name": "@Egonex-AI",
+          "url": "https://github.com/Egonex-AI"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "Egonex-AI",
+        "repoName": "Understand-Anything",
+        "version": "v2.9.8",
+        "assetName": "understand-anything-viewer.tgz",
+        "stars": 94901,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1158722119-agent-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1158722119-agent-skills",
+      "external_url": "https://github.com/addyosmani/agent-skills/archive/refs/heads/main.zip",
+      "title": "agent-skills (main)",
+      "summary": "Production-grade engineering skills for AI coding agents.",
+      "image": "https://avatars.githubusercontent.com/u/110953?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@addyosmani",
+          "url": "https://github.com/addyosmani"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "addyosmani",
+        "repoName": "agent-skills",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 121274,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1142983825-andrej-karpathy-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1142983825-andrej-karpathy-skills",
+      "external_url": "https://github.com/multica-ai/andrej-karpathy-skills/archive/refs/heads/main.zip",
+      "title": "andrej-karpathy-skills (main)",
+      "summary": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
+      "image": "https://avatars.githubusercontent.com/u/254743058?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@multica-ai",
+          "url": "https://github.com/multica-ai"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "multica-ai",
+        "repoName": "andrej-karpathy-skills",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 237090,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1433651946-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1433651946-skills",
+      "external_url": "https://github.com/caldoai/skills/archive/refs/heads/main.zip",
+      "title": "skills (main)",
+      "summary": "Caldo's skills",
+      "image": "https://avatars.githubusercontent.com/u/334614683?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@caldoai",
+          "url": "https://github.com/caldoai"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "caldoai",
+        "repoName": "skills",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 1589,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1212769188-diagram-design",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1212769188-diagram-design",
+      "external_url": "https://github.com/cathrynlavery/diagram-design/archive/refs/heads/main.zip",
+      "title": "diagram-design (main)",
+      "summary": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML",
+      "image": "https://avatars.githubusercontent.com/u/50469282?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@cathrynlavery",
+          "url": "https://github.com/cathrynlavery"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "cathrynlavery",
+        "repoName": "diagram-design",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 75347,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1154880547-agent-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1154880547-agent-skills",
+      "external_url": "https://github.com/firebase/agent-skills/archive/refs/heads/main.zip",
+      "title": "agent-skills (main)",
+      "summary": "Agent Skills for Firebase",
+      "image": "https://avatars.githubusercontent.com/u/1335026?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@firebase",
+          "url": "https://github.com/firebase"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "firebase",
+        "repoName": "agent-skills",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 533,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1151113612-gemini-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1151113612-gemini-skills",
+      "external_url": "https://github.com/google-gemini/gemini-skills/archive/refs/heads/main.zip",
+      "title": "gemini-skills (main)",
+      "summary": "Skills for the Gemini API, SDK and model/agent interactions",
+      "image": "https://avatars.githubusercontent.com/u/161781182?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@google-gemini",
+          "url": "https://github.com/google-gemini"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "google-gemini",
+        "repoName": "gemini-skills",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 4906,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1222917575-hallmark",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1222917575-hallmark",
+      "external_url": "https://github.com/Nutlope/hallmark/archive/refs/heads/main.zip",
+      "title": "hallmark (main)",
+      "summary": "Anti-AI-slop design skill for Claude Code, Cursor, and Codex.",
+      "image": "https://avatars.githubusercontent.com/u/63742054?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@Nutlope",
+          "url": "https://github.com/Nutlope"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "Nutlope",
+        "repoName": "hallmark",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 62838,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1189825116-modern-web-guidance",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1189825116-modern-web-guidance",
+      "external_url": "https://github.com/GoogleChrome/modern-web-guidance/archive/refs/heads/main.zip",
+      "title": "modern-web-guidance (main)",
+      "summary": "Keep your coding agent up to date with the latest web best practices",
+      "image": "https://avatars.githubusercontent.com/u/1778935?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@GoogleChrome",
+          "url": "https://github.com/GoogleChrome"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "GoogleChrome",
+        "repoName": "modern-web-guidance",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 27555,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1127614661-railway-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1127614661-railway-skills",
+      "external_url": "https://github.com/railwayapp/railway-skills/archive/refs/heads/main.zip",
+      "title": "railway-skills (main)",
+      "summary": "Agent skills for interacting with Railway",
+      "image": "https://avatars.githubusercontent.com/u/66716858?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@railwayapp",
+          "url": "https://github.com/railwayapp"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "railwayapp",
+        "repoName": "railway-skills",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 346,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1438623288-unslop",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1438623288-unslop",
+      "external_url": "https://github.com/heydamir/unslop/archive/refs/heads/main.zip",
+      "title": "unslop (main)",
+      "summary": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
+      "image": "https://avatars.githubusercontent.com/u/97800728?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@heydamir",
+          "url": "https://github.com/heydamir"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "heydamir",
+        "repoName": "unslop",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 23466,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1172750294-vercel-plugin",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1172750294-vercel-plugin",
+      "external_url": "https://github.com/vercel/vercel-plugin/archive/refs/heads/main.zip",
+      "title": "vercel-plugin (main)",
+      "summary": "Comprehensive Vercel ecosystem plugin — relational knowledge graph, skills for every major product, specialized agents, and Vercel conventio",
+      "image": "https://avatars.githubusercontent.com/u/14985020?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@vercel",
+          "url": "https://github.com/vercel"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "vercel",
+        "repoName": "vercel-plugin",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 353,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-872119017-scrapling",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-872119017-scrapling",
+      "external_url": "https://scrapling.readthedocs.io/en/latest/",
+      "title": "Scrapling (main)",
+      "summary": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://di",
+      "image": "https://avatars.githubusercontent.com/u/20604835?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@D4Vinci",
+          "url": "https://github.com/D4Vinci"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "D4Vinci",
+        "repoName": "Scrapling",
+        "version": "main",
+        "assetName": "https://scrapling.readthedocs.io/en/latest/",
+        "stars": 107029,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1460429608-robotics-antigravity-plugin",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1460429608-robotics-antigravity-plugin",
+      "external_url": "https://deepmind.google/models/gemini-robotics/",
+      "title": "robotics-antigravity-plugin (main)",
+      "summary": "GDM Robotics Skills for agentic robotics workflows across simulation and real robots.",
+      "image": "https://avatars.githubusercontent.com/u/8596759?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@google-deepmind",
+          "url": "https://github.com/google-deepmind"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "google-deepmind",
+        "repoName": "robotics-antigravity-plugin",
+        "version": "main",
+        "assetName": "https://deepmind.google/models/gemini-robotics/",
+        "stars": 439,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1209966933-rea",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1209966933-rea",
+      "external_url": "https://github.com/morluto/rea/archive/refs/heads/main.zip",
+      "title": "rea (main)",
+      "summary": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+      "image": "https://avatars.githubusercontent.com/u/76467478?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@morluto",
+          "url": "https://github.com/morluto"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "morluto",
+        "repoName": "rea",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 483099,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1266797999-ponytail",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1266797999-ponytail",
+      "external_url": "https://github.com/DietrichGebert/ponytail/archive/refs/heads/main.zip",
+      "title": "ponytail (main)",
+      "summary": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "image": "https://avatars.githubusercontent.com/u/137048761?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@DietrichGebert",
+          "url": "https://github.com/DietrichGebert"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "DietrichGebert",
+        "repoName": "ponytail",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 201293,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1104896279-context-and-tools",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1104896279-context-and-tools",
+      "external_url": "https://github.com/netlify/context-and-tools/archive/refs/heads/main.zip",
+      "title": "context-and-tools (main)",
+      "summary": "Netlify Context and Tools",
+      "image": "https://avatars.githubusercontent.com/u/7892489?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@netlify",
+          "url": "https://github.com/netlify"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "netlify",
+        "repoName": "context-and-tools",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 57,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1361022343-gravitas",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1361022343-gravitas",
+      "external_url": "https://github.com/udaysharmadev/Gravitas/archive/refs/heads/main.zip",
+      "title": "Gravitas (main)",
+      "summary": "Make Gemini code like Claude Models. Forces it to inspect files before editing, plan changes, test its work, and back up every “done” with a",
+      "image": "https://avatars.githubusercontent.com/u/164750393?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@udaysharmadev",
+          "url": "https://github.com/udaysharmadev"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "udaysharmadev",
+        "repoName": "Gravitas",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 797,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1054793726-chrome-devtools-mcp",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1054793726-chrome-devtools-mcp",
+      "external_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/archive/refs/heads/main.zip",
+      "title": "chrome-devtools-mcp (main)",
+      "summary": "Chrome DevTools for coding agents",
+      "image": "https://avatars.githubusercontent.com/u/11260967?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@ChromeDevTools",
+          "url": "https://github.com/ChromeDevTools"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "ChromeDevTools",
+        "repoName": "chrome-devtools-mcp",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 59806,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1114822980-canva-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1114822980-canva-skills",
+      "external_url": "https://github.com/canva-sdks/canva-skills/archive/refs/heads/main.zip",
+      "title": "canva-skills (main)",
+      "summary": "Ready-to-use Canva Skills that improve creative workflows using the Canva Connector.",
+      "image": "https://avatars.githubusercontent.com/u/105837515?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@canva-sdks",
+          "url": "https://github.com/canva-sdks"
+        }
+      ],
+      "tags": [
+        "plugin",
+        "plugin"
+      ],
+      "_gitstore": {
+        "repoOwner": "canva-sdks",
+        "repoName": "canva-skills",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 175,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1141663197-skills",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1141663197-skills",
+      "external_url": "https://github.com/wix/skills/archive/refs/heads/main.zip",
+      "title": "skills (main)",
+      "summary": "Skills for building on Wix with AI agents. Read-only mirror of wix-private/ax-skills: contribute there.",
+      "image": "https://avatars.githubusercontent.com/u/686511?v=4",
+      "date_published": "2026-11-29T18:07:29.456Z",
+      "authors": [
+        {
+          "name": "@wix",
+          "url": "https://github.com/wix"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "wix",
+        "repoName": "skills",
+        "version": "main",
+        "assetName": "source-archive.zip",
+        "stars": 40,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1388867993-logo-design-skill",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1388867993-logo-design-skill",
+      "external_url": "https://github.com/kaankiziltug/logo-design-skill/releases/download/v1.4.5/logo-design-lite.zip",
+      "title": "logo-design-skill (v1.4.5)",
+      "summary": "A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,4",
+      "image": "https://avatars.githubusercontent.com/u/119437067?v=4",
+      "date_published": "2026-11-29T16:47:27.772Z",
+      "authors": [
+        {
+          "name": "@kaankiziltug",
+          "url": "https://github.com/kaankiziltug"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "kaankiziltug",
+        "repoName": "logo-design-skill",
+        "version": "v1.4.5",
+        "assetName": "logo-design-lite.zip",
+        "stars": 8073,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1136666433-humanizer",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1136666433-humanizer",
+      "external_url": "https://github.com/blader/humanizer/releases/download/v2.11.1/humanizer-skill.zip",
+      "title": "humanizer (v2.11.1)",
+      "summary": "Agent skill that removes signs of AI-generated writing from text",
+      "image": "https://avatars.githubusercontent.com/u/1672?v=4",
+      "date_published": "2026-11-29T16:47:27.772Z",
+      "authors": [
+        {
+          "name": "@blader",
+          "url": "https://github.com/blader"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "blader",
+        "repoName": "humanizer",
+        "version": "v2.11.1",
+        "assetName": "humanizer-skill.zip",
+        "stars": 74920,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1329069034-fairtab",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1329069034-fairtab",
+      "external_url": "https://rohitpvt.github.io/FairTab/",
+      "title": "FairTab (main)",
+      "summary": "An offline-first group expense splitter for roommates, travelers, and friends that calculates fair shares and simplifies debts.",
+      "image": "https://avatars.githubusercontent.com/u/78869336?v=4",
+      "date_published": "2026-11-29T09:07:32.150Z",
+      "authors": [
+        {
+          "name": "@Rohitpvt",
+          "url": "https://github.com/Rohitpvt"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "Rohitpvt",
+        "repoName": "FairTab",
+        "version": "main",
+        "assetName": "https://rohitpvt.github.io/FairTab/",
+        "stars": 0,
+        "starDelta7d": 0,
+        "verifiedOwner": true
+      }
+    },
+    {
+      "id": "prod-1214605333-study-portal",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1214605333-study-portal",
+      "external_url": "https://study-portal-final-123.vercel.app",
+      "title": "Study-Portal (main)",
+      "summary": "AI Academic Portal  A smart platform for Christ University students to access and share study materials, powered by AI for content validatio",
+      "image": "https://avatars.githubusercontent.com/u/78869336?v=4",
+      "date_published": "2026-11-28T16:54:51.134Z",
+      "authors": [
+        {
+          "name": "@Rohitpvt",
+          "url": "https://github.com/Rohitpvt"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "Rohitpvt",
+        "repoName": "Study-Portal",
+        "version": "main",
+        "assetName": "https://study-portal-final-123.vercel.app",
+        "stars": 0,
+        "starDelta7d": 0,
+        "verifiedOwner": true
+      }
+    },
+    {
+      "id": "prod-1410738138-cocoa-notch",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1410738138-cocoa-notch",
+      "external_url": "https://github.com/Rohitpvt/Cocoa-Notch/releases/download/windows-v0.2.7/Cocoa-Windows-0.2.7-setup.exe",
+      "title": "Cocoa Notch (windows-v0.2.7)",
+      "summary": "Interactive Dynamic Island–style notch utility for Windows desktops.",
+      "image": "https://avatars.githubusercontent.com/u/78869336?v=4",
+      "date_published": "2026-11-28T08:20:00Z",
+      "authors": [
+        {
+          "name": "@Rohitpvt",
+          "url": "https://github.com/Rohitpvt"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "Rohitpvt",
+        "repoName": "Cocoa-Notch",
+        "version": "windows-v0.2.7",
+        "assetName": "Cocoa-Windows-0.2.7-setup.exe",
+        "stars": 0,
+        "starDelta7d": 0,
+        "verifiedOwner": true
+      }
+    }
+  ]
+}

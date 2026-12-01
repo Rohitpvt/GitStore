@@ -189,8 +189,8 @@ function ensureSharedFooter() {
           <ul class="footer-links">
             <li><a href="https://github.com/Rohitpvt/GitStore" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a></li>
             <li><a href="https://github.com/Rohitpvt/GitStore/tree/main/docs" target="_blank" rel="noopener noreferrer">Documentation &nearr;</a></li>
-            <li><a href="https://github.com/Rohitpvt/GitStore/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing &nearr;</a></li>
-            <li><a href="https://github.com/Rohitpvt/GitStore/issues" target="_blank" rel="noopener noreferrer">Report Issue &nearr;</a></li>
+            <li><a href="./data/feed.xml" target="_blank" rel="noopener noreferrer">RSS Feed &nearr;</a></li>
+            <li><a href="./data/feed.json" target="_blank" rel="noopener noreferrer">JSON Feed API &nearr;</a></li>
           </ul>
         </div>
       </div>
