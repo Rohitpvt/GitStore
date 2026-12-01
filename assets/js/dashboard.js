@@ -17,16 +17,53 @@ export async function fetchUserSubmissions(uid) {
     .sort((a, b) => (b.queueNumber || 0) - (a.queueNumber || 0));
 }
 
+const BATCH_RUN_CACHE_KEY = "gh-batch-run:Rohitpvt/GitStore";
+const BATCH_RUN_CACHE_TTL_MS = 20 * 1000;
+
+let liveRunState = {
+  isRunning: false,
+  status: "completed",
+  updatedAt: null
+};
+
+async function refreshLiveRunStatus() {
+  try {
+    const cachedRaw = sessionStorage.getItem(BATCH_RUN_CACHE_KEY);
+    if (cachedRaw) {
+      const cached = JSON.parse(cachedRaw);
+      if (Date.now() - cached.ts < BATCH_RUN_CACHE_TTL_MS) {
+        liveRunState = cached.state;
+        return liveRunState;
+      }
+    }
+  } catch {}
+
+  try {
+    const res = await fetch(
+      "https://api.github.com/repos/Rohitpvt/GitStore/actions/workflows/batch-deploy.yml/runs?per_page=1"
+    );
+    if (!res.ok) return liveRunState;
+    const data = await res.json();
+    const latest = Array.isArray(data?.workflow_runs) ? data.workflow_runs[0] : null;
+    if (latest) {
+      const status = String(latest.status || "completed");
+      liveRunState = {
+        isRunning: ["in_progress", "queued", "waiting", "pending"].includes(status),
+        status,
+        updatedAt: latest.updated_at || null
+      };
+      try {
+        sessionStorage.setItem(BATCH_RUN_CACHE_KEY, JSON.stringify({ ts: Date.now(), state: liveRunState }));
+      } catch {}
+    }
+  } catch {}
+  return liveRunState;
+}
+
 export function getNextBatchCountdown(now = new Date()) {
   const slots = [7, 27, 47];
   const utcMin = now.getUTCMinutes();
   const utcSec = now.getUTCSeconds();
-
-  // Check if we are within 2 minutes after a batch slot (:07, :27, :47) while GitHub Actions runs
-  const justPassed = slots.some((m) => {
-    const diffMin = (utcMin - m + 60) % 60;
-    return diffMin === 0 || diffMin === 1;
-  });
 
   const next = new Date(now);
   const nextSlot = slots.find((m) => m > utcMin || (m === utcMin && utcSec === 0));
@@ -40,16 +77,28 @@ export function getNextBatchCountdown(now = new Date()) {
   const diffSec = Math.max(0, Math.floor((next.getTime() - now.getTime()) / 1000));
   const mins = String(Math.floor(diffSec / 60)).padStart(2, "0");
   const secs = String(diffSec % 60).padStart(2, "0");
+  const isDeploying = Boolean(liveRunState.isRunning);
 
   return {
-    isDeploying: justPassed,
-    formatted: justPassed ? "DEPLOYING..." : `${mins}:${secs}`,
-    targetLocalTime: justPassed ? "IN PROGRESS" : next.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-    remainingSeconds: diffSec
+    isDeploying,
+    formatted: isDeploying ? "DEPLOYING..." : `${mins}:${secs}`,
+    targetLocalTime: isDeploying
+      ? "LIVE RUN ACTIVE"
+      : next.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    remainingSeconds: diffSec,
+    runStatus: liveRunState.status
   };
 }
 
 export function startBatchCountdown(onTick) {
+  let tickCount = 0;
   onTick(getNextBatchCountdown());
-  return setInterval(() => onTick(getNextBatchCountdown()), 1000);
+  refreshLiveRunStatus().then(() => onTick(getNextBatchCountdown()));
+  return setInterval(() => {
+    tickCount += 1;
+    if (tickCount % 30 === 0) {
+      refreshLiveRunStatus().then(() => onTick(getNextBatchCountdown()));
+    }
+    onTick(getNextBatchCountdown());
+  }, 1000);
 }
