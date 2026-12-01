@@ -120,6 +120,14 @@
   font-size: 0.75rem;
 }
 
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  pointer-events: none;
+}
+
 /* Glass Cards */
 .glass-panel {
   background: var(--bg-glass);
