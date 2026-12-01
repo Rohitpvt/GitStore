@@ -28,7 +28,7 @@
     "foss",
     "github"
   ],
-  "publishedAt": "2026-12-01T07:47:32.033Z",
+  "publishedAt": "2026-12-01T08:07:28.505Z",
   "description": "Get Android app updates straight from the source.\n\nObtainium allows you to install and update apps directly from their releases pages, and receive notifications when new releases are made available.\n\nObtainium Wiki (repository)\n\nDeep Links - link straight to an import, or add a badge to your own project\n\nObtainium 101 - Tutorial video\n\n\"Verified Apps\" - App verification tool (recommended, integrates with Obtainium)\n\napps.obtainium.imranr.dev - Crowdsourced app configurations (repository)\n\nSide Of Burritos - You should use this instead of F-Droid | How to use app RSS feed - Original motivation for this app",
   "assetSizeBytes": null,
   "sha256": null,

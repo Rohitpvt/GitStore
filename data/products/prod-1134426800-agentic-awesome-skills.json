@@ -2,7 +2,7 @@
   "id": "prod-1134426800-agentic-awesome-skills",
   "slug": "agentic-awesome-skills",
   "displayName": "agentic-awesome-skills",
-  "tagline": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection ",
+  "tagline": "Agentic Awesome Skills — AI Skills & AAS Core",
   "category": "agent-skill",
   "platforms": [
     "ai-agent"
@@ -13,10 +13,10 @@
   "repoName": "agentic-awesome-skills",
   "repoUrl": "https://github.com/sickn33/agentic-awesome-skills",
   "downloadUrl": "https://github.com/sickn33/agentic-awesome-skills/archive/refs/heads/main.zip",
-  "iconUrl": "https://avatars.githubusercontent.com/u/184072420?v=4",
+  "iconUrl": "https://avatars.githubusercontent.com/sickn33?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 50637,
+  "stars": 50638,
   "pushedAt": "2026-12-01T07:10:21Z",
   "topics": [
     "agent-skills",
@@ -28,10 +28,12 @@
     "antigravity",
     "antigravity-skills"
   ],
-  "publishedAt": "2026-12-01T07:47:32.033Z",
-  "description": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+  "publishedAt": "2026-12-01T08:07:28.505Z",
+  "description": "Agentic Awesome Skills — AI Skills & AAS Core\n\n**Find reusable instructions for your project, inspect their complete files, and keep an exact skill set you can review and reuse.**\n\nAgentic Awesome Skills is a library of 3,176+ installable `SKILL.md` playbooks for Claude Code, Codex, Cursor, Gemini CLI and other AI coding agents. AAS Core helps Codex or Claude search the complete local catalog, record the skills the agent chooses, and preview a plan you can inspect before changing a target. Core does not rank or recommend skills.\n\n**Start here:** Explore the skill catalog · Codex setup · Claude Code setup · Install or update without npm\n\n**npm publishing paused.** Publishing new AAS versions to npm is paused while the maintainer account is locked. Use GitHub for current skills and updates. Installation and update guide.\n\n**Project identity:** Agentic Awesome Skills (AAS) was previously named **Antigravity Awesome Skills**. The official repository is sickn33/agentic-awesome-skills, and the official website is aaskills.tech. Original code and tooling use MIT; original written content uses CC BY 4.0. Imported skills retain their own license and attribution requirements; see License.\n\n**Current release: V21.6.0.** AAS Core supports local catalog inspection, agent-owned selection, stack validation, and plan preview. Apply and recovery remain experimental. Read the AAS Core preview guide for setup and exact trust boundaries.\n\nThis README tracks `main`. Features listed under Unreleas",
   "assetSizeBytes": null,
   "sha256": null,
   "releaseNotes": "",
-  "promoImages": []
+  "promoImages": [
+    "https://www.atlascloud.ai/oss-program/powered-by-atlas-cloud.svg"
+  ]
 }

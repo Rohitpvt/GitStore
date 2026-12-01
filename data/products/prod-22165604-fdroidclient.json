@@ -24,7 +24,7 @@
     "package-manager",
     "store"
   ],
-  "publishedAt": "2026-12-01T07:47:32.033Z",
+  "publishedAt": "2026-12-01T08:07:28.505Z",
   "description": "https://gitlab.com/fdroid/fdroidclient/-/jobs\n\nhttps://hosted.weblate.org/engage/f-droid/\n\nClient for F-Droid, the Free Software repository system\n\nBuilding with Gradle\n\n./gradlew assembleRelease\n\nYou can download the application directly\n\nfrom our site or browse it in the repo.\n\nThis project uses ktfmt and enforces it via CI.",
   "assetSizeBytes": null,
   "sha256": null,

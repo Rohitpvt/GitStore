@@ -26,7 +26,7 @@
     "videolan",
     "vlc"
   ],
-  "publishedAt": "2026-12-01T07:47:32.033Z",
+  "publishedAt": "2026-12-01T08:07:28.505Z",
   "description": "This is the official **Android** port of VLC.\n\nVLC on Android plays all the same files as the classical version of VLC, and features a media database\n\nfor Audio and Video files and stream.\n\nProject Structure\n\n- Build Application\n\nIssues and feature requests\n\nProject Structure\n\nHere are the current folders of vlc-android project:",
   "assetSizeBytes": null,
   "sha256": null,

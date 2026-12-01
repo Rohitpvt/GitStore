@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/termux?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 66085,
+  "stars": 66086,
   "pushedAt": "2026-11-05T09:38:22Z",
   "topics": [
     "android",
@@ -25,7 +25,7 @@
     "terminal",
     "termux"
   ],
-  "publishedAt": "2026-12-01T07:47:32.033Z",
+  "publishedAt": "2026-12-01T08:07:28.505Z",
   "description": "Termux application\n\nhttps://github.com/termux/termux-app/actions\n\nhttps://github.com/termux/termux-app/actions\n\nhttps://gitter.im/termux/termux\n\nhttps://discord.gg/HXpF69X\n\nhttps://jitpack.io/#termux/termux-app\n\nTermux is an Android terminal application and Linux environment.\n\nNote that this repository is for the app itself (the user interface and the terminal emulation). For the packages installable inside the app, see termux/termux-packages.",
   "assetSizeBytes": null,
   "sha256": null,

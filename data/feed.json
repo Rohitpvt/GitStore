@@ -12,7 +12,7 @@
       "title": "AmazeFileManager (release/4.0)",
       "summary": "https://app.codacy.com/gh/TeamAmaze/AmazeFileManager?utm_source=github.com&utm_medium=referral&utm_content=TeamAmaze/AmazeFileManager&utm_ca",
       "image": "https://avatars.githubusercontent.com/TeamAmaze?size=160",
-      "date_published": "2026-12-01T07:47:32.033Z",
+      "date_published": "2026-12-01T08:07:28.505Z",
       "authors": [
         {
           "name": "@TeamAmaze",
@@ -40,7 +40,7 @@
       "title": "AntennaPod (develop)",
       "summary": "https://github.com/AntennaPod/AntennaPod/actions/workflows/checks.yml?query=branch%3Adevelop",
       "image": "https://avatars.githubusercontent.com/AntennaPod?size=160",
-      "date_published": "2026-12-01T07:47:32.033Z",
+      "date_published": "2026-12-01T08:07:28.505Z",
       "authors": [
         {
           "name": "@AntennaPod",
@@ -68,7 +68,7 @@
       "title": "vlc-android (master)",
       "summary": "This is the official **Android** port of VLC.",
       "image": "https://avatars.githubusercontent.com/videolan?size=160",
-      "date_published": "2026-12-01T07:47:32.033Z",
+      "date_published": "2026-12-01T08:07:28.505Z",
       "authors": [
         {
           "name": "@videolan",
@@ -96,7 +96,7 @@
       "title": "organicmaps (master)",
       "summary": "**Organic Maps** is a privacy-first offline maps & GPS app for hiking, cycling, biking, and driving. Absolutely free. No ads. No tracking. C",
       "image": "https://avatars.githubusercontent.com/organicmaps?size=160",
-      "date_published": "2026-12-01T07:47:32.033Z",
+      "date_published": "2026-12-01T08:07:28.505Z",
       "authors": [
         {
           "name": "@organicmaps",
@@ -124,7 +124,7 @@
       "title": "kdeconnect-android (master)",
       "summary": "KDE Connect - Android app",
       "image": "https://avatars.githubusercontent.com/KDE?size=160",
-      "date_published": "2026-12-01T07:47:32.033Z",
+      "date_published": "2026-12-01T08:07:28.505Z",
       "authors": [
         {
           "name": "@KDE",
@@ -152,7 +152,7 @@
       "title": "fdroidclient (master)",
       "summary": "https://gitlab.com/fdroid/fdroidclient/-/jobs",
       "image": "https://avatars.githubusercontent.com/f-droid?size=160",
-      "date_published": "2026-12-01T07:47:32.033Z",
+      "date_published": "2026-12-01T08:07:28.505Z",
       "authors": [
         {
           "name": "@f-droid",
@@ -180,7 +180,7 @@
       "title": "Obtainium (main)",
       "summary": "Get Android app updates straight from the source.",
       "image": "https://avatars.githubusercontent.com/ImranR98?size=160",
-      "date_published": "2026-12-01T07:47:32.033Z",
+      "date_published": "2026-12-01T08:07:28.505Z",
       "authors": [
         {
           "name": "@ImranR98",
@@ -208,7 +208,7 @@
       "title": "termux-app (master)",
       "summary": "Termux application",
       "image": "https://avatars.githubusercontent.com/termux?size=160",
-      "date_published": "2026-12-01T07:47:32.033Z",
+      "date_published": "2026-12-01T08:07:28.505Z",
       "authors": [
         {
           "name": "@termux",
@@ -224,7 +224,7 @@
         "repoName": "termux-app",
         "version": "master",
         "assetName": "https://gitter.im/termux/termux](https://badges.gitter.im/termux/termux.svg",
-        "stars": 66085,
+        "stars": 66086,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -236,7 +236,7 @@
       "title": "NewPipe (dev)",
       "summary": "NewPipe on GitHub",
       "image": "https://avatars.githubusercontent.com/TeamNewPipe?size=160",
-      "date_published": "2026-12-01T07:47:32.033Z",
+      "date_published": "2026-12-01T08:07:28.505Z",
       "authors": [
         {
           "name": "@TeamNewPipe",
@@ -262,9 +262,9 @@
       "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1134426800-agentic-awesome-skills",
       "external_url": "https://github.com/sickn33/agentic-awesome-skills/archive/refs/heads/main.zip",
       "title": "agentic-awesome-skills (main)",
-      "summary": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection ",
-      "image": "https://avatars.githubusercontent.com/u/184072420?v=4",
-      "date_published": "2026-12-01T07:47:32.033Z",
+      "summary": "Agentic Awesome Skills — AI Skills & AAS Core",
+      "image": "https://avatars.githubusercontent.com/sickn33?size=160",
+      "date_published": "2026-12-01T08:07:28.505Z",
       "authors": [
         {
           "name": "@sickn33",
@@ -280,7 +280,7 @@
         "repoName": "agentic-awesome-skills",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 50637,
+        "stars": 50638,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
