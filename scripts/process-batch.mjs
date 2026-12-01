@@ -29,9 +29,32 @@ const ALLOWED_EXTENSIONS = [
   ".md", ".json"
 ];
 
+const SKIP_ASSET_RE = /(checksum|sha256|sha512|sha1|md5|sums|\.sig$|\.asc$|\.minisig$|\.pem$|\.sbom|\.spdx|\.intoto|\.jsonl?$|\.txt$|\.blockmap$)/i;
+
 function hasAllowedExtension(filename = "") {
   const lower = filename.toLowerCase();
-  return ALLOWED_EXTENSIONS.some((ext) => lower.endsWith(ext));
+  return !SKIP_ASSET_RE.test(lower) && ALLOWED_EXTENSIONS.some((ext) => lower.endsWith(ext));
+}
+
+function pickBestReleaseAsset(assets = []) {
+  const candidates = (assets || []).filter((a) => hasAllowedExtension(a?.name || ""));
+  if (candidates.length === 0) return null;
+  const scoreAsset = (name) => {
+    const lower = name.toLowerCase();
+    let score = 0;
+    if (/\.(exe|msi|msix|appx)$/.test(lower)) score += 100;
+    else if (/\.(apk|aab)$/.test(lower)) score += 95;
+    else if (/\.(dmg|pkg)$/.test(lower)) score += 90;
+    else if (/\.(appimage|deb|rpm)$/.test(lower)) score += 85;
+    else if (/\.(mcpb|vsix|crx|xpi)$/.test(lower)) score += 80;
+    else if (lower.endsWith(".zip")) score += 70;
+    else if (/\.(tar\.gz|tgz|tar\.xz|txz)$/.test(lower)) score += 60;
+    else score += 40;
+    if (/(x86_64|amd64|x64|win64|windows|universal)/i.test(lower)) score += 10;
+    if (/(debug|symbols|source|src|musl)/i.test(lower)) score -= 10;
+    return score;
+  };
+  return [...candidates].sort((a, b) => scoreAsset(b.name) - scoreAsset(a.name))[0];
 }
 
 function sanitizeSlug(raw, fallback = "app") {
@@ -52,9 +75,7 @@ async function verifySubmission(sub) {
     throw new Error("Invalid repository owner or name.");
   }
   const isHttpUrl = /^https?:\/\//i.test(assetName);
-  if (!isHttpUrl && sub.productData?.category !== "web-template" && !hasAllowedExtension(assetName)) {
-    throw new Error(`Unsupported asset extension for "${assetName}". Allowed: ${ALLOWED_EXTENSIONS.join(", ")}`);
-  }
+  const needsAssetAutoHeal = !isHttpUrl && sub.productData?.category !== "web-template" && !hasAllowedExtension(assetName);
 
   const repoData = await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}`);
   if (repoData.private) {
@@ -74,6 +95,7 @@ async function verifySubmission(sub) {
     }
     return {
       repoData,
+      resolvedAssetName: assetName,
       releaseTag: branch,
       downloadUrl: `https://github.com/${repoOwner}/${repoName}/archive/refs/heads/${branch}.zip`,
       assetSizeBytes: null
@@ -85,6 +107,7 @@ async function verifySubmission(sub) {
     const branch = repoData.default_branch || "main";
     return {
       repoData,
+      resolvedAssetName: assetName,
       releaseTag: branch,
       downloadUrl: isHttpUrl ? assetName : (repoData.homepage || `https://github.com/${repoOwner}/${repoName}/archive/refs/heads/${branch}.zip`),
       assetSizeBytes: null
@@ -93,6 +116,16 @@ async function verifySubmission(sub) {
 
   const releases = await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}/releases?per_page=10`);
   if (!Array.isArray(releases) || releases.length === 0) {
+    if (needsAssetAutoHeal) {
+      const branch = repoData.default_branch || "main";
+      return {
+        repoData,
+        resolvedAssetName: "source-archive.zip",
+        releaseTag: branch,
+        downloadUrl: `https://github.com/${repoOwner}/${repoName}/archive/refs/heads/${branch}.zip`,
+        assetSizeBytes: null
+      };
+    }
     throw new Error("No GitHub Releases found in this repository.");
   }
 
@@ -100,7 +133,21 @@ async function verifySubmission(sub) {
     ? releases.find((r) => r.tag_name === releaseTag) || releases[0]
     : releases[0];
 
-  const asset = (targetRelease.assets || []).find((a) => a.name === assetName);
+  let asset = needsAssetAutoHeal
+    ? pickBestReleaseAsset(targetRelease.assets)
+    : (targetRelease.assets || []).find((a) => a.name === assetName);
+
+  if (!asset && needsAssetAutoHeal) {
+    const branch = repoData.default_branch || "main";
+    return {
+      repoData,
+      resolvedAssetName: "source-archive.zip",
+      releaseTag: branch,
+      downloadUrl: `https://github.com/${repoOwner}/${repoName}/archive/refs/heads/${branch}.zip`,
+      assetSizeBytes: null
+    };
+  }
+
   if (!asset) {
     throw new Error(`Asset "${assetName}" not found in release "${targetRelease.tag_name}".`);
   }
@@ -112,6 +159,7 @@ async function verifySubmission(sub) {
 
   return {
     repoData,
+    resolvedAssetName: asset.name,
     releaseTag: targetRelease.tag_name,
     downloadUrl: asset.browser_download_url,
     assetSizeBytes: asset.size,
@@ -264,7 +312,7 @@ async function main() {
         category: sub.productData?.category || "desktop-app",
         platforms: Array.isArray(sub.productData?.platforms) ? sub.productData.platforms : ["windows"],
         version: verified.releaseTag,
-        assetName: sub.assetName,
+        assetName: verified.resolvedAssetName || sub.assetName,
         repoOwner: sub.repoOwner,
         repoName: sub.repoName,
         repoUrl: canonicalRepoUrl,
@@ -309,6 +357,8 @@ async function main() {
       await docRef.update({
         status: "published",
         publishedProductId: productId,
+        assetName: productSummary.assetName,
+        releaseTag: verified.releaseTag,
         rejectionReason: null,
         updatedAt: admin.firestore.FieldValue.serverTimestamp()
       });
