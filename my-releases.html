@@ -121,7 +121,9 @@
         const linkHtml =
           item.status === "published" && item.publishedProductId
             ? `<button type="button" class="btn btn-sm" data-copy-badge="${escapeHtml(item.publishedProductId)}" title="Copy Markdown README badge">Badge</button><a class="btn btn-sm btn-green" href="./product.html?id=${encodeURIComponent(item.publishedProductId)}">View &nearr;</a>`
-            : `<span class="tech-label">QUEUE #${escapeHtml(item.queueNumber)}</span>`;
+            : (item.id && ["queued", "needs_review", "approved_for_batch", "removal_queued"].includes(item.status)
+              ? `<button type="button" class="btn btn-sm btn-primary" data-cancel-queued="${escapeHtml(item.id)}">Cancel</button>`
+              : `<span class="tech-label">QUEUE #${escapeHtml(item.queueNumber)}</span>`);
 
         const itemKey = item.id || item.catalogId || "";
         let deleteBtn = "";
@@ -178,6 +180,21 @@
     searchEl.addEventListener("input", renderGrid);
 
     gridEl.addEventListener("click", async (e) => {
+      const cancelBtn = e.target.closest("button[data-cancel-queued]");
+      if (cancelBtn && activeUser) {
+        const subId = cancelBtn.dataset.cancelQueued;
+        cancelBtn.disabled = true;
+        try {
+          await deleteRejectedSubmission(subId);
+          allReleases = allReleases.filter((r) => r.id !== subId);
+          updateCounts();
+          renderGrid();
+        } catch (err) {
+          alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+          cancelBtn.disabled = false;
+        }
+        return;
+      }
       const badgeBtn = e.target.closest("button[data-copy-badge]");
       if (badgeBtn) {
         await copyWithFeedback(badgeBtn, buildGitStoreBadgeMarkdown(badgeBtn.dataset.copyBadge));

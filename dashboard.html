@@ -233,7 +233,7 @@
               actionsHtml = `<a class="btn btn-sm" href="./submit.html?edit=${encodeURIComponent(item.id)}">Edit</a>` + (actionsHtml ? ` ${actionsHtml}` : "");
             } else if (item.catalogId) {
               actionsHtml = `<a class="btn btn-sm" href="./submit.html?editCatalog=${encodeURIComponent(item.catalogId)}">Edit</a>` + (actionsHtml ? ` ${actionsHtml}` : "");
-            } else if (isAdmin && item.id && item.status === "queued") {
+            } else if (item.id && ["queued", "needs_review", "approved_for_batch", "removal_queued"].includes(item.status)) {
               actionsHtml = `<button type="button" class="btn btn-sm btn-primary" data-cancel-queued="${escapeHtml(item.id)}">Cancel</button>`;
             }
 

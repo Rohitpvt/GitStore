@@ -115,7 +115,8 @@ service cloud.firestore {
           .hasOnly(['status', 'rejectionReason', 'updatedAt'])
       );
 
-      allow delete: if (isOwner(resource.data.developerUid) && resource.data.status == 'rejected')
+      allow delete: if (isOwner(resource.data.developerUid)
+          && resource.data.status in ['queued', 'needs_review', 'approved_for_batch', 'removal_queued', 'rejected'])
         || isAdmin();
     }
 
