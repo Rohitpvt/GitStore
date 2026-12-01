@@ -87,7 +87,7 @@
     import { watchAuth, syncNavAuth, isAdminUser, getGithubProviderInfo } from "./assets/js/auth.js";
     import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
     import { loadCatalog, escapeHtml, buildGitStoreBadgeMarkdown, copyWithFeedback } from "./assets/js/catalog.js";
-    import { updateAndRequeueSubmission } from "./assets/js/submit.js";
+    import { updateAndRequeueSubmission, deleteRejectedSubmission } from "./assets/js/submit.js";
 
     syncNavAuth();
 
@@ -142,7 +142,8 @@
       }
 
       // Reveal Admin Panel button for store owner or role === "admin"
-      adminLink.style.display = (await isAdminUser(user)) ? "inline-flex" : "none";
+      const isAdmin = await isAdminUser(user);
+      adminLink.style.display = isAdmin ? "inline-flex" : "none";
 
       try {
         const [subs, catalogData] = await Promise.all([
@@ -232,6 +233,8 @@
               actionsHtml = `<a class="btn btn-sm" href="./submit.html?edit=${encodeURIComponent(item.id)}">Edit</a>` + (actionsHtml ? ` ${actionsHtml}` : "");
             } else if (item.catalogId) {
               actionsHtml = `<a class="btn btn-sm" href="./submit.html?editCatalog=${encodeURIComponent(item.catalogId)}">Edit</a>` + (actionsHtml ? ` ${actionsHtml}` : "");
+            } else if (isAdmin && item.id && item.status === "queued") {
+              actionsHtml = `<button type="button" class="btn btn-sm btn-primary" data-cancel-queued="${escapeHtml(item.id)}">Cancel</button>`;
             }
 
             return `
@@ -260,6 +263,18 @@
     });
 
     tbody.addEventListener("click", async (e) => {
+      const cancelBtn = e.target.closest("button[data-cancel-queued]");
+      if (cancelBtn) {
+        cancelBtn.disabled = true;
+        try {
+          await deleteRejectedSubmission(cancelBtn.dataset.cancelQueued);
+          cancelBtn.closest("tr")?.remove();
+        } catch (err) {
+          statusEl.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+          cancelBtn.disabled = false;
+        }
+        return;
+      }
       const badgeBtn = e.target.closest("button[data-copy-badge]");
       if (!badgeBtn) return;
       await copyWithFeedback(badgeBtn, buildGitStoreBadgeMarkdown(badgeBtn.dataset.copyBadge));

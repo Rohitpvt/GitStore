@@ -177,10 +177,12 @@
         }
       }
       for (const s of userSubs) {
-        if (["queued", "approved_for_batch", "needs_review"].includes(s.status) && s.repoOwner && s.repoName) {
+        if (["queued", "approved_for_batch", "needs_review", "published"].includes(s.status) && s.repoOwner && s.repoName) {
           const k = `${s.repoOwner}/${s.repoName}`.toLowerCase();
           if (!existing.has(k)) {
-            existing.set(k, { type: "queued", queueNumber: s.queueNumber, name: s.productData?.displayName || s.repoName });
+            existing.set(k, s.status === "published"
+              ? { type: "live", id: s.publishedProductId || "", name: s.productData?.displayName || s.repoName }
+              : { type: "queued", queueNumber: s.queueNumber, name: s.productData?.displayName || s.repoName });
           }
         }
       }
