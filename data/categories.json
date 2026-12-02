@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-01T16:27:32.215Z",
+  "generatedAt": "2026-12-02T04:47:29.301Z",
   "categories": [
     {
       "id": "all",
       "label": "All Drops",
-      "count": 53
+      "count": 57
     },
     {
       "id": "desktop-app",
       "label": "Desktop Apps",
-      "count": 7
+      "count": 11
     },
     {
       "id": "android-apk",

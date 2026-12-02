@@ -6,7 +6,39 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 19:20:06 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 04:47:29 GMT</lastBuildDate>
+    <item>
+      <title>lazygit (v0.66.3)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-134017286-lazygit</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-134017286-lazygit</guid>
+      <pubDate>Wed, 02 Dec 2026 04:47:29 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>simple terminal UI for git commands | Repo: jesseduffield/lazygit | Version: v0.66.3 | Asset: lazygit_0.66.3_windows_32-bit.zip</description>
+    </item>
+    <item>
+      <title>codex (rust-v0.173.0)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
+      <pubDate>Wed, 02 Dec 2026 04:47:29 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.173.0 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
+    </item>
+    <item>
+      <title>rtk (dev-1.3.1-rc.709)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1139971460-rtk</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1139971460-rtk</guid>
+      <pubDate>Wed, 02 Dec 2026 04:47:29 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies | Repo: rtk-ai/rtk | Version: dev-1.3.1-rc.709 | Asset: rtk-0.49.0-1.x86_64.rpm</description>
+    </item>
+    <item>
+      <title>yt-dlp (2026.11.23)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-307260205-yt-dlp</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-307260205-yt-dlp</guid>
+      <pubDate>Wed, 02 Dec 2026 04:47:29 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>A feature-rich command-line audio/video downloader | Repo: yt-dlp/yt-dlp | Version: 2026.11.23 | Asset: yt-dlp.exe</description>
+    </item>
     <item>
       <title>gemini-cli (v0.71.1)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
@@ -214,38 +246,6 @@
       <pubDate>Tue, 01 Dec 2026 07:47:32 GMT</pubDate>
       <category>agent-skill</category>
       <description>Skills for Real Engineers. Straight from my .agents directory. | Repo: mattpocock/skills | Version: main | Asset: source-archive.zip</description>
-    </item>
-    <item>
-      <title>GitStore (main)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1439406376-gitstore</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1439406376-gitstore</guid>
-      <pubDate>Sun, 29 Nov 2026 19:27:29 GMT</pubDate>
-      <category>web-template</category>
-      <description>A Play Store–grade storefront for GitHub Releases, AI Agent Skills, and Plugins — hosted 100% on GitHub Pages with a $0/month Firebase + Git | Repo: Rohitpvt/GitStore | Version: main | Asset: https://rohitpvt.github.io/GitStore/</description>
-    </item>
-    <item>
-      <title>Understand-Anything (v2.9.8)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1182081931-understand-anything</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1182081931-understand-anything</guid>
-      <pubDate>Sun, 29 Nov 2026 19:27:29 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Graphs that teach &gt; graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. | Repo: Egonex-AI/Understand-Anything | Version: v2.9.8 | Asset: understand-anything-viewer.tgz</description>
-    </item>
-    <item>
-      <title>agent-skills (main)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1158722119-agent-skills</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1158722119-agent-skills</guid>
-      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
-      <category>agent-skill</category>
-      <description>Production-grade engineering skills for AI coding agents. | Repo: addyosmani/agent-skills | Version: main | Asset: source-archive.zip</description>
-    </item>
-    <item>
-      <title>andrej-karpathy-skills (main)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1142983825-andrej-karpathy-skills</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1142983825-andrej-karpathy-skills</guid>
-      <pubDate>Sun, 29 Nov 2026 18:07:29 GMT</pubDate>
-      <category>agent-skill</category>
-      <description>A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy&#39;s observations on LLM coding pitfalls. | Repo: multica-ai/andrej-karpathy-skills | Version: main | Asset: source-archive.zip</description>
     </item>
   </channel>
 </rss>
