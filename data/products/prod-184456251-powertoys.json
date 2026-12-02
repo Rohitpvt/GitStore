@@ -1,0 +1,39 @@
+{
+  "id": "prod-184456251-powertoys",
+  "slug": "powertoys",
+  "displayName": "PowerToys",
+  "tagline": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows",
+  "category": "desktop-app",
+  "platforms": [
+    "windows"
+  ],
+  "version": "v0.102.3290",
+  "assetName": "PowerToysSetup-0.102.3290.0-x64.exe",
+  "repoOwner": "microsoft",
+  "repoName": "PowerToys",
+  "repoUrl": "https://github.com/microsoft/PowerToys",
+  "downloadUrl": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-x64.exe",
+  "iconUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 141690,
+  "pushedAt": "2026-12-02T15:45:52Z",
+  "topics": [
+    "advanced-paste",
+    "color-picker",
+    "command-palette",
+    "desktop",
+    "fancyzones",
+    "keyboard-manager",
+    "microsoft-powertoys",
+    "powerrename"
+  ],
+  "publishedAt": "2026-12-02T16:07:36.080Z",
+  "description": "Microsoft PowerToys\n\nMicrosoft PowerToys is a collection of utilities that help you customize Windows and streamline everyday tasks.\n\nPowerToys includes over 30 utilities to help you customize and optimize your Windows experience:\n\n| --- | --- | --- |\n\n|  Advanced Paste |  Always on Top |  Awake |\n\n|  Color Picker |  Command Not Found |  Command Palette |\n\n|  Crop And Lock |  Environment Variables |  FancyZones |\n\n|  File Explorer Add-ons |  File Locksmith |  Grab And Move |",
+  "assetSizeBytes": 304273568,
+  "sha256": "7ec1e8a10b32f663cb665eee0ecacebefad06e45ec332ad77846e67dd298ac28",
+  "releaseNotes": "This patch improves upgrade reliability, fixes Mouse Without Borders IP mapping and clipboard file handling, and makes generated diagnostic reports safer to share. See the [v0.102.2933.0 release notes](https://github.com/microsoft/PowerToys/releases/tag/v0.102.2933.0) for the full list of changes in PowerToys v0.102.\r\n\r\n## Installer Hashes\r\n\r\n| Description | Filename | SHA256 |\r\n| --- | --- | --- |\r\n| Per user - x64 | [PowerToysUserSetup-0.102.3290.0-x64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-x64.exe) | `5B65A6711D21B3AD6B44D84FE7944E1B9CD605D95F4C1533049465D31431884F` |\r\n| Per user - ARM64 | [PowerToysUserSetup-0.102.3290.0-arm64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-arm64.exe) | `BA50050D5B34BA86E5902DEBB76B7E536DE8703D76656036AF813A3ED859DDCF` |\r\n| Machine wide - x64 | [PowerToysSetup-0.102.3290.0-x64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-x64.exe) | `7EC1E8A10B32F663CB665EEE0ECACEBEFAD06E45EC332AD77846E67DD298AC28` |\r\n| Machine wide - ARM64 | [PowerToysSetup-0.102.3290.0-arm64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-arm64.exe) | `540DACDDC4C3CA21244798F3B8EFB3D12B00F52520FC6F178EAFCED48D92E3CE` |\r\n\r\n## Highlights\r\n\r\n### Advanced Paste\r\n\r\n- Shows an AI compliance notice when Paste with AI is enabled, in [#52055](https://github.com/microsoft/PowerToys/pull/52055)\r\n\r\n### Installer\r\n\r\n- Fixes an upgrade issue that could leave a mix of old and new files, while keeping the installer size savings from Smart Cabbing, in [#52038](https://github.com/microsoft/PowerToys/pull/52038).\r\n\r\n### Mouse Without Borders\r\n\r\n- Applies administrator-configured IP mappings even when there are no user-defined mappings, in [#51127](https://github.com/microsoft/PowerToys/pull/51127). Thanks, [@rarepops](https://github.com/rarepops)!\r\n- Rejects network paths in clipboard and drag-and-drop file handoffs while retaining support for local files, in [#48904](https://github.com/microsoft/PowerToys/pull/48904).\r\n\r\n### Diagnostics\r\n\r\n- Masks sensitive settings and identifiers in generated diagnostic reports without changing the original files, in [#52242](https://github.com/microsoft/PowerToys/pull/52242).",
+  "promoImages": [
+    "https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/Release-Banner.png"
+  ]
+}

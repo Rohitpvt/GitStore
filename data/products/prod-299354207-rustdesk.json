@@ -1,0 +1,43 @@
+{
+  "id": "prod-299354207-rustdesk",
+  "slug": "rustdesk",
+  "displayName": "rustdesk",
+  "tagline": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
+  "category": "desktop-app",
+  "platforms": [
+    "windows"
+  ],
+  "version": "1.5.3",
+  "assetName": "rustdesk-1.5.3-x86_64.exe",
+  "repoOwner": "rustdesk",
+  "repoName": "rustdesk",
+  "repoUrl": "https://github.com/rustdesk/rustdesk",
+  "downloadUrl": "https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.exe",
+  "iconUrl": "https://avatars.githubusercontent.com/u/71636191?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 132760,
+  "pushedAt": "2026-12-02T14:30:53Z",
+  "topics": [
+    "android",
+    "anydesk",
+    "dart",
+    "flatpak",
+    "flutter",
+    "flutter-apps",
+    "ios",
+    "linux"
+  ],
+  "publishedAt": "2026-12-02T16:07:36.080Z",
+  "description": "[Українська] | [česky] | [中文] | [Magyar] | [Español] | [فارسی] | [Français] | [Deutsch] | [Polski] | [Indonesian] | [Suomi] | [മലയാളം] | [日本語] | [Nederlands] | [Italiano] | [Русский] | [Português (Portugal)] | [Português (Brasil)] | [Esperanto] | [한국어] | [العربي] | [Tiếng Việt] | [Dansk] | [Ελληνικά] | [Türkçe] | [Norsk] | [Română] | [ქართული]\n\nWe need your help to translate this README, RustDesk UI and RustDesk Doc to your native language\n\n**Misuse Disclaimer:**\n\nThe developers of RustDesk do not condone or support any unethical or illegal use of this software. Misuse, such as unauthorized access, control or invasion of privacy, is strictly against our guidelines. The authors are not responsible for any misuse of the application.\n\nChat with us: Discord | Twitter | Reddit | YouTube\n\nhttps://rustdesk.com/pricing.html\n\nYet another remote desktop solution, written in Rust. Works out of the box with no configuration required. You have full control of your data, with no concerns about security. You can use our rendezvous/relay server, set up your own, or write your own rendezvous/relay server.\n\nRustDesk welcomes contribution from everyone. See CONTRIBUTING.md for help getting started.",
+  "assetSizeBytes": 26233712,
+  "sha256": "523ba0efbf62a21739961b62c7daaffb44d3da86139c546b364fd4e1333ed249",
+  "releaseNotes": "![image](https://github.com/rustdesk/rustdesk/assets/71636191/83754a64-31b8-47f0-8570-da22207759a9)\r\n\r\n| Architecture | Windows | Ubuntu | Mac | Android | Flatpak | iOS | Web |\r\n|--------------|---------|--------|-----|----------|---------|---------|---------|\r\n| x86-64 (64-bit) | [EXE](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.exe) &nbsp; [MSI](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.msi) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.deb) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.dmg) | [Universal](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-universal-signed.apk) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.flatpak) |  | [Go](https://rustdesk.com/web) |\r\n| AArch64 (ARM64) | [EXE](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-aarch64.exe) &nbsp; [MSI](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-aarch64.msi) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-aarch64.deb) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-aarch64.dmg) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-aarch64-signed.apk) | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-aarch64.flatpak) |  [App Store](https://apps.apple.com/us/app/rustdesk-remote-desktop/id1581225015) | |\r\n| ARMv7 (32-bit) |  | [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-armv7-sciter.deb) |  |  [Download](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-armv7-signed.apk) |  |  |\r\n| x86-32 (32-bit) | [EXE](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86-sciter.exe) (Legacy)|  |  |  |  |  |\r\n\r\n[![RustDesk Server Pro](https://img.shields.io/badge/RustDesk%20Server%20Pro-Advanced%20Features-blue)](https://rustdesk.com/pricing.html)\r\n\r\n## For more downloads ([Fedora](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-0.x86_64.rpm) / [Arch Linux](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-0-x86_64.pkg.tar.zst) / [Suse](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-0.x86_64-suse.rpm) / [AppImage](https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.AppImage)): [check below please](#)\r\n\r\n## For the latest features: [check out the nightly build](https://github.com/rustdesk/rustdesk/releases/tag/nightly)\r\n\r\n# Changelog\r\n <details>\r\n <summary>Changelog</summary>\r\n\r\n# Added\r\n\r\n- [feat: request approval #16784](https://github.com/rustdesk/rustdesk/pull/16784)\r\n\r\n# Changes\r\n\r\n- [Only relay to addresses this peer offered, and bound relay uuids #16858](https://github.com/rustdesk/rustdesk/pull/16858)\r\n\r\n\r\n# Fixes\r\n\r\n- [fix(macos): turn privacy mode off before locking at session end #16729](https://github.com/rustdesk/rustdesk/pull/16729)\r\n- [fix(flutter): keep Windows accept window side panels on the current monitor #16855](https://github.com/rustdesk/rustdesk/pull/16855)\r\n- [fix(windows): drop the named-pipe installer handoff that F-Secure blocks #16889](https://github.com/rustdesk/rustdesk/pull/16889)\r\n- [fix(port-forward): keep the KCP handle alive and send a close reason #16880](https://github.com/rustdesk/rustdesk/pull/16880)\r\n- [fix(linux): serve a greetd Wayland login screen over DRM #16894](https://github.com/rustdesk/rustdesk/pull/16894)\r\n- [fix(macos): launch the service daemon directly instead of through sh #16879](https://github.com/rustdesk/rustdesk/pull/16879)\r\n- [fix: block sensitive config options in strategy updates #16696](https://github.com/rustdesk/rustdesk/pull/16696)\r\n- [fix(windo",
+  "promoImages": [
+    "https://user-images.githubusercontent.com/71636191/171661982-430285f0-2e12-4b1d-9957-4a58e375304d.png",
+    "https://github.com/rustdesk/rustdesk/assets/28412477/db82d4e7-c4bc-4823-8e6f-6af7eadf7651",
+    "https://github.com/rustdesk/rustdesk/assets/28412477/9baa91e9-3362-4d06-aa1a-7518edcbd7ea",
+    "https://github.com/rustdesk/rustdesk/assets/28412477/39511ad3-aa9a-4f8c-8947-1cce286a46ad",
+    "https://github.com/rustdesk/rustdesk/assets/28412477/78e8708f-e87e-4570-8373-1360033ea6c5"
+  ]
+}

@@ -1,8 +1,304 @@
 {
-  "generatedAt": "2026-12-02T09:47:29.111Z",
-  "batchNumber": 16,
-  "totalProducts": 58,
+  "generatedAt": "2026-12-02T16:07:36.080Z",
+  "batchNumber": 17,
+  "totalProducts": 68,
   "products": [
+    {
+      "id": "prod-13233158-obs-studio",
+      "slug": "obs-studio",
+      "displayName": "obs-studio",
+      "tagline": "OBS Studio - Free and open source software for live streaming and screen recording",
+      "category": "desktop-app",
+      "platforms": [
+        "windows"
+      ],
+      "version": "33.0.3",
+      "assetName": "OBS-Studio-33.0.3-Windows-x64-Installer.exe",
+      "repoOwner": "obsproject",
+      "repoName": "obs-studio",
+      "repoUrl": "https://github.com/obsproject/obs-studio",
+      "downloadUrl": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe",
+      "iconUrl": "https://avatars.githubusercontent.com/u/7725691?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 80435,
+      "pushedAt": "2026-11-29T00:47:03Z",
+      "topics": [
+        "c",
+        "c-plus-plus",
+        "directshow",
+        "facebook-live",
+        "ffmpeg",
+        "game-capture",
+        "live-streaming",
+        "screen-capture"
+      ],
+      "publishedAt": "2026-12-02T16:07:36.080Z"
+    },
+    {
+      "id": "prod-299354207-rustdesk",
+      "slug": "rustdesk",
+      "displayName": "rustdesk",
+      "tagline": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
+      "category": "desktop-app",
+      "platforms": [
+        "windows"
+      ],
+      "version": "1.5.3",
+      "assetName": "rustdesk-1.5.3-x86_64.exe",
+      "repoOwner": "rustdesk",
+      "repoName": "rustdesk",
+      "repoUrl": "https://github.com/rustdesk/rustdesk",
+      "downloadUrl": "https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.exe",
+      "iconUrl": "https://avatars.githubusercontent.com/u/71636191?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 132760,
+      "pushedAt": "2026-12-02T14:30:53Z",
+      "topics": [
+        "android",
+        "anydesk",
+        "dart",
+        "flatpak",
+        "flutter",
+        "flutter-apps",
+        "ios",
+        "linux"
+      ],
+      "publishedAt": "2026-12-02T16:07:36.080Z"
+    },
+    {
+      "id": "prod-184456251-powertoys",
+      "slug": "powertoys",
+      "displayName": "PowerToys",
+      "tagline": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows",
+      "category": "desktop-app",
+      "platforms": [
+        "windows"
+      ],
+      "version": "v0.102.3290",
+      "assetName": "PowerToysSetup-0.102.3290.0-x64.exe",
+      "repoOwner": "microsoft",
+      "repoName": "PowerToys",
+      "repoUrl": "https://github.com/microsoft/PowerToys",
+      "downloadUrl": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-x64.exe",
+      "iconUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 141690,
+      "pushedAt": "2026-12-02T15:45:52Z",
+      "topics": [
+        "advanced-paste",
+        "color-picker",
+        "command-palette",
+        "desktop",
+        "fancyzones",
+        "keyboard-manager",
+        "microsoft-powertoys",
+        "powerrename"
+      ],
+      "publishedAt": "2026-12-02T16:07:36.080Z"
+    },
+    {
+      "id": "prod-111583593-scrcpy",
+      "slug": "scrcpy",
+      "displayName": "scrcpy",
+      "tagline": "Display and control your Android device",
+      "category": "desktop-app",
+      "platforms": [
+        "windows"
+      ],
+      "version": "v5.0.1",
+      "assetName": "scrcpy-win64-v5.0.1.zip",
+      "repoOwner": "Genymobile",
+      "repoName": "scrcpy",
+      "repoUrl": "https://github.com/Genymobile/scrcpy",
+      "downloadUrl": "https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-win64-v5.0.1.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/3427627?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 156373,
+      "pushedAt": "2026-12-01T19:59:51Z",
+      "topics": [
+        "android",
+        "c",
+        "camera",
+        "ffmpeg",
+        "libav",
+        "mirroring",
+        "recording",
+        "screen"
+      ],
+      "publishedAt": "2026-12-02T16:07:36.080Z"
+    },
+    {
+      "id": "prod-5101141-jq",
+      "slug": "jq",
+      "displayName": "jq",
+      "tagline": "Command-line JSON processor",
+      "category": "desktop-app",
+      "platforms": [
+        "windows"
+      ],
+      "version": "jq-1.8.2",
+      "assetName": "jq-win64.exe",
+      "repoOwner": "jqlang",
+      "repoName": "jq",
+      "repoUrl": "https://github.com/jqlang/jq",
+      "downloadUrl": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-win64.exe",
+      "iconUrl": "https://avatars.githubusercontent.com/u/104800540?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 36544,
+      "pushedAt": "2026-12-01T06:35:03Z",
+      "topics": [
+        "jq"
+      ],
+      "publishedAt": "2026-12-02T16:07:36.080Z"
+    },
+    {
+      "id": "prod-523043277-ruff",
+      "slug": "ruff",
+      "displayName": "ruff",
+      "tagline": "An extremely fast Python linter and code formatter, written in Rust.",
+      "category": "desktop-app",
+      "platforms": [
+        "windows"
+      ],
+      "version": "0.17.6",
+      "assetName": "ruff-aarch64-pc-windows-msvc.zip",
+      "repoOwner": "astral-sh",
+      "repoName": "ruff",
+      "repoUrl": "https://github.com/astral-sh/ruff",
+      "downloadUrl": "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-aarch64-pc-windows-msvc.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/115962839?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 51710,
+      "pushedAt": "2026-12-02T15:57:38Z",
+      "topics": [
+        "linter",
+        "pep8",
+        "python",
+        "python3",
+        "ruff",
+        "rust",
+        "rustpython",
+        "static-analysis"
+      ],
+      "publishedAt": "2026-12-02T16:07:36.080Z"
+    },
+    {
+      "id": "prod-699532645-uv",
+      "slug": "uv",
+      "displayName": "uv",
+      "tagline": "An extremely fast Python package and project manager, written in Rust.",
+      "category": "desktop-app",
+      "platforms": [
+        "windows"
+      ],
+      "version": "0.13.12",
+      "assetName": "uv-aarch64-pc-windows-msvc.zip",
+      "repoOwner": "astral-sh",
+      "repoName": "uv",
+      "repoUrl": "https://github.com/astral-sh/uv",
+      "downloadUrl": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-aarch64-pc-windows-msvc.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/115962839?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 92888,
+      "pushedAt": "2026-12-02T15:58:54Z",
+      "topics": [
+        "packaging",
+        "python",
+        "resolver",
+        "uv"
+      ],
+      "publishedAt": "2026-12-02T16:07:36.080Z"
+    },
+    {
+      "id": "prod-212613049-cli",
+      "slug": "cli",
+      "displayName": "cli",
+      "tagline": "GitHub’s official command line tool",
+      "category": "desktop-app",
+      "platforms": [
+        "windows"
+      ],
+      "version": "v2.106.0",
+      "assetName": "gh_2.106.0_windows_386.msi",
+      "repoOwner": "cli",
+      "repoName": "cli",
+      "repoUrl": "https://github.com/cli/cli",
+      "downloadUrl": "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_windows_386.msi",
+      "iconUrl": "https://avatars.githubusercontent.com/u/59704711?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 47430,
+      "pushedAt": "2026-12-02T11:06:00Z",
+      "topics": [
+        "cli",
+        "git",
+        "github-api-v4",
+        "golang"
+      ],
+      "publishedAt": "2026-12-02T16:07:36.080Z"
+    },
+    {
+      "id": "prod-365005377-btop",
+      "slug": "btop",
+      "displayName": "btop",
+      "tagline": "A monitor of resources",
+      "category": "desktop-app",
+      "platforms": [
+        "windows"
+      ],
+      "version": "v1.4.8",
+      "assetName": "btop-x86_64-unknown-linux-musl.tar.gz",
+      "repoOwner": "aristocratos",
+      "repoName": "btop",
+      "repoUrl": "https://github.com/aristocratos/btop",
+      "downloadUrl": "https://github.com/aristocratos/btop/releases/download/v1.4.8/btop-x86_64-unknown-linux-musl.tar.gz",
+      "iconUrl": "https://avatars.githubusercontent.com/u/59659483?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 35614,
+      "pushedAt": "2026-11-28T11:20:16Z",
+      "topics": [],
+      "publishedAt": "2026-12-02T16:07:36.080Z"
+    },
+    {
+      "id": "prod-130464961-bat",
+      "slug": "bat",
+      "displayName": "bat",
+      "tagline": "A cat(1) clone with wings.",
+      "category": "desktop-app",
+      "platforms": [
+        "linux"
+      ],
+      "version": "v0.27.0",
+      "assetName": "bat_0.27.0_amd64.deb",
+      "repoOwner": "sharkdp",
+      "repoName": "bat",
+      "repoUrl": "https://github.com/sharkdp/bat",
+      "downloadUrl": "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat_0.27.0_amd64.deb",
+      "iconUrl": "https://avatars.githubusercontent.com/u/4209276?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 61693,
+      "pushedAt": "2026-12-01T18:40:02Z",
+      "topics": [
+        "cli",
+        "command-line",
+        "git",
+        "hacktoberfest",
+        "rust",
+        "syntax-highlighting",
+        "terminal",
+        "tool"
+      ],
+      "publishedAt": "2026-12-02T16:07:36.080Z"
+    },
     {
       "id": "prod-1438029127-reanimate",
       "slug": "reanimate",

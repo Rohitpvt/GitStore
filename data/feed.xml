@@ -6,7 +6,87 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 09:47:29 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 16:07:36 GMT</lastBuildDate>
+    <item>
+      <title>obs-studio (33.0.3)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-13233158-obs-studio</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-13233158-obs-studio</guid>
+      <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>OBS Studio - Free and open source software for live streaming and screen recording | Repo: obsproject/obs-studio | Version: 33.0.3 | Asset: OBS-Studio-33.0.3-Windows-x64-Installer.exe</description>
+    </item>
+    <item>
+      <title>rustdesk (1.5.3)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-299354207-rustdesk</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-299354207-rustdesk</guid>
+      <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer. | Repo: rustdesk/rustdesk | Version: 1.5.3 | Asset: rustdesk-1.5.3-x86_64.exe</description>
+    </item>
+    <item>
+      <title>PowerToys (v0.102.3290)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-184456251-powertoys</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-184456251-powertoys</guid>
+      <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows | Repo: microsoft/PowerToys | Version: v0.102.3290 | Asset: PowerToysSetup-0.102.3290.0-x64.exe</description>
+    </item>
+    <item>
+      <title>scrcpy (v5.0.1)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-111583593-scrcpy</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-111583593-scrcpy</guid>
+      <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Display and control your Android device | Repo: Genymobile/scrcpy | Version: v5.0.1 | Asset: scrcpy-win64-v5.0.1.zip</description>
+    </item>
+    <item>
+      <title>jq (jq-1.8.2)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-5101141-jq</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-5101141-jq</guid>
+      <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Command-line JSON processor | Repo: jqlang/jq | Version: jq-1.8.2 | Asset: jq-win64.exe</description>
+    </item>
+    <item>
+      <title>ruff (0.17.6)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-523043277-ruff</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-523043277-ruff</guid>
+      <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>An extremely fast Python linter and code formatter, written in Rust. | Repo: astral-sh/ruff | Version: 0.17.6 | Asset: ruff-aarch64-pc-windows-msvc.zip</description>
+    </item>
+    <item>
+      <title>uv (0.13.12)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-699532645-uv</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-699532645-uv</guid>
+      <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>An extremely fast Python package and project manager, written in Rust. | Repo: astral-sh/uv | Version: 0.13.12 | Asset: uv-aarch64-pc-windows-msvc.zip</description>
+    </item>
+    <item>
+      <title>cli (v2.106.0)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-212613049-cli</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-212613049-cli</guid>
+      <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>GitHub’s official command line tool | Repo: cli/cli | Version: v2.106.0 | Asset: gh_2.106.0_windows_386.msi</description>
+    </item>
+    <item>
+      <title>btop (v1.4.8)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-365005377-btop</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-365005377-btop</guid>
+      <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>A monitor of resources | Repo: aristocratos/btop | Version: v1.4.8 | Asset: btop-x86_64-unknown-linux-musl.tar.gz</description>
+    </item>
+    <item>
+      <title>bat (v0.27.0)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-130464961-bat</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-130464961-bat</guid>
+      <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>A cat(1) clone with wings. | Repo: sharkdp/bat | Version: v0.27.0 | Asset: bat_0.27.0_amd64.deb</description>
+    </item>
     <item>
       <title>reanimate (main)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1438029127-reanimate</link>
@@ -166,86 +246,6 @@
       <pubDate>Tue, 01 Dec 2026 08:07:28 GMT</pubDate>
       <category>web-template</category>
       <description>Get Android app updates straight from the source. | Repo: ImranR98/Obtainium | Version: main | Asset: https://wiki.obtainium.imranr.dev/</description>
-    </item>
-    <item>
-      <title>termux-app (master)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-44804216-termux-app</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-44804216-termux-app</guid>
-      <pubDate>Tue, 01 Dec 2026 08:07:28 GMT</pubDate>
-      <category>web-template</category>
-      <description>Termux application | Repo: termux/termux-app | Version: master | Asset: https://gitter.im/termux/termux](https://badges.gitter.im/termux/termux.svg</description>
-    </item>
-    <item>
-      <title>NewPipe (dev)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-41889031-newpipe</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-41889031-newpipe</guid>
-      <pubDate>Tue, 01 Dec 2026 08:07:28 GMT</pubDate>
-      <category>web-template</category>
-      <description>NewPipe on GitHub | Repo: TeamNewPipe/NewPipe | Version: dev | Asset: source-archive.zip</description>
-    </item>
-    <item>
-      <title>agentic-awesome-skills (main)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1134426800-agentic-awesome-skills</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1134426800-agentic-awesome-skills</guid>
-      <pubDate>Tue, 01 Dec 2026 08:07:28 GMT</pubDate>
-      <category>agent-skill</category>
-      <description>Agentic Awesome Skills — AI Skills &amp; AAS Core | Repo: sickn33/agentic-awesome-skills | Version: main | Asset: source-archive.zip</description>
-    </item>
-    <item>
-      <title>obsidian-skills (1.2.3)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1126947080-obsidian-skills</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1126947080-obsidian-skills</guid>
-      <pubDate>Tue, 01 Dec 2026 07:47:32 GMT</pubDate>
-      <category>agent-skill</category>
-      <description>Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas. | Repo: obsidianmd/obsidian-skills | Version: 1.2.3 | Asset: obsidian-gemini.tar.gz</description>
-    </item>
-    <item>
-      <title>awesome-copilot (main)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1000362065-awesome-copilot</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1000362065-awesome-copilot</guid>
-      <pubDate>Tue, 01 Dec 2026 07:47:32 GMT</pubDate>
-      <category>agent-skill</category>
-      <description>Community-contributed instructions, agents, skills, and configurations to help you make the most of GitHub Copilot. | Repo: github/awesome-copilot | Version: main | Asset: source-archive.zip</description>
-    </item>
-    <item>
-      <title>awesome-claude-skills (master)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1078079172-awesome-claude-skills</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1078079172-awesome-claude-skills</guid>
-      <pubDate>Tue, 01 Dec 2026 07:47:32 GMT</pubDate>
-      <category>agent-skill</category>
-      <description>A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows | Repo: ComposioHQ/awesome-claude-skills | Version: master | Asset: source-archive.zip</description>
-    </item>
-    <item>
-      <title>graphify (v0.9.124)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</guid>
-      <pubDate>Tue, 01 Dec 2026 07:47:32 GMT</pubDate>
-      <category>plugin</category>
-      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.124 | Asset: graphify-self-graph.tar.gz</description>
-    </item>
-    <item>
-      <title>ui-ux-pro-max-skill (main)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1106996539-ui-ux-pro-max-skill</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1106996539-ui-ux-pro-max-skill</guid>
-      <pubDate>Tue, 01 Dec 2026 07:47:32 GMT</pubDate>
-      <category>agent-skill</category>
-      <description>An AI skill that provides design intelligence for building professional UI/UX across multiple platforms. | Repo: nextlevelbuilder/ui-ux-pro-max-skill | Version: main | Asset: source-archive.zip</description>
-    </item>
-    <item>
-      <title>skills (main)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1061953414-skills</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1061953414-skills</guid>
-      <pubDate>Tue, 01 Dec 2026 07:47:32 GMT</pubDate>
-      <category>agent-skill</category>
-      <description>Public repository for Agent Skills | Repo: anthropics/skills | Version: main | Asset: source-archive.zip</description>
-    </item>
-    <item>
-      <title>superpowers (main)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1073224795-superpowers</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1073224795-superpowers</guid>
-      <pubDate>Tue, 01 Dec 2026 07:47:32 GMT</pubDate>
-      <category>agent-skill</category>
-      <description>An agentic skills framework &amp; software development methodology that works. | Repo: obra/superpowers | Version: main | Asset: source-archive.zip</description>
     </item>
   </channel>
 </rss>

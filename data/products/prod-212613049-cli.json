@@ -1,0 +1,35 @@
+{
+  "id": "prod-212613049-cli",
+  "slug": "cli",
+  "displayName": "cli",
+  "tagline": "GitHub’s official command line tool",
+  "category": "desktop-app",
+  "platforms": [
+    "windows"
+  ],
+  "version": "v2.106.0",
+  "assetName": "gh_2.106.0_windows_386.msi",
+  "repoOwner": "cli",
+  "repoName": "cli",
+  "repoUrl": "https://github.com/cli/cli",
+  "downloadUrl": "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_windows_386.msi",
+  "iconUrl": "https://avatars.githubusercontent.com/u/59704711?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 47430,
+  "pushedAt": "2026-12-02T11:06:00Z",
+  "topics": [
+    "cli",
+    "git",
+    "github-api-v4",
+    "golang"
+  ],
+  "publishedAt": "2026-12-02T16:07:36.080Z",
+  "description": "GitHub CLI, or the gh CLI, is GitHub on the command line. It brings pull requests, issues, and other GitHub concepts to the terminal next to where you are already working with `git` and your code.\n\nGitHub CLI's PGP signing key rotation for Linux package repositories is effective September 5, 2026; users experiencing package installation or update problems can find solutions in the public announcement.\n\nGitHub CLI is supported for users on GitHub.com, GitHub Enterprise Cloud, and supported GitHub Enterprise Server versions, with support for macOS, Windows, and Linux.\n\nFor installation options see below, for usage instructions see the manual.\n\nAn agent skill is available for driving `gh` from coding agents. Install or update it with the built-in `gh skill` command:\n\nIf anything feels off or if you feel that some functionality is missing, please check out the contributing page. There you will find instructions for sharing your feedback, building the tool locally, and submitting pull requests to the project.\n\nIf you are a hubber and are interested in shipping new commands for the CLI, check out our doc on internal contributions\n\nPrecompiled binaries on [releases page][]",
+  "assetSizeBytes": 14897152,
+  "sha256": "45c49beb54790a18e0690f7a4e0d76ea5966807e1593cd20247565b93f0a8fab",
+  "releaseNotes": "## Security\r\n\r\nSeven security vulnerabilities have been identified and fixed in this release. Users are advised to update `gh` to version `v2.106.0` as soon as possible.\r\n\r\n1. The terminal escape-sequence check used by `gh repo read-file`, `gh api`, and other commands did not recognize C1 control characters, allowing untrusted output to reach a terminal without neutralization.\r\n\r\nSee https://github.com/cli/cli/security/advisories/GHSA-45h6-2fh4-pr93 for more information.\r\n\r\n2. Verbose and API-debug HTTP logging could print untrusted terminal control characters from request and response data.\r\n\r\nSee https://github.com/cli/cli/security/advisories/GHSA-4946-22jg-pg7m for more information.\r\n\r\n3. `gh codespace ports` could print untrusted terminal control characters from port labels.\r\n\r\nSee https://github.com/cli/cli/security/advisories/GHSA-5v78-vjjq-j2fj for more information.\r\n\r\n4. `gh agent-task view --log` could print untrusted terminal control characters from tool-call names and arguments.\r\n\r\nSee https://github.com/cli/cli/security/advisories/GHSA-3j6c-526c-w465 for more information.\r\n\r\n5. `gh skill update` could install a skill from a different repository that reused the installed skill's name.\r\n\r\nSee https://github.com/cli/cli/security/advisories/GHSA-q2rq-2r2v-2jm5 for more information.\r\n\r\n6. `gh skill install` and `gh skill search` could print untrusted terminal control characters from remote skill text.\r\n\r\nSee https://github.com/cli/cli/security/advisories/GHSA-mjfw-qpmw-c8p9 for more information.\r\n\r\n7. `gh codespace jupyter` could expose localhost cookies and local development services when connecting to a malicious Codespace.\r\n\r\nSee https://github.com/cli/cli/security/advisories/GHSA-mrhx-xw2w-4289 for more information.\r\n\r\n## Improved authentication security on logout\r\n\r\n`gh auth logout` now revokes the selected account's GitHub CLI OAuth token before removing local credentials. Use `--no-revoke` to preserve the legacy local-only logout, leaving the token valid.\r\n\r\n`gh` now also removes saved HTTPS credentials for the host from Git credential helpers.\r\n\r\n## Make expiring tokens more reliable\r\n\r\nOn GitHub Enterprise Server before 3.23, requests for expiring credentials now fall back to a non-expiring token with a warning instead of failing with `invalid_scope`. This applies to `gh auth login`, `gh auth refresh`, and the `expiring_credentials` setting.\r\n\r\n## What's Changed\r\n\r\n### ✨ Features\r\n\r\n* Revoke GitHub CLI OAuth tokens during `gh auth logout` by @BagToad in [#15100](https://github.com/cli/cli/pull/15100)\r\n\r\n### 🐛 Fixes\r\n\r\n* fix(run view): preserve log output after lines longer than 64 KiB by @babakks in [#15065](https://github.com/cli/cli/pull/15065)\r\n* fix(auth): fall back to non-expiring tokens on GitHub Enterprise Server before 3.23 by @BagToad in [#15109](https://github.com/cli/cli/pull/15109)\r\n* fix(auth): clear saved HTTPS Git helper credentials during logout by @BagToad and @babakks in [#15152](https://github.com/cli/cli/pull/15152)\r\n* fix(auth): keep a valid credential refreshed by another process after refresh rejection by @babakks in [#15159](https://github.com/cli/cli/pull/15159)\r\n\r\n### 📚 Docs & Chores\r\n\r\n* Document that GitHub Event Streams may deliver events more than once by @babakks in [#15094](https://github.com/cli/cli/pull/15094)\r\n* Patch vulnerable `cli-exercise` runtime dependencies by @babakks in [#15068](https://github.com/cli/cli/pull/15068)\r\n* Add a bug readiness assessment skill by @tidy-dev in [#15149](https://github.com/cli/cli/pull/15149)\r\n\r\n### :dependabot: Dependencies\r\n\r\n* chore(deps): bump `charm.land/lipgloss/v2` from 2.1.0 to 2.1.1 by @dependabot in [#15095](https://github.com/cli/cli/pull/15095)\r\n* chore(deps): bump `actions/setup-go` from 7.0.0 to 7.1.0 by @dependabot in [#15117](https://github.com/cli/cli/pull/15117)\r\n* chore(deps): bump `github.com/klauspost/compress` from 1.20.4 to 1.20.5 by @dependabot in [#15140](https://github.com/cli/cli/pull/15140)\r\n* chore(deps): bump ",
+  "promoImages": [
+    "https://user-images.githubusercontent.com/98482/84171218-327e7a80-aa40-11ea-8cd1-5177fc2d0e72.png"
+  ]
+}

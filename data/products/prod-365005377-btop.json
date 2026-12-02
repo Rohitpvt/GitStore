@@ -1,0 +1,35 @@
+{
+  "id": "prod-365005377-btop",
+  "slug": "btop",
+  "displayName": "btop",
+  "tagline": "A monitor of resources",
+  "category": "desktop-app",
+  "platforms": [
+    "windows"
+  ],
+  "version": "v1.4.8",
+  "assetName": "btop-x86_64-unknown-linux-musl.tar.gz",
+  "repoOwner": "aristocratos",
+  "repoName": "btop",
+  "repoUrl": "https://github.com/aristocratos/btop",
+  "downloadUrl": "https://github.com/aristocratos/btop/releases/download/v1.4.8/btop-x86_64-unknown-linux-musl.tar.gz",
+  "iconUrl": "https://avatars.githubusercontent.com/u/59659483?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 35614,
+  "pushedAt": "2026-11-28T11:20:16Z",
+  "topics": [],
+  "publishedAt": "2026-12-02T16:07:36.080Z",
+  "description": "https://paypal.me/aristocratos\n\nhttps://github.com/sponsors/aristocratos\n\nhttps://ko-fi.com/aristocratos\n\nhttps://snapcraft.io/btop\n\nhttps://github.com/aristocratos/btop/actions/workflows/ci.yml\n\nhttps://github.com/aristocratos/btop/actions/workflows/cmake.yml\n\nSupport and funding\n\nPrerequisites (Read this if you are having issues!)",
+  "assetSizeBytes": 1068255,
+  "sha256": "af589cf82cc9ea9c29ce050b9239a13bef2d1492256d476156e1054a42ce89ad",
+  "releaseNotes": "## Changelog v1.4.8\n\nReferences | Description | Author(s)\n--- | --- | ---\n#1390 | themes: load/save by name if possible | @katexochen\n#1649 | Fix atomic issues and data races in btop | @ItsMeSamey\n#1641 | fix: gate Apple Silicon GPU support to unbreak intel Mac builds | @NLagwal\n#1661 | AMD APU/iGPU sysfs backend for GPU monitoring | @mgajda\n#1663 | fix: use ISO 8601 format for log timestamps | @jsquyres\n#1662 | Fix possible thread deadlocks and power-event-based false stall detections | @jsquyres\n#1674 | fix: defer SIGWINCH resize handling | @jsquyres\n#1652 | Fix btop with amd gpu on rocm 7 as in Ubuntu 26.04 | @chiluk\n#1658 | Fix: Macos SIGABRT Crash during SMB TimeMachine Backups | @DerPlayer2001\n#1690 | fix: avoid macOS swap disk crash | @jsquyres\n#1709 | Fix -/+ key binding | @ebignumber\n#1805 | fix: ignore missing config dir if config file is present | @imnotpoz\n#1751 | fix: make background consistent in the Terminal is too small dialogue | @mint-tube\n--- | Maintenance | @deckstose\n\nBig thanks to @deckstose for helping out with project maintenance, PR reviews and merging!\n\n**For additional binaries see the [Continuous Builds](https://github.com/aristocratos/btop/actions).**\n\n**Linux binaries for each architecture are statically linked with musl and works on kernel 2.6.39 and newer.**\n\n**No MacOs or BSD binaries provided for the moment.**\n\n**Notice! None of the binaries have GPU support, compile yourself or wait for distribution packages for GPU monitoring support!**\n\n**Notice! Use x86_64 for 64-bit x86 systems, i586 and i686 are 32-bit!**",
+  "promoImages": [
+    "https://raw.githubusercontent.com/aristocratos/btop/main/Img/logo.png",
+    "https://github.com/aristocratos/btop4win/raw/master/Img/logo.png",
+    "https://raw.githubusercontent.com/aristocratos/btop/main/Img/normal.png",
+    "https://raw.githubusercontent.com/aristocratos/btop/main/Img/tty.png",
+    "https://raw.githubusercontent.com/aristocratos/btop/main/Img/alt.png",
+    "https://raw.githubusercontent.com/aristocratos/btop/main/Img/main-menu.png"
+  ]
+}

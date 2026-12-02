@@ -6,6 +6,286 @@
   "description": "Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.",
   "items": [
     {
+      "id": "prod-13233158-obs-studio",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-13233158-obs-studio",
+      "external_url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe",
+      "title": "obs-studio (33.0.3)",
+      "summary": "OBS Studio - Free and open source software for live streaming and screen recording",
+      "image": "https://avatars.githubusercontent.com/u/7725691?v=4",
+      "date_published": "2026-12-02T16:07:36.080Z",
+      "authors": [
+        {
+          "name": "@obsproject",
+          "url": "https://github.com/obsproject"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "obsproject",
+        "repoName": "obs-studio",
+        "version": "33.0.3",
+        "assetName": "OBS-Studio-33.0.3-Windows-x64-Installer.exe",
+        "stars": 80435,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-299354207-rustdesk",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-299354207-rustdesk",
+      "external_url": "https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.exe",
+      "title": "rustdesk (1.5.3)",
+      "summary": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
+      "image": "https://avatars.githubusercontent.com/u/71636191?v=4",
+      "date_published": "2026-12-02T16:07:36.080Z",
+      "authors": [
+        {
+          "name": "@rustdesk",
+          "url": "https://github.com/rustdesk"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "rustdesk",
+        "repoName": "rustdesk",
+        "version": "1.5.3",
+        "assetName": "rustdesk-1.5.3-x86_64.exe",
+        "stars": 132760,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-184456251-powertoys",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-184456251-powertoys",
+      "external_url": "https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-x64.exe",
+      "title": "PowerToys (v0.102.3290)",
+      "summary": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows",
+      "image": "https://avatars.githubusercontent.com/u/6154722?v=4",
+      "date_published": "2026-12-02T16:07:36.080Z",
+      "authors": [
+        {
+          "name": "@microsoft",
+          "url": "https://github.com/microsoft"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "microsoft",
+        "repoName": "PowerToys",
+        "version": "v0.102.3290",
+        "assetName": "PowerToysSetup-0.102.3290.0-x64.exe",
+        "stars": 141690,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-111583593-scrcpy",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-111583593-scrcpy",
+      "external_url": "https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-win64-v5.0.1.zip",
+      "title": "scrcpy (v5.0.1)",
+      "summary": "Display and control your Android device",
+      "image": "https://avatars.githubusercontent.com/u/3427627?v=4",
+      "date_published": "2026-12-02T16:07:36.080Z",
+      "authors": [
+        {
+          "name": "@Genymobile",
+          "url": "https://github.com/Genymobile"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "Genymobile",
+        "repoName": "scrcpy",
+        "version": "v5.0.1",
+        "assetName": "scrcpy-win64-v5.0.1.zip",
+        "stars": 156373,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-5101141-jq",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-5101141-jq",
+      "external_url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-win64.exe",
+      "title": "jq (jq-1.8.2)",
+      "summary": "Command-line JSON processor",
+      "image": "https://avatars.githubusercontent.com/u/104800540?v=4",
+      "date_published": "2026-12-02T16:07:36.080Z",
+      "authors": [
+        {
+          "name": "@jqlang",
+          "url": "https://github.com/jqlang"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "jqlang",
+        "repoName": "jq",
+        "version": "jq-1.8.2",
+        "assetName": "jq-win64.exe",
+        "stars": 36544,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-523043277-ruff",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-523043277-ruff",
+      "external_url": "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-aarch64-pc-windows-msvc.zip",
+      "title": "ruff (0.17.6)",
+      "summary": "An extremely fast Python linter and code formatter, written in Rust.",
+      "image": "https://avatars.githubusercontent.com/u/115962839?v=4",
+      "date_published": "2026-12-02T16:07:36.080Z",
+      "authors": [
+        {
+          "name": "@astral-sh",
+          "url": "https://github.com/astral-sh"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "astral-sh",
+        "repoName": "ruff",
+        "version": "0.17.6",
+        "assetName": "ruff-aarch64-pc-windows-msvc.zip",
+        "stars": 51710,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-699532645-uv",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-699532645-uv",
+      "external_url": "https://github.com/astral-sh/uv/releases/download/0.13.12/uv-aarch64-pc-windows-msvc.zip",
+      "title": "uv (0.13.12)",
+      "summary": "An extremely fast Python package and project manager, written in Rust.",
+      "image": "https://avatars.githubusercontent.com/u/115962839?v=4",
+      "date_published": "2026-12-02T16:07:36.080Z",
+      "authors": [
+        {
+          "name": "@astral-sh",
+          "url": "https://github.com/astral-sh"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "astral-sh",
+        "repoName": "uv",
+        "version": "0.13.12",
+        "assetName": "uv-aarch64-pc-windows-msvc.zip",
+        "stars": 92888,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-212613049-cli",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-212613049-cli",
+      "external_url": "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_windows_386.msi",
+      "title": "cli (v2.106.0)",
+      "summary": "GitHub’s official command line tool",
+      "image": "https://avatars.githubusercontent.com/u/59704711?v=4",
+      "date_published": "2026-12-02T16:07:36.080Z",
+      "authors": [
+        {
+          "name": "@cli",
+          "url": "https://github.com/cli"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "cli",
+        "repoName": "cli",
+        "version": "v2.106.0",
+        "assetName": "gh_2.106.0_windows_386.msi",
+        "stars": 47430,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-365005377-btop",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-365005377-btop",
+      "external_url": "https://github.com/aristocratos/btop/releases/download/v1.4.8/btop-x86_64-unknown-linux-musl.tar.gz",
+      "title": "btop (v1.4.8)",
+      "summary": "A monitor of resources",
+      "image": "https://avatars.githubusercontent.com/u/59659483?v=4",
+      "date_published": "2026-12-02T16:07:36.080Z",
+      "authors": [
+        {
+          "name": "@aristocratos",
+          "url": "https://github.com/aristocratos"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "aristocratos",
+        "repoName": "btop",
+        "version": "v1.4.8",
+        "assetName": "btop-x86_64-unknown-linux-musl.tar.gz",
+        "stars": 35614,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-130464961-bat",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-130464961-bat",
+      "external_url": "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat_0.27.0_amd64.deb",
+      "title": "bat (v0.27.0)",
+      "summary": "A cat(1) clone with wings.",
+      "image": "https://avatars.githubusercontent.com/u/4209276?v=4",
+      "date_published": "2026-12-02T16:07:36.080Z",
+      "authors": [
+        {
+          "name": "@sharkdp",
+          "url": "https://github.com/sharkdp"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "linux"
+      ],
+      "_gitstore": {
+        "repoOwner": "sharkdp",
+        "repoName": "bat",
+        "version": "v0.27.0",
+        "assetName": "bat_0.27.0_amd64.deb",
+        "stars": 61693,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
       "id": "prod-1438029127-reanimate",
       "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1438029127-reanimate",
       "external_url": "https://github.com/NiazMorshed2007/reanimate/archive/refs/heads/main.zip",
@@ -1121,286 +1401,6 @@
         "version": "main",
         "assetName": "source-archive.zip",
         "stars": 64243,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1189825116-modern-web-guidance",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1189825116-modern-web-guidance",
-      "external_url": "https://github.com/GoogleChrome/modern-web-guidance/archive/refs/heads/main.zip",
-      "title": "modern-web-guidance (main)",
-      "summary": "Keep your coding agent up to date with the latest web best practices",
-      "image": "https://avatars.githubusercontent.com/u/1778935?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@GoogleChrome",
-          "url": "https://github.com/GoogleChrome"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "GoogleChrome",
-        "repoName": "modern-web-guidance",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 28339,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1127614661-railway-skills",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1127614661-railway-skills",
-      "external_url": "https://github.com/railwayapp/railway-skills/archive/refs/heads/main.zip",
-      "title": "railway-skills (main)",
-      "summary": "Agent skills for interacting with Railway",
-      "image": "https://avatars.githubusercontent.com/u/66716858?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@railwayapp",
-          "url": "https://github.com/railwayapp"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "railwayapp",
-        "repoName": "railway-skills",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 346,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1438623288-unslop",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1438623288-unslop",
-      "external_url": "https://github.com/heydamir/unslop/archive/refs/heads/main.zip",
-      "title": "unslop (main)",
-      "summary": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
-      "image": "https://avatars.githubusercontent.com/u/97800728?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@heydamir",
-          "url": "https://github.com/heydamir"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "heydamir",
-        "repoName": "unslop",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 24767,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1172750294-vercel-plugin",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1172750294-vercel-plugin",
-      "external_url": "https://github.com/vercel/vercel-plugin/archive/refs/heads/main.zip",
-      "title": "vercel-plugin (main)",
-      "summary": "Comprehensive Vercel ecosystem plugin — relational knowledge graph, skills for every major product, specialized agents, and Vercel conventio",
-      "image": "https://avatars.githubusercontent.com/u/14985020?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@vercel",
-          "url": "https://github.com/vercel"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "vercel",
-        "repoName": "vercel-plugin",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 356,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-872119017-scrapling",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-872119017-scrapling",
-      "external_url": "https://scrapling.readthedocs.io/en/latest/",
-      "title": "Scrapling (main)",
-      "summary": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://di",
-      "image": "https://avatars.githubusercontent.com/u/20604835?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@D4Vinci",
-          "url": "https://github.com/D4Vinci"
-        }
-      ],
-      "tags": [
-        "web-template",
-        "web"
-      ],
-      "_gitstore": {
-        "repoOwner": "D4Vinci",
-        "repoName": "Scrapling",
-        "version": "main",
-        "assetName": "https://scrapling.readthedocs.io/en/latest/",
-        "stars": 107461,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1460429608-robotics-antigravity-plugin",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1460429608-robotics-antigravity-plugin",
-      "external_url": "https://deepmind.google/models/gemini-robotics/",
-      "title": "robotics-antigravity-plugin (main)",
-      "summary": "GDM Robotics Skills for agentic robotics workflows across simulation and real robots.",
-      "image": "https://avatars.githubusercontent.com/u/8596759?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@google-deepmind",
-          "url": "https://github.com/google-deepmind"
-        }
-      ],
-      "tags": [
-        "web-template",
-        "web"
-      ],
-      "_gitstore": {
-        "repoOwner": "google-deepmind",
-        "repoName": "robotics-antigravity-plugin",
-        "version": "main",
-        "assetName": "https://deepmind.google/models/gemini-robotics/",
-        "stars": 484,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1209966933-rea",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1209966933-rea",
-      "external_url": "https://github.com/morluto/rea/archive/refs/heads/main.zip",
-      "title": "rea (main)",
-      "summary": "Reverse engineer anything with agents, from app behavior down to native binaries.",
-      "image": "https://avatars.githubusercontent.com/u/76467478?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@morluto",
-          "url": "https://github.com/morluto"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "morluto",
-        "repoName": "rea",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 485914,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1266797999-ponytail",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1266797999-ponytail",
-      "external_url": "https://github.com/DietrichGebert/ponytail/archive/refs/heads/main.zip",
-      "title": "ponytail (main)",
-      "summary": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
-      "image": "https://avatars.githubusercontent.com/u/137048761?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@DietrichGebert",
-          "url": "https://github.com/DietrichGebert"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "DietrichGebert",
-        "repoName": "ponytail",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 202823,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1104896279-context-and-tools",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1104896279-context-and-tools",
-      "external_url": "https://github.com/netlify/context-and-tools/archive/refs/heads/main.zip",
-      "title": "context-and-tools (main)",
-      "summary": "Netlify Context and Tools",
-      "image": "https://avatars.githubusercontent.com/u/7892489?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@netlify",
-          "url": "https://github.com/netlify"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "netlify",
-        "repoName": "context-and-tools",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 58,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1361022343-gravitas",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1361022343-gravitas",
-      "external_url": "https://github.com/udaysharmadev/Gravitas/archive/refs/heads/main.zip",
-      "title": "Gravitas (main)",
-      "summary": "Make Gemini code like Claude Models. Forces it to inspect files before editing, plan changes, test its work, and back up every “done” with a",
-      "image": "https://avatars.githubusercontent.com/u/164750393?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@udaysharmadev",
-          "url": "https://github.com/udaysharmadev"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "udaysharmadev",
-        "repoName": "Gravitas",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 986,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
