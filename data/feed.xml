@@ -6,7 +6,15 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 04:47:29 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 09:47:29 GMT</lastBuildDate>
+    <item>
+      <title>reanimate (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1438029127-reanimate</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1438029127-reanimate</guid>
+      <pubDate>Wed, 02 Dec 2026 09:47:29 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>A Claude Code skill that reverse-engineers any animation frame by frame, then proves the copy moves the same. | Repo: NiazMorshed2007/reanimate | Version: main | Asset: SKILL.md</description>
+    </item>
     <item>
       <title>lazygit (v0.66.3)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-134017286-lazygit</link>
@@ -238,14 +246,6 @@
       <pubDate>Tue, 01 Dec 2026 07:47:32 GMT</pubDate>
       <category>agent-skill</category>
       <description>An agentic skills framework &amp; software development methodology that works. | Repo: obra/superpowers | Version: main | Asset: source-archive.zip</description>
-    </item>
-    <item>
-      <title>skills (main)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1148788086-skills</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1148788086-skills</guid>
-      <pubDate>Tue, 01 Dec 2026 07:47:32 GMT</pubDate>
-      <category>agent-skill</category>
-      <description>Skills for Real Engineers. Straight from my .agents directory. | Repo: mattpocock/skills | Version: main | Asset: source-archive.zip</description>
     </item>
   </channel>
 </rss>

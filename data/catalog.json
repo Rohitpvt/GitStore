@@ -1,8 +1,39 @@
 {
-  "generatedAt": "2026-12-02T04:47:29.301Z",
-  "batchNumber": 15,
-  "totalProducts": 57,
+  "generatedAt": "2026-12-02T09:47:29.111Z",
+  "batchNumber": 16,
+  "totalProducts": 58,
   "products": [
+    {
+      "id": "prod-1438029127-reanimate",
+      "slug": "reanimate",
+      "displayName": "reanimate",
+      "tagline": "A Claude Code skill that reverse-engineers any animation frame by frame, then proves the copy moves the same.",
+      "category": "agent-skill",
+      "platforms": [
+        "ai-agent"
+      ],
+      "version": "main",
+      "assetName": "SKILL.md",
+      "repoOwner": "NiazMorshed2007",
+      "repoName": "reanimate",
+      "repoUrl": "https://github.com/NiazMorshed2007/reanimate",
+      "downloadUrl": "https://github.com/NiazMorshed2007/reanimate/archive/refs/heads/main.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/77217706?v=4",
+      "featured": false,
+      "verifiedOwner": false,
+      "stars": 3069,
+      "pushedAt": "2026-10-31T12:49:35Z",
+      "topics": [
+        "agent-skills",
+        "animation",
+        "claude-code",
+        "claude-skills",
+        "frontend",
+        "motion",
+        "playwright"
+      ],
+      "publishedAt": "2026-12-02T09:47:29.111Z"
+    },
     {
       "id": "prod-134017286-lazygit",
       "slug": "lazygit",

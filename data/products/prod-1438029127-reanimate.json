@@ -1,0 +1,36 @@
+{
+  "id": "prod-1438029127-reanimate",
+  "slug": "reanimate",
+  "displayName": "reanimate",
+  "tagline": "A Claude Code skill that reverse-engineers any animation frame by frame, then proves the copy moves the same.",
+  "category": "agent-skill",
+  "platforms": [
+    "ai-agent"
+  ],
+  "version": "main",
+  "assetName": "SKILL.md",
+  "repoOwner": "NiazMorshed2007",
+  "repoName": "reanimate",
+  "repoUrl": "https://github.com/NiazMorshed2007/reanimate",
+  "downloadUrl": "https://github.com/NiazMorshed2007/reanimate/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/77217706?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 3069,
+  "pushedAt": "2026-10-31T12:49:35Z",
+  "topics": [
+    "agent-skills",
+    "animation",
+    "claude-code",
+    "claude-skills",
+    "frontend",
+    "motion",
+    "playwright"
+  ],
+  "publishedAt": "2026-12-02T09:47:29.111Z",
+  "description": "Reverse-engineer animations you like. Build your own on top.A Claude Code skill that works from a live site, a screen recording, an mp4, a gif or a Lottie file.\n\nA short demo. Watch the full video.\n\nA lot of good ideas start on someone else's site. Ask an agent to rebuild one from a link or a screenshot and it makes one pass, calls it done, and misses. It can't see the motion or tell how far off it is.\n\nreanimate records the original, rebuilds it in your code, then records the copy the same way and compares the two. Each round shows what's still off, so the agent keeps going until the numbers match. You end up with a close starting point to make your own.\n\nThree cards from stripe.com. Top: the original. Bottom: the copy, filmed the same way.\n\nThe skills CLI asks which agents to set up; add `-a claude-code` to skip the question. Then, in Claude Code, say what you want, where it is and where it should go:\n\nNeeds Bun 1.1 or later, on macOS or Linux (Windows is untested). The first run installs a static ffmpeg into the skill's folder and Playwright's Chromium into Playwright's usual cache, about 250 MB together. No API keys. Other agents that read `SKILL.md` can install it too, but it has only been tested with Claude Code.\n\n1. **Record.** It films the reference in a headless browser at a fixed viewport and frame rate: a video, numbered frames, every CSS and Web Animations API animation it finds, and the position of chosen elements on every frame. For canvas and WebGL it also trac",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}

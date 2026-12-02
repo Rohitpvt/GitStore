@@ -6,6 +6,34 @@
   "description": "Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.",
   "items": [
     {
+      "id": "prod-1438029127-reanimate",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1438029127-reanimate",
+      "external_url": "https://github.com/NiazMorshed2007/reanimate/archive/refs/heads/main.zip",
+      "title": "reanimate (main)",
+      "summary": "A Claude Code skill that reverse-engineers any animation frame by frame, then proves the copy moves the same.",
+      "image": "https://avatars.githubusercontent.com/u/77217706?v=4",
+      "date_published": "2026-12-02T09:47:29.111Z",
+      "authors": [
+        {
+          "name": "@NiazMorshed2007",
+          "url": "https://github.com/NiazMorshed2007"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "NiazMorshed2007",
+        "repoName": "reanimate",
+        "version": "main",
+        "assetName": "SKILL.md",
+        "stars": 3069,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
       "id": "prod-134017286-lazygit",
       "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-134017286-lazygit",
       "external_url": "https://github.com/jesseduffield/lazygit/releases/download/v0.66.3/lazygit_0.66.3_windows_32-bit.zip",
@@ -1373,34 +1401,6 @@
         "version": "main",
         "assetName": "source-archive.zip",
         "stars": 986,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1054793726-chrome-devtools-mcp",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1054793726-chrome-devtools-mcp",
-      "external_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/archive/refs/heads/main.zip",
-      "title": "chrome-devtools-mcp (main)",
-      "summary": "Chrome DevTools for coding agents",
-      "image": "https://avatars.githubusercontent.com/u/11260967?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@ChromeDevTools",
-          "url": "https://github.com/ChromeDevTools"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "ChromeDevTools",
-        "repoName": "chrome-devtools-mcp",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 60077,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
