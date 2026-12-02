@@ -84,6 +84,8 @@
   </main>
 
   <script type="module">
+    import { collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { db } from "./assets/js/firebase-config.js";
     import { watchAuth, syncNavAuth, isAdminUser, getGithubProviderInfo } from "./assets/js/auth.js";
     import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
     import { loadCatalog, escapeHtml, buildGitStoreBadgeMarkdown, copyWithFeedback } from "./assets/js/catalog.js";
@@ -98,6 +100,14 @@
     const adminLink = document.getElementById("admin-panel-link");
     const requeueRejectedBtn = document.getElementById("requeue-rejected-btn");
     let countdownTimerId = null;
+    let queueWatcherUnsub = null;
+    let reloadTriggered = false;
+
+    function triggerQueueReload() {
+      if (reloadTriggered) return;
+      reloadTriggered = true;
+      window.location.reload();
+    }
 
     function setIdleTimer() {
       if (countdownTimerId) {
@@ -110,7 +120,11 @@
 
     function ensureActiveTimer() {
       if (countdownTimerId) return;
-      countdownTimerId = startBatchCountdown(({ isDeploying, formatted, targetLocalTime }) => {
+      countdownTimerId = startBatchCountdown(({ isDeploying, formatted, targetLocalTime, justCompleted }) => {
+        if (justCompleted) {
+          triggerQueueReload();
+          return;
+        }
         countdownEl.textContent = formatted;
         targetTimeEl.textContent = targetLocalTime;
         document.querySelectorAll("[data-live-batch-eta]").forEach((el) => {
@@ -181,10 +195,30 @@
               return updatedMs > 0 && (nowMs - updatedMs) < ONE_HOUR_MS;
             });
 
-        const hasQueued = visibleItems.some((i) => ["queued", "approved_for_batch", "removal_queued"].includes(i.status));
+        const queuedIds = new Set(
+          visibleItems
+            .filter((i) => i.id && ["queued", "approved_for_batch", "removal_queued"].includes(i.status))
+            .map((i) => i.id)
+        );
+        const hasQueued = queuedIds.size > 0;
         if (hasQueued) {
           ensureActiveTimer();
+          if (!queueWatcherUnsub) {
+            const subQuery = query(collection(db, "submissions"), where("developerUid", "==", user.uid));
+            queueWatcherUnsub = onSnapshot(subQuery, (snap) => {
+              const finished = snap.docs.some((d) => {
+                if (!queuedIds.has(d.id)) return false;
+                const st = d.data()?.status;
+                return st === "published" || st === "rejected" || st === "removed";
+              });
+              if (finished) triggerQueueReload();
+            });
+          }
         } else {
+          if (queueWatcherUnsub) {
+            queueWatcherUnsub();
+            queueWatcherUnsub = null;
+          }
           setIdleTimer();
         }
 

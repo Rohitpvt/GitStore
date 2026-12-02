@@ -23,6 +23,7 @@ const BATCH_RUN_CACHE_TTL_MS = 20 * 1000;
 let liveRunState = {
   isRunning: false,
   status: "completed",
+  runId: null,
   updatedAt: null
 };
 
@@ -50,6 +51,7 @@ async function refreshLiveRunStatus() {
       liveRunState = {
         isRunning: ["in_progress", "queued", "waiting", "pending"].includes(status),
         status,
+        runId: latest.id || null,
         updatedAt: latest.updated_at || null
       };
       try {
@@ -92,13 +94,31 @@ export function getNextBatchCountdown(now = new Date()) {
 
 export function startBatchCountdown(onTick) {
   let tickCount = 0;
-  onTick(getNextBatchCountdown());
-  refreshLiveRunStatus().then(() => onTick(getNextBatchCountdown()));
+  let wasRunning = false;
+  let initialCompletedRunId = null;
+
+  const handleStatusRefresh = () => {
+    const completedTransition =
+      (wasRunning && !liveRunState.isRunning) ||
+      (liveRunState.status === "completed" &&
+        initialCompletedRunId &&
+        liveRunState.runId &&
+        liveRunState.runId !== initialCompletedRunId);
+
+    wasRunning = liveRunState.isRunning;
+    if (!initialCompletedRunId && liveRunState.status === "completed" && liveRunState.runId) {
+      initialCompletedRunId = liveRunState.runId;
+    }
+    onTick({ ...getNextBatchCountdown(), justCompleted: Boolean(completedTransition) });
+  };
+
+  onTick({ ...getNextBatchCountdown(), justCompleted: false });
+  refreshLiveRunStatus().then(handleStatusRefresh);
   return setInterval(() => {
     tickCount += 1;
     if (tickCount % 30 === 0) {
-      refreshLiveRunStatus().then(() => onTick(getNextBatchCountdown()));
+      refreshLiveRunStatus().then(handleStatusRefresh);
     }
-    onTick(getNextBatchCountdown());
+    onTick({ ...getNextBatchCountdown(), justCompleted: false });
   }, 1000);
 }
