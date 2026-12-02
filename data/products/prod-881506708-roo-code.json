@@ -1,0 +1,28 @@
+{
+  "id": "prod-881506708-roo-code",
+  "slug": "roo-code",
+  "displayName": "Roo-Code",
+  "tagline": "Roo Code gives you a whole dev team of AI agents in your code editor.",
+  "category": "plugin",
+  "platforms": [
+    "plugin"
+  ],
+  "version": "v3.54.0",
+  "assetName": "roo-cline-3.54.0.vsix",
+  "repoOwner": "RooCodeInc",
+  "repoName": "Roo-Code",
+  "repoUrl": "https://github.com/RooCodeInc/Roo-Code",
+  "downloadUrl": "https://github.com/RooCodeInc/Roo-Code/releases/download/v3.54.0/roo-cline-3.54.0.vsix",
+  "iconUrl": "https://avatars.githubusercontent.com/u/211522643?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 24235,
+  "pushedAt": "2026-05-15T18:08:47Z",
+  "topics": [],
+  "publishedAt": "2026-12-02T17:07:36.102Z",
+  "description": "Your AI-Powered Dev Team, Right in Your Editor\n\n🌐 Available languages\n\nBahasa Indonesia\n\nThe Roo Code Extension was shut down on May 15th.\n\nIf you're looking for an alternative, check out ZooCode (a fork started by the Roo Code community) and Cline (from where Roo Code originated).\n\nIf you were a paying user and have billing questions, please write billing@roocode.com.\n\n**Please note** that Roo Code, Inc does **not** make any representations or warranties regarding any code, models, or other tools provided or made available in connection with Roo Code, any associated third-party tools, or any resulting outputs. You assume **all risks** associated with the use of any such tools or outputs; such tools are provided on an **\"AS IS\"** and **\"AS AVAILABLE\"** basis. Such risks may include, without limitation, intellectual property infringement, cyber vulnerabilities or attacks, bias, inaccuracies, errors, defects, viruses, downtime, property loss or damage, and/or personal injury. You are solely responsible for your use of any such tools or outputs (including, without limitation, the legality, appropriateness, and results thereof).\n\nApache 2.0 © 2026 Roo Code, Inc.",
+  "assetSizeBytes": 30837353,
+  "sha256": "615b7e30ab456c51fe2e1f413a6e05fe4bd370f2350e14de574ec92e25366b4b",
+  "releaseNotes": "Release v3.54.0",
+  "promoImages": []
+}

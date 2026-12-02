@@ -1,0 +1,37 @@
+{
+  "id": "prod-79162682-joplin",
+  "slug": "joplin",
+  "displayName": "joplin",
+  "tagline": "Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.",
+  "category": "desktop-app",
+  "platforms": [
+    "windows"
+  ],
+  "version": "v3.8.4",
+  "assetName": "Joplin-Setup-3.8.4-arm64.exe",
+  "repoOwner": "laurent22",
+  "repoName": "joplin",
+  "repoUrl": "https://github.com/laurent22/joplin",
+  "downloadUrl": "https://github.com/laurent22/joplin/releases/download/v3.8.4/Joplin-Setup-3.8.4-arm64.exe",
+  "iconUrl": "https://avatars.githubusercontent.com/u/1285584?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 57453,
+  "pushedAt": "2026-12-02T12:10:16Z",
+  "topics": [
+    "android",
+    "dropbox",
+    "electron",
+    "enex-files",
+    "evernote",
+    "javascript",
+    "joplin",
+    "nextcloud"
+  ],
+  "publishedAt": "2026-12-02T17:07:36.102Z",
+  "description": "https://www.paypal.com/donate/?hosted_button_id=WQCERTSSLCC7U https://github.com/sponsors/laurent22/ https://www.patreon.com/joplin https://joplinapp.org/donate/#donations\n\n**Joplin** is a free, open source note taking and to-do application, which can handle a large number of notes organised into notebooks. The notes are searchable, can be copied, tagged and modified either from the applications directly or from your own text editor. The notes are in Markdown format.\n\nNotes exported from Evernote can be imported into Joplin, including the formatted content (which is converted to Markdown), resources (images, attachments, etc.) and complete metadata (geolocation, updated time, created time, etc.). Plain Markdown files can also be imported.\n\nJoplin is \"offline first\", which means you always have all your data on your phone or computer. This ensures that your notes are always accessible, whether you have an internet connection or not.\n\nThe notes can be securely synchronised using end-to-end encryption with various cloud services including Nextcloud, Dropbox, OneDrive and Joplin Cloud.\n\nFull text search is available on all platforms to quickly find the information you need. The app can be customised using plugins and themes, and you can also easily create your own.\n\nThe application is available for Windows, Linux, macOS, Android and iOS. A Web Clipper, to save web pages and screenshots from your browser, is also available for Firefox and Chrome.\n\nHelp and documentation",
+  "assetSizeBytes": 195621256,
+  "sha256": "14cae5e608a83618325d67cae5efaac651f7d9af2f85aaeb7f9df2d339897308",
+  "releaseNotes": "- New: Add reveal in notebook option (#16354 by [@mrjo118](https://github.com/mrjo118))\r\n- Improved: Add Windows ARM64 build (#16555) (#13146)\r\n- Improved: Add bulk lock and unlock for notebooks and selected notes (#16945) (#16882 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Add button to toggle blockquotes in Markdown editor (#16385) (#16066 by [@Rygaa](https://github.com/Rygaa))\r\n- Improved: Add locked note handling to export and import (#16785) (#16140 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Add note history support for locked notes (#16476) (#16038 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Allow cancelling sync during potentially lengthy start and finish steps (#16362 by [@mrjo118](https://github.com/mrjo118))\r\n- Improved: Automatically merge non-overlapping note changes on sync conflicts (#16023) (#16020 by Sriram Varun Kumar)\r\n- Improved: Automerge adds a blank line when one side deleted lines the other edited (#16706) (#16690 by Sriram Varun Kumar)\r\n- Improved: Bind OneDrive OAuth and resource servers to loopback and validate OAuth state (c4c49b6)\r\n- Improved: Encrypt plaintext bodies on ungated saves of locked notes (#16131) (#16130 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Extend the logged basic delta report to include the count of items ignored by the sync (#16567 by [@mrjo118](https://github.com/mrjo118))\r\n- Improved: Handle locked notes inside shared notebooks (#16579) (#16336 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Handle xlink: href in the note link sanitizer (#16616)\r\n- Improved: Improve E2EE UI when a key is stored in an unknown format (#16711) (#16710 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))\r\n- Improved: Improve search ranking for multi-word queries (#17163)\r\n- Improved: Keep all the CSS of clipped pages, and compact it in linear time (43edb08)\r\n- Improved: Keypresses are sometimes ignored when searching (#16686) (#16383 by [@Rygaa](https://github.com/Rygaa))\r\n- Improved: Label the note list padlock on desktop and match its colour to the title on mobile (#16725) (#16724 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Line return after a bulleted list is stripped when switching away from a note in the Rich Text Editor (#16717) (#16436 by [@Rygaa](https://github.com/Rygaa))\r\n- Improved: Migrate from node-fetch to Undici (#16566 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))\r\n- Improved: Migrate locked notes when the sync target uses a different note lock key (#16723) (#16382 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Add a way to disable malicious plugins (#17063)\r\n- Improved: OneNote import (*.one / *.onepkg) doesn’t import notes with title longer than about 240 chars (#16752) (#16698 by [@Rygaa](https://github.com/Rygaa))\r\n- Improved: OneNote import (*.one / *.onepkg) doesn’t import notes with title longer than about 240 chars (#16836) (#16698 by [@Rygaa](https://github.com/Rygaa))\r\n- Improved: Optimise finding media URLs in HTML (c8cffb7)\r\n- Improved: Optimise finding the resources and whiteboard of a note (7e7d722)\r\n- Improved: Reduce CPU usage of the embedding indexer (#17164)\r\n- Improved: Show export warnings on export completion to match mobile behaviour (#16682 by [@mrjo118](https://github.com/mrjo118))\r\n- Improved: Show truncated note and notebook title warnings for lossy export formats (#16796 by [@mrjo118](https://github.com/mrjo118))\r\n- Improved: Support syncing conflict notes (#16439 by [@mrjo118](https://github.com/mrjo118))\r\n- Improved: Turn off editor plugins for locked notes, and return locked notes from the API and CLI with a placeholder body (#16932) (#16927 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Unpublish button uses a misleading share icon (#16358) (#16209 by [@Rygaa](https://github.com/Rygaa))\r\n- Improved: Updated packages @playwright/test (v1.60.0), adm-zip (v0.5.18), f",
+  "promoImages": []
+}

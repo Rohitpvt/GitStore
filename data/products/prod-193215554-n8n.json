@@ -1,0 +1,40 @@
+{
+  "id": "prod-193215554-n8n",
+  "slug": "n8n",
+  "displayName": "n8n",
+  "tagline": "n8n – The Platform for AI Agents and Workflow Automation",
+  "category": "web-template",
+  "platforms": [
+    "web"
+  ],
+  "version": "master",
+  "assetName": "https://app.n8n.cloud/login",
+  "repoOwner": "n8n-io",
+  "repoName": "n8n",
+  "repoUrl": "https://github.com/n8n-io/n8n",
+  "downloadUrl": "https://app.n8n.cloud/login",
+  "iconUrl": "https://avatars.githubusercontent.com/n8n-io?size=160",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 212862,
+  "pushedAt": "2026-12-02T17:06:45Z",
+  "topics": [
+    "ai",
+    "apis",
+    "automation",
+    "cli",
+    "data-flow",
+    "development",
+    "integration-framework",
+    "integrations"
+  ],
+  "publishedAt": "2026-12-02T17:07:36.102Z",
+  "description": "n8n – The Platform for AI Agents and Workflow Automation\n\nFair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production.\n\nKey Capabilities\n\n**AI-Native Automation Platform**: Build and operationalize AI workflows and multi-step agents using your own data, models, and tools\n\n**Model Flexibility, No Lock-In**: Connect to OpenAI, Anthropic, Google, or open-source models and switch providers without changing your architecture\n\n**From Prototype to Production**: Design multi-step AI workflows with logic, tool use, human approvals, and full observability\n\n**Code When You Need It**: Combine visual building with JavaScript, Python, and npm packages for advanced AI workflows\n\n**Enterprise-Ready AI**: Self-host or deploy securely with role-based access, audit trails, and support for sensitive data",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": [
+    "https://raw.githubusercontent.com/n8n-io/n8n/master/assets/readme-banner.jpg",
+    "https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-screenshot-readme.png"
+  ]
+}

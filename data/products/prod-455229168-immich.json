@@ -1,0 +1,39 @@
+{
+  "id": "prod-455229168-immich",
+  "slug": "immich",
+  "displayName": "immich",
+  "tagline": "High performance self-hosted photo and video management solution.",
+  "category": "android-apk",
+  "platforms": [
+    "android"
+  ],
+  "version": "v3.4.2",
+  "assetName": "app-x86_64-release.apk",
+  "repoOwner": "immich-app",
+  "repoName": "immich",
+  "repoUrl": "https://github.com/immich-app/immich",
+  "downloadUrl": "https://github.com/immich-app/immich/releases/download/v3.4.2/app-x86_64-release.apk",
+  "iconUrl": "https://avatars.githubusercontent.com/u/109746326?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 120707,
+  "pushedAt": "2026-12-02T17:04:50Z",
+  "topics": [
+    "backup-tool",
+    "flutter",
+    "google-photos",
+    "google-photos-alternative",
+    "javascript",
+    "mobile-app",
+    "nestjs",
+    "nodejs"
+  ],
+  "publishedAt": "2026-12-02T17:07:36.102Z",
+  "description": "High performance self-hosted photo and video management solution\n\nPortuguês Brasileiro\n\n⚠️ Always follow 3-2-1 backup plan for your precious photos and videos!\n\nYou can find the main documentation, including installation guides, at https://immich.app/.\n\nAccess the demo here. For the mobile app, you can use `https://demo.immich.app` for the `Server Endpoint URL`.\n\nLogin credentials\n\n| Email           | Password |\n\n| --------------- | -------- |",
+  "assetSizeBytes": 74997435,
+  "sha256": "43618725bfe4a3c75baf8efc9bbbd2cf16c8c3a7bd605f01d9cfce6e4eba5212",
+  "releaseNotes": "Some more bug fixes and a new FUTO Backups version in this one!\r\n\r\n## What's Changed\r\n### 🐛 Bug fixes\r\n* fix(web): prevent duplicate combobox keys on unknown camera make by @abdul-karim-mia in https://github.com/immich-app/immich/pull/33189\r\n* fix(web): hide slideshow play/pause without autoplay by @jrasm91 in https://github.com/immich-app/immich/pull/33219\r\n* fix: filename alignment detail panel by @danieldietzler in https://github.com/immich-app/immich/pull/33240\r\n* fix(web): hash external styles for csp by @bo0tzz in https://github.com/immich-app/immich/pull/33275\r\n* fix: integrity report downloads by @danieldietzler in https://github.com/immich-app/immich/pull/33239\r\n* fix: prometheus exporter listening by @danieldietzler in https://github.com/immich-app/immich/pull/33450\r\n* fix(server): drop range=pc on vaapi by @mertalev in https://github.com/immich-app/immich/pull/33262\r\n\r\n## New Contributors\r\n* @abdul-karim-mia made their first contribution in https://github.com/immich-app/immich/pull/33189\r\n\r\n**Full Changelog**: https://github.com/immich-app/immich/compare/v3.4.1...v3.4.2",
+  "promoImages": [
+    "https://repobeats.axiom.co/api/embed/9e86d9dc3ddd137161f2f6d2e758d7863b1789cb.svg"
+  ]
+}

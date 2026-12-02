@@ -1,0 +1,37 @@
+{
+  "id": "prod-213916896-blender",
+  "slug": "blender",
+  "displayName": "blender",
+  "tagline": "Official mirror of Blender",
+  "category": "web-template",
+  "platforms": [
+    "web"
+  ],
+  "version": "main",
+  "assetName": "https://developer.blender.org/docs/handbook/contributing/using_git/#github-mirror",
+  "repoOwner": "blender",
+  "repoName": "blender",
+  "repoUrl": "https://github.com/blender/blender",
+  "downloadUrl": "https://developer.blender.org/docs/handbook/contributing/using_git/#github-mirror",
+  "iconUrl": "https://avatars.githubusercontent.com/u/52924476?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 22938,
+  "pushedAt": "2026-12-02T16:42:58Z",
+  "topics": [
+    "3d",
+    "animation",
+    "b3d",
+    "computer-graphics",
+    "modeling",
+    "rendering"
+  ],
+  "publishedAt": "2026-12-02T17:07:36.102Z",
+  "description": "Blender is the free and open source 3D creation suite.\n\nIt supports the entirety of the 3D pipeline—modeling, rigging, animation, simulation, rendering, compositing,\n\nmotion tracking and video editing.\n\nReference Manual\n\nBuild Instructions\n\nCode Review & Bug Tracker\n\nDeveloper Documentation\n\nBlender as a whole is licensed under the GNU General Public License, Version 3.",
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": [
+    "https://code.blender.org/wp-content/uploads/2018/12/springrg.jpg"
+  ]
+}

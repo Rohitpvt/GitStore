@@ -6,7 +6,103 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 16:07:36 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 17:07:36 GMT</lastBuildDate>
+    <item>
+      <title>Roo-Code (v3.54.0)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-881506708-roo-code</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-881506708-roo-code</guid>
+      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
+      <category>plugin</category>
+      <description>Roo Code gives you a whole dev team of AI agents in your code editor. | Repo: RooCodeInc/Roo-Code | Version: v3.54.0 | Asset: roo-cline-3.54.0.vsix</description>
+    </item>
+    <item>
+      <title>cline (desktop-v0.0.51)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-824874689-cline</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-824874689-cline</guid>
+      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Autonomous coding agent as an SDK, IDE extension, or CLI assistant. | Repo: cline/cline | Version: desktop-v0.0.51 | Asset: Cline_0.0.51_x64-setup.exe</description>
+    </item>
+    <item>
+      <title>continue (v1.3.40-vscode)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-644686905-continue</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-644686905-continue</guid>
+      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
+      <category>plugin</category>
+      <description>open-source coding agent | Repo: continuedev/continue | Version: v1.3.40-vscode | Asset: continue-alpine-x64-1.3.40.vsix</description>
+    </item>
+    <item>
+      <title>langchain (langchain-core==1.8.5)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</guid>
+      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain-core==1.8.5 | Asset: langchain_core-1.8.5.tar.gz</description>
+    </item>
+    <item>
+      <title>n8n (master)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-193215554-n8n</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-193215554-n8n</guid>
+      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
+      <category>web-template</category>
+      <description>n8n – The Platform for AI Agents and Workflow Automation | Repo: n8n-io/n8n | Version: master | Asset: https://app.n8n.cloud/login</description>
+    </item>
+    <item>
+      <title>immich (v3.4.2)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</guid>
+      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
+      <category>android-apk</category>
+      <description>High performance self-hosted photo and video management solution. | Repo: immich-app/immich | Version: v3.4.2 | Asset: app-x86_64-release.apk</description>
+    </item>
+    <item>
+      <title>desktop (1.25b)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</guid>
+      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Welcome to a calmer internet | Repo: zen-browser/desktop | Version: 1.25b | Asset: zen.installer-arm64.exe</description>
+    </item>
+    <item>
+      <title>FreeCAD (weekly-2026.12.02)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-5736080-freecad</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-5736080-freecad</guid>
+      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Official source code of FreeCAD, a free and opensource multiplatform 3D parametric modeler. | Repo: FreeCAD/FreeCAD | Version: weekly-2026.12.02 | Asset: FreeCAD_weekly-2026.12.02-Windows-x86_64-installer.exe</description>
+    </item>
+    <item>
+      <title>krita (master)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-43975673-krita</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-43975673-krita</guid>
+      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
+      <category>web-template</category>
+      <description>Krita is a free and open source cross-platform application that offers an end-to-end solution for creating digital art files from scratch bu | Repo: KDE/krita | Version: master | Asset: https://invent.kde.org/graphics/krita</description>
+    </item>
+    <item>
+      <title>joplin (v3.8.4)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-79162682-joplin</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-79162682-joplin</guid>
+      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS. | Repo: laurent22/joplin | Version: v3.8.4 | Asset: Joplin-Setup-3.8.4-arm64.exe</description>
+    </item>
+    <item>
+      <title>localsend (v1.19.0)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-578822531-localsend</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-578822531-localsend</guid>
+      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>An open-source cross-platform alternative to AirDrop | Repo: localsend/localsend | Version: v1.19.0 | Asset: LocalSend-1.19.0-windows-x86-64.exe</description>
+    </item>
+    <item>
+      <title>blender (main)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-213916896-blender</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-213916896-blender</guid>
+      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
+      <category>web-template</category>
+      <description>Official mirror of Blender | Repo: blender/blender | Version: main | Asset: https://developer.blender.org/docs/handbook/contributing/using_git/#github-mirror</description>
+    </item>
     <item>
       <title>obs-studio (33.0.3)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-13233158-obs-studio</link>
@@ -150,102 +246,6 @@
       <pubDate>Tue, 01 Dec 2026 16:27:32 GMT</pubDate>
       <category>agent-skill</category>
       <description>Vercel&#39;s official collection of agent skills | Repo: vercel-labs/agent-skills | Version: main | Asset: deploy-to-vercel.md</description>
-    </item>
-    <item>
-      <title>fzf (v0.75.0)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-13807606-fzf</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-13807606-fzf</guid>
-      <pubDate>Tue, 01 Dec 2026 08:27:27 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>:cherry_blossom: A command-line fuzzy finder | Repo: junegunn/fzf | Version: v0.75.0 | Asset: fzf-0.75.0-android_arm64.tar.gz</description>
-    </item>
-    <item>
-      <title>ripgrep (16.0.0)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-53631945-ripgrep</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-53631945-ripgrep</guid>
-      <pubDate>Tue, 01 Dec 2026 08:27:27 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>ripgrep recursively searches directories for a regex pattern while respecting your gitignore | Repo: BurntSushi/ripgrep | Version: 16.0.0 | Asset: ripgrep-16.0.0-aarch64-apple-darwin.tar.gz</description>
-    </item>
-    <item>
-      <title>Neo-Store (1.3.3)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-345346677-neo-store</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-345346677-neo-store</guid>
-      <pubDate>Tue, 01 Dec 2026 08:27:27 GMT</pubDate>
-      <category>android-apk</category>
-      <description>An F-Droid client with modern UI and an arsenal of extra features. | Repo: NeoApplications/Neo-Store | Version: 1.3.3 | Asset: Neo_Store_1.3.3_release.apk</description>
-    </item>
-    <item>
-      <title>FairEmail (1.2343)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-143298715-fairemail</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-143298715-fairemail</guid>
-      <pubDate>Tue, 01 Dec 2026 08:27:27 GMT</pubDate>
-      <category>android-apk</category>
-      <description>Fully featured, open source, privacy friendly email app for Android | Repo: M66B/FairEmail | Version: 1.2343 | Asset: FairEmail-v1.2343a-github-release.apk</description>
-    </item>
-    <item>
-      <title>android (v2026.11.1-bwpm)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-57452143-android</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-57452143-android</guid>
-      <pubDate>Tue, 01 Dec 2026 08:27:27 GMT</pubDate>
-      <category>android-apk</category>
-      <description>Bitwarden mobile apps (Password Manager and Authenticator) for Android. | Repo: bitwarden/android | Version: v2026.11.1-bwpm | Asset: com.x8bit.bitwarden-fdroid.apk</description>
-    </item>
-    <item>
-      <title>AmazeFileManager (release/4.0)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-21833183-amazefilemanager</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-21833183-amazefilemanager</guid>
-      <pubDate>Tue, 01 Dec 2026 08:07:28 GMT</pubDate>
-      <category>web-template</category>
-      <description>https://app.codacy.com/gh/TeamAmaze/AmazeFileManager?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=TeamAmaze/AmazeFileManager&amp;utm_ca | Repo: TeamAmaze/AmazeFileManager | Version: release/4.0 | Asset: https://api.codacy.com/project/badge/Grade/9ea2667dabaa4e8c98dbf0876ebacd3e</description>
-    </item>
-    <item>
-      <title>AntennaPod (develop)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-5244445-antennapod</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-5244445-antennapod</guid>
-      <pubDate>Tue, 01 Dec 2026 08:07:28 GMT</pubDate>
-      <category>web-template</category>
-      <description>https://github.com/AntennaPod/AntennaPod/actions/workflows/checks.yml?query=branch%3Adevelop | Repo: AntennaPod/AntennaPod | Version: develop | Asset: https://www.gnu.org/licenses/gpl-3.0</description>
-    </item>
-    <item>
-      <title>vlc-android (master)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-123426934-vlc-android</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-123426934-vlc-android</guid>
-      <pubDate>Tue, 01 Dec 2026 08:07:28 GMT</pubDate>
-      <category>web-template</category>
-      <description>This is the official **Android** port of VLC. | Repo: videolan/vlc-android | Version: master | Asset: https://videolan.org/vlc/</description>
-    </item>
-    <item>
-      <title>organicmaps (master)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-324829379-organicmaps</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-324829379-organicmaps</guid>
-      <pubDate>Tue, 01 Dec 2026 08:07:28 GMT</pubDate>
-      <category>web-template</category>
-      <description>**Organic Maps** is a privacy-first offline maps &amp; GPS app for hiking, cycling, biking, and driving. Absolutely free. No ads. No tracking. C | Repo: organicmaps/organicmaps | Version: master | Asset: https://www.openstreetmap.org</description>
-    </item>
-    <item>
-      <title>kdeconnect-android (master)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-42728401-kdeconnect-android</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-42728401-kdeconnect-android</guid>
-      <pubDate>Tue, 01 Dec 2026 08:07:28 GMT</pubDate>
-      <category>web-template</category>
-      <description>KDE Connect - Android app | Repo: KDE/kdeconnect-android | Version: master | Asset: https://invent.kde.org/network/kdeconnect-kde/</description>
-    </item>
-    <item>
-      <title>fdroidclient (master)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-22165604-fdroidclient</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-22165604-fdroidclient</guid>
-      <pubDate>Tue, 01 Dec 2026 08:07:28 GMT</pubDate>
-      <category>web-template</category>
-      <description>https://gitlab.com/fdroid/fdroidclient/-/jobs | Repo: f-droid/fdroidclient | Version: master | Asset: https://gitlab.com/fdroid/fdroidclient/badges/master/pipeline.svg</description>
-    </item>
-    <item>
-      <title>Obtainium (main)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-523534328-obtainium</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-523534328-obtainium</guid>
-      <pubDate>Tue, 01 Dec 2026 08:07:28 GMT</pubDate>
-      <category>web-template</category>
-      <description>Get Android app updates straight from the source. | Repo: ImranR98/Obtainium | Version: main | Asset: https://wiki.obtainium.imranr.dev/</description>
     </item>
   </channel>
 </rss>

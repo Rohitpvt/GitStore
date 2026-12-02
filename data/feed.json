@@ -6,6 +6,342 @@
   "description": "Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.",
   "items": [
     {
+      "id": "prod-881506708-roo-code",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-881506708-roo-code",
+      "external_url": "https://github.com/RooCodeInc/Roo-Code/releases/download/v3.54.0/roo-cline-3.54.0.vsix",
+      "title": "Roo-Code (v3.54.0)",
+      "summary": "Roo Code gives you a whole dev team of AI agents in your code editor.",
+      "image": "https://avatars.githubusercontent.com/u/211522643?v=4",
+      "date_published": "2026-12-02T17:07:36.102Z",
+      "authors": [
+        {
+          "name": "@RooCodeInc",
+          "url": "https://github.com/RooCodeInc"
+        }
+      ],
+      "tags": [
+        "plugin",
+        "plugin"
+      ],
+      "_gitstore": {
+        "repoOwner": "RooCodeInc",
+        "repoName": "Roo-Code",
+        "version": "v3.54.0",
+        "assetName": "roo-cline-3.54.0.vsix",
+        "stars": 24235,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-824874689-cline",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-824874689-cline",
+      "external_url": "https://github.com/cline/cline/releases/download/desktop-v0.0.51/Cline_0.0.51_x64-setup.exe",
+      "title": "cline (desktop-v0.0.51)",
+      "summary": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
+      "image": "https://avatars.githubusercontent.com/u/184127137?v=4",
+      "date_published": "2026-12-02T17:07:36.102Z",
+      "authors": [
+        {
+          "name": "@cline",
+          "url": "https://github.com/cline"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "cline",
+        "repoName": "cline",
+        "version": "desktop-v0.0.51",
+        "assetName": "Cline_0.0.51_x64-setup.exe",
+        "stars": 72038,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-644686905-continue",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-644686905-continue",
+      "external_url": "https://github.com/continuedev/continue/releases/download/v1.3.40-vscode/continue-alpine-x64-1.3.40.vsix",
+      "title": "continue (v1.3.40-vscode)",
+      "summary": "open-source coding agent",
+      "image": "https://avatars.githubusercontent.com/u/127876214?v=4",
+      "date_published": "2026-12-02T17:07:36.102Z",
+      "authors": [
+        {
+          "name": "@continuedev",
+          "url": "https://github.com/continuedev"
+        }
+      ],
+      "tags": [
+        "plugin",
+        "plugin"
+      ],
+      "_gitstore": {
+        "repoOwner": "continuedev",
+        "repoName": "continue",
+        "version": "v1.3.40-vscode",
+        "assetName": "continue-alpine-x64-1.3.40.vsix",
+        "stars": 36604,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-552661142-langchain",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain",
+      "external_url": "https://github.com/langchain-ai/langchain/releases/download/langchain-core%3D%3D1.8.5/langchain_core-1.8.5.tar.gz",
+      "title": "langchain (langchain-core==1.8.5)",
+      "summary": "The agent engineering platform.",
+      "image": "https://avatars.githubusercontent.com/u/126733545?v=4",
+      "date_published": "2026-12-02T17:07:36.102Z",
+      "authors": [
+        {
+          "name": "@langchain-ai",
+          "url": "https://github.com/langchain-ai"
+        }
+      ],
+      "tags": [
+        "agent-skill",
+        "ai-agent"
+      ],
+      "_gitstore": {
+        "repoOwner": "langchain-ai",
+        "repoName": "langchain",
+        "version": "langchain-core==1.8.5",
+        "assetName": "langchain_core-1.8.5.tar.gz",
+        "stars": 150299,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-193215554-n8n",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-193215554-n8n",
+      "external_url": "https://app.n8n.cloud/login",
+      "title": "n8n (master)",
+      "summary": "n8n – The Platform for AI Agents and Workflow Automation",
+      "image": "https://avatars.githubusercontent.com/n8n-io?size=160",
+      "date_published": "2026-12-02T17:07:36.102Z",
+      "authors": [
+        {
+          "name": "@n8n-io",
+          "url": "https://github.com/n8n-io"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "n8n-io",
+        "repoName": "n8n",
+        "version": "master",
+        "assetName": "https://app.n8n.cloud/login",
+        "stars": 212862,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-455229168-immich",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich",
+      "external_url": "https://github.com/immich-app/immich/releases/download/v3.4.2/app-x86_64-release.apk",
+      "title": "immich (v3.4.2)",
+      "summary": "High performance self-hosted photo and video management solution.",
+      "image": "https://avatars.githubusercontent.com/u/109746326?v=4",
+      "date_published": "2026-12-02T17:07:36.102Z",
+      "authors": [
+        {
+          "name": "@immich-app",
+          "url": "https://github.com/immich-app"
+        }
+      ],
+      "tags": [
+        "android-apk",
+        "android"
+      ],
+      "_gitstore": {
+        "repoOwner": "immich-app",
+        "repoName": "immich",
+        "version": "v3.4.2",
+        "assetName": "app-x86_64-release.apk",
+        "stars": 120707,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-778556932-desktop",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop",
+      "external_url": "https://github.com/zen-browser/desktop/releases/download/1.25b/zen.installer-arm64.exe",
+      "title": "desktop (1.25b)",
+      "summary": "Welcome to a calmer internet",
+      "image": "https://avatars.githubusercontent.com/u/165225155?v=4",
+      "date_published": "2026-12-02T17:07:36.102Z",
+      "authors": [
+        {
+          "name": "@zen-browser",
+          "url": "https://github.com/zen-browser"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "zen-browser",
+        "repoName": "desktop",
+        "version": "1.25b",
+        "assetName": "zen.installer-arm64.exe",
+        "stars": 46126,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-5736080-freecad",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-5736080-freecad",
+      "external_url": "https://github.com/FreeCAD/FreeCAD/releases/download/weekly-2026.12.02/FreeCAD_weekly-2026.12.02-Windows-x86_64-installer.exe",
+      "title": "FreeCAD (weekly-2026.12.02)",
+      "summary": "Official source code of FreeCAD, a free and opensource multiplatform 3D parametric modeler.",
+      "image": "https://avatars.githubusercontent.com/u/2306237?v=4",
+      "date_published": "2026-12-02T17:07:36.102Z",
+      "authors": [
+        {
+          "name": "@FreeCAD",
+          "url": "https://github.com/FreeCAD"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "FreeCAD",
+        "repoName": "FreeCAD",
+        "version": "weekly-2026.12.02",
+        "assetName": "FreeCAD_weekly-2026.12.02-Windows-x86_64-installer.exe",
+        "stars": 35979,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-43975673-krita",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-43975673-krita",
+      "external_url": "https://invent.kde.org/graphics/krita",
+      "title": "krita (master)",
+      "summary": "Krita is a free and open source cross-platform application that offers an end-to-end solution for creating digital art files from scratch bu",
+      "image": "https://avatars.githubusercontent.com/u/14312869?v=4",
+      "date_published": "2026-12-02T17:07:36.102Z",
+      "authors": [
+        {
+          "name": "@KDE",
+          "url": "https://github.com/KDE"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "KDE",
+        "repoName": "krita",
+        "version": "master",
+        "assetName": "https://invent.kde.org/graphics/krita",
+        "stars": 10861,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-79162682-joplin",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-79162682-joplin",
+      "external_url": "https://github.com/laurent22/joplin/releases/download/v3.8.4/Joplin-Setup-3.8.4-arm64.exe",
+      "title": "joplin (v3.8.4)",
+      "summary": "Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.",
+      "image": "https://avatars.githubusercontent.com/u/1285584?v=4",
+      "date_published": "2026-12-02T17:07:36.102Z",
+      "authors": [
+        {
+          "name": "@laurent22",
+          "url": "https://github.com/laurent22"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "laurent22",
+        "repoName": "joplin",
+        "version": "v3.8.4",
+        "assetName": "Joplin-Setup-3.8.4-arm64.exe",
+        "stars": 57453,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-578822531-localsend",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-578822531-localsend",
+      "external_url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-windows-x86-64.exe",
+      "title": "localsend (v1.19.0)",
+      "summary": "An open-source cross-platform alternative to AirDrop",
+      "image": "https://avatars.githubusercontent.com/u/120677616?v=4",
+      "date_published": "2026-12-02T17:07:36.102Z",
+      "authors": [
+        {
+          "name": "@localsend",
+          "url": "https://github.com/localsend"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "localsend",
+        "repoName": "localsend",
+        "version": "v1.19.0",
+        "assetName": "LocalSend-1.19.0-windows-x86-64.exe",
+        "stars": 101927,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-213916896-blender",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-213916896-blender",
+      "external_url": "https://developer.blender.org/docs/handbook/contributing/using_git/#github-mirror",
+      "title": "blender (main)",
+      "summary": "Official mirror of Blender",
+      "image": "https://avatars.githubusercontent.com/u/52924476?v=4",
+      "date_published": "2026-12-02T17:07:36.102Z",
+      "authors": [
+        {
+          "name": "@blender",
+          "url": "https://github.com/blender"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "blender",
+        "repoName": "blender",
+        "version": "main",
+        "assetName": "https://developer.blender.org/docs/handbook/contributing/using_git/#github-mirror",
+        "stars": 22938,
+        "starDelta7d": 0,
+        "verifiedOwner": false
+      }
+    },
+    {
       "id": "prod-13233158-obs-studio",
       "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-13233158-obs-studio",
       "external_url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe",
@@ -1065,342 +1401,6 @@
         "version": "main",
         "assetName": "source-archive.zip",
         "stars": 156888,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1061953414-skills",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1061953414-skills",
-      "external_url": "https://github.com/anthropics/skills/archive/refs/heads/main.zip",
-      "title": "skills (main)",
-      "summary": "Public repository for Agent Skills",
-      "image": "https://avatars.githubusercontent.com/u/76263028?v=4",
-      "date_published": "2026-12-01T07:47:32.033Z",
-      "authors": [
-        {
-          "name": "@anthropics",
-          "url": "https://github.com/anthropics"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "anthropics",
-        "repoName": "skills",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 203175,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1073224795-superpowers",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1073224795-superpowers",
-      "external_url": "https://github.com/obra/superpowers/archive/refs/heads/main.zip",
-      "title": "superpowers (main)",
-      "summary": "An agentic skills framework & software development methodology that works.",
-      "image": "https://avatars.githubusercontent.com/u/45416?v=4",
-      "date_published": "2026-12-01T07:47:32.033Z",
-      "authors": [
-        {
-          "name": "@obra",
-          "url": "https://github.com/obra"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "obra",
-        "repoName": "superpowers",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 330762,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1148788086-skills",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1148788086-skills",
-      "external_url": "https://github.com/mattpocock/skills/archive/refs/heads/main.zip",
-      "title": "skills (main)",
-      "summary": "Skills for Real Engineers. Straight from my .agents directory.",
-      "image": "https://avatars.githubusercontent.com/u/28293365?v=4",
-      "date_published": "2026-12-01T07:47:32.033Z",
-      "authors": [
-        {
-          "name": "@mattpocock",
-          "url": "https://github.com/mattpocock"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "mattpocock",
-        "repoName": "skills",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 337053,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1439406376-gitstore",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1439406376-gitstore",
-      "external_url": "https://rohitpvt.github.io/GitStore/",
-      "title": "GitStore (main)",
-      "summary": "A Play Store–grade storefront for GitHub Releases, AI Agent Skills, and Plugins — hosted 100% on GitHub Pages with a $0/month Firebase + Git",
-      "image": "https://avatars.githubusercontent.com/u/78869336?v=4",
-      "date_published": "2026-11-29T19:27:29.347Z",
-      "authors": [
-        {
-          "name": "@Rohitpvt",
-          "url": "https://github.com/Rohitpvt"
-        }
-      ],
-      "tags": [
-        "web-template",
-        "web"
-      ],
-      "_gitstore": {
-        "repoOwner": "Rohitpvt",
-        "repoName": "GitStore",
-        "version": "main",
-        "assetName": "https://rohitpvt.github.io/GitStore/",
-        "stars": 0,
-        "starDelta7d": 0,
-        "verifiedOwner": true
-      }
-    },
-    {
-      "id": "prod-1182081931-understand-anything",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1182081931-understand-anything",
-      "external_url": "https://github.com/Egonex-AI/Understand-Anything/releases/download/v2.9.8/understand-anything-viewer.tgz",
-      "title": "Understand-Anything (v2.9.8)",
-      "summary": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about.",
-      "image": "https://avatars.githubusercontent.com/u/257477979?v=4",
-      "date_published": "2026-11-29T19:27:29.347Z",
-      "authors": [
-        {
-          "name": "@Egonex-AI",
-          "url": "https://github.com/Egonex-AI"
-        }
-      ],
-      "tags": [
-        "desktop-app",
-        "windows"
-      ],
-      "_gitstore": {
-        "repoOwner": "Egonex-AI",
-        "repoName": "Understand-Anything",
-        "version": "v2.9.8",
-        "assetName": "understand-anything-viewer.tgz",
-        "stars": 95090,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1158722119-agent-skills",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1158722119-agent-skills",
-      "external_url": "https://github.com/addyosmani/agent-skills/archive/refs/heads/main.zip",
-      "title": "agent-skills (main)",
-      "summary": "Production-grade engineering skills for AI coding agents.",
-      "image": "https://avatars.githubusercontent.com/u/110953?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@addyosmani",
-          "url": "https://github.com/addyosmani"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "addyosmani",
-        "repoName": "agent-skills",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 121817,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1142983825-andrej-karpathy-skills",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1142983825-andrej-karpathy-skills",
-      "external_url": "https://github.com/multica-ai/andrej-karpathy-skills/archive/refs/heads/main.zip",
-      "title": "andrej-karpathy-skills (main)",
-      "summary": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
-      "image": "https://avatars.githubusercontent.com/u/254743058?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@multica-ai",
-          "url": "https://github.com/multica-ai"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "multica-ai",
-        "repoName": "andrej-karpathy-skills",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 237782,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1433651946-skills",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1433651946-skills",
-      "external_url": "https://github.com/caldoai/skills/archive/refs/heads/main.zip",
-      "title": "skills (main)",
-      "summary": "Caldo's skills",
-      "image": "https://avatars.githubusercontent.com/u/334614683?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@caldoai",
-          "url": "https://github.com/caldoai"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "caldoai",
-        "repoName": "skills",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 1610,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1212769188-diagram-design",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1212769188-diagram-design",
-      "external_url": "https://github.com/cathrynlavery/diagram-design/archive/refs/heads/main.zip",
-      "title": "diagram-design (main)",
-      "summary": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML",
-      "image": "https://avatars.githubusercontent.com/u/50469282?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@cathrynlavery",
-          "url": "https://github.com/cathrynlavery"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "cathrynlavery",
-        "repoName": "diagram-design",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 77040,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1154880547-agent-skills",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1154880547-agent-skills",
-      "external_url": "https://github.com/firebase/agent-skills/archive/refs/heads/main.zip",
-      "title": "agent-skills (main)",
-      "summary": "Agent Skills for Firebase",
-      "image": "https://avatars.githubusercontent.com/u/1335026?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@firebase",
-          "url": "https://github.com/firebase"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "firebase",
-        "repoName": "agent-skills",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 533,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1151113612-gemini-skills",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1151113612-gemini-skills",
-      "external_url": "https://github.com/google-gemini/gemini-skills/archive/refs/heads/main.zip",
-      "title": "gemini-skills (main)",
-      "summary": "Skills for the Gemini API, SDK and model/agent interactions",
-      "image": "https://avatars.githubusercontent.com/u/161781182?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@google-gemini",
-          "url": "https://github.com/google-gemini"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "google-gemini",
-        "repoName": "gemini-skills",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 5005,
-        "starDelta7d": 0,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1222917575-hallmark",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1222917575-hallmark",
-      "external_url": "https://github.com/Nutlope/hallmark/archive/refs/heads/main.zip",
-      "title": "hallmark (main)",
-      "summary": "Anti-AI-slop design skill for Claude Code, Cursor, and Codex.",
-      "image": "https://avatars.githubusercontent.com/u/63742054?v=4",
-      "date_published": "2026-11-29T18:07:29.456Z",
-      "authors": [
-        {
-          "name": "@Nutlope",
-          "url": "https://github.com/Nutlope"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "Nutlope",
-        "repoName": "hallmark",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 64243,
         "starDelta7d": 0,
         "verifiedOwner": false
       }

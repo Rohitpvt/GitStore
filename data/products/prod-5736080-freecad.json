@@ -1,0 +1,39 @@
+{
+  "id": "prod-5736080-freecad",
+  "slug": "freecad",
+  "displayName": "FreeCAD",
+  "tagline": "Official source code of FreeCAD, a free and opensource multiplatform 3D parametric modeler.",
+  "category": "desktop-app",
+  "platforms": [
+    "windows"
+  ],
+  "version": "weekly-2026.12.02",
+  "assetName": "FreeCAD_weekly-2026.12.02-Windows-x86_64-installer.exe",
+  "repoOwner": "FreeCAD",
+  "repoName": "FreeCAD",
+  "repoUrl": "https://github.com/FreeCAD/FreeCAD",
+  "downloadUrl": "https://github.com/FreeCAD/FreeCAD/releases/download/weekly-2026.12.02/FreeCAD_weekly-2026.12.02-Windows-x86_64-installer.exe",
+  "iconUrl": "https://avatars.githubusercontent.com/u/2306237?v=4",
+  "featured": false,
+  "verifiedOwner": false,
+  "stars": 35979,
+  "pushedAt": "2026-12-02T16:34:42Z",
+  "topics": [
+    "3d",
+    "3d-printing",
+    "architecture",
+    "bim",
+    "cad",
+    "cam",
+    "civil-engineering",
+    "coin"
+  ],
+  "publishedAt": "2026-12-02T17:07:36.102Z",
+  "description": "Your own 3D Parametric Modeler\n\nGit repository •\n\nhttps://github.com/freecad/freecad/releases/latest https://crowdin.com/project/freecad\n\n**Freedom to build what you want**  FreeCAD is an open-source parametric 3D\n\nmodeler for designing real-life objects of any size. Parametric modeling lets\n\nyou modify a design by changing parameters in its model history.\n\n**Create 3D from 2D and back** FreeCAD lets you sketch geometry-constrained\n\n2D shapes and use them as a base to build other objects. It also provides tools",
+  "assetSizeBytes": 448617968,
+  "sha256": "a2c6847b09fbb277ce1ed957cc47d5dd0b8210ca5bb10cceac3ee276bcb9c338",
+  "releaseNotes": "> [!IMPORTANT]\n> Bleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment.\n\n**Changes since last weekly:** https://github.com/FreeCAD/FreeCAD/compare/weekly-2026.11.25...weekly-2026.12.02\n\n### How-to use\n\n1. Download the appropriate asset for your OS below\n2. Unpack the bundle to any folder on your system\n3. Launch the application\n    - **Windows**\n    Run `\\bin\\freecad.exe` in the extracted directory\n    - **macOS**\n    Launch `/FreeCAD.app` in the extracted directory\n    - **Linux**\n    Open the `*.AppImage`",
+  "promoImages": [
+    "https://d322cqt584bo4o.cloudfront.net/freecad/localized.svg"
+  ]
+}
