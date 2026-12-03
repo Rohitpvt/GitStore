@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/11260967?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 60077,
-  "pushedAt": "2026-12-01T19:18:42Z",
+  "stars": 60212,
+  "pushedAt": "2026-12-02T20:52:11Z",
   "topics": [
     "browser",
     "chrome",
@@ -34,13 +34,17 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 0,
+  "starDelta7d": 135,
   "releaseDownloads": 0,
-  "trendingScore": 39.11,
+  "trendingScore": 444.12,
   "starsHistory": [
     {
       "date": "2026-12-01",
       "stars": 60077
+    },
+    {
+      "date": "2026-12-03",
+      "stars": 60212
     }
   ]
 }

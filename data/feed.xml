@@ -6,7 +6,23 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 17:07:36 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:32:01 GMT</lastBuildDate>
+    <item>
+      <title>gemini-cli (v0.72.0)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
+      <pubDate>Thu, 03 Dec 2026 00:32:01 GMT</pubDate>
+      <category>plugin</category>
+      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.72.0 | Asset: gemini-cli-bundle.zip</description>
+    </item>
+    <item>
+      <title>graphify (v0.9.125)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</guid>
+      <pubDate>Thu, 03 Dec 2026 00:32:01 GMT</pubDate>
+      <category>plugin</category>
+      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.125 | Asset: graphify-self-graph.tar.gz</description>
+    </item>
     <item>
       <title>Roo-Code (v3.54.0)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-881506708-roo-code</link>
@@ -224,28 +240,12 @@
       <description>A feature-rich command-line audio/video downloader | Repo: yt-dlp/yt-dlp | Version: 2026.11.23 | Asset: yt-dlp.exe</description>
     </item>
     <item>
-      <title>gemini-cli (v0.71.1)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
-      <pubDate>Tue, 01 Dec 2026 19:20:06 GMT</pubDate>
-      <category>plugin</category>
-      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.71.1 | Asset: gemini-cli-bundle.zip</description>
-    </item>
-    <item>
       <title>context7 (mcpb-v4.9.2)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
       <pubDate>Tue, 01 Dec 2026 19:20:06 GMT</pubDate>
       <category>desktop-app</category>
       <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.2 | Asset: context7.mcpb</description>
-    </item>
-    <item>
-      <title>agent-skills (main)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1112540808-agent-skills</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1112540808-agent-skills</guid>
-      <pubDate>Tue, 01 Dec 2026 16:27:32 GMT</pubDate>
-      <category>agent-skill</category>
-      <description>Vercel&#39;s official collection of agent skills | Repo: vercel-labs/agent-skills | Version: main | Asset: deploy-to-vercel.md</description>
     </item>
   </channel>
 </rss>

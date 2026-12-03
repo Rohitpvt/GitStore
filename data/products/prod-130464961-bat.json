@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/4209276?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 61693,
-  "pushedAt": "2026-12-01T18:40:02Z",
+  "stars": 61704,
+  "pushedAt": "2026-12-02T18:01:27Z",
   "topics": [
     "cli",
     "command-line",
@@ -37,5 +37,14 @@
     "https://imgur.com/rGsdnDe.png",
     "https://i.imgur.com/2lSW4RE.png",
     "https://i.imgur.com/WndGp9H.png"
+  ],
+  "starDelta7d": 0,
+  "releaseDownloads": 2802029,
+  "trendingScore": 71.4,
+  "starsHistory": [
+    {
+      "date": "2026-12-03",
+      "stars": 61704
+    }
   ]
 }

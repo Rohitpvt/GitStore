@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/109746326?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 120707,
-  "pushedAt": "2026-12-02T17:04:50Z",
+  "stars": 120736,
+  "pushedAt": "2026-12-02T23:51:37Z",
   "topics": [
     "backup-tool",
     "flutter",
@@ -35,5 +35,14 @@
   "releaseNotes": "Some more bug fixes and a new FUTO Backups version in this one!\r\n\r\n## What's Changed\r\n### 🐛 Bug fixes\r\n* fix(web): prevent duplicate combobox keys on unknown camera make by @abdul-karim-mia in https://github.com/immich-app/immich/pull/33189\r\n* fix(web): hide slideshow play/pause without autoplay by @jrasm91 in https://github.com/immich-app/immich/pull/33219\r\n* fix: filename alignment detail panel by @danieldietzler in https://github.com/immich-app/immich/pull/33240\r\n* fix(web): hash external styles for csp by @bo0tzz in https://github.com/immich-app/immich/pull/33275\r\n* fix: integrity report downloads by @danieldietzler in https://github.com/immich-app/immich/pull/33239\r\n* fix: prometheus exporter listening by @danieldietzler in https://github.com/immich-app/immich/pull/33450\r\n* fix(server): drop range=pc on vaapi by @mertalev in https://github.com/immich-app/immich/pull/33262\r\n\r\n## New Contributors\r\n* @abdul-karim-mia made their first contribution in https://github.com/immich-app/immich/pull/33189\r\n\r\n**Full Changelog**: https://github.com/immich-app/immich/compare/v3.4.1...v3.4.2",
   "promoImages": [
     "https://repobeats.axiom.co/api/embed/9e86d9dc3ddd137161f2f6d2e758d7863b1789cb.svg"
+  ],
+  "starDelta7d": 0,
+  "releaseDownloads": 299417,
+  "trendingScore": 67.71,
+  "starsHistory": [
+    {
+      "date": "2026-12-03",
+      "stars": 120736
+    }
   ]
 }

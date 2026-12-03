@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 150299,
-  "pushedAt": "2026-12-02T08:46:49Z",
+  "stars": 150315,
+  "pushedAt": "2026-12-02T21:38:35Z",
   "topics": [
     "agents",
     "ai",
@@ -33,5 +33,14 @@
   "assetSizeBytes": 1026333,
   "sha256": "f0391367c1058ccec34dc248238415d8fccfa42db1727b937357888ff1da75cb",
   "releaseNotes": "Changes since langchain-core==1.8.4\n\nrelease(core): 1.8.5 (#42103)\nfix(core): reuse provider message id on later stream chunks (#42050)\ndocs(core): clarify v3 runtime warning behavior (#42040)\ndocs(core): clarify supported streaming event APIs (#42038)\nrelease(standard-tests): 1.2.0 (#41996)\nrelease(text-splitters): 1.2.0 (#41998)\nchore(deps): bump mistune from 3.3.3 to 3.3.4 in /libs/core (#41968)",
-  "promoImages": []
+  "promoImages": [],
+  "starDelta7d": 0,
+  "releaseDownloads": 177,
+  "trendingScore": 51.96,
+  "starsHistory": [
+    {
+      "date": "2026-12-03",
+      "stars": 150315
+    }
+  ]
 }

@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/161781182?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 5005,
-  "pushedAt": "2026-11-19T17:07:10Z",
+  "stars": 5024,
+  "pushedAt": "2026-12-02T17:16:41Z",
   "topics": [
     "gemini",
     "gemini-api",
@@ -29,13 +29,17 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 0,
+  "starDelta7d": 19,
   "releaseDownloads": 0,
-  "trendingScore": 22.8,
+  "trendingScore": 91.8,
   "starsHistory": [
     {
       "date": "2026-12-01",
       "stars": 5005
+    },
+    {
+      "date": "2026-12-03",
+      "stars": 5024
     }
   ]
 }

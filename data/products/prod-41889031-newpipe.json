@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/TeamNewPipe?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 41060,
+  "stars": 41082,
   "pushedAt": "2026-12-01T09:58:01Z",
   "topics": [
     "4k",
@@ -34,13 +34,17 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 0,
+  "starDelta7d": 22,
   "releaseDownloads": 0,
-  "trendingScore": 38.45,
+  "trendingScore": 104.45,
   "starsHistory": [
     {
       "date": "2026-12-01",
       "stars": 41060
+    },
+    {
+      "date": "2026-12-03",
+      "stars": 41082
     }
   ]
 }

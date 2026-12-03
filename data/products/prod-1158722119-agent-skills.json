@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/110953?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 121817,
+  "stars": 122127,
   "pushedAt": "2026-11-24T07:11:17Z",
   "topics": [
     "agent-skills",
@@ -34,13 +34,17 @@
   "promoImages": [
     "https://addyosmani.com/assets/images/addys-agent-skills.jpg"
   ],
-  "starDelta7d": 0,
+  "starDelta7d": 310,
   "releaseDownloads": 0,
-  "trendingScore": 28.34,
+  "trendingScore": 958.35,
   "starsHistory": [
     {
       "date": "2026-12-01",
       "stars": 121817
+    },
+    {
+      "date": "2026-12-03",
+      "stars": 122127
     }
   ]
 }

@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/2306237?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 35979,
-  "pushedAt": "2026-12-02T16:34:42Z",
+  "stars": 35985,
+  "pushedAt": "2026-12-02T19:49:31Z",
   "topics": [
     "3d",
     "3d-printing",
@@ -35,5 +35,14 @@
   "releaseNotes": "> [!IMPORTANT]\n> Bleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment.\n\n**Changes since last weekly:** https://github.com/FreeCAD/FreeCAD/compare/weekly-2026.11.25...weekly-2026.12.02\n\n### How-to use\n\n1. Download the appropriate asset for your OS below\n2. Unpack the bundle to any folder on your system\n3. Launch the application\n    - **Windows**\n    Run `\\bin\\freecad.exe` in the extracted directory\n    - **macOS**\n    Launch `/FreeCAD.app` in the extracted directory\n    - **Linux**\n    Open the `*.AppImage`",
   "promoImages": [
     "https://d322cqt584bo4o.cloudfront.net/freecad/localized.svg"
+  ],
+  "starDelta7d": 0,
+  "releaseDownloads": 16971,
+  "trendingScore": 59.37,
+  "starsHistory": [
+    {
+      "date": "2026-12-03",
+      "stars": 35985
+    }
   ]
 }

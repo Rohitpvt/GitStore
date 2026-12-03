@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/79589310?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 212232,
-  "pushedAt": "2026-12-02T01:12:29Z",
+  "stars": 212449,
+  "pushedAt": "2026-12-02T23:15:54Z",
   "topics": [
     "cli",
     "downloader",
@@ -34,5 +34,14 @@
   "releaseNotes": "[![Installation](https://img.shields.io/badge/-Which%20file%20to%20download%3F-white.svg?style=for-the-badge)](https://github.com/yt-dlp/yt-dlp#installation \"Installation instructions\") [![Discord](https://img.shields.io/discord/807245652072857610?color=blue&labelColor=555555&label=&logo=discord&style=for-the-badge)](https://discord.gg/H5MNcFW63r \"Discord\") [![Donate](https://img.shields.io/badge/_-Donate-red.svg?logo=githubsponsors&labelColor=555555&style=for-the-badge)](https://github.com/yt-dlp/yt-dlp/blob/master/Maintainers.md#maintainers \"Donate\") [![Documentation](https://img.shields.io/badge/-Docs-brightgreen.svg?style=for-the-badge&logo=GitBook&labelColor=555555)](https://github.com/yt-dlp/yt-dlp/tree/2026.11.23#readme \"Documentation\") [![Nightly](https://img.shields.io/badge/Nightly%20builds-purple.svg?style=for-the-badge)](https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/latest \"Nightly builds\") [![Master](https://img.shields.io/badge/Master%20builds-lightblue.svg?style=for-the-badge)](https://github.com/yt-dlp/yt-dlp-master-builds/releases/latest \"Master builds\")\n\n#### A description of the various files is in the [README](https://github.com/yt-dlp/yt-dlp#release-files)\n\nThe zipimport Unix executable and release tarball contain code licensed under ISC and MIT. The PyInstaller-bundled executables are subject to these and other licenses, all of which are compiled in [THIRD_PARTY_LICENSES.txt](https://github.com/yt-dlp/yt-dlp/blob/6f73a8d1664a58cdef8c25f01ffb5ab9cf730408/THIRD_PARTY_LICENSES.txt)\n\n---\n\n<details><summary><h3>Changelog</h3></summary>\n\n\n#### Core changes\n- **utils**\n    - `find_xpath_attr`: [Support quotes in attribute values](https://github.com/yt-dlp/yt-dlp/commit/1507b26936b46d8613b3df197184a1fa1530afac) ([#17857](https://github.com/yt-dlp/yt-dlp/issues/17857)) by [doe1080](https://github.com/doe1080)\n    - `random_user_agent`: [Bump version range 145-151 => 151-157](https://github.com/yt-dlp/yt-dlp/commit/d432ab87485473de88f31c696c17815fb2983269) ([#17930](https://github.com/yt-dlp/yt-dlp/issues/17930)) by [dlp-bot](https://github.com/dlp-bot)\n\n#### Extractor changes\n- **arte**: [Fix subtitles extraction](https://github.com/yt-dlp/yt-dlp/commit/49b0a3fc79cc2a430abc7880855906346484685d) ([#17675](https://github.com/yt-dlp/yt-dlp/issues/17675)) by [BlackBadPinguin](https://github.com/BlackBadPinguin)\n- **drtv**\n    - [Fix extractor](https://github.com/yt-dlp/yt-dlp/commit/bd9f2b8779ed5d791c04f9f69584b006e784b527) ([#17980](https://github.com/yt-dlp/yt-dlp/issues/17980)) by [almx](https://github.com/almx)\n    - [Fix timestamp extraction](https://github.com/yt-dlp/yt-dlp/commit/0107be4416b40ee00b56d9dfc926652651158aeb) ([#15525](https://github.com/yt-dlp/yt-dlp/issues/15525)) by [andersgb1](https://github.com/andersgb1)\n- **duoplay**: [Fix extractor](https://github.com/yt-dlp/yt-dlp/commit/3b737b81cf0a8b47653fe3efe3f740fbe047122f) ([#18119](https://github.com/yt-dlp/yt-dlp/issues/18119)) by [LillieH1000](https://github.com/LillieH1000)\n- **facebook**\n    - [Detect age-restricted content](https://github.com/yt-dlp/yt-dlp/commit/8f9e23a47eb68816a639096aecfb9d802f83c0a5) ([#18055](https://github.com/yt-dlp/yt-dlp/issues/18055)) by [bashonly](https://github.com/bashonly), [ruben1PvP](https://github.com/ruben1PvP)\n    - [Improve error messages](https://github.com/yt-dlp/yt-dlp/commit/a38fc9a11f9dc519964ea710225ec1944c6444e0) ([#18083](https://github.com/yt-dlp/yt-dlp/issues/18083)) by [ruben1PvP](https://github.com/ruben1PvP)\n- **la7play.it**: [Fix extractor](https://github.com/yt-dlp/yt-dlp/commit/91361cca6ed4313d4ff5516cf150512da6209ba2) ([#17978](https://github.com/yt-dlp/yt-dlp/issues/17978)) by [InvalidUsernameException](https://github.com/InvalidUsernameException)\n- **screenrec**: [Fix extractor](https://github.com/yt-dlp/yt-dlp/commit/01c58db00f12855d2f6ac809c7120eb81bb215f7) ([#18087](https://github.com/yt-dlp/yt-dlp/issues/18087)) by [LillieH1000](https://github.com/LillieH1000)\n- **servus**: [",
   "promoImages": [
     "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/.github/banner.svg"
+  ],
+  "starDelta7d": 0,
+  "releaseDownloads": 40343390,
+  "trendingScore": 79.34,
+  "starsHistory": [
+    {
+      "date": "2026-12-03",
+      "stars": 212449
+    }
   ]
 }

@@ -7,17 +7,17 @@
   "platforms": [
     "plugin"
   ],
-  "version": "v0.71.1",
+  "version": "v0.72.0",
   "assetName": "gemini-cli-bundle.zip",
   "repoOwner": "google-gemini",
   "repoName": "gemini-cli",
   "repoUrl": "https://github.com/google-gemini/gemini-cli",
-  "downloadUrl": "https://github.com/google-gemini/gemini-cli/releases/download/v0.71.1/gemini-cli-bundle.zip",
+  "downloadUrl": "https://github.com/google-gemini/gemini-cli/releases/download/v0.72.0/gemini-cli-bundle.zip",
   "iconUrl": "https://avatars.githubusercontent.com/u/161781182?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 109497,
-  "pushedAt": "2026-12-01T19:08:02Z",
+  "stars": 109531,
+  "pushedAt": "2026-12-02T18:58:35Z",
   "topics": [
     "ai",
     "ai-agents",
@@ -27,19 +27,23 @@
     "mcp-client",
     "mcp-server"
   ],
-  "publishedAt": "2026-12-01T19:20:06.057Z",
+  "publishedAt": "2026-12-03T00:32:01.877Z",
   "description": "https://github.com/google-gemini/gemini-cli/actions/workflows/ci.yml\n\nhttps://github.com/google-gemini/gemini-cli/actions/workflows/chained_e2e.yml\n\nhttps://www.npmjs.com/package/@google/gemini-cli\n\nhttps://github.com/google-gemini/gemini-cli/blob/main/LICENSE\n\nhttps://codewiki.google/github.com/google-gemini/gemini-cli?utm_source=badge&utm_medium=github&utm_campaign=github.com/google-gemini/gemini-cli\n\n**Read before installing — Gemini CLI status & tool guide**\n\n- **Enterprise Code Assist only:** Designed for **Gemini Code Assist Standard / Enterprise** licenses and **Code Assist for GitHub** on Google Cloud (your access remains unchanged).\n\n- **No free tier or Google AI plans:** Free individual access and **Google AI Pro / Ultra** (Google One) moved to Antigravity CLI on June 18, 2026 (transition post).",
-  "assetSizeBytes": 25418426,
-  "sha256": "2761ebcdf6a0e5610e80a6541596ba9c71cdcf13ce837f3a7cba8c3763ff7f62",
-  "releaseNotes": "## What's Changed\n* fix(patch): cherry-pick aafdfdf to release/v0.71.0-pr-30420 to patch version v0.71.0 and create version 0.71.1 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30429\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.71.0...v0.71.1",
+  "assetSizeBytes": 21273638,
+  "sha256": "f0493ada7715625007e303e43991a035cf7f25fc22d2da39d9e0e1ad383d1454",
+  "releaseNotes": "## What's Changed\n* Changelog for v0.70.0 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30380\n* fix(core): handle nested .gitignore negations under dir/** patterns by @urielefrenvirtusa in https://github.com/google-gemini/gemini-cli/pull/30370\n* fix(cli): expand Windows home-relative paths using tilde and backslash by @urielefrenvirtusa in https://github.com/google-gemini/gemini-cli/pull/30376\n* fix(cli): resume most recently active session instead of most recently started by @urielefrenvirtusa in https://github.com/google-gemini/gemini-cli/pull/30389\n* fix(a2a-server): enforce bearer token authentication and request input validation by @diegogodinezr in https://github.com/google-gemini/gemini-cli/pull/30420\n* fix(patch): cherry-pick 14459de to release/v0.72.0-preview.0-pr-30390 to patch version v0.72.0-preview.0 and create version 0.72.0-preview.1 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30565\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.71.1...v0.72.0",
   "promoImages": [],
-  "starDelta7d": 0,
-  "releaseDownloads": 2546,
-  "trendingScore": 57.19,
+  "starDelta7d": 34,
+  "releaseDownloads": 407,
+  "trendingScore": 155.21,
   "starsHistory": [
     {
       "date": "2026-12-01",
       "stars": 109497
+    },
+    {
+      "date": "2026-12-03",
+      "stars": 109531
     }
   ]
 }

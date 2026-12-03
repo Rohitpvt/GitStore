@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/74989412?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 65750,
-  "pushedAt": "2026-12-01T14:02:22Z",
+  "stars": 65798,
+  "pushedAt": "2026-12-02T14:42:51Z",
   "topics": [
     "llm",
     "mcp",
@@ -32,13 +32,17 @@
   "promoImages": [
     "https://github.com/upstash/context7/blob/master/public/cover.png?raw=true"
   ],
-  "starDelta7d": 0,
-  "releaseDownloads": 54,
-  "trendingScore": 47.97,
+  "starDelta7d": 48,
+  "releaseDownloads": 61,
+  "trendingScore": 192.23,
   "starsHistory": [
     {
       "date": "2026-12-01",
       "stars": 65750
+    },
+    {
+      "date": "2026-12-03",
+      "stars": 65798
     }
   ]
 }
