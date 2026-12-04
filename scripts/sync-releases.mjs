@@ -195,6 +195,10 @@ async function main() {
         product.pushedAt = pushedAt;
 
         detail.stars = currentStars;
+        detail.forks = repoData?.forks_count ?? detail.forks ?? 0;
+        detail.language = repoData?.language || detail.language || "N/A";
+        detail.license = repoData?.license?.spdx_id || detail.license || "NONE";
+        detail.openIssues = repoData?.open_issues_count ?? detail.openIssues ?? 0;
         detail.starDelta7d = starDelta7d;
         detail.releaseDownloads = releaseDownloads;
         detail.trendingScore = trendingScore;

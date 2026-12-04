@@ -146,13 +146,13 @@
                   ${platforms}
                 </div>
 
-                <!-- Repository Telemetry Strip (populated live from GitHub API) -->
+                <!-- Repository Telemetry Strip (pre-filled from static manifest, enriched live from GitHub API) -->
                 <div id="repo-telemetry" class="system-strip" style="margin-top:0; margin-bottom:24px; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));">
-                  <div class="stat-tile"><div class="tech-label">STARS</div><div id="gh-stars" class="stat-tile-value text-green" style="font-size:1.25rem;">--</div></div>
-                  <div class="stat-tile"><div class="tech-label">FORKS</div><div id="gh-forks" class="stat-tile-value text-cyan" style="font-size:1.25rem;">--</div></div>
-                  <div class="stat-tile"><div class="tech-label">LANGUAGE</div><div id="gh-lang" class="stat-tile-value" style="font-size:1.1rem; margin-top:4px;">--</div></div>
-                  <div class="stat-tile"><div class="tech-label">LICENSE</div><div id="gh-license" class="stat-tile-value" style="font-size:1.1rem; margin-top:4px;">--</div></div>
-                  <div class="stat-tile"><div class="tech-label">ISSUES</div><div id="gh-issues" class="stat-tile-value text-pink" style="font-size:1.25rem;">--</div></div>
+                  <div class="stat-tile"><div class="tech-label">STARS</div><div id="gh-stars" class="stat-tile-value text-green" style="font-size:1.25rem;">${typeof p.stars === "number" ? escapeHtml(p.stars) : "--"}</div></div>
+                  <div class="stat-tile"><div class="tech-label">FORKS</div><div id="gh-forks" class="stat-tile-value text-cyan" style="font-size:1.25rem;">${typeof p.forks === "number" ? escapeHtml(p.forks) : "--"}</div></div>
+                  <div class="stat-tile"><div class="tech-label">LANGUAGE</div><div id="gh-lang" class="stat-tile-value" style="font-size:1.1rem; margin-top:4px;">${p.language ? escapeHtml(p.language) : "--"}</div></div>
+                  <div class="stat-tile"><div class="tech-label">LICENSE</div><div id="gh-license" class="stat-tile-value" style="font-size:1.1rem; margin-top:4px;">${p.license ? escapeHtml(p.license) : "--"}</div></div>
+                  <div class="stat-tile"><div class="tech-label">ISSUES</div><div id="gh-issues" class="stat-tile-value text-pink" style="font-size:1.25rem;">${typeof p.openIssues === "number" ? escapeHtml(p.openIssues) : "--"}</div></div>
                 </div>
 
                 <div class="readme-box">
@@ -196,7 +196,7 @@
                   </div>
                   <div style="display:flex; justify-content:space-between;">
                     <span class="text-muted">Updated</span>
-                    <span id="gh-updated">--</span>
+                    <span id="gh-updated">${p.pushedAt ? escapeHtml(new Date(p.pushedAt).toLocaleDateString()) : "--"}</span>
                   </div>
                   ${p.sha256 ? `
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding-top:10px; border-top:1px dashed var(--glass-border);">

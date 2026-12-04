@@ -329,6 +329,10 @@ async function main() {
       const productDetail = {
         ...productSummary,
         description: String(sub.productData?.description || productSummary.tagline).slice(0, 5000),
+        forks: verified.repoData.forks_count ?? 0,
+        language: verified.repoData.language || "N/A",
+        license: verified.repoData.license?.spdx_id || "NONE",
+        openIssues: verified.repoData.open_issues_count ?? 0,
         assetSizeBytes: verified.assetSizeBytes,
         sha256: verified.sha256 || null,
         releaseNotes: verified.releaseNotes || "",
