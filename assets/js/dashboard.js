@@ -67,6 +67,21 @@ export function getNextBatchCountdown(now = new Date()) {
   const utcMin = now.getUTCMinutes();
   const utcSec = now.getUTCSeconds();
 
+  // Compute the most recent scheduled slot time (in ms)
+  const prevSlot = [...slots].reverse().find((m) => m <= utcMin);
+  const lastSlotDate = new Date(now);
+  if (prevSlot !== undefined) {
+    lastSlotDate.setUTCMinutes(prevSlot, 0, 0);
+  } else {
+    lastSlotDate.setUTCHours(now.getUTCHours() - 1, 47, 0, 0);
+  }
+  const sinceLastSlotSec = Math.floor((now.getTime() - lastSlotDate.getTime()) / 1000);
+  const lastRunMs = liveRunState.updatedAt ? Date.parse(liveRunState.updatedAt) : 0;
+  const awaitingCurrentSlot =
+    sinceLastSlotSec >= 0 &&
+    sinceLastSlotSec < 300 &&
+    lastRunMs < lastSlotDate.getTime();
+
   const next = new Date(now);
   const nextSlot = slots.find((m) => m > utcMin || (m === utcMin && utcSec === 0));
 
@@ -79,13 +94,13 @@ export function getNextBatchCountdown(now = new Date()) {
   const diffSec = Math.max(0, Math.floor((next.getTime() - now.getTime()) / 1000));
   const mins = String(Math.floor(diffSec / 60)).padStart(2, "0");
   const secs = String(diffSec % 60).padStart(2, "0");
-  const isDeploying = Boolean(liveRunState.isRunning);
+  const isDeploying = Boolean(liveRunState.isRunning || awaitingCurrentSlot);
 
   return {
     isDeploying,
     formatted: isDeploying ? "DEPLOYING..." : `${mins}:${secs}`,
     targetLocalTime: isDeploying
-      ? "LIVE RUN ACTIVE"
+      ? (liveRunState.isRunning ? "LIVE RUN ACTIVE" : "AWAITING RUNNER")
       : next.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     remainingSeconds: diffSec,
     runStatus: liveRunState.status
@@ -116,9 +131,11 @@ export function startBatchCountdown(onTick) {
   refreshLiveRunStatus().then(handleStatusRefresh);
   return setInterval(() => {
     tickCount += 1;
-    if (tickCount % 30 === 0) {
+    const state = getNextBatchCountdown();
+    const pollEvery = state.isDeploying || state.remainingSeconds <= 15 ? 10 : 30;
+    if (tickCount % pollEvery === 0) {
       refreshLiveRunStatus().then(handleStatusRefresh);
     }
-    onTick({ ...getNextBatchCountdown(), justCompleted: false });
+    onTick({ ...state, justCompleted: false });
   }, 1000);
 }
