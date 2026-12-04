@@ -52,15 +52,20 @@ main,
 .hero-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.9rem, 6.2vw, 5.2rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.1rem, 6.4vw, 5.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  perspective: 600px;
+  text-shadow: 4px 4px 0px rgba(255, 42, 109, 0.5), -4px -4px 0px rgba(0, 255, 102, 0.3);
   margin-bottom: var(--space-md);
 }
 
 .split-line {
   display: block;
   overflow: hidden;
+  padding: 0.08em 0.14em;
+  margin: -0.08em -0.14em;
 }
 
 .split-word {
@@ -70,13 +75,14 @@ main,
 
 .split-char {
   display: inline-block;
-  transform: translateY(110%);
+  transform-origin: center bottom;
+  transform: translateY(80px) rotateX(60deg);
   opacity: 0;
-  transition: transform 650ms var(--ease-expo), opacity 500ms var(--ease-expo);
+  transition: transform 800ms var(--ease-expo), opacity 600ms var(--ease-expo);
 }
 
 .is-revealed .split-char {
-  transform: translateY(0);
+  transform: translateY(0) rotateX(0deg);
   opacity: 1;
 }
 
