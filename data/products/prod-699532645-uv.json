@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/115962839?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 92910,
-  "pushedAt": "2026-12-02T23:03:06Z",
+  "stars": 92964,
+  "pushedAt": "2026-12-04T02:30:57Z",
   "topics": [
     "packaging",
     "python",
@@ -30,13 +30,17 @@
   "sha256": "7c824762c7e6b38f30b3284876b58aa891373e67b759f9b70e0dfc2b4d2e2765",
   "releaseNotes": "## Release Notes\n\nReleased on 2026-12-01.\n\n### Python\n\n- Update the latest managed CPython 3.11 through 3.16 builds to include OpenSSL 3.5.10 ([astral-sh/uv#23494](https://github.com/astral-sh/uv/pull/23494))\n\n### Preview features\n\n- Warn when version-scoped overrides or exclusions target dynamic local packages, and reject them with `reject-dynamic-version-exact` enabled ([astral-sh/uv#23380](https://github.com/astral-sh/uv/pull/23380))\n\n### Documentation\n\n- Quote version specifiers in shell commands so shells pass them to uv instead of treating `>` as redirection ([astral-sh/uv#23479](https://github.com/astral-sh/uv/pull/23479))\n\n## Install uv 0.13.12\n\n### Install prebuilt binaries via shell script\n\n```sh\ncurl --proto '=https' --tlsv1.2 -LsSf https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-installer.sh | sh\n```\n\n### Install prebuilt binaries via powershell script\n\n```sh\npowershell -ExecutionPolicy Bypass -c \"irm https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-installer.ps1 | iex\"\n```\n\n## Download uv 0.13.12\n\n|  File  | Platform | Checksum |\n|--------|----------|----------|\n| [uv-aarch64-apple-darwin.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-aarch64-apple-darwin.tar.gz) | Apple Silicon macOS | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-aarch64-apple-darwin.tar.gz.sha256) |\n| [uv-x86_64-apple-darwin.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-x86_64-apple-darwin.tar.gz) | Intel macOS | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-x86_64-apple-darwin.tar.gz.sha256) |\n| [uv-aarch64-pc-windows-msvc.zip](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-aarch64-pc-windows-msvc.zip) | ARM64 Windows | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-aarch64-pc-windows-msvc.zip.sha256) |\n| [uv-i686-pc-windows-msvc.zip](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-i686-pc-windows-msvc.zip) | x86 Windows | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-i686-pc-windows-msvc.zip.sha256) |\n| [uv-x86_64-pc-windows-msvc.zip](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-x86_64-pc-windows-msvc.zip) | x64 Windows | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-x86_64-pc-windows-msvc.zip.sha256) |\n| [uv-aarch64-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-aarch64-unknown-linux-gnu.tar.gz) | ARM64 Linux | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-aarch64-unknown-linux-gnu.tar.gz.sha256) |\n| [uv-i686-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-i686-unknown-linux-gnu.tar.gz) | x86 Linux | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-i686-unknown-linux-gnu.tar.gz.sha256) |\n| [uv-powerpc64le-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-powerpc64le-unknown-linux-gnu.tar.gz) | PPC64LE Linux | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-powerpc64le-unknown-linux-gnu.tar.gz.sha256) |\n| [uv-riscv64gc-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-riscv64gc-unknown-linux-gnu.tar.gz) | RISCV Linux | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-riscv64gc-unknown-linux-gnu.tar.gz.sha256) |\n| [uv-s390x-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-s390x-unknown-linux-gnu.tar.gz) | S390x Linux | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-s390x-unknown-linux-gnu.tar.gz.sha256) |\n| [uv-x86_64-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.12/uv-x86_64-unknown-linux-gnu.tar.gz) | x64 Linux | [checksum](https://releases.astral.sh/",
   "promoImages": [],
-  "starDelta7d": 0,
-  "releaseDownloads": 67595436,
-  "trendingScore": 79.02,
+  "starDelta7d": 54,
+  "releaseDownloads": 72480515,
+  "trendingScore": 241.17,
   "starsHistory": [
     {
       "date": "2026-12-03",
       "stars": 92910
+    },
+    {
+      "date": "2026-12-04",
+      "stars": 92964
     }
   ]
 }

@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/20604835?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 107683,
-  "pushedAt": "2026-12-03T00:11:23Z",
+  "stars": 107874,
+  "pushedAt": "2026-12-04T01:04:09Z",
   "topics": [
     "ai",
     "ai-scraping",
@@ -34,9 +34,9 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 222,
+  "starDelta7d": 413,
   "releaseDownloads": 0,
-  "trendingScore": 706.13,
+  "trendingScore": 1279.13,
   "starsHistory": [
     {
       "date": "2026-12-01",
@@ -45,12 +45,16 @@
     {
       "date": "2026-12-03",
       "stars": 107683
+    },
+    {
+      "date": "2026-12-04",
+      "stars": 107874
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-03T00:32:38.747Z",
+    "checkedAt": "2026-12-04T03:13:33.799Z",
     "error": ""
   }
 }

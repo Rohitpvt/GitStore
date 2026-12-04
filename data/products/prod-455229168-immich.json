@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/109746326?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 120736,
-  "pushedAt": "2026-12-02T23:51:37Z",
+  "stars": 120819,
+  "pushedAt": "2026-12-04T02:56:18Z",
   "topics": [
     "backup-tool",
     "flutter",
@@ -36,13 +36,17 @@
   "promoImages": [
     "https://repobeats.axiom.co/api/embed/9e86d9dc3ddd137161f2f6d2e758d7863b1789cb.svg"
   ],
-  "starDelta7d": 0,
-  "releaseDownloads": 299417,
-  "trendingScore": 67.71,
+  "starDelta7d": 83,
+  "releaseDownloads": 311370,
+  "trendingScore": 316.79,
   "starsHistory": [
     {
       "date": "2026-12-03",
       "stars": 120736
+    },
+    {
+      "date": "2026-12-04",
+      "stars": 120819
     }
   ]
 }

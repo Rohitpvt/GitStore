@@ -7,17 +7,17 @@
   "platforms": [
     "ai-agent"
   ],
-  "version": "langchain-core==1.8.5",
-  "assetName": "langchain_core-1.8.5.tar.gz",
+  "version": "langchain-openai==1.8.6",
+  "assetName": "langchain_openai-1.8.6.tar.gz",
   "repoOwner": "langchain-ai",
   "repoName": "langchain",
   "repoUrl": "https://github.com/langchain-ai/langchain",
-  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain-core%3D%3D1.8.5/langchain_core-1.8.5.tar.gz",
+  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain-openai%3D%3D1.8.6/langchain_openai-1.8.6.tar.gz",
   "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 150315,
-  "pushedAt": "2026-12-02T21:38:35Z",
+  "stars": 150365,
+  "pushedAt": "2026-12-03T22:58:02Z",
   "topics": [
     "agents",
     "ai",
@@ -28,19 +28,23 @@
     "enterprise",
     "framework"
   ],
-  "publishedAt": "2026-12-02T17:07:36.102Z",
+  "publishedAt": "2026-12-04T03:12:59.948Z",
   "description": "The agent engineering platform.\n\nLangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development — all while future-proofing decisions as the underlying technology evolves.\n\nJust getting started? Check out **Deep Agents** — a higher-level package built on LangChain for agents that have built-in capabilities for common usage patterns such as planning, subagents, file system usage, and more.\n\nIf you're looking for more advanced customization or agent orchestration, check out LangGraph, our framework for building controllable agent workflows.\n\nFor an equivalent JS/TS library, check out LangChain.js.\n\nFor developing, debugging, and deploying AI agents and LLM applications, see LangSmith.\n\nLangChain ecosystem\n\nWhile the LangChain framework can be used standalone, it also integrates seamlessly with any LangChain product, giving developers a full suite of tools when building LLM applications.",
-  "assetSizeBytes": 1026333,
-  "sha256": "f0391367c1058ccec34dc248238415d8fccfa42db1727b937357888ff1da75cb",
-  "releaseNotes": "Changes since langchain-core==1.8.4\n\nrelease(core): 1.8.5 (#42103)\nfix(core): reuse provider message id on later stream chunks (#42050)\ndocs(core): clarify v3 runtime warning behavior (#42040)\ndocs(core): clarify supported streaming event APIs (#42038)\nrelease(standard-tests): 1.2.0 (#41996)\nrelease(text-splitters): 1.2.0 (#41998)\nchore(deps): bump mistune from 3.3.3 to 3.3.4 in /libs/core (#41968)",
+  "assetSizeBytes": 2814356,
+  "sha256": "814bd2bdc1c5fb64d5a1b063f9b50af0ad74c677bb53a660bded6d891a5a3a53",
+  "releaseNotes": "Changes since langchain-openai==1.8.5\n\nrelease(openai): 1.8.6 (#42244)\nfix(openai): keep structured output refusal check in the parser step (#42224)\nchore(model-profiles): refresh model profile data (#42230)\nchore(model-profiles): refresh model profile data (#42214)\nfeat(core): expose prompt-cache policies in model profiles (#42204)\nchore(model-profiles): refresh model profile data (#42107)\nchore(model-profiles): refresh model profile data (#42062)\nrelease(standard-tests): 1.2.0 (#41996)",
   "promoImages": [],
-  "starDelta7d": 0,
-  "releaseDownloads": 177,
-  "trendingScore": 51.96,
+  "starDelta7d": 50,
+  "releaseDownloads": 165,
+  "trendingScore": 201.81,
   "starsHistory": [
     {
       "date": "2026-12-03",
       "stars": 150315
+    },
+    {
+      "date": "2026-12-04",
+      "stars": 150365
     }
   ]
 }

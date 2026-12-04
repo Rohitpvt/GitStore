@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/TeamNewPipe?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 41082,
-  "pushedAt": "2026-12-01T09:58:01Z",
+  "stars": 41116,
+  "pushedAt": "2026-12-03T08:59:37Z",
   "topics": [
     "4k",
     "android",
@@ -34,9 +34,9 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 22,
+  "starDelta7d": 56,
   "releaseDownloads": 0,
-  "trendingScore": 104.45,
+  "trendingScore": 206.46,
   "starsHistory": [
     {
       "date": "2026-12-01",
@@ -45,6 +45,10 @@
     {
       "date": "2026-12-03",
       "stars": 41082
+    },
+    {
+      "date": "2026-12-04",
+      "stars": 41116
     }
   ]
 }

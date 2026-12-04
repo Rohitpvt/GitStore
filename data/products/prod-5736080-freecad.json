@@ -7,17 +7,17 @@
   "platforms": [
     "windows"
   ],
-  "version": "weekly-2026.12.02",
-  "assetName": "FreeCAD_weekly-2026.12.02-Windows-x86_64-installer.exe",
+  "version": "26.3",
+  "assetName": "FreeCAD_26.3-Windows-x86_64-installer.exe",
   "repoOwner": "FreeCAD",
   "repoName": "FreeCAD",
   "repoUrl": "https://github.com/FreeCAD/FreeCAD",
-  "downloadUrl": "https://github.com/FreeCAD/FreeCAD/releases/download/weekly-2026.12.02/FreeCAD_weekly-2026.12.02-Windows-x86_64-installer.exe",
+  "downloadUrl": "https://github.com/FreeCAD/FreeCAD/releases/download/26.3/FreeCAD_26.3-Windows-x86_64-installer.exe",
   "iconUrl": "https://avatars.githubusercontent.com/u/2306237?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 35985,
-  "pushedAt": "2026-12-02T19:49:31Z",
+  "stars": 36035,
+  "pushedAt": "2026-12-03T21:30:43Z",
   "topics": [
     "3d",
     "3d-printing",
@@ -28,21 +28,25 @@
     "civil-engineering",
     "coin"
   ],
-  "publishedAt": "2026-12-02T17:07:36.102Z",
+  "publishedAt": "2026-12-04T03:12:59.948Z",
   "description": "Your own 3D Parametric Modeler\n\nGit repository •\n\nhttps://github.com/freecad/freecad/releases/latest https://crowdin.com/project/freecad\n\n**Freedom to build what you want**  FreeCAD is an open-source parametric 3D\n\nmodeler for designing real-life objects of any size. Parametric modeling lets\n\nyou modify a design by changing parameters in its model history.\n\n**Create 3D from 2D and back** FreeCAD lets you sketch geometry-constrained\n\n2D shapes and use them as a base to build other objects. It also provides tools",
-  "assetSizeBytes": 448617968,
-  "sha256": "a2c6847b09fbb277ce1ed957cc47d5dd0b8210ca5bb10cceac3ee276bcb9c338",
-  "releaseNotes": "> [!IMPORTANT]\n> Bleeding edge FreeCAD development builds for testing bugfixes, regressions, and recently implemented features. Do not use in a production environment.\n\n**Changes since last weekly:** https://github.com/FreeCAD/FreeCAD/compare/weekly-2026.11.25...weekly-2026.12.02\n\n### How-to use\n\n1. Download the appropriate asset for your OS below\n2. Unpack the bundle to any folder on your system\n3. Launch the application\n    - **Windows**\n    Run `\\bin\\freecad.exe` in the extracted directory\n    - **macOS**\n    Launch `/FreeCAD.app` in the extracted directory\n    - **Linux**\n    Open the `*.AppImage`",
+  "assetSizeBytes": 451798984,
+  "sha256": "c5d515f2c1266c986f0f4cb319ae6e6ace7ce83c4fd9d1fd5db3d5d41daecd0b",
+  "releaseNotes": "## 🎉 **FreeCAD 26.3** is out!\r\n\r\n*This is the first release on our new schedule of three releases per year with calendar-based version numbers, so 26.3 follows 1.1: nothing was skipped and nothing was renamed. The next release will be 27.1.*\r\n\r\n### Highlights:\r\n\r\n- **Core**: Multiple documents can be edited at the same time, each with its own tasks and undo/redo stack, recomputes run in the background and are fine-grained so large models stay responsive, and autocompletion in the expression editor now uses fuzzy matching.\r\n- A new **Mass Properties** command for volume, mass, density, surface area, center of gravity and inertia, with material-aware results.\r\n- **Part Design**: parametric Defeaturing, cosmetic threads on holes, point, path and circular patterns, start offsets for Pad, Pocket, Hole, Revolution and Groove, a Common operation for subtractive features, and the attachment dialog when creating a new sketch.\r\n- **Sketcher**: a text tool (experimental), dimensioning directly against model edges outside the sketch, reliable internal faces for overlapping geometry, and constraints less prone to flipping\r\n- **Assembly**: Snapshots, Rigid Group joints, link arrays, video export for simulations, and dragging without a grounded component.\r\n- **CAM**: 3+2 indexed machining on tilted work planes, a machine library and editor with machine-based post processing, new Planar and Rotary Surface operations, a feeds and speeds helper, a redesigned Job panel, and the simulator as a proper window.\r\n- **FEM**: automatic hexahedral meshing through new Gmsh refinements, and the refactored CalculiX solver by default.\r\n- **BIM**: a Report tool with an SQL-like query language, a Covering tool, and Trimex to manipulate walls, pipes and structures.\r\n- **TechDraw**: much faster drawing, selection-aware context menus, and a new Screen Mode.\r\n- **Addons** can use the toponaming API introduced internally in 1.0, and the Addon Manager updates very large addons through git.\r\n- FreeCAD builds against **OpenCASCADE 8** while retaining OpenCASCADE 7 compatibility.\r\n- **Hundreds of bugfixes** across every workbench\r\n\r\nSome defaults and behaviours changed so it is worth reading the release notes and start with a fresh configuration.\r\n\r\n📋 Full release notes: https://wiki.freecad.org/Release_notes_26.3\r\n\r\n**Thanks to everyone who made this release: developers, maintainers, translators, documentation writers, testers, donors, and everyone who reported a bug.**\r\n\r\n🦾 If you want to help the community to make data-driven decisions about FreeCAD changes, install the optional Telemetry addon from the Addon Manager.\r\n\r\n❤️ **Many of the improvements here were possible thanks to your donations: https://www.freecad.org/donate**",
   "promoImages": [
     "https://d322cqt584bo4o.cloudfront.net/freecad/localized.svg"
   ],
-  "starDelta7d": 0,
-  "releaseDownloads": 16971,
-  "trendingScore": 59.37,
+  "starDelta7d": 50,
+  "releaseDownloads": 31661,
+  "trendingScore": 210.73,
   "starsHistory": [
     {
       "date": "2026-12-03",
       "stars": 35985
+    },
+    {
+      "date": "2026-12-04",
+      "stars": 36035
     }
   ]
 }

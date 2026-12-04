@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/59704711?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 47442,
-  "pushedAt": "2026-12-02T11:06:00Z",
+  "stars": 47473,
+  "pushedAt": "2026-12-04T00:13:44Z",
   "topics": [
     "cli",
     "git",
@@ -32,13 +32,17 @@
   "promoImages": [
     "https://user-images.githubusercontent.com/98482/84171218-327e7a80-aa40-11ea-8cd1-5177fc2d0e72.png"
   ],
-  "starDelta7d": 0,
-  "releaseDownloads": 8173416,
-  "trendingScore": 73.27,
+  "starDelta7d": 31,
+  "releaseDownloads": 7491293,
+  "trendingScore": 166.08,
   "starsHistory": [
     {
       "date": "2026-12-03",
       "stars": 47442
+    },
+    {
+      "date": "2026-12-04",
+      "stars": 47473
     }
   ]
 }

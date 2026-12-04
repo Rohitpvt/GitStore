@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 141721,
-  "pushedAt": "2026-12-02T22:40:57Z",
+  "stars": 141761,
+  "pushedAt": "2026-12-04T02:45:57Z",
   "topics": [
     "advanced-paste",
     "color-picker",
@@ -36,13 +36,17 @@
   "promoImages": [
     "https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/Release-Banner.png"
   ],
-  "starDelta7d": 0,
-  "releaseDownloads": 4561314,
-  "trendingScore": 73.9,
+  "starDelta7d": 40,
+  "releaseDownloads": 4818952,
+  "trendingScore": 194.02,
   "starsHistory": [
     {
       "date": "2026-12-03",
       "stars": 141721
+    },
+    {
+      "date": "2026-12-04",
+      "stars": 141761
     }
   ]
 }

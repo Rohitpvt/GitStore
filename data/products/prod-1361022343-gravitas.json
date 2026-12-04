@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/164750393?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 1065,
-  "pushedAt": "2026-12-02T15:43:03Z",
+  "stars": 1096,
+  "pushedAt": "2026-12-03T16:39:51Z",
   "topics": [
     "agent-skills",
     "antigravity-skills",
@@ -38,9 +38,9 @@
     "https://github.com/mananbharti.png?size=100",
     "https://github.com/RudraMakwana257.png?size=100"
   ],
-  "starDelta7d": 79,
+  "starDelta7d": 110,
   "releaseDownloads": 0,
-  "trendingScore": 269.11,
+  "trendingScore": 362.16,
   "starsHistory": [
     {
       "date": "2026-12-01",
@@ -49,6 +49,10 @@
     {
       "date": "2026-12-03",
       "stars": 1065
+    },
+    {
+      "date": "2026-12-04",
+      "stars": 1096
     }
   ]
 }

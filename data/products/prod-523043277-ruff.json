@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/115962839?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 51736,
-  "pushedAt": "2026-12-03T00:07:14Z",
+  "stars": 51772,
+  "pushedAt": "2026-12-04T03:13:09Z",
   "topics": [
     "linter",
     "pep8",
@@ -34,13 +34,17 @@
   "sha256": "fdb5146498cd30b7af288c8becab610a30aa7d300d899927347f49e99766dd85",
   "releaseNotes": "## Release Notes\n\nReleased on 2026-11-19.\n\n### Preview features\n\n- \\[`flake8-type-checking`\\] Add a fix for `runtime-string-union` (`TC010`) ([#15635](https://github.com/astral-sh/ruff/pull/15635))\n\n### Bug fixes\n\n- Fix handling of parenthesized duplicate items (`B033`, `RUF068`) ([#30493](https://github.com/astral-sh/ruff/pull/30493))\n- \\[`pyflakes`\\] Fix false negative when a name is assigned more than once (`F823`) ([#30524](https://github.com/astral-sh/ruff/pull/30524))\n- \\[`pylint`\\] Avoid false positive when collection is modified in loop (`PLR1733`, `PLR1736`) ([#30466](https://github.com/astral-sh/ruff/pull/30466))\n- \\[`ruff`\\] Avoid syntax error in `useless-finally` fix for inline `try` bodies (`RUF072`) ([#30349](https://github.com/astral-sh/ruff/pull/30349))\n- Treat relative imports from `.__future__` as ordinary imports ([#30260](https://github.com/astral-sh/ruff/pull/30260))\n\n### Rule changes\n\n- \\[`flake8-simplify`\\] Avoid redundant `bool` wrappers in `SIM208` fixes ([#30457](https://github.com/astral-sh/ruff/pull/30457))\n- \\[`pyflakes`\\] Ignore `__traceback_hide__` in `unused-variable` (`F841`) ([#29600](https://github.com/astral-sh/ruff/pull/29600))\n\n### Performance\n\n- Decode in-memory notebooks directly from their source string ([#30385](https://github.com/astral-sh/ruff/pull/30385))\n- Short-circuit exact qualified-name checks ([#30058](https://github.com/astral-sh/ruff/pull/30058))\n- Stream JSON diagnostics to the output writer ([#30384](https://github.com/astral-sh/ruff/pull/30384))\n\n### Documentation\n\n- Fix the multiline string example in Known Deviations from Black ([#30447](https://github.com/astral-sh/ruff/pull/30447))\n- Include the category in individual rule documentation pages ([#30503](https://github.com/astral-sh/ruff/pull/30503))\n\n### Other changes\n\n- Update Rust toolchain to 1.100 and MSRV to 1.98 ([#30416](https://github.com/astral-sh/ruff/pull/30416))\n\n### Contributors\n\n- [@pseudo-usama](https://github.com/pseudo-usama)\n- [@G26karthik](https://github.com/G26karthik)\n- [@MichaReiser](https://github.com/MichaReiser)\n- [@apathydevil](https://github.com/apathydevil)\n- [@Shivansh-S17](https://github.com/Shivansh-S17)\n- [@charliermarsh](https://github.com/charliermarsh)\n- [@ntBre](https://github.com/ntBre)\n- [@anujdas](https://github.com/anujdas)\n- [@chammika](https://github.com/chammika)\n- [@imryanthedev](https://github.com/imryanthedev)\n- [@Daverball](https://github.com/Daverball)\n\n## Install ruff 0.17.6\n\n### Install prebuilt binaries via shell script\n\n```sh\ncurl --proto '=https' --tlsv1.2 -LsSf https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-installer.sh | sh\n```\n\n### Install prebuilt binaries via powershell script\n\n```sh\npowershell -ExecutionPolicy Bypass -c \"irm https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-installer.ps1 | iex\"\n```\n\n## Download ruff 0.17.6\n\n|  File  | Platform | Checksum |\n|--------|----------|----------|\n| [ruff-aarch64-apple-darwin.tar.gz](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-aarch64-apple-darwin.tar.gz) | Apple Silicon macOS | [checksum](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-aarch64-apple-darwin.tar.gz.sha256) |\n| [ruff-x86_64-apple-darwin.tar.gz](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-x86_64-apple-darwin.tar.gz) | Intel macOS | [checksum](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-x86_64-apple-darwin.tar.gz.sha256) |\n| [ruff-aarch64-pc-windows-msvc.zip](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-aarch64-pc-windows-msvc.zip) | ARM64 Windows | [checksum](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-aarch64-pc-windows-msvc.zip.sha256) |\n| [ruff-i686-pc-windows-msvc.zip](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-i686-pc-windows-msvc.zip) | x86 Windows | [checksum](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-i686-pc-windo",
   "promoImages": [],
-  "starDelta7d": 0,
-  "releaseDownloads": 2283455,
-  "trendingScore": 70.65,
+  "starDelta7d": 36,
+  "releaseDownloads": 2367821,
+  "trendingScore": 178.73,
   "starsHistory": [
     {
       "date": "2026-12-03",
       "stars": 51736
+    },
+    {
+      "date": "2026-12-04",
+      "stars": 51772
     }
   ]
 }
