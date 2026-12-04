@@ -57,16 +57,29 @@ export async function fetchRepoAndReleases(owner, repo) {
 
   // Fallback to raw.githubusercontent.com when GitHub API is rate-limited (403/429)
   if (!repoRes || repoRes.status === 403 || repoRes.status === 429) {
-    const [readmeRes, skillRes, pluginRes, claudePluginRes] = await Promise.all([
+    const [readmeRes, readmeLowerRes, skillRes, pluginRes, claudePluginRes, pkgRes] = await Promise.all([
       fetch(`${rawBase}/HEAD/README.md`).catch(() => null),
+      fetch(`${rawBase}/HEAD/readme.md`).catch(() => null),
       fetch(`${rawBase}/HEAD/SKILL.md`).catch(() => null),
       fetch(`${rawBase}/HEAD/plugin.json`).catch(() => null),
-      fetch(`${rawBase}/HEAD/.claude-plugin/plugin.json`).catch(() => null)
+      fetch(`${rawBase}/HEAD/.claude-plugin/plugin.json`).catch(() => null),
+      fetch(`${rawBase}/HEAD/package.json`).catch(() => null)
     ]);
+
+    if (
+      !readmeRes?.ok &&
+      !readmeLowerRes?.ok &&
+      !skillRes?.ok &&
+      !pluginRes?.ok &&
+      !claudePluginRes?.ok &&
+      !pkgRes?.ok
+    ) {
+      throw new Error(`Repository ${owner}/${repo} not found or private (404)`);
+    }
 
     const readmeText = readmeRes?.ok
       ? await readmeRes.text()
-      : (skillRes?.ok ? await skillRes.text() : "");
+      : (readmeLowerRes?.ok ? await readmeLowerRes.text() : (skillRes?.ok ? await skillRes.text() : ""));
     const hasSkillMd = skillRes?.ok ? "SKILL.md" : undefined;
     const hasPluginManifest = pluginRes?.ok ? "plugin.json" : undefined;
     const fileNames = claudePluginRes?.ok ? [".claude-plugin"] : [];
