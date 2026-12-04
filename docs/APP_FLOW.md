@@ -1,33 +1,29 @@
 # Application Flow (`APP_FLOW.md`) — GitStore
 
 ## 1. Visitor / Downloader Flow
-1. User opens `index.html` → views featured apps and latest drops loaded from `data/catalog.json`.
-2. User clicks **Explore** (`explore.html`) → filters by category (`Desktop`, `Android`, `CLI`, `Template`), platform (`Windows`, `macOS`, `Linux`, `Android`), or searches by keyword.
-3. User clicks a product card → navigates to `product.html?id=<productId>` → loads `data/products/<productId>.json`.
-4. User inspects promo screenshots, version, file size, and clicks **Download** → browser downloads the binary directly from `https://github.com/<owner>/<repo>/releases/download/<tag>/<asset>`.
+1. User opens `index.html` → views **Featured Drops**, **Weekly Rising** (`VELOCITY_RADAR`), and **Latest Drops** loaded from `data/catalog.json`.
+2. User clicks **Explore** (`explore.html`) → filters by category (`Desktop Apps`, `Android APK`, `CLI Tools`, `Web Templates`, `Agent Skills`, `Plugins`), platform, topic tags, or sorts by `Newest`, `Weekly Rising` (`?sort=trending`), `Most Starred`, `Top Rated`, or `Recently Updated`.
+3. User clicks **Inspect** → navigates to `product.html?id=<productId>` → loads `data/products/<productId>.json` and live GitHub `README.md` (`raw.githubusercontent.com`).
+4. User inspects telemetry, SHA-256 + **VT Scan ↗**, tabbed **`ONE_CLICK_INSTALL`** snippets (`PowerShell`, `cURL`, `GH CLI`, `MCP JSON`, `NPX`, `Skill Clone`, `Git Clone`), and clicks **Download Release** or **Live Webpage ↗**.
+5. Signed-in users can post ratings/reviews, reply in threads, bookmark to **Saved Library**, or flag broken links/abuse.
 
-## 2. Developer Submission Flow
-1. Developer clicks **Submit App** → redirected to `login.html` if not signed in.
-2. Developer signs in with **GitHub OAuth** (Firebase Auth).
-3. On `submit.html`, developer pastes repo URL (e.g., `https://github.com/Rohitpvt/Cocoa-Notch.git`).
-4. Frontend parses `owner/repo`, calls `api.github.com/repos/{owner}/{repo}/releases`, and populates available release assets (e.g., `Cocoa-Notch-Setup.exe`).
-5. Developer fills in Display Name, Tagline, Description, Category, Platforms, and Promo Image URLs (GitHub raw URLs or external URLs).
-6. Developer clicks **Submit to Queue**:
-   - Firestore transaction increments `queueNumber` and writes `/submissions/{id}` with `status: "queued"`.
-   - Redirects to `dashboard.html` showing `Queue #N — Waiting for next 20-min batch`.
+## 2. Developer Submission & Queue Flow
+1. Developer signs in with **GitHub OAuth** (`login.html`).
+2. On `submit.html`, developer either:
+   - Uses the **Single Submission** wizard (auto-fills metadata, picks best release binary skipping checksums/signatures, or detects `SKILL.md` / `plugin.json` / live web URL), or
+   - Uses **Bulk URL Queue** (pastes multiple repo URLs, checks duplicates against `catalog.json` + Firestore submissions, and queues all valid repos).
+3. On `dashboard.html`, developer tracks real-time batch countdown + GitHub Actions status, can **Cancel** any queued item before deployment, or click **Re-Queue Rejected** (which re-detects assets). Once published, `dashboard.html` auto-reloads via Firestore `onSnapshot` / Actions watcher.
+4. On `profile.html` & `my-releases.html`, developer manages profile settings, views recent activity, or browses/edits/removes all releases.
 
-## 3. 20-minute Batch Worker Flow
-1. GitHub Actions triggers `scripts/process-batch.mjs`.
-2. Worker queries Firestore for `status == "queued"` (ordered by `queueNumber ASC`). If none, exits cleanly with `0` commits.
-3. For each queued item:
-   - Fetches repo & release asset from GitHub API.
-   - Validates asset extension (`.exe`, `.apk`, `.zip`, `.dmg`) and download URL.
-   - Checks `submitterGithubId === repo.owner.id`:
-     - **Match:** Adds/updates `data/products/<id>.json` and `data/catalog.json`, marks `published`.
-     - **Mismatch:** Marks `needs_review`.
-     - **Failure:** Marks `rejected` with clear error message.
-4. Commits updated `data/` files and deploys GitHub Pages.
+## 3. 20-Minute Batch & Daily Sync Worker Flows
+1. **Batch Deploy (`batch-deploy.yml` → `scripts/process-batch.mjs`):**
+   - Runs at `7,27,47 * * * *` UTC (`workflow_dispatch` supported).
+   - Queries `status in ["queued", "approved_for_batch", "removal_queued"]`.
+   - Verifies repo/assets (auto-healing checksum/unsupported assets), applies `featured_overrides`, auto-publishes **repo owner**, **store owner (`78869336`)**, and **admin** submissions, and routes other third-party submissions to `needs_review`.
+   - Compiles `data/catalog.json`, `data/categories.json`, `data/products/*.json`, `data/badges/*.svg`, `data/feed.xml`, and `data/feed.json`, commits once, and deploys GitHub Pages.
+2. **Daily Sync (`auto-sync-releases.yml` → `scripts/sync-releases.mjs`):**
+   - Runs daily (`15 2 * * *` UTC) to bump new releases, compute 7-day `starDelta7d` + `trendingScore`, `HEAD`-check live web URLs (`linkHealth`), and refresh badges/feeds.
 
-## 4. Admin Moderation Flow
-1. Admin opens `admin.html` (gated by admin UID / GitHub collaborator check).
-2. Reviews `needs_review` submissions, verifies repo/asset safety, and clicks **Approve** (re-queues as `approved_for_batch`) or **Reject**.
+## 4. Admin Moderation Flow (`admin.html`)
+1. Admin reviews `needs_review` community submissions (**Approve** → `approved_for_batch`, or **Reject** with reason).
+2. Admin monitors **Live Web Link Health** (dead `404`/unreachable sites flagged automatically) and resolves **Published Repo Reports** + **Featured Homepage Toggles**.

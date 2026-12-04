@@ -3,101 +3,42 @@
 ## 1. Firestore Collections
 
 ### `/users/{uid}`
-Private user profile created on first GitHub OAuth sign-in.
+User profile created on first GitHub OAuth sign-in (`role` is immutable by client; defaults to `"developer"`).
 ```json
 {
   "uid": "firebase_uid",
-  "githubId": "12345678",
+  "githubId": "78869336",
   "githubUsername": "Rohitpvt",
-  "displayName": "Rohit",
-  "avatarUrl": "https://avatars.githubusercontent.com/u/12345678",
+  "displayName": "Rohit Ghosh",
+  "bio": "...",
+  "websiteUrl": "https://github.com/Rohitpvt",
+  "preferredPlatform": "windows",
+  "avatarUrl": "https://avatars.githubusercontent.com/u/78869336",
   "role": "developer",
   "createdAt": "TIMESTAMP",
   "updatedAt": "TIMESTAMP"
 }
 ```
 
+### `/users/{uid}/bookmarks/{productId}`
+User's Saved Library bookmarks (`productId`, `displayName`, `repoOwner`, `repoName`, `assetName`, `category`, `iconUrl`, `savedAt`).
+
 ### `/system_config/queue_counter`
-Tracks the monotonic sequential queue number for incoming submissions.
-```json
-{
-  "lastNumber": 42,
-  "lastBatchRunAt": "TIMESTAMP",
-  "lastBatchCount": 3
-}
-```
+Tracks the monotonic sequential `lastNumber` for incoming submissions, plus `lastBatchRunAt` and `lastBatchCount` written by `process-batch.mjs`.
 
 ### `/submissions/{submissionId}`
 Represents a product listing in the queue or post-batch state.
-```json
-{
-  "id": "sub_abc123",
-  "queueNumber": 43,
-  "developerUid": "firebase_uid",
-  "submitterGithubId": "12345678",
-  "repoUrl": "https://github.com/Rohitpvt/Cocoa-Notch",
-  "repoOwner": "Rohitpvt",
-  "repoName": "Cocoa-Notch",
-  "assetName": "Cocoa-Notch-Setup.exe",
-  "releaseTag": "v1.0.0",
-  "productData": {
-    "displayName": "Cocoa Notch",
-    "slug": "cocoa-notch",
-    "tagline": "Dynamic Island notch utility for Windows",
-    "description": "...",
-    "category": "desktop-app",
-    "platforms": ["windows"],
-    "iconUrl": "https://raw.githubusercontent.com/...",
-    "promoImages": ["https://raw.githubusercontent.com/..."]
-  },
-  "status": "queued",
-  "rejectionReason": null,
-  "publishedProductId": null,
-  "createdAt": "TIMESTAMP",
-  "updatedAt": "TIMESTAMP"
-}
-```
-**Valid `status` values:** `queued`, `needs_review`, `approved_for_batch`, `published`, `rejected`.
+- **Valid `status` values:** `queued`, `needs_review`, `approved_for_batch`, `removal_queued`, `published`, `rejected`, `removed`.
+- **Owner & Admin Capabilities:** Owners can create (`queued` / `removal_queued`), edit & re-queue (`published` / `rejected`), and cancel/delete pre-deployment submissions (`queued`, `needs_review`, `approved_for_batch`, `removal_queued`, `rejected`). Admins can also approve/reject `needs_review` items and delete any submission.
 
-## 2. Firestore Security Rules (`firestore.rules`)
+### `/products/{productId}/reviews/{reviewId}`
+Public product ratings (`1–5`) and threaded replies (`parentId`). One top-level review per verified user per product (`reviewId == uid`).
 
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    function isSignedIn() {
-      return request.auth != null;
-    }
-    function isOwner(uid) {
-      return isSignedIn() && request.auth.uid == uid;
-    }
+### `/reports/{reportId}`
+Broken-link (`broken_link`) and abuse reports submitted by verified users and resolved/dismissed by admins on `admin.html`.
 
-    match /users/{uid} {
-      allow read: if isOwner(uid);
-      allow create, update: if isOwner(uid)
-        && request.resource.data.uid == uid
-        && (!('role' in request.resource.data) || request.resource.data.role == 'developer');
-    }
+### `/featured_overrides/{productId}`
+Admin-managed `featured: true | false` overrides applied during the next 20-minute batch run.
 
-    match /system_config/queue_counter {
-      allow read: if isSignedIn();
-      allow update: if isSignedIn()
-        && request.resource.data.lastNumber == resource.data.lastNumber + 1
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastNumber']);
-    }
-
-    match /submissions/{submissionId} {
-      allow read: if isSignedIn() && resource.data.developerUid == request.auth.uid;
-      allow create: if isSignedIn()
-        && request.resource.data.developerUid == request.auth.uid
-        && request.resource.data.status == 'queued'
-        && request.resource.data.keys().hasOnly([
-          'id', 'queueNumber', 'developerUid', 'submitterGithubId',
-          'repoUrl', 'repoOwner', 'repoName', 'assetName', 'releaseTag',
-          'productData', 'status', 'createdAt', 'updatedAt'
-        ]);
-      allow update, delete: if false; // Managed by Batch Worker / Admin SDK
-    }
-  }
-}
-```
+## 2. Firestore Security Rules
+The authoritative security rules live in [`firestore.rules`](../firestore.rules). Always copy and publish updates from [`firestore.rules`](../firestore.rules) in the Firebase Console Rules editor.
