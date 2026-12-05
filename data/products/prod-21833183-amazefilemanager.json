@@ -17,7 +17,7 @@
   "featured": false,
   "verifiedOwner": false,
   "stars": 6494,
-  "pushedAt": "2026-12-03T20:46:49Z",
+  "pushedAt": "2026-12-04T15:20:42Z",
   "topics": [
     "android",
     "fdroid",
@@ -51,12 +51,20 @@
     {
       "date": "2026-12-04",
       "stars": 6494
+    },
+    {
+      "date": "2026-12-05",
+      "stars": 6494
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-04T03:13:20.934Z",
+    "checkedAt": "2026-12-05T10:44:48.720Z",
     "error": ""
-  }
+  },
+  "forks": 1720,
+  "language": "Kotlin",
+  "license": "GPL-3.0",
+  "openIssues": 653
 }

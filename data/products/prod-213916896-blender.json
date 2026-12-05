@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/52924476?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 23003,
-  "pushedAt": "2026-12-04T00:47:54Z",
+  "stars": 23068,
+  "pushedAt": "2026-12-04T23:03:55Z",
   "topics": [
     "3d",
     "animation",
@@ -34,9 +34,9 @@
   "promoImages": [
     "https://code.blender.org/wp-content/uploads/2018/12/springrg.jpg"
   ],
-  "starDelta7d": 55,
+  "starDelta7d": 120,
   "releaseDownloads": 0,
-  "trendingScore": 202.45,
+  "trendingScore": 397.45,
   "starsHistory": [
     {
       "date": "2026-12-03",
@@ -45,12 +45,20 @@
     {
       "date": "2026-12-04",
       "stars": 23003
+    },
+    {
+      "date": "2026-12-05",
+      "stars": 23068
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-04T03:13:07.285Z",
+    "checkedAt": "2026-12-05T10:44:36.828Z",
     "error": ""
-  }
+  },
+  "forks": 3797,
+  "language": "C++",
+  "license": "NOASSERTION",
+  "openIssues": 0
 }

@@ -6,14 +6,38 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 03:12:59 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 10:44:29 GMT</lastBuildDate>
     <item>
-      <title>langchain (langchain-openai==1.8.6)</title>
+      <title>langchain (langchain==1.5.3.dev1)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</guid>
-      <pubDate>Fri, 04 Dec 2026 03:12:59 GMT</pubDate>
+      <pubDate>Sat, 05 Dec 2026 10:44:29 GMT</pubDate>
       <category>agent-skill</category>
-      <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain-openai==1.8.6 | Asset: langchain_openai-1.8.6.tar.gz</description>
+      <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain==1.5.3.dev1 | Asset: langchain-1.5.3.dev1.tar.gz</description>
+    </item>
+    <item>
+      <title>uv (0.13.13)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-699532645-uv</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-699532645-uv</guid>
+      <pubDate>Sat, 05 Dec 2026 10:44:29 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>An extremely fast Python package and project manager, written in Rust. | Repo: astral-sh/uv | Version: 0.13.13 | Asset: uv-aarch64-pc-windows-msvc.zip</description>
+    </item>
+    <item>
+      <title>gemini-cli (v0.73.0-nightly.20261205.g8ba1fdb29)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
+      <pubDate>Sat, 05 Dec 2026 10:44:29 GMT</pubDate>
+      <category>plugin</category>
+      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.73.0-nightly.20261205.g8ba1fdb29 | Asset: gemini-cli-bundle.zip</description>
+    </item>
+    <item>
+      <title>context7 (mcpb-v4.9.4)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
+      <pubDate>Sat, 05 Dec 2026 10:44:29 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.4 | Asset: context7.mcpb</description>
     </item>
     <item>
       <title>FreeCAD (26.3)</title>
@@ -38,22 +62,6 @@
       <pubDate>Fri, 04 Dec 2026 03:12:59 GMT</pubDate>
       <category>plugin</category>
       <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.126 | Asset: graphify-self-graph.tar.gz</description>
-    </item>
-    <item>
-      <title>context7 (mcpb-v4.9.3)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
-      <pubDate>Fri, 04 Dec 2026 03:12:59 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.3 | Asset: context7.mcpb</description>
-    </item>
-    <item>
-      <title>gemini-cli (v0.72.0)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
-      <pubDate>Thu, 03 Dec 2026 00:32:01 GMT</pubDate>
-      <category>plugin</category>
-      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.72.0 | Asset: gemini-cli-bundle.zip</description>
     </item>
     <item>
       <title>Roo-Code (v3.54.0)</title>
@@ -182,14 +190,6 @@
       <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
       <category>desktop-app</category>
       <description>An extremely fast Python linter and code formatter, written in Rust. | Repo: astral-sh/ruff | Version: 0.17.6 | Asset: ruff-aarch64-pc-windows-msvc.zip</description>
-    </item>
-    <item>
-      <title>uv (0.13.12)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-699532645-uv</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-699532645-uv</guid>
-      <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>An extremely fast Python package and project manager, written in Rust. | Repo: astral-sh/uv | Version: 0.13.12 | Asset: uv-aarch64-pc-windows-msvc.zip</description>
     </item>
     <item>
       <title>cli (v2.106.0)</title>

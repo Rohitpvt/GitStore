@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/AntennaPod?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 8419,
+  "stars": 8424,
   "pushedAt": "2026-12-01T10:51:39Z",
   "topics": [
     "android",
@@ -30,9 +30,9 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 22,
+  "starDelta7d": 27,
   "releaseDownloads": 0,
-  "trendingScore": 101.7,
+  "trendingScore": 116.7,
   "starsHistory": [
     {
       "date": "2026-12-01",
@@ -45,12 +45,20 @@
     {
       "date": "2026-12-04",
       "stars": 8419
+    },
+    {
+      "date": "2026-12-05",
+      "stars": 8424
     }
   ],
   "linkHealth": {
     "ok": false,
     "status": 403,
-    "checkedAt": "2026-12-04T03:13:21.515Z",
+    "checkedAt": "2026-12-05T10:44:49.070Z",
     "error": "HTTP 403"
-  }
+  },
+  "forks": 2128,
+  "language": "Java",
+  "license": "GPL-3.0",
+  "openIssues": 387
 }
