@@ -24,6 +24,7 @@ GitStore is a zero-cost (`$0/month`), GitHub Pages–hosted software and app sto
 | [SHOW_HN.md](./SHOW_HN.md) | Launch announcement and community pitch draft |
 | [RESEARCH_PAPER_IEEE.md](./RESEARCH_PAPER_IEEE.md) | Complete IEEE-format research paper with findings & metrics |
 | [IEEE_PAPER_PRINTABLE.html](./IEEE_PAPER_PRINTABLE.html) | Print-ready two-column IEEE paper (Ctrl+P → Save as PDF) |
+| [GitStore_IEEE_Research_Paper.docx](./GitStore_IEEE_Research_Paper.docx) | Editable Microsoft Word (.docx) two-column IEEE research paper |
 
 ## Design Reference
 - [brew-coffee-shop-DESIGN.md](./Sample%20Design%20MD/brew-coffee-shop-DESIGN.md) — Visual reference for the Obsidian Neo-Brutalist UI system.
