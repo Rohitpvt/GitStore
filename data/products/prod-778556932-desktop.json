@@ -7,32 +7,32 @@
   "platforms": [
     "windows"
   ],
-  "version": "1.25b",
+  "version": "1.25.1b",
   "assetName": "zen.installer-arm64.exe",
   "repoOwner": "zen-browser",
   "repoName": "desktop",
   "repoUrl": "https://github.com/zen-browser/desktop",
-  "downloadUrl": "https://github.com/zen-browser/desktop/releases/download/1.25b/zen.installer-arm64.exe",
+  "downloadUrl": "https://github.com/zen-browser/desktop/releases/download/1.25.1b/zen.installer-arm64.exe",
   "iconUrl": "https://avatars.githubusercontent.com/u/165225155?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 46169,
-  "pushedAt": "2026-12-05T01:01:31Z",
+  "stars": 46186,
+  "pushedAt": "2026-12-05T19:07:42Z",
   "topics": [
     "firefox",
     "firefox-based",
     "firefox-browser",
     "zen-browser"
   ],
-  "publishedAt": "2026-12-02T17:07:36.102Z",
+  "publishedAt": "2026-12-06T10:25:21.744Z",
   "description": "https://github.com/zen-browser/desktop/releases\n\nhttps://crowdin.com/project/zen-browser\n\nhttps://github.com/zen-browser/desktop/actions/workflows/build.yml\n\nZen is a firefox-based browser with the aim of pushing your productivity to a new level!\n\nIf you'd like to report a bug, please do so on our GitHub Issues page and for feature requests, you can use GitHub Discussions.\n\nZen is an open-source project, and we welcome contributions from the community! Please take a look at the contribution guidelines before getting started!\n\nThanks to all the sponsors of Zen for their support and contributions, including:",
-  "assetSizeBytes": 114742160,
-  "sha256": "9a35ef4d03c2cbce2d813c5cf1469439c25651884cabfa66cf94168f47847996",
-  "releaseNotes": "# Zen Stable Release\n\n\n## Security\n- https://www.mozilla.org/en-US/security/advisories/mfsa2026-131/\n\n## New Features\n- Updated to Firefox 161.0\n- Introducing Little Zen! A smaller, simpler Zen window, perfect for quick lookups and for links you only need for a moment.<br/><br/>Little Zen can be opened with a keyboard shortcut from any app, even while Zen isn't focused, and you can choose to have links from other apps open in it.\n- Zen now has its own settings window instead of using Firefox's preferences page.\n- Links can now be opened in a split view with Alt+click (Option+click on macOS), and in Little Zen with Ctrl+Alt+click (Cmd+Option+click on macOS).\n- Added support for importing from Dia on Windows.\n- Zen can now save and autofill credit card security codes (CVV/CVC). This is rolling out gradually.\n\n## Fixes\n- Improved recovery from session backups, so spaces, pinned tabs and Essentials are less likely to be lost if session data is damaged. ([#14276](https://github.com/zen-browser/desktop/issues/14276))\n- Fixed newly created spaces disappearing when switching away from them with the sidebar on the right side. ([#16630](https://github.com/zen-browser/desktop/issues/16630))\n- Cmd/Ctrl+1-9 now skip glance tabs, so the shortcuts match the tabs shown in the sidebar. ([#12890](https://github.com/zen-browser/desktop/issues/12890))\n- Fixed Cmd/Ctrl+T opening the floating URL bar instead of an extension's new tab page when an extension replaces it. ([#16692](https://github.com/zen-browser/desktop/issues/16692))\n- The zoom level toast now only appears when you change the zoom with a keyboard shortcut, not when visiting sites with a different zoom level. ([#16703](https://github.com/zen-browser/desktop/issues/16703))\n- Fixed the main window freezing when hovering the sidebar in compact mode with many tabs. ([#16727](https://github.com/zen-browser/desktop/issues/16727))\n- Switching spaces and opening, closing or moving tabs now does less work, making them smoother. ([#16793](https://github.com/zen-browser/desktop/issues/16793))\n- The playing media animation no longer uses resources while it is hidden or while the window is not focused. ([#16805](https://github.com/zen-browser/desktop/issues/16805))\n- Fixed several memory leaks after closing windows or the Boosts editor. ([#16763](https://github.com/zen-browser/desktop/issues/16763))\n- Kept the names of tabs renamed in Arc when importing from Arc. ([#16852](https://github.com/zen-browser/desktop/issues/16852))\n- Fixed the Windows taskbar staying visible over full-screen windows after switching back from another app.\n- Fixed Zen hanging on macOS 26 or later when opening Spotlight with many bookmarks.\n- Fixed low-resolution H.264 video being sent in WebRTC video calls with some services.\n- Fixed typing with an input method, such as Japanese or Korean, stopping after the first character in Canva Docs.\n- More bug fixes and improvements.\n\n## Changes\n- Glance now opens with Shift+click by default on new installs. Existing users keep their current shortcut, which can be changed in Settings.\n- On macOS, keyboard shortcuts assigned to Zen menu items in System Settings now replace the built-in shortcuts for those items.\n- Browsing history imported from Chrome now includes how often you visited each site, so your most visited sites rank higher in address bar suggestions.",
+  "assetSizeBytes": 114742880,
+  "sha256": "d0a192e7cebe1c852950907615cda47617341413058e1bf09a3f72f9a7083438",
+  "releaseNotes": "# Zen Stable Release\n\n\n## New Features\n- Updated to Firefox 161.0.1\n- Added a customizable shortcut to open settings on Windows and Linux (Ctrl+, by default).\n- Zen's interface on macOS now appears in your system language in system menus and dialogs.\n\n## Fixes\n- Fixed Little Zen's hidden helper window on macOS showing up on every space, which broke space switching with tools like yabai and Stage Manager. ([#16906](https://github.com/zen-browser/desktop/issues/16906))\n- Fixed the Little Zen address bar being clipped on some Linux setups, such as niri on Wayland. ([#16878](https://github.com/zen-browser/desktop/issues/16878))\n- Fixed Little Zen opening endlessly after clicking an email link in a PDF. ([#16999](https://github.com/zen-browser/desktop/issues/16999))\n- Inactive spaces are no longer visible to assistive technology. ([#16981](https://github.com/zen-browser/desktop/issues/16981))\n- Fixed Cmd/Ctrl+T opening a new page instead of the floating URL bar when an extension manages the new tab page. ([#16893](https://github.com/zen-browser/desktop/issues/16893))\n- Fixed some macOS updates that need an administrator password failing and leaving Zen closed.\n- Fixed WebGL failing on some older Macs, which stopped some games and sites from loading.\n- Fixed insecure requests not being upgraded to HTTPS on some sites.\n- Fixed distorted popup menus and a severe memory leak on some KDE Plasma systems using Wayland, mostly with AMD graphics.\n- More bug fixes and improvements.",
   "promoImages": [],
-  "starDelta7d": 35,
-  "releaseDownloads": 2103285,
-  "trendingScore": 175.27,
+  "starDelta7d": 52,
+  "releaseDownloads": 1735584,
+  "trendingScore": 225.86,
   "starsHistory": [
     {
       "date": "2026-12-03",
@@ -45,10 +45,14 @@
     {
       "date": "2026-12-05",
       "stars": 46169
+    },
+    {
+      "date": "2026-12-06",
+      "stars": 46186
     }
   ],
-  "forks": 2055,
+  "forks": 2057,
   "language": "C++",
   "license": "MPL-2.0",
-  "openIssues": 892
+  "openIssues": 907
 }

@@ -28,5 +28,14 @@
   "assetSizeBytes": null,
   "sha256": null,
   "releaseNotes": "",
-  "promoImages": []
+  "promoImages": [],
+  "starDelta7d": 0,
+  "releaseDownloads": 0,
+  "trendingScore": 0,
+  "starsHistory": [
+    {
+      "date": "2026-12-06",
+      "stars": 0
+    }
+  ]
 }

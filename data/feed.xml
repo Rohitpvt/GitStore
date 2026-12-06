@@ -6,7 +6,55 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 08:17:32 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 10:25:21 GMT</lastBuildDate>
+    <item>
+      <title>desktop (1.25.1b)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</guid>
+      <pubDate>Sun, 06 Dec 2026 10:25:21 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Welcome to a calmer internet | Repo: zen-browser/desktop | Version: 1.25.1b | Asset: zen.installer-arm64.exe</description>
+    </item>
+    <item>
+      <title>codex (rust-v0.176.0-alpha.25)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
+      <pubDate>Sun, 06 Dec 2026 10:25:21 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.176.0-alpha.25 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
+    </item>
+    <item>
+      <title>yt-dlp (2026.12.06)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-307260205-yt-dlp</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-307260205-yt-dlp</guid>
+      <pubDate>Sun, 06 Dec 2026 10:25:21 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>A feature-rich command-line audio/video downloader | Repo: yt-dlp/yt-dlp | Version: 2026.12.06 | Asset: yt-dlp.exe</description>
+    </item>
+    <item>
+      <title>gemini-cli (v0.73.0-nightly.20261206.g8ba1fdb29)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
+      <pubDate>Sun, 06 Dec 2026 10:25:21 GMT</pubDate>
+      <category>plugin</category>
+      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.73.0-nightly.20261206.g8ba1fdb29 | Asset: gemini-cli-bundle.zip</description>
+    </item>
+    <item>
+      <title>graphify (v0.9.127)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</guid>
+      <pubDate>Sun, 06 Dec 2026 10:25:21 GMT</pubDate>
+      <category>plugin</category>
+      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.127 | Asset: graphify-self-graph.tar.gz</description>
+    </item>
+    <item>
+      <title>context7 (mcpb-v4.9.5)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
+      <pubDate>Sun, 06 Dec 2026 10:25:21 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.5 | Asset: context7.mcpb</description>
+    </item>
     <item>
       <title>TalentFlow (main)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1410131202-talentflow</link>
@@ -32,44 +80,12 @@
       <description>An extremely fast Python package and project manager, written in Rust. | Repo: astral-sh/uv | Version: 0.13.13 | Asset: uv-aarch64-pc-windows-msvc.zip</description>
     </item>
     <item>
-      <title>gemini-cli (v0.73.0-nightly.20261205.g8ba1fdb29)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
-      <pubDate>Sat, 05 Dec 2026 10:44:29 GMT</pubDate>
-      <category>plugin</category>
-      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.73.0-nightly.20261205.g8ba1fdb29 | Asset: gemini-cli-bundle.zip</description>
-    </item>
-    <item>
-      <title>context7 (mcpb-v4.9.4)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
-      <pubDate>Sat, 05 Dec 2026 10:44:29 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.4 | Asset: context7.mcpb</description>
-    </item>
-    <item>
       <title>FreeCAD (26.3)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-5736080-freecad</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-5736080-freecad</guid>
       <pubDate>Fri, 04 Dec 2026 03:12:59 GMT</pubDate>
       <category>desktop-app</category>
       <description>Official source code of FreeCAD, a free and opensource multiplatform 3D parametric modeler. | Repo: FreeCAD/FreeCAD | Version: 26.3 | Asset: FreeCAD_26.3-Windows-x86_64-installer.exe</description>
-    </item>
-    <item>
-      <title>codex (rust-v0.174.0)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
-      <pubDate>Fri, 04 Dec 2026 03:12:59 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.174.0 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
-    </item>
-    <item>
-      <title>graphify (v0.9.126)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</guid>
-      <pubDate>Fri, 04 Dec 2026 03:12:59 GMT</pubDate>
-      <category>plugin</category>
-      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.126 | Asset: graphify-self-graph.tar.gz</description>
     </item>
     <item>
       <title>Roo-Code (v3.54.0)</title>
@@ -110,14 +126,6 @@
       <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
       <category>android-apk</category>
       <description>High performance self-hosted photo and video management solution. | Repo: immich-app/immich | Version: v3.4.2 | Asset: app-x86_64-release.apk</description>
-    </item>
-    <item>
-      <title>desktop (1.25b)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</guid>
-      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Welcome to a calmer internet | Repo: zen-browser/desktop | Version: 1.25b | Asset: zen.installer-arm64.exe</description>
     </item>
     <item>
       <title>krita (master)</title>
@@ -238,14 +246,6 @@
       <pubDate>Wed, 02 Dec 2026 04:47:29 GMT</pubDate>
       <category>desktop-app</category>
       <description>simple terminal UI for git commands | Repo: jesseduffield/lazygit | Version: v0.66.3 | Asset: lazygit_0.66.3_windows_32-bit.zip</description>
-    </item>
-    <item>
-      <title>rtk (dev-1.3.1-rc.709)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1139971460-rtk</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1139971460-rtk</guid>
-      <pubDate>Wed, 02 Dec 2026 04:47:29 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies | Repo: rtk-ai/rtk | Version: dev-1.3.1-rc.709 | Asset: rtk-0.49.0-1.x86_64.rpm</description>
     </item>
   </channel>
 </rss>

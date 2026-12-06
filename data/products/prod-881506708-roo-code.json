@@ -26,8 +26,8 @@
   "releaseNotes": "Release v3.54.0",
   "promoImages": [],
   "starDelta7d": 0,
-  "releaseDownloads": 13511,
-  "trendingScore": 38.19,
+  "releaseDownloads": 13655,
+  "trendingScore": 38.21,
   "starsHistory": [
     {
       "date": "2026-12-03",
@@ -40,9 +40,13 @@
     {
       "date": "2026-12-05",
       "stars": 24225
+    },
+    {
+      "date": "2026-12-06",
+      "stars": 24225
     }
   ],
-  "forks": 3444,
+  "forks": 3443,
   "language": "TypeScript",
   "license": "Apache-2.0",
   "openIssues": 1024

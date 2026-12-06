@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/334614683?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 1654,
+  "stars": 1662,
   "pushedAt": "2026-11-18T06:39:49Z",
   "topics": [],
   "publishedAt": "2026-11-29T18:07:29.456Z",
@@ -25,9 +25,9 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 44,
+  "starDelta7d": 52,
   "releaseDownloads": 0,
-  "trendingScore": 152.88,
+  "trendingScore": 176.88,
   "starsHistory": [
     {
       "date": "2026-12-01",
@@ -44,6 +44,10 @@
     {
       "date": "2026-12-05",
       "stars": 1654
+    },
+    {
+      "date": "2026-12-06",
+      "stars": 1662
     }
   ],
   "forks": 45,

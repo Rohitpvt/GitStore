@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 150407,
-  "pushedAt": "2026-12-05T08:35:12Z",
+  "stars": 150442,
+  "pushedAt": "2026-12-06T08:50:57Z",
   "topics": [
     "agents",
     "ai",
@@ -34,9 +34,9 @@
   "sha256": "4bfd32a882badac5e6ece6472b6360a9268ba08807d945180918592378301cf4",
   "releaseNotes": "Changes since langchain==1.5.2\n\nrelease(langchain): 1.5.3.dev1\nrelease(langchain): 1.6.0a1\nrefactor(langchain): drop loading=\"auto\" from tool search\nMerge byhow/langchain/tool-search-5-per-user-tools into ccurme/langchain/tool-search-8-native\nMerge byhow/langchain/tool-search-4-search-only into byhow/langchain/tool-search-5-per-user-tools\nMerge byhow/langchain/tool-search-3-dispatch into byhow/langchain/tool-search-4-search-only\nMerge byhow/langchain/tool-search-2-embeddings into byhow/langchain/tool-search-3-dispatch\nfix(langchain): stop widening embedding search below the score threshold\nMerge byhow/langchain/tool-search-5-per-user-tools into ccurme/langchain/tool-search-8-native\nfix(langchain): treat static searchable tool objects as names\nMerge byhow/langchain/tool-search-5-per-user-tools into ccurme/langchain/tool-search-8-native\nMerge byhow/langchain/tool-search-3-dispatch into byhow/langchain/tool-search-4-search-only\nMerge byhow/langchain/tool-search-4-search-only into byhow/langchain/tool-search-5-per-user-tools\nfix(langchain): name `call_tool` in the dispatch-mode search description\nMerge byhow/langchain/tool-search-5-per-user-tools into ccurme/langchain/tool-search-8-native\nMerge byhow/langchain/tool-search-1-core into byhow/langchain/tool-search-2-embeddings\nMerge byhow/langchain/tool-search-3-dispatch into byhow/langchain/tool-search-4-search-only\nMerge byhow/langchain/tool-search-4-search-only into byhow/langchain/tool-search-5-per-user-tools\nMerge byhow/langchain/tool-search-2-embeddings into byhow/langchain/tool-search-3-dispatch\nMerge origin/master into byhow/langchain/tool-search-1-core\ntest(langchain,langchain-classic): expect `anthropic_auth_token` in model dumps (#42251)\nchore(langchain): merge upstream-only Anthropic snapshot\nchore(langchain): merge upstream-only Anthropic snapshot\nchore(langchain): merge upstream-only Anthropic snapshot\nchore(langchain): merge upstream-only Anthropic snapshot\nchore(langchain): merge upstream-only Anthropic snapshot\nrevert(langchain): leave the Anthropic snapshot fix to upstream\nchore(langchain): merge unified catalog into native tool search\nrefactor(langchain): use one callable tool catalog\nchore(langchain): merge refreshed dynamic tool search\ntest(langchain): run sync tool search outside the event loop\nchore(langchain): merge refreshed search-only tool search\nchore(langchain): merge refreshed dispatch tool search\nchore(langchain): merge refreshed embedding tool search\nchore(langchain): merge refreshed tool search core\ntest(langchain): expect the Anthropic auth token field\nchore(langchain): merge upstream into tool search core\ntest(langchain): share provider-side tool search cases across modes\nrefactor(langchain): use graph runtime for searchable tool callbacks\nfeat(langchain): support custom search-only results\nfeat(langchain): support custom search results in dispatch mode\nfeat(langchain): merge scored search and support shared embedding indexes\nfeat(langchain): add scored tool search and result customization\nfeat(langchain): add native and automatic tool search modes\nfeat(langchain): customize tool search results and tool name\nfeat(langchain): return `SearchHit` from tool retrievers\nfix(langchain): share the per-call tool search catalog\nfeat(core): give every `BaseMessage` an id by default (#42073)\ntest(langchain): decouple configurable model tests from token defaults (#42227)\nfeat(langchain): search tools added per user in `ToolSearchMiddleware`\nfeat(langchain): add search-only loading to tool search\nfix(langchain): let `call_tool` run a searchable tool that no search returned\nfix(langchain): mark rejected `call_tool` calls as tool errors\nfeat(langchain): add dispatch loading to tool search\nfeat(langchain): add `score_threshold` to `EmbeddingToolRetriever`\nfix(langchain): allow a searchable tool to be missing from one request\nfeat(langchain): add embedding retriever for tool search\nfix(langchain): score a tool's name and description together in `BM25ToolRetriever`\ndo",
   "promoImages": [],
-  "starDelta7d": 92,
-  "releaseDownloads": 30,
-  "trendingScore": 324.17,
+  "starDelta7d": 127,
+  "releaseDownloads": 37,
+  "trendingScore": 429.61,
   "starsHistory": [
     {
       "date": "2026-12-03",
@@ -49,10 +49,14 @@
     {
       "date": "2026-12-05",
       "stars": 150407
+    },
+    {
+      "date": "2026-12-06",
+      "stars": 150442
     }
   ],
-  "forks": 25236,
+  "forks": 25241,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 808
+  "openIssues": 811
 }
