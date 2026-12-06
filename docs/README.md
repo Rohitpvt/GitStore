@@ -22,6 +22,8 @@ GitStore is a zero-cost (`$0/month`), GitHub Pages–hosted software and app sto
 | [TASK_BREAKDOWN.md](./TASK_BREAKDOWN.md) | Granular engineering checklist across Phases 0–5 |
 | [FINAL_BROWSER_CHECKLIST.md](./FINAL_BROWSER_CHECKLIST.md) | Pre-launch cross-browser, responsive, and accessibility QA |
 | [SHOW_HN.md](./SHOW_HN.md) | Launch announcement and community pitch draft |
+| [RESEARCH_PAPER_IEEE.md](./RESEARCH_PAPER_IEEE.md) | Complete IEEE-format research paper with findings & metrics |
+| [IEEE_PAPER_PRINTABLE.html](./IEEE_PAPER_PRINTABLE.html) | Print-ready two-column IEEE paper (Ctrl+P → Save as PDF) |
 
 ## Design Reference
 - [brew-coffee-shop-DESIGN.md](./Sample%20Design%20MD/brew-coffee-shop-DESIGN.md) — Visual reference for the Obsidian Neo-Brutalist UI system.

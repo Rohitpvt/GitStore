@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IEEE Research Paper — GitStore</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.75in 0.65in 0.85in 0.65in;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10pt;
+      line-height: 1.35;
+      color: #111;
+      background: #fff;
+      max-width: 8.5in;
+      margin: 0 auto;
+      padding: 0.6in 0.65in;
+    }
+    .print-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+    }
+    .print-bar button {
+      padding: 7px 14px;
+      background: #111827;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    @media print {
+      body {
+        padding: 0;
+        max-width: none;
+      }
+      .print-bar {
+        display: none !important;
+      }
+    }
+    .paper-header {
+      text-align: center;
+      margin-bottom: 16pt;
+    }
+    .paper-title {
+      font-size: 22pt;
+      font-weight: normal;
+      line-height: 1.18;
+      margin: 0 0 10pt;
+    }
+    .paper-authors {
+      font-size: 11pt;
+      margin: 0 0 4pt;
+    }
+    .paper-affiliation {
+      font-size: 9.5pt;
+      font-style: italic;
+      color: #333;
+      margin: 0;
+    }
+    .two-col {
+      column-count: 2;
+      column-gap: 0.24in;
+      text-align: justify;
+    }
+    @media (max-width: 720px) {
+      .two-col {
+        column-count: 1;
+      }
+    }
+    .abstract-block {
+      margin-bottom: 8pt;
+    }
+    .abstract-block strong,
+    .keywords-block strong {
+      font-style: italic;
+    }
+    .keywords-block {
+      margin-bottom: 12pt;
+    }
+    h2 {
+      font-size: 10.5pt;
+      font-weight: normal;
+      font-variant: small-caps;
+      text-align: center;
+      letter-spacing: 0.4pt;
+      margin: 12pt 0 6pt;
+      break-after: avoid;
+    }
+    h3 {
+      font-size: 10pt;
+      font-weight: normal;
+      font-style: italic;
+      margin: 8pt 0 4pt;
+      break-after: avoid;
+    }
+    p {
+      margin: 0 0 6pt;
+      text-indent: 1em;
+    }
+    p.no-indent {
+      text-indent: 0;
+    }
+    ul, ol {
+      margin: 4pt 0 8pt;
+      padding-left: 16pt;
+    }
+    li {
+      margin-bottom: 3pt;
+    }
+    .table-wrap {
+      break-inside: avoid;
+      margin: 10pt 0;
+    }
+    .table-caption {
+      font-size: 8.5pt;
+      text-align: center;
+      text-transform: uppercase;
+      margin-bottom: 4pt;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2pt;
+      text-align: left;
+    }
+    th, td {
+      border-top: 0.75pt solid #222;
+      border-bottom: 0.75pt solid #222;
+      padding: 3.5pt 4pt;
+      vertical-align: top;
+    }
+    th {
+      font-weight: bold;
+      background: #f9fafb;
+    }
+    .figure-wrap {
+      break-inside: avoid;
+      margin: 10pt 0;
+      text-align: center;
+    }
+    .figure-box {
+      border: 0.75pt solid #333;
+      padding: 6pt;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 7.4pt;
+      line-height: 1.25;
+      text-align: left;
+      white-space: pre;
+      overflow-x: auto;
+      background: #fafafa;
+    }
+    .figure-caption {
+      font-size: 8.5pt;
+      margin-top: 4pt;
+      text-align: center;
+    }
+    .equation {
+      text-align: center;
+      font-style: italic;
+      margin: 7pt 0;
+      font-size: 9.5pt;
+    }
+    .refs {
+      font-size: 8.5pt;
+      line-height: 1.3;
+      padding-left: 0;
+      list-style: none;
+    }
+    .refs li {
+      padding-left: 18pt;
+      text-indent: -18pt;
+      margin-bottom: 4pt;
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span><strong>GitStore IEEE Research Paper</strong> — Print-Ready Two-Column Layout</span>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <header class="paper-header">
+    <h1 class="paper-title">GitStore: A Zero-Cost, Two-Platform Static Storefront and Batch-Queued Distribution Architecture for GitHub Releases, AI Agent Skills, and Web Applications</h1>
+    <p class="paper-authors">Rohit Ghosh</p>
+    <p class="paper-affiliation">Vivekananda Institute of Professional Studies (VIPS), New Delhi, India &middot; GitHub: @Rohitpvt &middot; https://rohitpvt.github.io/GitStore/</p>
+  </header>
+
+  <main class="two-col">
+    <div class="abstract-block">
+      <p class="no-indent"><strong>Abstract—</strong>Open-source software, AI agent skills, Model Context Protocol (MCP) plugins, and indie web applications are predominantly hosted on GitHub; however, GitHub's repository interface is engineered for source-code collaboration rather than end-user software discovery. Existing third-party app directories require dedicated backend servers, managed databases, or binary re-hosting, incurring recurring operational expenses and security liabilities. This paper presents <strong>GitStore</strong>, a zero-cost ($0.00/month), non-custodial software storefront built strictly on a two-platform serverless architecture combining GitHub (GitHub Pages, GitHub Actions, GitHub REST API, and GitHub Releases) and Firebase Spark (GitHub OAuth and Cloud Firestore). To overcome GitHub Pages' build-frequency limits and eliminate public database read costs, GitStore introduces a monotonic Stack/Queue Batch Engine that accumulates developer submissions in Firestore and compiles static JSON catalogs, per-product manifests, self-hosted SVG badges, and RSS 2.0 / JSON Feed 1.1 endpoints every 20 minutes via GitHub Actions. Public browsing incurs zero Firestore reads. Production deployment across 20 automated batches successfully indexed 80 verified repositories (28 AI Agent Skills, 26 Desktop Apps, 17 Web Applications, 5 Plugins, and 4 Android APKs), while resolving real-world failure modes including unauthenticated API rate-limit exhaustion, release checksum mis-selection, and cron runner jitter.</p>
+    </div>
+
+    <div class="keywords-block">
+      <p class="no-indent"><strong>Index Terms—</strong>GitHub Pages, Serverless Architecture, Batch Queueing, Software Distribution, Zero-Cost Hosting, Cloud Firestore, AI Agent Skills, Static Catalog Compilation.</p>
+    </div>
+
+    <h2>I. Introduction</h2>
+    <p>GitHub serves as the universal distribution hub for open-source executables (.exe, .msi, .apk, .dmg, .AppImage), developer plugins (.mcpb, .vsix), AI agent skills (SKILL.md), and static web applications [1]. Despite its ubiquity, GitHub's native user interface optimizes for code review, commit trees, and issue tracking rather than end-user software discovery. Non-technical users frequently struggle to locate compiled installers within nested release tags, verify SHA-256 checksums, or distinguish active builds from raw source archives.</p>
+    <p>Conventional software marketplaces solve discovery by introducing persistent application servers, relational databases, and object-storage CDNs. For independent developers and academic projects, this introduces recurring infrastructure costs, custodial malware liability when re-hosting third-party binaries, and Static Site Generator (SSG) rebuild bottlenecks on GitHub Pages when deployments trigger on every submission [2].</p>
+    <p>GitStore addresses these constraints through a strict two-platform, non-custodial architecture targeting: (1) $0.00/month operational cost within GitHub and Firebase Spark free tiers [3]; (2) zero Firestore reads for public visitors via static JSON compilation; and (3) unified support for native binaries, AI agent skills, MCP/IDE plugins, and live web deployments.</p>
+
+    <h2>II. Literature Review</h2>
+    <p>Existing software discovery ecosystems fall into four categories with distinct architectural trade-offs, summarized in Table I:</p>
+    <ul>
+      <li><strong>Upstream Git Hosting (GitHub Releases) [1]:</strong> Offers free global CDN binary delivery but lacks cross-repository filtering, unified install commands, and storefront previews.</li>
+      <li><strong>Mirrored Repositories (F-Droid, SourceForge) [4]:</strong> Provide rich discovery and verification, yet require dedicated servers and binary mirror storage.</li>
+      <li><strong>CLI Package Managers (Winget, Homebrew, npm) [5]:</strong> Automate CLI installation via manifest pull requests, but exclude non-CLI end users and live web applications.</li>
+      <li><strong>Curated Markdown Lists (Awesome-Lists) [6]:</strong> Operate at zero cost, but lack automated asset verification, release bumping, dead-link checks, and structured search.</li>
+    </ul>
+
+    <div class="table-wrap">
+      <div class="table-caption">TABLE I. Comparison of Software Distribution Models</div>
+      <table>
+        <thead>
+          <tr><th>System</th><th>Binary Custody</th><th>Visitor DB Reads</th><th>Multi-Ecosystem</th><th>Cost</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GitHub Releases [1]</td><td>Upstream</td><td>N/A</td><td>No Storefront</td><td>$0</td></tr>
+          <tr><td>F-Droid / Mirrors [4]</td><td>Re-hosted</td><td>Per-request</td><td>Single OS</td><td>High</td></tr>
+          <tr><td>CLI Managers [5]</td><td>Upstream/Reg</td><td>Registry API</td><td>CLI only</td><td>Infra</td></tr>
+          <tr><td>Awesome Lists [6]</td><td>None</td><td>0</td><td>Unstructured</td><td>$0</td></tr>
+          <tr><td><strong>GitStore</strong></td><td><strong>Non-Custodial</strong></td><td><strong>0 (Static)</strong></td><td><strong>Apps+Skills+Web</strong></td><td><strong>$0</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The identified research gap is the absence of a zero-cost, non-custodial storefront capable of unifying binaries, AI agent skills, plugins, and live web apps while isolating public traffic from database quotas.</p>
+
+    <h2>III. Methodology</h2>
+    <p>GitStore is implemented in framework-free HTML5, CSS3, and ES6+ JavaScript Modules (zero bundlers) paired with Node.js GitHub Actions workers.</p>
+
+    <h3>A. Static-First Storefront and Zero-Read Data Contract</h3>
+    <p>Public pages (<code>index.html</code>, <code>explore.html</code>, <code>product.html</code>, <code>developer.html</code>) load purely from static files under <code>data/</code>: <code>catalog.json</code>, <code>categories.json</code>, <code>products/&lt;id&gt;.json</code>, <code>badges/&lt;id&gt;.svg</code>, <code>feed.xml</code>, and <code>feed.json</code>. Firebase Auth and Firestore are loaded only for authenticated developer workflows and user reviews/bookmarks, yielding zero Firestore reads for anonymous visitors.</p>
+
+    <div class="figure-wrap">
+      <div class="figure-box">Developer (GitHub OAuth)
+  |--&gt; submit.html / dashboard.html --&gt; Cloud Firestore (submissions)
+                                              |
+  GitHub Actions (20m batch + daily sync) &lt;---+
+  |--&gt; process-batch.mjs: verify, auto-heal, compile JSON/SVG/RSS
+  |--&gt; sync-releases.mjs: 7d star velocity + HEAD link health
+  '--&gt; Single Commit --&gt; GitHub Pages (0 DB Reads for Visitors)</div>
+      <div class="figure-caption">Fig. 1. GitStore two-platform batch-queued architecture.</div>
+    </div>
+
+    <h3>B. Transactional Stack/Queue Batching Engine</h3>
+    <p>Client submissions execute a Firestore transaction incrementing <code>queue_counter.lastNumber</code> and writing a queued document. Every 20 minutes (<code>7,27,47 * * * *</code> UTC), <code>scripts/process-batch.mjs</code> verifies up to 50 queued entries using <code>GITHUB_TOKEN</code> and compiles updates into one commit. Submissions by the repository owner, store owner, or any admin auto-publish directly; unaffiliated submissions route to <code>needs_review</code>. Owners may cancel pre-deployment items under <code>firestore.rules</code>, while <code>dashboard.html</code> combines Actions run polling with Firestore <code>onSnapshot</code> to auto-reload upon publication.</p>
+
+    <h3>C. Asset Auto-Healing, Velocity, and Link Health</h3>
+    <p>To prevent checksum/signature files (e.g., <code>checksums.txt</code>, <code>SHA2-256SUMS</code>) from being selected as primary assets, <code>pickBestReleaseAsset()</code> filters metadata patterns and scores installers/archives by priority, falling back to <code>source-archive.zip</code> when required. Browser-side rate-limit fallbacks (<code>403</code>/<code>429</code>) query <code>raw.githubusercontent.com</code> and reject 404/private repositories upfront.</p>
+    <p>Daily sync (<code>scripts/sync-releases.mjs</code>) tracks 7-day rolling star velocity and release download counts using (1), and performs 8-second <code>HEAD</code>/<code>GET</code> health checks on live web URLs:</p>
+    <div class="equation">TrendingScore = 3&Delta;Stars<sub>7d</sub> + 5 log<sub>10</sub>(Downloads + 1) + 4 log<sub>10</sub>(Stars + 1) + Recency &nbsp;&nbsp;(1)</div>
+
+    <h2>IV. Results and Deployment</h2>
+    <p>GitStore is deployed in production at <code>https://rohitpvt.github.io/GitStore/</code> [7]. Across 20 automated batch cycles, the system verified and published 80 repositories across five categories, as shown in Table II.</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">TABLE II. Production Catalog Distribution (Batch #20)</div>
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Count</th><th>Share</th><th>Delivery Mechanism</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Agent Skills</td><td>28</td><td>35.0%</td><td>Default-branch zip / SKILL.md</td></tr>
+          <tr><td>Desktop Apps</td><td>26</td><td>32.5%</td><td>.exe, .dmg, .tar.gz, .zip</td></tr>
+          <tr><td>Web Templates / Apps</td><td>17</td><td>21.25%</td><td>Live Webpage / Pages / Vercel</td></tr>
+          <tr><td>Plugins &amp; MCP</td><td>5</td><td>6.25%</td><td>.vsix, .mcpb, plugin.json</td></tr>
+          <tr><td>Android APK</td><td>4</td><td>5.0%</td><td>Direct GitHub Release .apk</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>80</strong></td><td><strong>100%</strong></td><td><strong>0 Visitor Firestore Reads</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Empirical evaluation confirmed four key findings: (1) 20-minute batching reduces Pages builds from <em>O(N)</em> to <em>O(1)</em> per interval; (2) pre-filling product telemetry from static manifests eliminates blank <code>--</code> states during 60 req/hr browser rate limits; (3) holding the UI timer at <code>DEPLOYING...</code> until the GitHub Actions run timestamp advances resolves cron jitter; and (4) backend asset auto-healing recovers releases with leading checksum files.</p>
+
+    <h2>V. Conclusion</h2>
+    <p>GitStore demonstrates that a multi-ecosystem software storefront can operate sustainably at $0.00/month without custom servers or binary custody. By uniting static JSON/SVG/RSS compilation with transactional Firestore batching, real-time queue synchronization, and automated link-health checks, GitStore delivers fast, verifiable software discovery. Future work includes release webhook triggers, Service Worker offline caching, and curated collections.</p>
+
+    <h2>References</h2>
+    <ol class="refs">
+      <li>[1] GitHub, Inc., "About Releases and Assets — GitHub Docs," 2026. https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases</li>
+      <li>[2] GitHub, Inc., "About GitHub Pages — Usage Limits," 2026. https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages</li>
+      <li>[3] Google Firebase, "Firebase Pricing — Spark Plan Quotas," 2026. https://firebase.google.com/pricing</li>
+      <li>[4] F-Droid Limited, "F-Droid Repository Architecture," 2026. https://f-droid.org/docs/</li>
+      <li>[5] Microsoft Corp., "Windows Package Manager (winget) Manifests," 2026. https://learn.microsoft.com/en-us/windows/package-manager/</li>
+      <li>[6] S. Sorhus, "Awesome: Curated Lists on GitHub," 2026. https://github.com/sindresorhus/awesome</li>
+      <li>[7] R. Ghosh, "GitStore Source and Live Storefront," GitHub, 2026. https://github.com/Rohitpvt/GitStore</li>
+      <li>[8] Zonduo, "Format for IEEE Research Paper," 2026. https://zonduo.com/format-for-ieee-research-paper.php</li>
+    </ol>
+  </main>
+</body>
+</html>
