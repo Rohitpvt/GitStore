@@ -1,8 +1,31 @@
 {
-  "generatedAt": "2026-12-05T10:44:29.828Z",
-  "batchNumber": 21,
-  "totalProducts": 80,
+  "generatedAt": "2026-12-06T08:17:32.770Z",
+  "batchNumber": 22,
+  "totalProducts": 81,
   "products": [
+    {
+      "id": "prod-1410131202-talentflow",
+      "slug": "talentflow",
+      "displayName": "TalentFlow",
+      "tagline": "A website where user can submit resume and get selected in one go, a source of truth.",
+      "category": "web-template",
+      "platforms": [
+        "web"
+      ],
+      "version": "main",
+      "assetName": "TalentFlow",
+      "repoOwner": "Gurjyot-gurz",
+      "repoName": "TalentFlow_Project",
+      "repoUrl": "https://github.com/Gurjyot-gurz/TalentFlow_Project",
+      "downloadUrl": "https://github.com/Gurjyot-gurz/TalentFlow_Project/archive/refs/heads/main.zip",
+      "iconUrl": "https://avatars.githubusercontent.com/u/186178590?v=4",
+      "featured": false,
+      "verifiedOwner": true,
+      "stars": 0,
+      "pushedAt": "2026-10-10T09:28:22Z",
+      "topics": [],
+      "publishedAt": "2026-12-06T08:17:32.770Z"
+    },
     {
       "id": "prod-881506708-roo-code",
       "slug": "roo-code",

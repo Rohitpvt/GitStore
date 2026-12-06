@@ -6,6 +6,34 @@
   "description": "Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.",
   "items": [
     {
+      "id": "prod-1410131202-talentflow",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1410131202-talentflow",
+      "external_url": "https://github.com/Gurjyot-gurz/TalentFlow_Project/archive/refs/heads/main.zip",
+      "title": "TalentFlow (main)",
+      "summary": "A website where user can submit resume and get selected in one go, a source of truth.",
+      "image": "https://avatars.githubusercontent.com/u/186178590?v=4",
+      "date_published": "2026-12-06T08:17:32.770Z",
+      "authors": [
+        {
+          "name": "@Gurjyot-gurz",
+          "url": "https://github.com/Gurjyot-gurz"
+        }
+      ],
+      "tags": [
+        "web-template",
+        "web"
+      ],
+      "_gitstore": {
+        "repoOwner": "Gurjyot-gurz",
+        "repoName": "TalentFlow_Project",
+        "version": "main",
+        "assetName": "TalentFlow",
+        "stars": 0,
+        "starDelta7d": 0,
+        "verifiedOwner": true
+      }
+    },
+    {
       "id": "prod-552661142-langchain",
       "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain",
       "external_url": "https://github.com/langchain-ai/langchain/releases/download/langchain%3D%3D1.5.3.dev1/langchain-1.5.3.dev1.tar.gz",
@@ -1374,34 +1402,6 @@
         "assetName": "source-archive.zip",
         "stars": 81033,
         "starDelta7d": 248,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1106996539-ui-ux-pro-max-skill",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1106996539-ui-ux-pro-max-skill",
-      "external_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/archive/refs/heads/main.zip",
-      "title": "ui-ux-pro-max-skill (main)",
-      "summary": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
-      "image": "https://avatars.githubusercontent.com/u/246974152?v=4",
-      "date_published": "2026-12-01T07:47:32.033Z",
-      "authors": [
-        {
-          "name": "@nextlevelbuilder",
-          "url": "https://github.com/nextlevelbuilder"
-        }
-      ],
-      "tags": [
-        "agent-skill",
-        "ai-agent"
-      ],
-      "_gitstore": {
-        "repoOwner": "nextlevelbuilder",
-        "repoName": "ui-ux-pro-max-skill",
-        "version": "main",
-        "assetName": "source-archive.zip",
-        "stars": 158982,
-        "starDelta7d": 2094,
         "verifiedOwner": false
       }
     }

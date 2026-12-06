@@ -1,0 +1,32 @@
+{
+  "id": "prod-1410131202-talentflow",
+  "slug": "talentflow",
+  "displayName": "TalentFlow",
+  "tagline": "A website where user can submit resume and get selected in one go, a source of truth.",
+  "category": "web-template",
+  "platforms": [
+    "web"
+  ],
+  "version": "main",
+  "assetName": "TalentFlow",
+  "repoOwner": "Gurjyot-gurz",
+  "repoName": "TalentFlow_Project",
+  "repoUrl": "https://github.com/Gurjyot-gurz/TalentFlow_Project",
+  "downloadUrl": "https://github.com/Gurjyot-gurz/TalentFlow_Project/archive/refs/heads/main.zip",
+  "iconUrl": "https://avatars.githubusercontent.com/u/186178590?v=4",
+  "featured": false,
+  "verifiedOwner": true,
+  "stars": 0,
+  "pushedAt": "2026-10-10T09:28:22Z",
+  "topics": [],
+  "publishedAt": "2026-12-06T08:17:32.770Z",
+  "description": "TalentFlow is a cloud-based recruitment management project designed to bring key hiring activities into one application. It focuses on the recruitment lifecycle: creating job listings, maintaining candidate records, receiving applications, tracking interview details, and storing resume files.",
+  "forks": 0,
+  "language": "JavaScript",
+  "license": "NONE",
+  "openIssues": 0,
+  "assetSizeBytes": null,
+  "sha256": null,
+  "releaseNotes": "",
+  "promoImages": []
+}
