@@ -6,7 +6,47 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 10:25:21 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 11:35:50 GMT</lastBuildDate>
+    <item>
+      <title>langchain (langchain-core==1.9.2)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</guid>
+      <pubDate>Mon, 07 Dec 2026 11:35:50 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain-core==1.9.2 | Asset: langchain_core-1.9.2.tar.gz</description>
+    </item>
+    <item>
+      <title>codex (rust-v0.176.0-alpha.33)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
+      <pubDate>Mon, 07 Dec 2026 11:35:50 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.176.0-alpha.33 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
+    </item>
+    <item>
+      <title>rtk (dev-1.4.0-rc.718)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1139971460-rtk</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1139971460-rtk</guid>
+      <pubDate>Mon, 07 Dec 2026 11:35:50 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies | Repo: rtk-ai/rtk | Version: dev-1.4.0-rc.718 | Asset: rtk-0.49.0-1.x86_64.rpm</description>
+    </item>
+    <item>
+      <title>gemini-cli (v0.72.1)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
+      <pubDate>Mon, 07 Dec 2026 11:35:50 GMT</pubDate>
+      <category>plugin</category>
+      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.72.1 | Asset: gemini-cli-bundle.zip</description>
+    </item>
+    <item>
+      <title>context7 (mcpb-v4.9.7)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
+      <pubDate>Mon, 07 Dec 2026 11:35:50 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.7 | Asset: context7.mcpb</description>
+    </item>
     <item>
       <title>desktop (1.25.1b)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</link>
@@ -14,14 +54,6 @@
       <pubDate>Sun, 06 Dec 2026 10:25:21 GMT</pubDate>
       <category>desktop-app</category>
       <description>Welcome to a calmer internet | Repo: zen-browser/desktop | Version: 1.25.1b | Asset: zen.installer-arm64.exe</description>
-    </item>
-    <item>
-      <title>codex (rust-v0.176.0-alpha.25)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
-      <pubDate>Sun, 06 Dec 2026 10:25:21 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.176.0-alpha.25 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
     </item>
     <item>
       <title>yt-dlp (2026.12.06)</title>
@@ -32,14 +64,6 @@
       <description>A feature-rich command-line audio/video downloader | Repo: yt-dlp/yt-dlp | Version: 2026.12.06 | Asset: yt-dlp.exe</description>
     </item>
     <item>
-      <title>gemini-cli (v0.73.0-nightly.20261206.g8ba1fdb29)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
-      <pubDate>Sun, 06 Dec 2026 10:25:21 GMT</pubDate>
-      <category>plugin</category>
-      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.73.0-nightly.20261206.g8ba1fdb29 | Asset: gemini-cli-bundle.zip</description>
-    </item>
-    <item>
       <title>graphify (v0.9.127)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</guid>
@@ -48,28 +72,12 @@
       <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.127 | Asset: graphify-self-graph.tar.gz</description>
     </item>
     <item>
-      <title>context7 (mcpb-v4.9.5)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
-      <pubDate>Sun, 06 Dec 2026 10:25:21 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.5 | Asset: context7.mcpb</description>
-    </item>
-    <item>
       <title>TalentFlow (main)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1410131202-talentflow</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1410131202-talentflow</guid>
       <pubDate>Sun, 06 Dec 2026 08:17:32 GMT</pubDate>
       <category>web-template</category>
       <description>A website where user can submit resume and get selected in one go, a source of truth. | Repo: Gurjyot-gurz/TalentFlow_Project | Version: main | Asset: TalentFlow</description>
-    </item>
-    <item>
-      <title>langchain (langchain==1.5.3.dev1)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</guid>
-      <pubDate>Sat, 05 Dec 2026 10:44:29 GMT</pubDate>
-      <category>agent-skill</category>
-      <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain==1.5.3.dev1 | Asset: langchain-1.5.3.dev1.tar.gz</description>
     </item>
     <item>
       <title>uv (0.13.13)</title>
@@ -238,14 +246,6 @@
       <pubDate>Wed, 02 Dec 2026 09:47:29 GMT</pubDate>
       <category>agent-skill</category>
       <description>A Claude Code skill that reverse-engineers any animation frame by frame, then proves the copy moves the same. | Repo: NiazMorshed2007/reanimate | Version: main | Asset: SKILL.md</description>
-    </item>
-    <item>
-      <title>lazygit (v0.66.3)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-134017286-lazygit</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-134017286-lazygit</guid>
-      <pubDate>Wed, 02 Dec 2026 04:47:29 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>simple terminal UI for git commands | Repo: jesseduffield/lazygit | Version: v0.66.3 | Asset: lazygit_0.66.3_windows_32-bit.zip</description>
     </item>
   </channel>
 </rss>

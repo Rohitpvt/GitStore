@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/7725691?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 80579,
+  "stars": 80667,
   "pushedAt": "2026-12-04T01:14:03Z",
   "topics": [
     "c",
@@ -34,9 +34,9 @@
   "sha256": "700be33c01468c2a1e43820bbcc49ba914f570f0f82250022bb680fba43b2a67",
   "releaseNotes": "33.0.3 Hotfix Changes\r\n---------------------\r\n\r\n- Fixed a crash on Windows in 33.0.2 with certain older CPUs [R1CH/Warchamp7]\r\n\r\n\r\n33.0.2 Hotfix Changes\r\n---------------------\r\n\r\n* Fixed macOS Screen Capture not working on Intel-based systems [jcm93]\r\n* Fixed Hybrid MP4 not splitting by time [Johnsoac671]\r\n* Fixed frequent audio dropouts on Decklink output [CyBeRoni]\r\n* Fixed a potential crash when right-clicking a spinbox in certain places [Warchamp7]\r\n* Fixed a crash during shutdown when a native device dialog is still open [prgmitchell]\r\n* Fixed YouTube AutoStop being mistakenly set to the AutoStart value [fcolona]\r\n* Fixed a crash when source properties change while a subdialog such as Font selection is open [prgmitchell]\r\n* Fixed a crash related to browser source memory allocation on Linux [tytan652/WizardCM]\r\n* Fixed a bug where controller inputs in browser sources no longer worked when OBS lost focus on Windows & macOS [WizardCM]\r\n* Fixed a crash on macOS when a browser source would request Bluetooth access [tytan652/WizardCM]\r\n* Fixed a potential crash when a browser source would request a Passkey [tytan652/WizardCM]\r\n* Enable WebGPU support on Windows for browser sources [WizardCM]\r\n* Fixed a potential crash when initializing the virtual cam [notr1ch]\r\n* Fixed a potential crash when unloading the virtual cam [notr1ch]\r\n* Fixed a potential crash related to vertex buffers [notr1ch]\r\n* Fixed repeated log entries sometimes not being truncated [exeldro]\r\n* Fixed a browser-related startup crash on Windows [prgmitchell]\r\n* Fixed a bug where OBS Helper for browser sources would appear in the dock on macOS [WizardCM]\r\n* Fixed a bug where duplicated groups would be missing a name [Warchamp7]\r\n\r\n33.0.1 Hotfix Changes\r\n---------------------\r\n\r\n* Fixed a crash on startup when logged into a service integration [WizardCM] ([#554](https://github.com/obsproject/obs-browser/pull/554))\r\n* Fixed a crash when logging into the Twitch integration [WizardCM] ([#14072](https://github.com/obsproject/obs-studio/pull/14072))\r\n* Fixed a deadlock when logging into the YouTube integration [WizardCM] ([#556](https://github.com/obsproject/obs-browser/pull/556))\r\n* Fixed a race condition where browser panels could end up with incorrectly sized content [WizardCM] ([#558](https://github.com/obsproject/obs-browser/pull/558))\r\n* Fixed a memory leak when using the image slideshow source [prgmitchell] ([#14078](https://github.com/obsproject/obs-studio/pull/14078))\r\n* Fixed plugins failing to load on Flatpak [FiniteSingularity] ([#14103](https://github.com/obsproject/obs-studio/pull/14103))\r\n* Fixed Plugin Manager not prompting for save after a change until the dialog is re-opened [Warchamp7] ([#14112](https://github.com/obsproject/obs-studio/pull/14112))\r\n\r\n33.0 New Features\r\n-----------------\r\n\r\n* Updated CEF from 127/6533 to 150/7871 [WizardCM] ([#13900](https://github.com/obsproject/obs-studio/pull/13900))\r\n  + This is a massive update to the underlying framework used for browser sources and docks from the July 2024 release to September 2026\r\n  + All of this work is on the backend and should be invisible to users. Please be sure to report any new weirdness or problems you run into with browser sources!\r\n* Complete overhaul to plugin loading [FiniteSingularity/PatTheMav] ([#13594](https://github.com/obsproject/obs-studio/pull/13594))\r\n  + First-party plugins are now in a new folder named core\r\n  + Third-party plugins have an updated installation location and folder structure\r\n  + Existing third-party plugins will continue to load from the legacy locations until OBS Studio 34.0\r\n  + More information is available in our [knowledge base article](https://obsproject.com/kb/legacy-plugin-locations)\r\n* Improved how source snapping works in the preview [Warchamp7] ([#12298](https://github.com/obsproject/obs-studio/pull/12298))\r\n  + New visual indicator added\r\n  + Sources now snap along the entire axis instead of only when directly touching\r\n  + Sources no longer ",
   "promoImages": [],
-  "starDelta7d": 141,
-  "releaseDownloads": 1361152,
-  "trendingScore": 493.29,
+  "starDelta7d": 229,
+  "releaseDownloads": 1387106,
+  "trendingScore": 757.34,
   "starsHistory": [
     {
       "date": "2026-12-03",
@@ -53,10 +53,14 @@
     {
       "date": "2026-12-06",
       "stars": 80579
+    },
+    {
+      "date": "2026-12-07",
+      "stars": 80667
     }
   ],
-  "forks": 11484,
+  "forks": 11507,
   "language": "C",
   "license": "GPL-2.0",
-  "openIssues": 1228
+  "openIssues": 1229
 }

@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/165225155?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 46186,
-  "pushedAt": "2026-12-05T19:07:42Z",
+  "stars": 46188,
+  "pushedAt": "2026-12-06T19:28:29Z",
   "topics": [
     "firefox",
     "firefox-based",
@@ -30,9 +30,9 @@
   "sha256": "d0a192e7cebe1c852950907615cda47617341413058e1bf09a3f72f9a7083438",
   "releaseNotes": "# Zen Stable Release\n\n\n## New Features\n- Updated to Firefox 161.0.1\n- Added a customizable shortcut to open settings on Windows and Linux (Ctrl+, by default).\n- Zen's interface on macOS now appears in your system language in system menus and dialogs.\n\n## Fixes\n- Fixed Little Zen's hidden helper window on macOS showing up on every space, which broke space switching with tools like yabai and Stage Manager. ([#16906](https://github.com/zen-browser/desktop/issues/16906))\n- Fixed the Little Zen address bar being clipped on some Linux setups, such as niri on Wayland. ([#16878](https://github.com/zen-browser/desktop/issues/16878))\n- Fixed Little Zen opening endlessly after clicking an email link in a PDF. ([#16999](https://github.com/zen-browser/desktop/issues/16999))\n- Inactive spaces are no longer visible to assistive technology. ([#16981](https://github.com/zen-browser/desktop/issues/16981))\n- Fixed Cmd/Ctrl+T opening a new page instead of the floating URL bar when an extension manages the new tab page. ([#16893](https://github.com/zen-browser/desktop/issues/16893))\n- Fixed some macOS updates that need an administrator password failing and leaving Zen closed.\n- Fixed WebGL failing on some older Macs, which stopped some games and sites from loading.\n- Fixed insecure requests not being upgraded to HTTPS on some sites.\n- Fixed distorted popup menus and a severe memory leak on some KDE Plasma systems using Wayland, mostly with AMD graphics.\n- More bug fixes and improvements.",
   "promoImages": [],
-  "starDelta7d": 52,
-  "releaseDownloads": 1735584,
-  "trendingScore": 225.86,
+  "starDelta7d": 54,
+  "releaseDownloads": 1779759,
+  "trendingScore": 231.91,
   "starsHistory": [
     {
       "date": "2026-12-03",
@@ -49,10 +49,14 @@
     {
       "date": "2026-12-06",
       "stars": 46186
+    },
+    {
+      "date": "2026-12-07",
+      "stars": 46188
     }
   ],
-  "forks": 2057,
+  "forks": 2058,
   "language": "C++",
   "license": "MPL-2.0",
-  "openIssues": 907
+  "openIssues": 913
 }

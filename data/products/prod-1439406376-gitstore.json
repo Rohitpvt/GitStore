@@ -17,7 +17,7 @@
   "featured": false,
   "verifiedOwner": true,
   "stars": 0,
-  "pushedAt": "2026-12-06T08:17:35Z",
+  "pushedAt": "2026-12-06T10:38:34Z",
   "topics": [],
   "publishedAt": "2026-11-29T19:27:29.347Z",
   "description": "A Play Store–grade storefront for GitHub Releases, AI Agent Skills, and Plugins — hosted 100% on GitHub Pages with a $0/month Firebase + GitHub Actions batch architecture.\n\nGitHub is full of great desktop apps, Android APKs, CLI tools, web templates, AI agent skills, and plugins — but raw repository pages aren't built for software discovery. **GitStore** turns public GitHub repositories into a clean, searchable storefront **without paying for binary hosting or backend servers**.\n\n**Zero Middleman Hosting:** Installers (`.exe`, `.apk`, `.dmg`, `.AppImage`, `.zip`) download directly from **GitHub Releases**, while skills (`SKILL.md`), plugins (`plugin.json`), and source-only repos can publish straight from the default branch (`source-archive.zip`).\n\n**0 Firestore Reads for Visitors:** Public pages (`index.html`, `explore.html`, `product.html`, `developer.html`) read purely from static compiled JSON files (`data/catalog.json`, `data/categories.json`, `data/products/*.json`).\n\n**Obsidian Neo-Brutalist UI:** Built in framework-free **HTML5, CSS3, and ES6+ JavaScript Modules** (`#040405` dark surfaces, `#00ff66` / `#ff2a6d` / `#05d9e8` neon accents, `30px` blueprint grid, and chamfered tech-cut cards).\n\n**20-Minute Automated Batch Pipeline:** New submissions enter a Firestore queue (`submissions`). Every 20 minutes, `.github/workflows/batch-deploy.yml` runs `scripts/process-batch.mjs` to verify repos via the GitHub API, generate static JSON catalog files, commit once, and redeploy",
@@ -48,12 +48,16 @@
     {
       "date": "2026-12-06",
       "stars": 0
+    },
+    {
+      "date": "2026-12-07",
+      "stars": 0
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-06T10:25:49.475Z",
+    "checkedAt": "2026-12-07T11:36:21.658Z",
     "error": ""
   },
   "forks": 0,

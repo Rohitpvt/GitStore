@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/organicmaps?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 16255,
-  "pushedAt": "2026-12-05T11:29:45Z",
+  "stars": 16258,
+  "pushedAt": "2026-12-07T11:35:39Z",
   "topics": [
     "android",
     "app",
@@ -34,9 +34,9 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 31,
+  "starDelta7d": 34,
   "releaseDownloads": 0,
-  "trendingScore": 129.84,
+  "trendingScore": 138.84,
   "starsHistory": [
     {
       "date": "2026-12-01",
@@ -57,15 +57,19 @@
     {
       "date": "2026-12-06",
       "stars": 16255
+    },
+    {
+      "date": "2026-12-07",
+      "stars": 16258
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-06T10:25:44.041Z",
+    "checkedAt": "2026-12-07T11:36:15.270Z",
     "error": ""
   },
-  "forks": 1771,
+  "forks": 1772,
   "language": "C++",
   "license": "NOASSERTION",
   "openIssues": 3830

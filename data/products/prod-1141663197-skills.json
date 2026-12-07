@@ -17,7 +17,7 @@
   "featured": false,
   "verifiedOwner": false,
   "stars": 40,
-  "pushedAt": "2026-12-06T08:59:07Z",
+  "pushedAt": "2026-12-07T10:10:49Z",
   "topics": [],
   "publishedAt": "2026-11-29T18:07:29.456Z",
   "description": "⚠️ **EXPERIMENTAL**: This project is in early development. APIs, skill definitions, and behavior may change without notice. Use at your own risk.\n\nAgent skills for building Wix app extensions, managing Wix business solutions, developing headless sites, and using the Wix Design System with AI agents.\n\n**Note**: These skills are designed for the **new Wix CLI**. See About the Wix CLI to learn more. For an overview of how skills work with AI tools, see About Wix Skills.\n\nClaude Code Plugin\n\nIn Claude Code, run:\n\n**Codex App** — Install the Wix plugin.\n\n**Codex CLI** — run `/plugins`, select **Wix**, and choose **Install Plugin**.\n\nIn VS Code, open the Command Palette (`CMD+SHIFT+P`), select **Chat: Install Plugin From Source**, and enter `https://github.com/wix/skills`.",
@@ -39,6 +39,10 @@
     },
     {
       "date": "2026-12-06",
+      "stars": 40
+    },
+    {
+      "date": "2026-12-07",
       "stars": 40
     }
   ],

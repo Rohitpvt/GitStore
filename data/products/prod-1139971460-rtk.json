@@ -7,17 +7,17 @@
   "platforms": [
     "linux"
   ],
-  "version": "dev-1.3.1-rc.709",
+  "version": "dev-1.4.0-rc.718",
   "assetName": "rtk-0.49.0-1.x86_64.rpm",
   "repoOwner": "rtk-ai",
   "repoName": "rtk",
   "repoUrl": "https://github.com/rtk-ai/rtk",
-  "downloadUrl": "https://github.com/rtk-ai/rtk/releases/download/dev-1.3.1-rc.709/rtk-0.49.0-1.x86_64.rpm",
+  "downloadUrl": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.718/rtk-0.49.0-1.x86_64.rpm",
   "iconUrl": "https://avatars.githubusercontent.com/u/258253854?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 88922,
-  "pushedAt": "2026-12-05T15:03:41Z",
+  "stars": 89003,
+  "pushedAt": "2026-12-06T19:28:54Z",
   "topics": [
     "agentic-coding",
     "ai-coding",
@@ -28,15 +28,15 @@
     "cost-reduction",
     "developer-tools"
   ],
-  "publishedAt": "2026-12-02T04:47:29.301Z",
+  "publishedAt": "2026-12-07T11:35:50.923Z",
   "description": "The cost reduction engine for AI coding agents.\n\nInstall it and forget it, then go as far as you want with pipelines.\n\nPipelines &bull;\n\n**① Install & forget: up to 90% less command output.**\n\nTest runs, diffs, logs and builds are compressed before your agent reads them. 100+ commands, under 25 ms per command, no config, nothing changes in how you work. `rtk gain` shows what you saved.\n\n**② Go further with pipelines, as far as you take it.**\n\nHand heavy reads to a cheaper model, compress more than bash, clean the API traffic without breaking the prompt cache. One agent-agnostic file: start from a built-in, install one someone shared, or write and share your own.\n\nThe community built the bash compressor 85k developers starred. Now it is building pipelines: the best one listed today cuts total cost by 20.2% in its author's benchmark.",
-  "assetSizeBytes": 7193262,
-  "sha256": "8aac7a72a253f2178ed6fb7c40518bd84659de024c480768a38463d16fc55b9f",
+  "assetSizeBytes": 7216291,
+  "sha256": "63aceb6bd01b4f10931e4f115972fd17e381a4ba2d235e3372f17d2414a726de",
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 331,
-  "releaseDownloads": 153898,
-  "trendingScore": 1058.73,
+  "starDelta7d": 412,
+  "releaseDownloads": 1896,
+  "trendingScore": 1292.19,
   "starsHistory": [
     {
       "date": "2026-12-03",
@@ -53,10 +53,14 @@
     {
       "date": "2026-12-06",
       "stars": 88922
+    },
+    {
+      "date": "2026-12-07",
+      "stars": 89003
     }
   ],
-  "forks": 5741,
+  "forks": 5755,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 1748
+  "openIssues": 1751
 }

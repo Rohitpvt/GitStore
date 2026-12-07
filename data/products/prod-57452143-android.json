@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/15990069?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 9752,
-  "pushedAt": "2026-12-06T00:24:13Z",
+  "stars": 9754,
+  "pushedAt": "2026-12-07T11:30:44Z",
   "topics": [
     "android",
     "bitwarden",
@@ -31,9 +31,9 @@
   "sha256": "9f4e2dc177af3a6dd1ec45aea49eb2aa5929bca5ab7f0b3d33b3db8d5790c2b4",
   "releaseNotes": "# Overview\r\n* Collapse and expand vault sections\r\n* Refreshed look with a new font and tab icons\r\n* Fixed failed syncs not showing an error\r\n* Fixed occasional freezes when returning to the app\r\n\r\n<!-- Release notes generated using configuration in .github/release.yml at release/2026.11-rc66 -->\r\n\r\n## What's Changed\r\n### ✨ Community Highlight\r\n* [PM-44484] fix: surface unreachable-server sync failures by @mvanhorn in https://github.com/bitwarden/android/pull/7444\r\n* [PM-46131] fix: use consistent hyphens in password generator labels by @mvanhorn in https://github.com/bitwarden/android/pull/7556\r\n* [PM-46454] fix: surface local network permission recovery after IPv6 connection timeouts by @mvanhorn in https://github.com/bitwarden/android/pull/7581\r\n### :shipit: Feature Development\r\n* [PM-35396] feat: Add expand/collapse to vault section headers by @andrebispo5 in https://github.com/bitwarden/android/pull/7504\r\n* [PM-44807] feature: generator slider arrow key by @merrick-cr in https://github.com/bitwarden/android/pull/7535\r\n* PM-45521: feat: Update illustration colors by @david-livefront in https://github.com/bitwarden/android/pull/7538\r\n* PM-45846: feat: Update BottomNav icons by @david-livefront in https://github.com/bitwarden/android/pull/7540\r\n* PM-9502: feat: Update login copy to match updated designs by @david-livefront in https://github.com/bitwarden/android/pull/7561\r\n* [PM-34837] feat: Update app font to Inter by @andrebispo5 in https://github.com/bitwarden/android/pull/7564\r\n### 🐛 Bug fixes\r\n* [PM-44810] fix: Ignore \"Vault Items\" send type parsing [bug-factory poc] by @andrebispo5 in https://github.com/bitwarden/android/pull/7488\r\n* [PM-43467] fix: Send Device-Identifier header on unauthenticated requests by @aj-rosado in https://github.com/bitwarden/android/pull/7490\r\n* [PM-42843] fix: Stop date picker flashing when switching to calendar by @andrebispo5 in https://github.com/bitwarden/android/pull/7536\r\n* [PM-45908] t:bug Fix sync account Off-by-one error in authenticator bridge by @merrick-cr in https://github.com/bitwarden/android/pull/7547\r\n* [PM-44566] fix: Lock the Send password field when editing a Send with a password by @andrebispo5 in https://github.com/bitwarden/android/pull/7559\r\n* PM-39367: bug: When the billing API 404s, the 'Plan' row should be hidden from the UI by @david-livefront in https://github.com/bitwarden/android/pull/7546\r\n* [PM-46265] fix: Install AGP's default NDK in CI so native libraries are stripped by @mpbw2 in https://github.com/bitwarden/android/pull/7549\r\n* [PM-46257] fix: Query browser autofill status off the main thread by @aj-rosado in https://github.com/bitwarden/android/pull/7563\r\n### ⚙️ Maintenance\r\n* [PM-45006] chore: Migrate from glide to coil for async image loading by @david-livefront in https://github.com/bitwarden/android/pull/7465\r\n* Crowdin Pull by @bw-ghapp[bot] in https://github.com/bitwarden/android/pull/7494\r\n* [PM-33888] ci: Fix labeler workflow race condition by @vvolkgang in https://github.com/bitwarden/android/pull/7498\r\n* Crowdin Pull by @bw-ghapp[bot] in https://github.com/bitwarden/android/pull/7528\r\n* PM-45875: chore: Update key connector API to use salt instead of email by @david-livefront in https://github.com/bitwarden/android/pull/7499\r\n* PM-28629: chore: Remove key connector url from GetTokenResponse by @david-livefront in https://github.com/bitwarden/android/pull/7543\r\n* PM-45133: chore: Remove Premium Upgrade feature flag by @david-livefront in https://github.com/bitwarden/android/pull/7544\r\n* Crowdin Pull by @bw-ghapp[bot] in https://github.com/bitwarden/android/pull/7553\r\n* [PM-46397] ci: Add F-Droid only option to GitHub release workflow by @mpbw2 in https://github.com/bitwarden/android/pull/7577\r\n* 🍒 PM-46860: chore: Remove the MigrateMyVaultToMyItems feature flag by @david-livefront in https://github.com/bitwarden/android/pull/7613\r\n### 📦 Dependency Updates\r\n* [PM-45008] deps: Migrate the app from Room to Room3 by @david-livefront in https://git",
   "promoImages": [],
-  "starDelta7d": 24,
-  "releaseDownloads": 231521,
-  "trendingScore": 134.78,
+  "starDelta7d": 26,
+  "releaseDownloads": 235770,
+  "trendingScore": 140.82,
   "starsHistory": [
     {
       "date": "2026-12-01",
@@ -54,9 +54,13 @@
     {
       "date": "2026-12-06",
       "stars": 9752
+    },
+    {
+      "date": "2026-12-07",
+      "stars": 9754
     }
   ],
-  "forks": 1181,
+  "forks": 1179,
   "language": "Kotlin",
   "license": "GPL-3.0",
   "openIssues": 204
