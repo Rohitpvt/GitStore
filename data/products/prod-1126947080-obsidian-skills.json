@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/65011256?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 56966,
+  "stars": 57292,
   "pushedAt": "2026-11-26T17:50:16Z",
   "topics": [
     "agents",
@@ -34,14 +34,10 @@
   "sha256": "34d5061c2dd1b4d7d411ed2e2e6d562272d508154e7e5fb41792fedc0161adf1",
   "releaseNotes": "The plugin now has a manifest for Google Antigravity.\n\n### Plugin\n\n- Added `.antigravity-plugin/plugin.json` with a display name, logo and suggested prompts for the Antigravity Marketplace.",
   "promoImages": [],
-  "starDelta7d": 1407,
-  "releaseDownloads": 692,
-  "trendingScore": 4262.23,
+  "starDelta7d": 1435,
+  "releaseDownloads": 734,
+  "trendingScore": 4346.36,
   "starsHistory": [
-    {
-      "date": "2026-12-01",
-      "stars": 55559
-    },
     {
       "date": "2026-12-03",
       "stars": 55857
@@ -61,9 +57,13 @@
     {
       "date": "2026-12-07",
       "stars": 56966
+    },
+    {
+      "date": "2026-12-08",
+      "stars": 57292
     }
   ],
-  "forks": 4013,
+  "forks": 4023,
   "language": "Shell",
   "license": "MIT",
   "openIssues": 10

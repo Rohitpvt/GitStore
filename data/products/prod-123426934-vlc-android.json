@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/videolan?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 4202,
+  "stars": 4203,
   "pushedAt": "2026-12-02T10:39:25Z",
   "topics": [
     "android",
@@ -34,14 +34,10 @@
   "promoImages": [
     "https://images.videolan.org/images/libvlc_stack.png"
   ],
-  "starDelta7d": 6,
+  "starDelta7d": 5,
   "releaseDownloads": 0,
-  "trendingScore": 52.49,
+  "trendingScore": 49.49,
   "starsHistory": [
-    {
-      "date": "2026-12-01",
-      "stars": 4196
-    },
     {
       "date": "2026-12-03",
       "stars": 4198
@@ -53,15 +49,19 @@
     {
       "date": "2026-12-05",
       "stars": 4202
+    },
+    {
+      "date": "2026-12-08",
+      "stars": 4203
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-07T11:36:14.508Z",
+    "checkedAt": "2026-12-08T13:16:02.538Z",
     "error": ""
   },
-  "forks": 934,
+  "forks": 936,
   "language": "Kotlin",
   "license": "GPL-2.0",
   "openIssues": 8

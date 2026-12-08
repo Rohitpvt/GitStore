@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/1285584?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 57500,
-  "pushedAt": "2026-12-07T05:06:42Z",
+  "stars": 57524,
+  "pushedAt": "2026-12-08T04:27:16Z",
   "topics": [
     "android",
     "dropbox",
@@ -34,9 +34,9 @@
   "sha256": "14cae5e608a83618325d67cae5efaac651f7d9af2f85aaeb7f9df2d339897308",
   "releaseNotes": "- New: Add reveal in notebook option (#16354 by [@mrjo118](https://github.com/mrjo118))\r\n- Improved: Add Windows ARM64 build (#16555) (#13146)\r\n- Improved: Add bulk lock and unlock for notebooks and selected notes (#16945) (#16882 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Add button to toggle blockquotes in Markdown editor (#16385) (#16066 by [@Rygaa](https://github.com/Rygaa))\r\n- Improved: Add locked note handling to export and import (#16785) (#16140 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Add note history support for locked notes (#16476) (#16038 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Allow cancelling sync during potentially lengthy start and finish steps (#16362 by [@mrjo118](https://github.com/mrjo118))\r\n- Improved: Automatically merge non-overlapping note changes on sync conflicts (#16023) (#16020 by Sriram Varun Kumar)\r\n- Improved: Automerge adds a blank line when one side deleted lines the other edited (#16706) (#16690 by Sriram Varun Kumar)\r\n- Improved: Bind OneDrive OAuth and resource servers to loopback and validate OAuth state (c4c49b6)\r\n- Improved: Encrypt plaintext bodies on ungated saves of locked notes (#16131) (#16130 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Extend the logged basic delta report to include the count of items ignored by the sync (#16567 by [@mrjo118](https://github.com/mrjo118))\r\n- Improved: Handle locked notes inside shared notebooks (#16579) (#16336 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Handle xlink: href in the note link sanitizer (#16616)\r\n- Improved: Improve E2EE UI when a key is stored in an unknown format (#16711) (#16710 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))\r\n- Improved: Improve search ranking for multi-word queries (#17163)\r\n- Improved: Keep all the CSS of clipped pages, and compact it in linear time (43edb08)\r\n- Improved: Keypresses are sometimes ignored when searching (#16686) (#16383 by [@Rygaa](https://github.com/Rygaa))\r\n- Improved: Label the note list padlock on desktop and match its colour to the title on mobile (#16725) (#16724 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Line return after a bulleted list is stripped when switching away from a note in the Rich Text Editor (#16717) (#16436 by [@Rygaa](https://github.com/Rygaa))\r\n- Improved: Migrate from node-fetch to Undici (#16566 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))\r\n- Improved: Migrate locked notes when the sync target uses a different note lock key (#16723) (#16382 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Add a way to disable malicious plugins (#17063)\r\n- Improved: OneNote import (*.one / *.onepkg) doesn’t import notes with title longer than about 240 chars (#16752) (#16698 by [@Rygaa](https://github.com/Rygaa))\r\n- Improved: OneNote import (*.one / *.onepkg) doesn’t import notes with title longer than about 240 chars (#16836) (#16698 by [@Rygaa](https://github.com/Rygaa))\r\n- Improved: Optimise finding media URLs in HTML (c8cffb7)\r\n- Improved: Optimise finding the resources and whiteboard of a note (7e7d722)\r\n- Improved: Reduce CPU usage of the embedding indexer (#17164)\r\n- Improved: Show export warnings on export completion to match mobile behaviour (#16682 by [@mrjo118](https://github.com/mrjo118))\r\n- Improved: Show truncated note and notebook title warnings for lossy export formats (#16796 by [@mrjo118](https://github.com/mrjo118))\r\n- Improved: Support syncing conflict notes (#16439 by [@mrjo118](https://github.com/mrjo118))\r\n- Improved: Turn off editor plugins for locked notes, and return locked notes from the API and CLI with a placeholder body (#16932) (#16927 by [@keshav0479](https://github.com/keshav0479))\r\n- Improved: Unpublish button uses a misleading share icon (#16358) (#16209 by [@Rygaa](https://github.com/Rygaa))\r\n- Improved: Updated packages @playwright/test (v1.60.0), adm-zip (v0.5.18), f",
   "promoImages": [],
-  "starDelta7d": 45,
-  "releaseDownloads": 1337879,
-  "trendingScore": 204.67,
+  "starDelta7d": 69,
+  "releaseDownloads": 1351643,
+  "trendingScore": 276.69,
   "starsHistory": [
     {
       "date": "2026-12-03",
@@ -57,10 +57,14 @@
     {
       "date": "2026-12-07",
       "stars": 57500
+    },
+    {
+      "date": "2026-12-08",
+      "stars": 57524
     }
   ],
-  "forks": 6506,
+  "forks": 6510,
   "language": "TypeScript",
   "license": "NOASSERTION",
-  "openIssues": 681
+  "openIssues": 682
 }

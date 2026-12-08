@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/700826?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 84940,
+  "stars": 84975,
   "pushedAt": "2026-12-01T05:07:35Z",
   "topics": [
     "bash",
@@ -34,14 +34,10 @@
   "sha256": "f979312bfa45cbb5ba2ecf6b40337aa4634e4ba2d2a975e36ca5be2f2c4c6f2b",
   "releaseNotes": "- Added `{change,transform,bg-transform}-info-command` actions (#4951) (@casperdcl)\n  ```sh\n  seq 100 | fzf --info-command 'echo \"mode: A | $FZF_INFO\"' \\\n                --bind 'ctrl-a:change-info-command:echo \"mode: A | $FZF_INFO\"' \\\n                --bind 'ctrl-b:change-info-command:echo \"mode: B | $FZF_INFO\"'\n  ```\n- `transform-nth` and `transform-with-nth` (and their `bg-` variants) no longer split the output at `|`\n    - Only `change-nth` and `change-with-nth` rotate through `|`-separated values\n    - Fixed the bound command being replaced with the output. e.g. With `transform-nth(echo '1|2')`, the next key press ran `2|1` as a shell command.\n    - A `--with-nth` template in the output can now contain `|`. e.g. `{2}|{1}` was cut to `{2}`.\n- `change-nth` and `transform-nth` now handle empty and invalid values the same way as `change-with-nth` and `transform-with-nth`\n    - An empty value restores the default `--nth`. Previously, `change-nth()` and an empty `transform-nth` output searched all fields. Use `change-nth(..)` for that.\n    - A non-empty invalid value is ignored. Previously, it restored the default `--nth`.\n- `change-nth` and `change-with-nth` now apply the value after the current one in the `|`-separated list\n    - A value equal to the current one is skipped, e.g. the first value when it is the initial `--nth`\n    - Invalid values in the list are skipped\n    - The rotation follows the current value even when another binding changed it, or when the action is printed by `transform` (unless the list contains the same value more than once)\n    - You can list the values in their natural order, starting with the initial one\n      ```sh\n      # Previously, you would have to write:\n      ls -al | fzf --with-nth .. --bind 'space:change-with-nth:1|2|..'\n\n      # Now you can write:\n      ls -al | fzf --with-nth .. --bind 'space:change-with-nth:..|1|2'\n      ```\n- Fixed `--no-sort` being ignored in filter mode with `--sync`, `--tac`, or `--bench` (#4940) (@NavpreetSSidhu)\n- Fixed `--walker=follow` skipping a symlink in one `--walker-root` when its target is an ancestor of another root (#4944) (@mabunemeh)\n- Fixed data races in the preview and the search result cache (#4947)\n- Fixed O(n^2) action parsing in `--listen`. A single ~1 MB request could block the server for ~30 s (@zachariah-mithani, AploSec)\n- Windows\n    - Fixed `--with-shell` on Windows not detecting cmd, PowerShell, and pwsh, which made fzf quote commands and entries for a POSIX shell (#4936) (@vimkim)\n        - e.g. With `--with-shell \"cmd.exe /d /c\"`, `--preview '\"C:\\Program Files\\nu\\bin\\nu.exe\" --version'` failed\n    - Added `.msi` installers for amd64 and arm64, also offered through winget (#4943) (@meop)\n        - The portable package runs fzf through a symlink in the WinGet Links folder, which an administrator's SSH session refuses to follow\n        - The MSI installs `fzf.exe` under Program Files and adds it to the system PATH\n        - `winget upgrade` keeps an existing portable install. To switch to the MSI, run `winget uninstall junegunn.fzf` and `winget install junegunn.fzf`.\n- Vim plugin\n    - Fixed garbage text on screen in Neovim with `set title` when the fzf command contains ANSI escape sequences (#4941)\n- nushell\n    - The completion integration now requires nushell 0.116.1 or above, where an interactive completer can take the terminal through the `@interactive` attribute (#4934) (@sim590)",
   "promoImages": [],
-  "starDelta7d": 241,
-  "releaseDownloads": 1908085,
-  "trendingScore": 794.12,
+  "starDelta7d": 231,
+  "releaseDownloads": 1925599,
+  "trendingScore": 752.14,
   "starsHistory": [
-    {
-      "date": "2026-12-01",
-      "stars": 84699
-    },
     {
       "date": "2026-12-03",
       "stars": 84744
@@ -61,9 +57,13 @@
     {
       "date": "2026-12-07",
       "stars": 84940
+    },
+    {
+      "date": "2026-12-08",
+      "stars": 84975
     }
   ],
-  "forks": 3476,
+  "forks": 3440,
   "language": "Go",
   "license": "MIT",
   "openIssues": 342

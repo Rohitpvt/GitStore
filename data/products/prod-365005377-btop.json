@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/59659483?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 35667,
+  "stars": 35684,
   "pushedAt": "2026-12-06T10:45:59Z",
   "topics": [],
   "publishedAt": "2026-12-02T16:07:36.080Z",
@@ -32,9 +32,9 @@
     "https://raw.githubusercontent.com/aristocratos/btop/main/Img/alt.png",
     "https://raw.githubusercontent.com/aristocratos/btop/main/Img/main-menu.png"
   ],
-  "starDelta7d": 52,
-  "releaseDownloads": 374535,
-  "trendingScore": 222.08,
+  "starDelta7d": 69,
+  "releaseDownloads": 376622,
+  "trendingScore": 273.09,
   "starsHistory": [
     {
       "date": "2026-12-03",
@@ -55,6 +55,10 @@
     {
       "date": "2026-12-07",
       "stars": 35667
+    },
+    {
+      "date": "2026-12-08",
+      "stars": 35684
     }
   ],
   "forks": 1287,

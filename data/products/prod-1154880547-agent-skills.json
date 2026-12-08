@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/1335026?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 537,
-  "pushedAt": "2026-12-04T20:47:33Z",
+  "stars": 538,
+  "pushedAt": "2026-12-07T20:39:42Z",
   "topics": [],
   "publishedAt": "2026-11-29T18:07:29.456Z",
   "description": "Firebase Agent Skills\n\nA collection of skills for AI coding agents, to help them understand and work\n\nwith Firebase more effectively.\n\nSkills are packaged instructions and scripts that extend agent capabilities,\n\nfollowing the Agent Skills format.\n\nOption 1: Agent Skills CLI\n\nFor most popular AI-assistive tools, you can use the `skills` CLI to install\n\nFirebase agent skills:",
@@ -27,12 +27,8 @@
   "promoImages": [],
   "starDelta7d": 4,
   "releaseDownloads": 0,
-  "trendingScore": 42.92,
+  "trendingScore": 42.93,
   "starsHistory": [
-    {
-      "date": "2026-12-01",
-      "stars": 533
-    },
     {
       "date": "2026-12-03",
       "stars": 534
@@ -48,9 +44,13 @@
     {
       "date": "2026-12-07",
       "stars": 537
+    },
+    {
+      "date": "2026-12-08",
+      "stars": 538
     }
   ],
-  "forks": 125,
+  "forks": 126,
   "language": "JavaScript",
   "license": "Apache-2.0",
   "openIssues": 71

@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/66716858?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 347,
-  "pushedAt": "2026-12-02T15:12:07Z",
+  "stars": 348,
+  "pushedAt": "2026-12-08T10:09:28Z",
   "topics": [
     "agents",
     "infrastructure",
@@ -29,14 +29,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 1,
+  "starDelta7d": 2,
   "releaseDownloads": 0,
-  "trendingScore": 33.17,
+  "trendingScore": 36.17,
   "starsHistory": [
-    {
-      "date": "2026-12-01",
-      "stars": 346
-    },
     {
       "date": "2026-12-03",
       "stars": 346
@@ -44,10 +40,14 @@
     {
       "date": "2026-12-05",
       "stars": 347
+    },
+    {
+      "date": "2026-12-08",
+      "stars": 348
     }
   ],
   "forks": 53,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 49
+  "openIssues": 50
 }

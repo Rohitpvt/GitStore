@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/sickn33?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 50973,
-  "pushedAt": "2026-12-07T11:32:55Z",
+  "stars": 51094,
+  "pushedAt": "2026-12-08T13:08:41Z",
   "topics": [
     "agent-skills",
     "agentic-skills",
@@ -36,14 +36,10 @@
   "promoImages": [
     "https://www.atlascloud.ai/oss-program/powered-by-atlas-cloud.svg"
   ],
-  "starDelta7d": 301,
+  "starDelta7d": 348,
   "releaseDownloads": 0,
-  "trendingScore": 941.83,
+  "trendingScore": 1082.83,
   "starsHistory": [
-    {
-      "date": "2026-12-01",
-      "stars": 50672
-    },
     {
       "date": "2026-12-03",
       "stars": 50746
@@ -63,10 +59,14 @@
     {
       "date": "2026-12-07",
       "stars": 50973
+    },
+    {
+      "date": "2026-12-08",
+      "stars": 51094
     }
   ],
-  "forks": 7403,
+  "forks": 7422,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 3
+  "openIssues": 13
 }
