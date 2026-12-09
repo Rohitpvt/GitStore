@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/TeamAmaze?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 6493,
-  "pushedAt": "2026-12-05T18:01:09Z",
+  "stars": 6494,
+  "pushedAt": "2026-12-09T11:49:50Z",
   "topics": [
     "android",
     "fdroid",
@@ -36,9 +36,9 @@
   "promoImages": [
     "https://www.appbrain.com/shield/com.amaze.filemanager.svg"
   ],
-  "starDelta7d": 1,
+  "starDelta7d": 2,
   "releaseDownloads": 0,
-  "trendingScore": 38.25,
+  "trendingScore": 41.25,
   "starsHistory": [
     {
       "date": "2026-12-03",
@@ -59,16 +59,20 @@
     {
       "date": "2026-12-08",
       "stars": 6493
+    },
+    {
+      "date": "2026-12-09",
+      "stars": 6494
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-08T13:16:00.713Z",
+    "checkedAt": "2026-12-09T14:55:18.554Z",
     "error": ""
   },
   "forks": 1724,
   "language": "Kotlin",
   "license": "GPL-3.0",
-  "openIssues": 657
+  "openIssues": 658
 }

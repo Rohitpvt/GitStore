@@ -7,27 +7,27 @@
   "platforms": [
     "windows"
   ],
-  "version": "rust-v0.176.0-alpha.41",
+  "version": "rust-v0.175.0",
   "assetName": "codex-aarch64-pc-windows-msvc.exe",
   "repoOwner": "openai",
   "repoName": "codex",
   "repoUrl": "https://github.com/openai/codex",
-  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.176.0-alpha.41/codex-aarch64-pc-windows-msvc.exe",
+  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.175.0/codex-aarch64-pc-windows-msvc.exe",
   "iconUrl": "https://avatars.githubusercontent.com/u/14957082?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 137618,
-  "pushedAt": "2026-12-08T12:59:54Z",
+  "stars": 137751,
+  "pushedAt": "2026-12-09T14:30:12Z",
   "topics": [],
-  "publishedAt": "2026-12-08T13:15:38.531Z",
+  "publishedAt": "2026-12-09T14:54:51.180Z",
   "description": "Codex CLI is a coding agent from OpenAI that runs locally on your computer.\n\nIf you want Codex in your code editor (VS Code, Cursor, Windsurf), install in your IDE.\n\nIf you want the desktop app experience, run codex app or visit the Codex App page.\n\nIf you are looking for the cloud-based agent from OpenAI, Codex Web, go to chatgpt.com/codex.\n\nInstalling and running Codex CLI\n\nRun the following on Mac or Linux to install Codex CLI:\n\nRun the following on Windows to install Codex CLI:\n\nThe standalone installers download from `https://releases.openai.com/codex` by default and fall back to GitHub Releases if a metadata or asset download is unavailable. To force GitHub Releases, set `CODEX_INSTALLER_USE_RELEASES_OPENAI_COM` to `false` (`0` and `no` are also accepted):",
-  "assetSizeBytes": 326547760,
-  "sha256": "ede5190b8e9f77286675a4bacf5f0988fc7063c4c5b447260bf75d2a6e786734",
-  "releaseNotes": "Release 0.176.0-alpha.41",
+  "assetSizeBytes": 319727408,
+  "sha256": "db572c5dc7f3a45e53c6db7a88eabfde4190ca8af586e03e89ad99c484c5afa2",
+  "releaseNotes": "## New Features\n\n- Run Cloud tasks from scripts with `codex exec --cloud`, resume existing Cloud threads, and stream results as JSON. (#65586)\n- `/diff` now shows staged, unstaged, and untracked changes across the entire worktree, even from a subdirectory. (#65094, #65211)\n- Set `tui.max_conversation_width` in `config.toml` to limit the width of conversations and the prompt box on wide terminals. (#65216)\n- Configure Unicode keyboard shortcuts and explore modifier combinations and action labels in the shortcut guide. (#65112, #65176)\n- View rate limits reported by custom model providers in `/status`. (#65091)\n- Agent Plugins can now declare hooks in `plugin.json` using the existing hook approval flow. (#65316)\n\n## Bug Fixes\n\n- Keep the TUI responsive while loading image previews or pasting images from the Windows clipboard in WSL. (#65079, #65083, #65362)\n- Restore Ctrl+C and Ctrl+D on non-ASCII keyboard layouts in supported terminals. (#65162)\n- Preserve directories supplied with `--add-dir` when starting local conversations and respect workspace changes made by other clients. (#65084, #65087)\n- Keep `--approve-for-me` from carrying over to later conversations opened with `/new` or `/resume`. (#65563)\n- Allow local `codex exec` runs on Unix to be interrupted even when an output pipe is blocked. (#65099)\n- Refresh terminal colors when switching themes, regaining focus, or returning from an external editor. (#65221, #65238)\n\n## Documentation\n\n- Document streaming assistant text and reading provider-specific spending limits through the app-server API. (#65167, #65193)\n- Explain how to select WebSocket transport for SSH tunnels on networks that block HTTP `CONNECT`. (#65212)\n\n## Chores\n\n- Deprecated `-c` and `--config` and restricted them to legacy configuration keys. Use dedicated flags or `config.toml` for other settings. (#65357)\n- Removed the legacy `codex cloud` and `codex apply` commands. Use `codex exec --cloud` for non-interactive Cloud runs. (#65173, #65586)\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.174.0...rust-v0.175.0\n\n- #65066 Validate config server policy before replacing login credentials @vishnu-oai\n- #65067 Trace per-step preparation for each tool contributor @wiltzius-openai\n- #65069 Reduce repeated work in filesystem sandbox path checks @dkovalenko-oai\n- #65070 Allow OTLP HTTP exports to approved destinations @karlr-openai\n- #65071 Allow larger text entries in Guardian context budgets @felixxia-oai\n- #65076 Require V3 workers to report results with `send_message` @jif-oai\n- #65077 Run patch hooks for intercepted `apply_patch` commands @Aismit\n- #65079 Load TUI image previews in the background and downscale large JPEGs @fcoury-oai\n- #65083 Keep the TUI responsive during WSL image paste @fcoury-oai\n- #65084 Preserve the thread's selected workspace when the TUI starts a turn @etraut-openai\n- #65086 Fix granular approval defaults at projectless TUI startup @etraut-openai\n- #65087 Preserve `--add-dir` when starting local TUI threads @etraut-openai\n- #65091 Show custom provider rate limits in `/status` @etraut-openai\n- #65092 Use model-specific speeds for `/model --speed` @etraut-openai\n- #65093 Fix Codex keyboard input when launching from a piped installer @etraut-openai\n- #65094 Make `/diff` worktree-wide from subdirectories @etraut-openai\n- #65099 Make local `codex exec` interruptible when output blocks @etraut-openai\n- #65101 Overlap remote MCP config reads with capability discovery @bromano-oai\n- #65103 Support `--search` with the shared background server @etraut-openai\n- #65105 Link startup prewarm to the first turn's OpenTelemetry trace @wiltzius-openai\n- #65106 Share runtime registration across app-server startup clients @iceweasel-oai\n- #65107 Share composer copy handling across keyboard and mouse input @fcoury-oai\n- #65108 Keep TUI background work tied to its originating app server @bc-openai\n- #65109 Stabilize the TUI worktree test during fork startup @dylan-hurd-oai\n- ",
   "promoImages": [],
-  "starDelta7d": 490,
-  "releaseDownloads": 90023,
-  "trendingScore": 1535.33,
+  "starDelta7d": 623,
+  "releaseDownloads": 243097,
+  "trendingScore": 1936.49,
   "starsHistory": [
     {
       "date": "2026-12-03",
@@ -52,10 +52,14 @@
     {
       "date": "2026-12-08",
       "stars": 137618
+    },
+    {
+      "date": "2026-12-09",
+      "stars": 137751
     }
   ],
-  "forks": 21775,
+  "forks": 21806,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 29816
+  "openIssues": 29967
 }

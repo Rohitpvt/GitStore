@@ -6,30 +6,38 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 13:15:38 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 14:54:51 GMT</lastBuildDate>
     <item>
-      <title>langchain (langchain-openai==1.8.8)</title>
+      <title>langchain (langchain==1.5.3)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</guid>
-      <pubDate>Tue, 08 Dec 2026 13:15:38 GMT</pubDate>
+      <pubDate>Wed, 09 Dec 2026 14:54:51 GMT</pubDate>
       <category>agent-skill</category>
-      <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain-openai==1.8.8 | Asset: langchain_openai-1.8.8.tar.gz</description>
+      <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain==1.5.3 | Asset: langchain-1.5.3.tar.gz</description>
     </item>
     <item>
-      <title>codex (rust-v0.176.0-alpha.41)</title>
+      <title>codex (rust-v0.175.0)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
-      <pubDate>Tue, 08 Dec 2026 13:15:38 GMT</pubDate>
+      <pubDate>Wed, 09 Dec 2026 14:54:51 GMT</pubDate>
       <category>desktop-app</category>
-      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.176.0-alpha.41 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
+      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.175.0 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
     </item>
     <item>
-      <title>graphify (v0.9.128)</title>
+      <title>gemini-cli (v0.73.0)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
+      <pubDate>Wed, 09 Dec 2026 14:54:51 GMT</pubDate>
+      <category>plugin</category>
+      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.73.0 | Asset: gemini-cli-bundle.zip</description>
+    </item>
+    <item>
+      <title>graphify (v0.9.129)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</guid>
-      <pubDate>Tue, 08 Dec 2026 13:15:38 GMT</pubDate>
+      <pubDate>Wed, 09 Dec 2026 14:54:51 GMT</pubDate>
       <category>plugin</category>
-      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.128 | Asset: graphify-self-graph.tar.gz</description>
+      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.129 | Asset: graphify-self-graph.tar.gz</description>
     </item>
     <item>
       <title>context7 (mcpb-v4.9.8)</title>
@@ -46,14 +54,6 @@
       <pubDate>Mon, 07 Dec 2026 11:35:50 GMT</pubDate>
       <category>desktop-app</category>
       <description>CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies | Repo: rtk-ai/rtk | Version: dev-1.4.0-rc.718 | Asset: rtk-0.49.0-1.x86_64.rpm</description>
-    </item>
-    <item>
-      <title>gemini-cli (v0.72.1)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
-      <pubDate>Mon, 07 Dec 2026 11:35:50 GMT</pubDate>
-      <category>plugin</category>
-      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.72.1 | Asset: gemini-cli-bundle.zip</description>
     </item>
     <item>
       <title>desktop (1.25.1b)</title>
