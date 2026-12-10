@@ -6,7 +6,55 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 14:54:51 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 16:53:27 GMT</lastBuildDate>
+    <item>
+      <title>desktop (1.26b)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</guid>
+      <pubDate>Thu, 10 Dec 2026 16:53:27 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Welcome to a calmer internet | Repo: zen-browser/desktop | Version: 1.26b | Asset: zen.installer-arm64.exe</description>
+    </item>
+    <item>
+      <title>ruff (0.17.7)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-523043277-ruff</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-523043277-ruff</guid>
+      <pubDate>Thu, 10 Dec 2026 16:53:27 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>An extremely fast Python linter and code formatter, written in Rust. | Repo: astral-sh/ruff | Version: 0.17.7 | Asset: ruff-aarch64-pc-windows-msvc.zip</description>
+    </item>
+    <item>
+      <title>uv (0.13.14)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-699532645-uv</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-699532645-uv</guid>
+      <pubDate>Thu, 10 Dec 2026 16:53:27 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>An extremely fast Python package and project manager, written in Rust. | Repo: astral-sh/uv | Version: 0.13.14 | Asset: uv-aarch64-pc-windows-msvc.zip</description>
+    </item>
+    <item>
+      <title>codex (rust-v0.177.0-alpha.7)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
+      <pubDate>Thu, 10 Dec 2026 16:53:27 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.177.0-alpha.7 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
+    </item>
+    <item>
+      <title>rtk (dev-1.4.0-rc.720)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1139971460-rtk</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1139971460-rtk</guid>
+      <pubDate>Thu, 10 Dec 2026 16:53:27 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies | Repo: rtk-ai/rtk | Version: dev-1.4.0-rc.720 | Asset: rtk-0.49.0-1.x86_64.rpm</description>
+    </item>
+    <item>
+      <title>context7 (mcpb-v4.9.9)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
+      <pubDate>Thu, 10 Dec 2026 16:53:27 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.9 | Asset: context7.mcpb</description>
+    </item>
     <item>
       <title>langchain (langchain==1.5.3)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</link>
@@ -14,14 +62,6 @@
       <pubDate>Wed, 09 Dec 2026 14:54:51 GMT</pubDate>
       <category>agent-skill</category>
       <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain==1.5.3 | Asset: langchain-1.5.3.tar.gz</description>
-    </item>
-    <item>
-      <title>codex (rust-v0.175.0)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
-      <pubDate>Wed, 09 Dec 2026 14:54:51 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.175.0 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
     </item>
     <item>
       <title>gemini-cli (v0.73.0)</title>
@@ -40,30 +80,6 @@
       <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.129 | Asset: graphify-self-graph.tar.gz</description>
     </item>
     <item>
-      <title>context7 (mcpb-v4.9.8)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
-      <pubDate>Tue, 08 Dec 2026 13:15:38 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.8 | Asset: context7.mcpb</description>
-    </item>
-    <item>
-      <title>rtk (dev-1.4.0-rc.718)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1139971460-rtk</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1139971460-rtk</guid>
-      <pubDate>Mon, 07 Dec 2026 11:35:50 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies | Repo: rtk-ai/rtk | Version: dev-1.4.0-rc.718 | Asset: rtk-0.49.0-1.x86_64.rpm</description>
-    </item>
-    <item>
-      <title>desktop (1.25.1b)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</guid>
-      <pubDate>Sun, 06 Dec 2026 10:25:21 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Welcome to a calmer internet | Repo: zen-browser/desktop | Version: 1.25.1b | Asset: zen.installer-arm64.exe</description>
-    </item>
-    <item>
       <title>yt-dlp (2026.12.06)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-307260205-yt-dlp</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-307260205-yt-dlp</guid>
@@ -78,14 +94,6 @@
       <pubDate>Sun, 06 Dec 2026 08:17:32 GMT</pubDate>
       <category>web-template</category>
       <description>A website where user can submit resume and get selected in one go, a source of truth. | Repo: Gurjyot-gurz/TalentFlow_Project | Version: main | Asset: TalentFlow</description>
-    </item>
-    <item>
-      <title>uv (0.13.13)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-699532645-uv</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-699532645-uv</guid>
-      <pubDate>Sat, 05 Dec 2026 10:44:29 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>An extremely fast Python package and project manager, written in Rust. | Repo: astral-sh/uv | Version: 0.13.13 | Asset: uv-aarch64-pc-windows-msvc.zip</description>
     </item>
     <item>
       <title>FreeCAD (26.3)</title>
@@ -206,14 +214,6 @@
       <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
       <category>desktop-app</category>
       <description>Command-line JSON processor | Repo: jqlang/jq | Version: jq-1.8.2 | Asset: jq-win64.exe</description>
-    </item>
-    <item>
-      <title>ruff (0.17.6)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-523043277-ruff</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-523043277-ruff</guid>
-      <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>An extremely fast Python linter and code formatter, written in Rust. | Repo: astral-sh/ruff | Version: 0.17.6 | Asset: ruff-aarch64-pc-windows-msvc.zip</description>
     </item>
     <item>
       <title>cli (v2.106.0)</title>

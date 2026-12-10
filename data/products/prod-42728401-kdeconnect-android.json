@@ -25,14 +25,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 9,
+  "starDelta7d": 10,
   "releaseDownloads": 0,
-  "trendingScore": 59.76,
+  "trendingScore": 62.76,
   "starsHistory": [
-    {
-      "date": "2026-12-03",
-      "stars": 1540
-    },
     {
       "date": "2026-12-04",
       "stars": 1539
@@ -56,15 +52,19 @@
     {
       "date": "2026-12-09",
       "stars": 1549
+    },
+    {
+      "date": "2026-12-10",
+      "stars": 1549
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-09T14:55:22.468Z",
+    "checkedAt": "2026-12-10T16:53:58.559Z",
     "error": ""
   },
-  "forks": 282,
+  "forks": 284,
   "language": "Kotlin",
   "license": "GPL-2.0",
   "openIssues": 0

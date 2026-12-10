@@ -7,17 +7,17 @@
   "platforms": [
     "windows"
   ],
-  "version": "0.17.6",
+  "version": "0.17.7",
   "assetName": "ruff-aarch64-pc-windows-msvc.zip",
   "repoOwner": "astral-sh",
   "repoName": "ruff",
   "repoUrl": "https://github.com/astral-sh/ruff",
-  "downloadUrl": "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-aarch64-pc-windows-msvc.zip",
+  "downloadUrl": "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-aarch64-pc-windows-msvc.zip",
   "iconUrl": "https://avatars.githubusercontent.com/u/115962839?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 51977,
-  "pushedAt": "2026-12-09T14:49:19Z",
+  "stars": 51914,
+  "pushedAt": "2026-12-10T16:41:50Z",
   "topics": [
     "linter",
     "pep8",
@@ -28,20 +28,16 @@
     "rustpython",
     "static-analysis"
   ],
-  "publishedAt": "2026-12-02T16:07:36.080Z",
+  "publishedAt": "2026-12-10T16:53:27.291Z",
   "description": "https://github.com/astral-sh/ruff\n\nhttps://pypi.python.org/pypi/ruff\n\nhttps://github.com/astral-sh/ruff/blob/main/LICENSE\n\nhttps://pypi.python.org/pypi/ruff\n\nhttps://github.com/astral-sh/ruff/actions\n\nhttps://discord.com/invite/astral-sh\n\n**Docs** | **Playground**\n\nAn extremely fast Python linter and code formatter, written in Rust.",
-  "assetSizeBytes": 9868375,
-  "sha256": "fdb5146498cd30b7af288c8becab610a30aa7d300d899927347f49e99766dd85",
-  "releaseNotes": "## Release Notes\n\nReleased on 2026-11-19.\n\n### Preview features\n\n- \\[`flake8-type-checking`\\] Add a fix for `runtime-string-union` (`TC010`) ([#15635](https://github.com/astral-sh/ruff/pull/15635))\n\n### Bug fixes\n\n- Fix handling of parenthesized duplicate items (`B033`, `RUF068`) ([#30493](https://github.com/astral-sh/ruff/pull/30493))\n- \\[`pyflakes`\\] Fix false negative when a name is assigned more than once (`F823`) ([#30524](https://github.com/astral-sh/ruff/pull/30524))\n- \\[`pylint`\\] Avoid false positive when collection is modified in loop (`PLR1733`, `PLR1736`) ([#30466](https://github.com/astral-sh/ruff/pull/30466))\n- \\[`ruff`\\] Avoid syntax error in `useless-finally` fix for inline `try` bodies (`RUF072`) ([#30349](https://github.com/astral-sh/ruff/pull/30349))\n- Treat relative imports from `.__future__` as ordinary imports ([#30260](https://github.com/astral-sh/ruff/pull/30260))\n\n### Rule changes\n\n- \\[`flake8-simplify`\\] Avoid redundant `bool` wrappers in `SIM208` fixes ([#30457](https://github.com/astral-sh/ruff/pull/30457))\n- \\[`pyflakes`\\] Ignore `__traceback_hide__` in `unused-variable` (`F841`) ([#29600](https://github.com/astral-sh/ruff/pull/29600))\n\n### Performance\n\n- Decode in-memory notebooks directly from their source string ([#30385](https://github.com/astral-sh/ruff/pull/30385))\n- Short-circuit exact qualified-name checks ([#30058](https://github.com/astral-sh/ruff/pull/30058))\n- Stream JSON diagnostics to the output writer ([#30384](https://github.com/astral-sh/ruff/pull/30384))\n\n### Documentation\n\n- Fix the multiline string example in Known Deviations from Black ([#30447](https://github.com/astral-sh/ruff/pull/30447))\n- Include the category in individual rule documentation pages ([#30503](https://github.com/astral-sh/ruff/pull/30503))\n\n### Other changes\n\n- Update Rust toolchain to 1.100 and MSRV to 1.98 ([#30416](https://github.com/astral-sh/ruff/pull/30416))\n\n### Contributors\n\n- [@pseudo-usama](https://github.com/pseudo-usama)\n- [@G26karthik](https://github.com/G26karthik)\n- [@MichaReiser](https://github.com/MichaReiser)\n- [@apathydevil](https://github.com/apathydevil)\n- [@Shivansh-S17](https://github.com/Shivansh-S17)\n- [@charliermarsh](https://github.com/charliermarsh)\n- [@ntBre](https://github.com/ntBre)\n- [@anujdas](https://github.com/anujdas)\n- [@chammika](https://github.com/chammika)\n- [@imryanthedev](https://github.com/imryanthedev)\n- [@Daverball](https://github.com/Daverball)\n\n## Install ruff 0.17.6\n\n### Install prebuilt binaries via shell script\n\n```sh\ncurl --proto '=https' --tlsv1.2 -LsSf https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-installer.sh | sh\n```\n\n### Install prebuilt binaries via powershell script\n\n```sh\npowershell -ExecutionPolicy Bypass -c \"irm https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-installer.ps1 | iex\"\n```\n\n## Download ruff 0.17.6\n\n|  File  | Platform | Checksum |\n|--------|----------|----------|\n| [ruff-aarch64-apple-darwin.tar.gz](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-aarch64-apple-darwin.tar.gz) | Apple Silicon macOS | [checksum](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-aarch64-apple-darwin.tar.gz.sha256) |\n| [ruff-x86_64-apple-darwin.tar.gz](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-x86_64-apple-darwin.tar.gz) | Intel macOS | [checksum](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-x86_64-apple-darwin.tar.gz.sha256) |\n| [ruff-aarch64-pc-windows-msvc.zip](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-aarch64-pc-windows-msvc.zip) | ARM64 Windows | [checksum](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-aarch64-pc-windows-msvc.zip.sha256) |\n| [ruff-i686-pc-windows-msvc.zip](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-i686-pc-windows-msvc.zip) | x86 Windows | [checksum](https://releases.astral.sh/github/ruff/releases/download/0.17.6/ruff-i686-pc-windo",
+  "assetSizeBytes": 9935204,
+  "sha256": "291b2b6f17d5e539e105bf617e9aa19a232b4df2eed7e0d9365a67a02bf3864f",
+  "releaseNotes": "## Release Notes\n\nReleased on 2026-12-10.\n\n### Preview features\n\n- Support PEP 723 inline script configuration ([#29768](https://github.com/astral-sh/ruff/pull/29768), [#30607](https://github.com/astral-sh/ruff/pull/30607), [#30835](https://github.com/astral-sh/ruff/pull/30835), [#30836](https://github.com/astral-sh/ruff/pull/30836), [#30584](https://github.com/astral-sh/ruff/pull/30584), [#30615](https://github.com/astral-sh/ruff/pull/30615), [#30609](https://github.com/astral-sh/ruff/pull/30609))\n- \\[`pedantic`\\] Implement `empty-percent-format-cell` ([#31156](https://github.com/astral-sh/ruff/pull/31156))\n- \\[`pycodestyle`\\] Use the `indent-width` setting in `E111` and `E114` ([#28305](https://github.com/astral-sh/ruff/pull/28305))\n\n### Bug fixes\n\n- Escape diagnostic messages and paths in GitHub Actions and Azure Pipelines output ([#30831](https://github.com/astral-sh/ruff/pull/30831))\n- Fix unpacking operands in Python 3.15 dict comprehensions and generators ([#30881](https://github.com/astral-sh/ruff/pull/30881))\n- \\[`flake8-pie`\\] Preserve parentheses when simplifying nested dictionary unpacking (`PIE804`) ([#30629](https://github.com/astral-sh/ruff/pull/30629))\n- Reject invalid unpacking when only the left operand is parenthesized ([#30889](https://github.com/astral-sh/ruff/pull/30889))\n- Report missing parentheses around `yield` and generator expressions ([#31192](https://github.com/astral-sh/ruff/pull/31192))\n- Rescan after a file event queue overflow in `ruff check --watch` ([#31373](https://github.com/astral-sh/ruff/pull/31373))\n- Retain global preview mode in Ruff settings and the server ([#30576](https://github.com/astral-sh/ruff/pull/30576))\n- \\[`ruff`\\] Skip unused suppression checks when a file fails to parse (`RUF100`) ([#31422](https://github.com/astral-sh/ruff/pull/31422))\n- Sort parser diagnostics before merging them with lexer errors ([#31636](https://github.com/astral-sh/ruff/pull/31636))\n- \\[`fastapi`\\] Don't depend on other fixes being applied (`FAST002`) ([#29678](https://github.com/astral-sh/ruff/pull/29678))\n- \\[`flake8-bugbear`\\] Detect jumps in nested branches (`B012`) ([#30421](https://github.com/astral-sh/ruff/pull/30421))\n- \\[`flake8-bugbear`\\] Preserve non-name exception expressions in fix (`B014`) ([#31587](https://github.com/astral-sh/ruff/pull/31587))\n- \\[`isort`\\] Ignore trailing comma when splitting aliased imports (`I001`) ([#29693](https://github.com/astral-sh/ruff/pull/29693))\n- \\[`pep8-naming`\\] Allow trailing underscores in class names (`N801`) ([#31130](https://github.com/astral-sh/ruff/pull/31130))\n- \\[`pydoclint`\\] Stop parsing parameters at unknown NumPy and Google section headings (`DOC102`) ([#30148](https://github.com/astral-sh/ruff/pull/30148))\n- \\[`pyflakes`\\] Report loop variables in nested branches shadowing imports (`F402`) ([#30937](https://github.com/astral-sh/ruff/pull/30937))\n- \\[`pylint`\\] Allow `global` statements that skip an enclosing binding (`PLW0602`) ([#29832](https://github.com/astral-sh/ruff/pull/29832))\n- \\[`pylint`\\] Check additional comprehension clauses (`PLR1736`) ([#30320](https://github.com/astral-sh/ruff/pull/30320))\n- \\[`pylint`\\] Handle chained assignments in `eq-without-hash` (`PLW1641`) ([#30991](https://github.com/astral-sh/ruff/pull/30991))\n- \\[`ruff`\\] Honor `noqa` suppressions for `needless-else` (`RUF047`) ([#29671](https://github.com/astral-sh/ruff/pull/29671))\n- \\[`ruff`\\] Avoid flagging assignments inside `with` when the `yield` is outside (`RUF070`) ([#31054](https://github.com/astral-sh/ruff/pull/31054))\n- \\[`pylint`\\] Flag `from` imports that resolve to the current module (`PLW0406`) ([#31034](https://github.com/astral-sh/ruff/pull/31034))\n\n### Rule changes\n\n- Recognize `frozendict.fromkeys` as immutable (`B008`, `B039`, `RUF009`) ([#30890](https://github.com/astral-sh/ruff/pull/30890))\n\n- \\[`fastapi`\\] Avoid false positive for `Depends` shortcut (`FAST003`) ([#30570](https://github.com/astral-sh/ruff/pull/30570))\n\n- \\[`ruff`\\] Clarify ",
   "promoImages": [],
-  "starDelta7d": 241,
-  "releaseDownloads": 2737332,
-  "trendingScore": 794.05,
+  "starDelta7d": 142,
+  "releaseDownloads": 2467857,
+  "trendingScore": 496.82,
   "starsHistory": [
-    {
-      "date": "2026-12-03",
-      "stars": 51736
-    },
     {
       "date": "2026-12-04",
       "stars": 51772
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-09",
       "stars": 51977
+    },
+    {
+      "date": "2026-12-10",
+      "stars": 51914
     }
   ],
   "forks": 2833,
   "language": "Rust",
   "license": "MIT",
-  "openIssues": 2338
+  "openIssues": 2348
 }

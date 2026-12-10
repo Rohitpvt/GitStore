@@ -7,37 +7,33 @@
   "platforms": [
     "windows"
   ],
-  "version": "1.25.1b",
+  "version": "1.26b",
   "assetName": "zen.installer-arm64.exe",
   "repoOwner": "zen-browser",
   "repoName": "desktop",
   "repoUrl": "https://github.com/zen-browser/desktop",
-  "downloadUrl": "https://github.com/zen-browser/desktop/releases/download/1.25.1b/zen.installer-arm64.exe",
+  "downloadUrl": "https://github.com/zen-browser/desktop/releases/download/1.26b/zen.installer-arm64.exe",
   "iconUrl": "https://avatars.githubusercontent.com/u/165225155?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 46240,
-  "pushedAt": "2026-12-09T10:48:12Z",
+  "stars": 46249,
+  "pushedAt": "2026-12-10T13:19:52Z",
   "topics": [
     "firefox",
     "firefox-based",
     "firefox-browser",
     "zen-browser"
   ],
-  "publishedAt": "2026-12-06T10:25:21.744Z",
+  "publishedAt": "2026-12-10T16:53:27.291Z",
   "description": "https://github.com/zen-browser/desktop/releases\n\nhttps://crowdin.com/project/zen-browser\n\nhttps://github.com/zen-browser/desktop/actions/workflows/build.yml\n\nZen is a firefox-based browser with the aim of pushing your productivity to a new level!\n\nIf you'd like to report a bug, please do so on our GitHub Issues page and for feature requests, you can use GitHub Discussions.\n\nZen is an open-source project, and we welcome contributions from the community! Please take a look at the contribution guidelines before getting started!\n\nThanks to all the sponsors of Zen for their support and contributions, including:",
-  "assetSizeBytes": 114742880,
-  "sha256": "d0a192e7cebe1c852950907615cda47617341413058e1bf09a3f72f9a7083438",
-  "releaseNotes": "# Zen Stable Release\n\n\n## New Features\n- Updated to Firefox 161.0.1\n- Added a customizable shortcut to open settings on Windows and Linux (Ctrl+, by default).\n- Zen's interface on macOS now appears in your system language in system menus and dialogs.\n\n## Fixes\n- Fixed Little Zen's hidden helper window on macOS showing up on every space, which broke space switching with tools like yabai and Stage Manager. ([#16906](https://github.com/zen-browser/desktop/issues/16906))\n- Fixed the Little Zen address bar being clipped on some Linux setups, such as niri on Wayland. ([#16878](https://github.com/zen-browser/desktop/issues/16878))\n- Fixed Little Zen opening endlessly after clicking an email link in a PDF. ([#16999](https://github.com/zen-browser/desktop/issues/16999))\n- Inactive spaces are no longer visible to assistive technology. ([#16981](https://github.com/zen-browser/desktop/issues/16981))\n- Fixed Cmd/Ctrl+T opening a new page instead of the floating URL bar when an extension manages the new tab page. ([#16893](https://github.com/zen-browser/desktop/issues/16893))\n- Fixed some macOS updates that need an administrator password failing and leaving Zen closed.\n- Fixed WebGL failing on some older Macs, which stopped some games and sites from loading.\n- Fixed insecure requests not being upgraded to HTTPS on some sites.\n- Fixed distorted popup menus and a severe memory leak on some KDE Plasma systems using Wayland, mostly with AMD graphics.\n- More bug fixes and improvements.",
+  "assetSizeBytes": 115465216,
+  "sha256": "f93111d2f8e1a35de2dccc44f34562f0c50ff6d3c01b20740123c28b234d2a56",
+  "releaseNotes": "# Zen Stable Release\n\n\n## Security\n- https://www.mozilla.org/en-US/security/advisories/mfsa2026-136/\n\n## New Features\n- Updated to Firefox 162.0\n- Split views have been reworked! Each pane now has its own toolbar with its address, site information and a layout menu to move panes, add a split on any side, separate a tab, or switch between stacked and side by side layouts.<br/><br/>Pane toolbars take the color of their page, which can be turned off in Settings.\n- Spaces can now be locked! Right-click a space and choose \"Lock Space\" > \"Lock This Space\" to hide its tabs until you confirm it's you with Touch ID or your password on macOS, or Windows Hello or your PIN on Windows.<br/><br/>Locked spaces lock again when your computer sleeps or after 5 minutes of inactivity, and you can lock them at any time with \"Lock Now\". One unlock opens every locked space in every window.\n- Introducing Developer Mode! Pages served from localhost now show a toolbar with the full URL and quick access to the Inspector, Web Console and Network Monitor. It can be turned off for any site from its site information panel.\n- On macOS, right-clicking text now selects the word or link under the pointer, like other macOS apps.\n- On macOS, \"Use Selection for Find\" (Cmd+E) is now in the Edit menu.\n\n## Fixes\n- Fixed bookmark menus being empty on macOS Tahoe. ([#17043](https://github.com/zen-browser/desktop/issues/17043))\n- Fixed the floating search bar being very laggy. ([#16671](https://github.com/zen-browser/desktop/issues/16671))\n- Fixed pressing Ctrl+B twice in sites like Google Docs opening the bookmarks sidebar. ([#17028](https://github.com/zen-browser/desktop/issues/17028))\n- Fixed 1Password not autofilling logins in Little Zen. ([#17030](https://github.com/zen-browser/desktop/issues/17030))\n- Little Zen no longer opens with the sidebar that is open in the main window. ([#17076](https://github.com/zen-browser/desktop/issues/17076))\n- Fixed tabs moved from Little Zen to a space missing from session restore. ([#17087](https://github.com/zen-browser/desktop/issues/17087))\n- The Little Zen address bar can now be dragged to move the window without selecting the URL. ([#17061](https://github.com/zen-browser/desktop/issues/17061))\n- Pinned split views now show the unload button on hover. ([#16182](https://github.com/zen-browser/desktop/issues/16182))\n- Muted tabs now show a slashed speaker icon, making them easier to tell apart from playing tabs. ([#17012](https://github.com/zen-browser/desktop/issues/17012))\n- Fixed Live Folders sometimes showing outdated results. ([#17107](https://github.com/zen-browser/desktop/issues/17107))\n- Fixed the loading bar reacting to tabs loading in the background. ([#17125](https://github.com/zen-browser/desktop/issues/17125))\n- Fixed the page jumping out of view while typing on some sites, such as the New York Times crossword.\n- Fixed context menu items sometimes appearing blank after an update.\n- Fixed address bar results covering the address bar in macOS full screen when the menu bar is shown.\n- Fixed some HDR videos looking washed out in full screen on Windows with a non-HDR display.\n- Windows are now restored to their saved positions on GNOME 51 and later.\n- More bug fixes and improvements.",
   "promoImages": [],
-  "starDelta7d": 106,
-  "releaseDownloads": 1847100,
-  "trendingScore": 387.99,
+  "starDelta7d": 96,
+  "releaseDownloads": 1333027,
+  "trendingScore": 357.28,
   "starsHistory": [
-    {
-      "date": "2026-12-03",
-      "stars": 46134
-    },
     {
       "date": "2026-12-04",
       "stars": 46153
@@ -61,10 +57,14 @@
     {
       "date": "2026-12-09",
       "stars": 46240
+    },
+    {
+      "date": "2026-12-10",
+      "stars": 46249
     }
   ],
-  "forks": 2070,
+  "forks": 2079,
   "language": "C++",
   "license": "MPL-2.0",
-  "openIssues": 917
+  "openIssues": 920
 }

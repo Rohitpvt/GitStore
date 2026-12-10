@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/105837515?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 194,
-  "pushedAt": "2026-12-09T06:38:05Z",
+  "stars": 195,
+  "pushedAt": "2026-12-10T02:18:26Z",
   "topics": [],
   "publishedAt": "2026-11-29T18:07:29.456Z",
   "description": "Canva Agent Skills\n\nAgent skills for working with Canva designs. This repo is a marketplace-style\n\npackage: root-level marketplace metadata points to one shared plugin package\n\nunder `plugins/canva/`, which supports Claude, Cursor, and Codex.\n\nHow This Repo Is Organized\n\nThis repo separates host entrypoints from the reusable Canva plugin package:\n\n**Marketplaces/catalogs** expose installable plugins to a host.\n\n**Plugins** are the installable distribution unit.",
@@ -25,14 +25,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 8,
+  "starDelta7d": 7,
   "releaseDownloads": 0,
-  "trendingScore": 53.16,
+  "trendingScore": 50.17,
   "starsHistory": [
-    {
-      "date": "2026-12-03",
-      "stars": 186
-    },
     {
       "date": "2026-12-04",
       "stars": 188
@@ -56,10 +52,14 @@
     {
       "date": "2026-12-09",
       "stars": 194
+    },
+    {
+      "date": "2026-12-10",
+      "stars": 195
     }
   ],
   "forks": 52,
-  "language": "N/A",
+  "language": "TypeScript",
   "license": "Apache-2.0",
-  "openIssues": 13
+  "openIssues": 12
 }
