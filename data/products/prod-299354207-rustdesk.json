@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/71636191?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 134450,
-  "pushedAt": "2026-12-10T15:40:45Z",
+  "stars": 134667,
+  "pushedAt": "2026-12-11T15:47:05Z",
   "topics": [
     "android",
     "anydesk",
@@ -40,14 +40,10 @@
     "https://github.com/rustdesk/rustdesk/assets/28412477/39511ad3-aa9a-4f8c-8947-1cce286a46ad",
     "https://github.com/rustdesk/rustdesk/assets/28412477/78e8708f-e87e-4570-8373-1360033ea6c5"
   ],
-  "starDelta7d": 1381,
-  "releaseDownloads": 8666220,
-  "trendingScore": 4218.2,
+  "starDelta7d": 1362,
+  "releaseDownloads": 9122421,
+  "trendingScore": 4161.32,
   "starsHistory": [
-    {
-      "date": "2026-12-04",
-      "stars": 133069
-    },
     {
       "date": "2026-12-05",
       "stars": 133305
@@ -71,10 +67,14 @@
     {
       "date": "2026-12-10",
       "stars": 134450
+    },
+    {
+      "date": "2026-12-11",
+      "stars": 134667
     }
   ],
-  "forks": 22082,
+  "forks": 22129,
   "language": "Rust",
   "license": "AGPL-3.0",
-  "openIssues": 262
+  "openIssues": 268
 }

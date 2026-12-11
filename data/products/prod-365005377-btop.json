@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/59659483?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 35702,
+  "stars": 35712,
   "pushedAt": "2026-12-06T10:45:59Z",
   "topics": [],
   "publishedAt": "2026-12-02T16:07:36.080Z",
@@ -32,14 +32,10 @@
     "https://raw.githubusercontent.com/aristocratos/btop/main/Img/alt.png",
     "https://raw.githubusercontent.com/aristocratos/btop/main/Img/main-menu.png"
   ],
-  "starDelta7d": 71,
-  "releaseDownloads": 381114,
-  "trendingScore": 279.12,
+  "starDelta7d": 68,
+  "releaseDownloads": 383361,
+  "trendingScore": 270.13,
   "starsHistory": [
-    {
-      "date": "2026-12-04",
-      "stars": 35631
-    },
     {
       "date": "2026-12-05",
       "stars": 35644
@@ -63,9 +59,13 @@
     {
       "date": "2026-12-10",
       "stars": 35702
+    },
+    {
+      "date": "2026-12-11",
+      "stars": 35712
     }
   ],
-  "forks": 1295,
+  "forks": 1301,
   "language": "C++",
   "license": "Apache-2.0",
   "openIssues": 638

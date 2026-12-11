@@ -25,22 +25,22 @@
   "stars": 2,
   "starDelta7d": 0,
   "releaseDownloads": 0,
-  "trendingScore": 21.91,
+  "trendingScore": 9.91,
   "pushedAt": "2026-12-04T06:28:43Z",
   "starsHistory": [
     {
-      "date": "2026-12-01",
+      "date": "2026-12-05",
       "stars": 2
     },
     {
-      "date": "2026-12-05",
+      "date": "2026-12-11",
       "stars": 2
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-10T16:54:15.713Z",
+    "checkedAt": "2026-12-11T18:14:08.621Z",
     "error": ""
   },
   "forks": 0,

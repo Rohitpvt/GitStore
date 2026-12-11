@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/97800728?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 28559,
-  "pushedAt": "2026-12-04T23:47:59Z",
+  "stars": 29128,
+  "pushedAt": "2026-12-11T13:43:48Z",
   "topics": [],
   "publishedAt": "2026-11-29T18:07:29.456Z",
   "description": "Created by Damir Sokolovsky (@heydamir), who started the Unslopping series on X.\n\nunslop is a skill for Claude Code, Codex and Google Antigravity that turns vibecoded, AI-looking UI into a designed interface with its own character. It finds the slop first, the purple gradients, glows, emoji labels, shouty copy and uneven spacing, then sets a direction from your product and fixes the screen pass by pass like a designer doing a redline review. It works in whatever your screen is built with, like Next.js, React, Vue, Svelte, Tailwind or plain HTML and CSS, on dashboards, apps and landing pages, and even on a live site when all you have is a link.\n\nFor Claude Code, install it as a plugin. Run this in a terminal to get it in every project:\n\nOn an older Claude Code without `--marketplace`, the same in two steps:\n\nTo get it in a single project only, run the install from that project's root folder, the one you start Claude Code in, and add `--scope local`. To turn it on for everyone who works in the project, add `--scope project` instead and commit `.claude/settings.json`. Each teammate then runs this once in their own copy of the project:\n\nThen start a new Claude Code session, or run `/reload-plugins` in one that is already open.\n\nTo update, run `claude plugin update unslop@heydamir`, or turn on auto-update for the heydamir marketplace under Marketplaces in `/plugin`.\n\nIf you copied unslop into `~/.claude/skills/` or a project's `.claude/skills/` before, delete that copy, or `/unslo",
@@ -27,14 +27,10 @@
   "promoImages": [
     "https://raw.githubusercontent.com/heydamir/unslop/main/skills/unslop/references/refs/story-dashboard-frames.webp"
   ],
-  "starDelta7d": 2725,
+  "starDelta7d": 2808,
   "releaseDownloads": 0,
-  "trendingScore": 8212.82,
+  "trendingScore": 8461.86,
   "starsHistory": [
-    {
-      "date": "2026-12-04",
-      "stars": 25834
-    },
     {
       "date": "2026-12-05",
       "stars": 26320
@@ -58,10 +54,14 @@
     {
       "date": "2026-12-10",
       "stars": 28559
+    },
+    {
+      "date": "2026-12-11",
+      "stars": 29128
     }
   ],
-  "forks": 1884,
+  "forks": 1938,
   "language": "JavaScript",
   "license": "CC-BY-4.0",
-  "openIssues": 13
+  "openIssues": 14
 }

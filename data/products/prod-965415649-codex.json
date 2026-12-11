@@ -7,32 +7,28 @@
   "platforms": [
     "windows"
   ],
-  "version": "rust-v0.177.0-alpha.7",
+  "version": "rust-v0.177.1",
   "assetName": "codex-aarch64-pc-windows-msvc.exe",
   "repoOwner": "openai",
   "repoName": "codex",
   "repoUrl": "https://github.com/openai/codex",
-  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.177.0-alpha.7/codex-aarch64-pc-windows-msvc.exe",
+  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-aarch64-pc-windows-msvc.exe",
   "iconUrl": "https://avatars.githubusercontent.com/u/14957082?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 137861,
-  "pushedAt": "2026-12-10T15:48:18Z",
+  "stars": 137967,
+  "pushedAt": "2026-12-11T18:13:38Z",
   "topics": [],
-  "publishedAt": "2026-12-10T16:53:27.291Z",
+  "publishedAt": "2026-12-11T18:13:31.001Z",
   "description": "Codex CLI is a coding agent from OpenAI that runs locally on your computer.\n\nIf you want Codex in your code editor (VS Code, Cursor, Windsurf), install in your IDE.\n\nIf you want the desktop app experience, run codex app or visit the Codex App page.\n\nIf you are looking for the cloud-based agent from OpenAI, Codex Web, go to chatgpt.com/codex.\n\nInstalling and running Codex CLI\n\nRun the following on Mac or Linux to install Codex CLI:\n\nRun the following on Windows to install Codex CLI:\n\nThe standalone installers download from `https://releases.openai.com/codex` by default and fall back to GitHub Releases if a metadata or asset download is unavailable. To force GitHub Releases, set `CODEX_INSTALLER_USE_RELEASES_OPENAI_COM` to `false` (`0` and `no` are also accepted):",
-  "assetSizeBytes": 332986672,
-  "sha256": "a9ef40a24691b703fb7aa27bf05d2a45b7cf5a4cc3c7163575de28a08d9ea556",
-  "releaseNotes": "Release 0.177.0-alpha.7",
+  "assetSizeBytes": 328789808,
+  "sha256": "c8d12126f2f04f57329cbf48334f5cae304d6be8593180930d11dfe671b8cd3e",
+  "releaseNotes": "## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.0...rust-v0.177.1",
   "promoImages": [],
-  "starDelta7d": 594,
-  "releaseDownloads": 68365,
-  "trendingScore": 1846.73,
+  "starDelta7d": 592,
+  "releaseDownloads": 357174,
+  "trendingScore": 1844.32,
   "starsHistory": [
-    {
-      "date": "2026-12-04",
-      "stars": 137267
-    },
     {
       "date": "2026-12-05",
       "stars": 137375
@@ -56,10 +52,14 @@
     {
       "date": "2026-12-10",
       "stars": 137861
+    },
+    {
+      "date": "2026-12-11",
+      "stars": 137967
     }
   ],
-  "forks": 21832,
+  "forks": 21844,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 30104
+  "openIssues": 30338
 }

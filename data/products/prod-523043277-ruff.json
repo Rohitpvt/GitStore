@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/115962839?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 51914,
-  "pushedAt": "2026-12-10T16:41:50Z",
+  "stars": 51935,
+  "pushedAt": "2026-12-11T17:54:15Z",
   "topics": [
     "linter",
     "pep8",
@@ -34,14 +34,10 @@
   "sha256": "291b2b6f17d5e539e105bf617e9aa19a232b4df2eed7e0d9365a67a02bf3864f",
   "releaseNotes": "## Release Notes\n\nReleased on 2026-12-10.\n\n### Preview features\n\n- Support PEP 723 inline script configuration ([#29768](https://github.com/astral-sh/ruff/pull/29768), [#30607](https://github.com/astral-sh/ruff/pull/30607), [#30835](https://github.com/astral-sh/ruff/pull/30835), [#30836](https://github.com/astral-sh/ruff/pull/30836), [#30584](https://github.com/astral-sh/ruff/pull/30584), [#30615](https://github.com/astral-sh/ruff/pull/30615), [#30609](https://github.com/astral-sh/ruff/pull/30609))\n- \\[`pedantic`\\] Implement `empty-percent-format-cell` ([#31156](https://github.com/astral-sh/ruff/pull/31156))\n- \\[`pycodestyle`\\] Use the `indent-width` setting in `E111` and `E114` ([#28305](https://github.com/astral-sh/ruff/pull/28305))\n\n### Bug fixes\n\n- Escape diagnostic messages and paths in GitHub Actions and Azure Pipelines output ([#30831](https://github.com/astral-sh/ruff/pull/30831))\n- Fix unpacking operands in Python 3.15 dict comprehensions and generators ([#30881](https://github.com/astral-sh/ruff/pull/30881))\n- \\[`flake8-pie`\\] Preserve parentheses when simplifying nested dictionary unpacking (`PIE804`) ([#30629](https://github.com/astral-sh/ruff/pull/30629))\n- Reject invalid unpacking when only the left operand is parenthesized ([#30889](https://github.com/astral-sh/ruff/pull/30889))\n- Report missing parentheses around `yield` and generator expressions ([#31192](https://github.com/astral-sh/ruff/pull/31192))\n- Rescan after a file event queue overflow in `ruff check --watch` ([#31373](https://github.com/astral-sh/ruff/pull/31373))\n- Retain global preview mode in Ruff settings and the server ([#30576](https://github.com/astral-sh/ruff/pull/30576))\n- \\[`ruff`\\] Skip unused suppression checks when a file fails to parse (`RUF100`) ([#31422](https://github.com/astral-sh/ruff/pull/31422))\n- Sort parser diagnostics before merging them with lexer errors ([#31636](https://github.com/astral-sh/ruff/pull/31636))\n- \\[`fastapi`\\] Don't depend on other fixes being applied (`FAST002`) ([#29678](https://github.com/astral-sh/ruff/pull/29678))\n- \\[`flake8-bugbear`\\] Detect jumps in nested branches (`B012`) ([#30421](https://github.com/astral-sh/ruff/pull/30421))\n- \\[`flake8-bugbear`\\] Preserve non-name exception expressions in fix (`B014`) ([#31587](https://github.com/astral-sh/ruff/pull/31587))\n- \\[`isort`\\] Ignore trailing comma when splitting aliased imports (`I001`) ([#29693](https://github.com/astral-sh/ruff/pull/29693))\n- \\[`pep8-naming`\\] Allow trailing underscores in class names (`N801`) ([#31130](https://github.com/astral-sh/ruff/pull/31130))\n- \\[`pydoclint`\\] Stop parsing parameters at unknown NumPy and Google section headings (`DOC102`) ([#30148](https://github.com/astral-sh/ruff/pull/30148))\n- \\[`pyflakes`\\] Report loop variables in nested branches shadowing imports (`F402`) ([#30937](https://github.com/astral-sh/ruff/pull/30937))\n- \\[`pylint`\\] Allow `global` statements that skip an enclosing binding (`PLW0602`) ([#29832](https://github.com/astral-sh/ruff/pull/29832))\n- \\[`pylint`\\] Check additional comprehension clauses (`PLR1736`) ([#30320](https://github.com/astral-sh/ruff/pull/30320))\n- \\[`pylint`\\] Handle chained assignments in `eq-without-hash` (`PLW1641`) ([#30991](https://github.com/astral-sh/ruff/pull/30991))\n- \\[`ruff`\\] Honor `noqa` suppressions for `needless-else` (`RUF047`) ([#29671](https://github.com/astral-sh/ruff/pull/29671))\n- \\[`ruff`\\] Avoid flagging assignments inside `with` when the `yield` is outside (`RUF070`) ([#31054](https://github.com/astral-sh/ruff/pull/31054))\n- \\[`pylint`\\] Flag `from` imports that resolve to the current module (`PLW0406`) ([#31034](https://github.com/astral-sh/ruff/pull/31034))\n\n### Rule changes\n\n- Recognize `frozendict.fromkeys` as immutable (`B008`, `B039`, `RUF009`) ([#30890](https://github.com/astral-sh/ruff/pull/30890))\n\n- \\[`fastapi`\\] Avoid false positive for `Depends` shortcut (`FAST003`) ([#30570](https://github.com/astral-sh/ruff/pull/30570))\n\n- \\[`ruff`\\] Clarify ",
   "promoImages": [],
-  "starDelta7d": 142,
-  "releaseDownloads": 2467857,
-  "trendingScore": 496.82,
+  "starDelta7d": 120,
+  "releaseDownloads": 2564947,
+  "trendingScore": 430.91,
   "starsHistory": [
-    {
-      "date": "2026-12-04",
-      "stars": 51772
-    },
     {
       "date": "2026-12-05",
       "stars": 51815
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-10",
       "stars": 51914
+    },
+    {
+      "date": "2026-12-11",
+      "stars": 51935
     }
   ],
-  "forks": 2833,
+  "forks": 2840,
   "language": "Rust",
   "license": "MIT",
-  "openIssues": 2348
+  "openIssues": 2370
 }

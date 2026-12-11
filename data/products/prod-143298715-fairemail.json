@@ -33,14 +33,10 @@
   "promoImages": [
     "https://raw.githubusercontent.com/M66B/FairEmail/master/images/localization-at-white-rounded-bordered@1x.png"
   ],
-  "starDelta7d": 14,
-  "releaseDownloads": 42824,
-  "trendingScore": 99.91,
+  "starDelta7d": 12,
+  "releaseDownloads": 43336,
+  "trendingScore": 93.94,
   "starsHistory": [
-    {
-      "date": "2026-12-04",
-      "stars": 4863
-    },
     {
       "date": "2026-12-05",
       "stars": 4865
@@ -63,6 +59,10 @@
     },
     {
       "date": "2026-12-10",
+      "stars": 4877
+    },
+    {
+      "date": "2026-12-11",
       "stars": 4877
     }
   ],

@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/165225155?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 46249,
-  "pushedAt": "2026-12-10T13:19:52Z",
+  "stars": 46288,
+  "pushedAt": "2026-12-11T17:28:42Z",
   "topics": [
     "firefox",
     "firefox-based",
@@ -30,14 +30,10 @@
   "sha256": "f93111d2f8e1a35de2dccc44f34562f0c50ff6d3c01b20740123c28b234d2a56",
   "releaseNotes": "# Zen Stable Release\n\n\n## Security\n- https://www.mozilla.org/en-US/security/advisories/mfsa2026-136/\n\n## New Features\n- Updated to Firefox 162.0\n- Split views have been reworked! Each pane now has its own toolbar with its address, site information and a layout menu to move panes, add a split on any side, separate a tab, or switch between stacked and side by side layouts.<br/><br/>Pane toolbars take the color of their page, which can be turned off in Settings.\n- Spaces can now be locked! Right-click a space and choose \"Lock Space\" > \"Lock This Space\" to hide its tabs until you confirm it's you with Touch ID or your password on macOS, or Windows Hello or your PIN on Windows.<br/><br/>Locked spaces lock again when your computer sleeps or after 5 minutes of inactivity, and you can lock them at any time with \"Lock Now\". One unlock opens every locked space in every window.\n- Introducing Developer Mode! Pages served from localhost now show a toolbar with the full URL and quick access to the Inspector, Web Console and Network Monitor. It can be turned off for any site from its site information panel.\n- On macOS, right-clicking text now selects the word or link under the pointer, like other macOS apps.\n- On macOS, \"Use Selection for Find\" (Cmd+E) is now in the Edit menu.\n\n## Fixes\n- Fixed bookmark menus being empty on macOS Tahoe. ([#17043](https://github.com/zen-browser/desktop/issues/17043))\n- Fixed the floating search bar being very laggy. ([#16671](https://github.com/zen-browser/desktop/issues/16671))\n- Fixed pressing Ctrl+B twice in sites like Google Docs opening the bookmarks sidebar. ([#17028](https://github.com/zen-browser/desktop/issues/17028))\n- Fixed 1Password not autofilling logins in Little Zen. ([#17030](https://github.com/zen-browser/desktop/issues/17030))\n- Little Zen no longer opens with the sidebar that is open in the main window. ([#17076](https://github.com/zen-browser/desktop/issues/17076))\n- Fixed tabs moved from Little Zen to a space missing from session restore. ([#17087](https://github.com/zen-browser/desktop/issues/17087))\n- The Little Zen address bar can now be dragged to move the window without selecting the URL. ([#17061](https://github.com/zen-browser/desktop/issues/17061))\n- Pinned split views now show the unload button on hover. ([#16182](https://github.com/zen-browser/desktop/issues/16182))\n- Muted tabs now show a slashed speaker icon, making them easier to tell apart from playing tabs. ([#17012](https://github.com/zen-browser/desktop/issues/17012))\n- Fixed Live Folders sometimes showing outdated results. ([#17107](https://github.com/zen-browser/desktop/issues/17107))\n- Fixed the loading bar reacting to tabs loading in the background. ([#17125](https://github.com/zen-browser/desktop/issues/17125))\n- Fixed the page jumping out of view while typing on some sites, such as the New York Times crossword.\n- Fixed context menu items sometimes appearing blank after an update.\n- Fixed address bar results covering the address bar in macOS full screen when the menu bar is shown.\n- Fixed some HDR videos looking washed out in full screen on Windows with a non-HDR display.\n- Windows are now restored to their saved positions on GNOME 51 and later.\n- More bug fixes and improvements.",
   "promoImages": [],
-  "starDelta7d": 96,
-  "releaseDownloads": 1333027,
-  "trendingScore": 357.28,
+  "starDelta7d": 119,
+  "releaseDownloads": 1485723,
+  "trendingScore": 426.52,
   "starsHistory": [
-    {
-      "date": "2026-12-04",
-      "stars": 46153
-    },
     {
       "date": "2026-12-05",
       "stars": 46169
@@ -61,10 +57,14 @@
     {
       "date": "2026-12-10",
       "stars": 46249
+    },
+    {
+      "date": "2026-12-11",
+      "stars": 46288
     }
   ],
-  "forks": 2079,
+  "forks": 2089,
   "language": "C++",
   "license": "MPL-2.0",
-  "openIssues": 920
+  "openIssues": 941
 }

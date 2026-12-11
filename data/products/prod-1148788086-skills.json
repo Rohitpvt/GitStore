@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/28293365?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 344248,
-  "pushedAt": "2026-12-10T09:16:14Z",
+  "stars": 344944,
+  "pushedAt": "2026-12-11T13:50:02Z",
   "topics": [],
   "publishedAt": "2026-12-01T07:47:32.033Z",
   "description": "Skills For Real Engineers\n\nhttps://skills.sh/mattpocock/skills\n\nMy agent skills that I use every day to do real engineering - not vibe coding.\n\nDeveloping real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve.\n\nThese skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.\n\nIf you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter:\n\nSign Up To The Newsletter\n\nInstallation (30-second setup)",
@@ -27,14 +27,10 @@
   "promoImages": [
     "https://skills.sh/b/mattpocock/skills"
   ],
-  "starDelta7d": 5581,
+  "starDelta7d": 4989,
   "releaseDownloads": 0,
-  "trendingScore": 16785.15,
+  "trendingScore": 15009.15,
   "starsHistory": [
-    {
-      "date": "2026-12-04",
-      "stars": 338667
-    },
     {
       "date": "2026-12-05",
       "stars": 339955
@@ -58,10 +54,14 @@
     {
       "date": "2026-12-10",
       "stars": 344248
+    },
+    {
+      "date": "2026-12-11",
+      "stars": 344944
     }
   ],
-  "forks": 29255,
+  "forks": 29315,
   "language": "Shell",
   "license": "MIT",
-  "openIssues": 235
+  "openIssues": 232
 }
