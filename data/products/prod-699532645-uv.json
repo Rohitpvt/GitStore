@@ -7,37 +7,33 @@
   "platforms": [
     "windows"
   ],
-  "version": "0.13.14",
+  "version": "0.13.15",
   "assetName": "uv-aarch64-pc-windows-msvc.zip",
   "repoOwner": "astral-sh",
   "repoName": "uv",
   "repoUrl": "https://github.com/astral-sh/uv",
-  "downloadUrl": "https://github.com/astral-sh/uv/releases/download/0.13.14/uv-aarch64-pc-windows-msvc.zip",
+  "downloadUrl": "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-pc-windows-msvc.zip",
   "iconUrl": "https://avatars.githubusercontent.com/u/115962839?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 93197,
-  "pushedAt": "2026-12-11T17:49:42Z",
+  "stars": 93218,
+  "pushedAt": "2026-12-12T10:36:15Z",
   "topics": [
     "packaging",
     "python",
     "resolver",
     "uv"
   ],
-  "publishedAt": "2026-12-10T16:53:27.291Z",
+  "publishedAt": "2026-12-12T16:55:35.350Z",
   "description": "An extremely fast Python package and project manager, written in Rust.\n\nInstalling Trio's dependencies with a warm cache.\n\nA single tool to replace `pip`, `pip-tools`, `pipx`, `poetry`, `pyenv`, `twine`, `virtualenv`, and\n\n10-100x faster than `pip`.\n\nProvides comprehensive project management, with a\n\nuniversal lockfile.\n\nRuns scripts, with support for\n\ninline dependency metadata.",
-  "assetSizeBytes": 16186643,
-  "sha256": "9324c585d3f3def97fb20f5964bb30c10356243dc814c334e2b053e40ce3078f",
-  "releaseNotes": "## Release Notes\n\nReleased on 2026-12-10.\n\n### Enhancements\n\n- Suggest `uv init` when a project command cannot find `pyproject.toml` ([astral-sh/uv#23580](https://github.com/astral-sh/uv/pull/23580))\n- Suggest the appropriate `uv tool install` command when an upgrade cannot repair a tool ([astral-sh/uv#23594](https://github.com/astral-sh/uv/pull/23594))\n\n### Preview features\n\n- Generate and upload PyPI Publish attestations during trusted publishing with the `pypi-attestations` preview feature ([astral-sh/uv#23422](https://github.com/astral-sh/uv/pull/23422), [astral-sh/uv#23423](https://github.com/astral-sh/uv/pull/23423), [astral-sh/uv#23424](https://github.com/astral-sh/uv/pull/23424), [astral-sh/uv#23425](https://github.com/astral-sh/uv/pull/23425), [astral-sh/uv#23427](https://github.com/astral-sh/uv/pull/23427), [astral-sh/uv#23431](https://github.com/astral-sh/uv/pull/23431))\n- Configure when `uv publish` generates attestations ([astral-sh/uv#23428](https://github.com/astral-sh/uv/pull/23428))\n- Preserve machine-readable output across color and quiet terminal settings ([astral-sh/uv#23520](https://github.com/astral-sh/uv/pull/23520))\n- Check upstream indexes directly when publishing through configured proxy indexes ([astral-sh/uv#23536](https://github.com/astral-sh/uv/pull/23536))\n- Use current proxy-index configuration instead of saved proxy settings when upgrading tools ([astral-sh/uv#23544](https://github.com/astral-sh/uv/pull/23544))\n- Accurately distinguish lockfile and environment creations, updates, and replacements in `uv sync` reports ([astral-sh/uv#23624](https://github.com/astral-sh/uv/pull/23624), [astral-sh/uv#23627](https://github.com/astral-sh/uv/pull/23627))\n\n### Configuration\n\n- Warn about and skip unknown configuration keys while continuing to apply recognized settings ([astral-sh/uv#23446](https://github.com/astral-sh/uv/pull/23446), [astral-sh/uv#23453](https://github.com/astral-sh/uv/pull/23453))\n\n### Bug fixes\n\n- Respect external constraints when `uv add` resolves again after adding version bounds ([astral-sh/uv#23668](https://github.com/astral-sh/uv/pull/23668))\n- Prevent failed Git cache initialization from writing dependency refs into the surrounding project repository ([astral-sh/uv#23595](https://github.com/astral-sh/uv/pull/23595))\n- Avoid writing dependencies with impossible markers after resolver forks are merged ([astral-sh/uv#23541](https://github.com/astral-sh/uv/pull/23541))\n- Ignore explicit index pins that cannot apply to the project's supported Python versions ([astral-sh/uv#23637](https://github.com/astral-sh/uv/pull/23637))\n- Reject overlapping source markers even when the conflicting declarations are not adjacent ([astral-sh/uv#23631](https://github.com/astral-sh/uv/pull/23631))\n- Keep inferred dependency-group conflicts in a stable order so unchanged lockfiles remain valid ([astral-sh/uv#23561](https://github.com/astral-sh/uv/pull/23561))\n- Report required environment creation or replacement in `uv sync --check` ([astral-sh/uv#23588](https://github.com/astral-sh/uv/pull/23588))\n- Report filesystem errors while inspecting local build sources instead of treating the sources as missing ([astral-sh/uv#23628](https://github.com/astral-sh/uv/pull/23628))\n- Show server error messages when JSON content types include parameters or a resumed wheel download fails ([astral-sh/uv#23577](https://github.com/astral-sh/uv/pull/23577), [astral-sh/uv#23578](https://github.com/astral-sh/uv/pull/23578))\n- Exit with code `2` when a distribution download fails mid-stream ([astral-sh/uv#23657](https://github.com/astral-sh/uv/pull/23657))\n- Exit with code `1` for wheel format errors during installation ([astral-sh/uv#23613](https://github.com/astral-sh/uv/pull/23613))\n- Return a failure status when removing a managed Python installation fails ([astral-sh/uv#23587](https://github.com/astral-sh/uv/pull/23587))\n- Use the interpreter discovery exit code for `uv python find --script` ([astral-sh/uv#23589](http",
+  "assetSizeBytes": 16191729,
+  "sha256": "3992b7145b046670430ef0b7797c6df30072f934c944cc3cd0ef67630eef2055",
+  "releaseNotes": "## Release Notes\n\nReleased on 2026-12-12.\n\n### Python\n\n- Add CPython 3.14.11 and 3.15.3 ([astral-sh/uv#23535](https://github.com/astral-sh/uv/pull/23535))\n- Update the latest managed CPython 3.11 through 3.16 builds to include pip 26.3.1 and use a single copy of OpenSSL on Linux and macOS ([astral-sh/uv#23696](https://github.com/astral-sh/uv/pull/23696))\n- Support longer installation paths for managed CPython on macOS ([astral-sh/uv#23707](https://github.com/astral-sh/uv/pull/23707))\n- Update PyPy 3.12.15 to build 8.1.1 ([astral-sh/uv#23535](https://github.com/astral-sh/uv/pull/23535))\n\n### Bug fixes\n\n- Apply `--allow-insecure-host` only to matching hosts during trusted publishing and attestation signing in `uv publish` ([astral-sh/uv#23693](https://github.com/astral-sh/uv/pull/23693))\n- Use weak ETags to revalidate cached responses without downloading unchanged content again ([astral-sh/uv#23695](https://github.com/astral-sh/uv/pull/23695))\n- Restart interrupted wheel downloads from the beginning when the original ETag is weak, missing, or has changed ([astral-sh/uv#23695](https://github.com/astral-sh/uv/pull/23695))\n\n## Install uv 0.13.15\n\n### Install prebuilt binaries via shell script\n\n```sh\ncurl --proto '=https' --tlsv1.2 -LsSf https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-installer.sh | sh\n```\n\n### Install prebuilt binaries via powershell script\n\n```sh\npowershell -ExecutionPolicy Bypass -c \"irm https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-installer.ps1 | iex\"\n```\n\n## Download uv 0.13.15\n\n|  File  | Platform | Checksum |\n|--------|----------|----------|\n| [uv-aarch64-apple-darwin.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-aarch64-apple-darwin.tar.gz) | Apple Silicon macOS | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-aarch64-apple-darwin.tar.gz.sha256) |\n| [uv-x86_64-apple-darwin.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-x86_64-apple-darwin.tar.gz) | Intel macOS | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-x86_64-apple-darwin.tar.gz.sha256) |\n| [uv-aarch64-pc-windows-msvc.zip](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-aarch64-pc-windows-msvc.zip) | ARM64 Windows | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-aarch64-pc-windows-msvc.zip.sha256) |\n| [uv-i686-pc-windows-msvc.zip](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-i686-pc-windows-msvc.zip) | x86 Windows | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-i686-pc-windows-msvc.zip.sha256) |\n| [uv-x86_64-pc-windows-msvc.zip](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip) | x64 Windows | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip.sha256) |\n| [uv-aarch64-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-aarch64-unknown-linux-gnu.tar.gz) | ARM64 Linux | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-aarch64-unknown-linux-gnu.tar.gz.sha256) |\n| [uv-i686-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-i686-unknown-linux-gnu.tar.gz) | x86 Linux | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-i686-unknown-linux-gnu.tar.gz.sha256) |\n| [uv-powerpc64le-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-powerpc64le-unknown-linux-gnu.tar.gz) | PPC64LE Linux | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-powerpc64le-unknown-linux-gnu.tar.gz.sha256) |\n| [uv-riscv64gc-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-riscv64gc-unknown-linux-gnu.tar.gz) | RISCV Linux | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-riscv64",
   "promoImages": [],
-  "starDelta7d": 179,
-  "releaseDownloads": 58679952,
-  "trendingScore": 615.72,
+  "starDelta7d": 158,
+  "releaseDownloads": 39290983,
+  "trendingScore": 551.85,
   "starsHistory": [
-    {
-      "date": "2026-12-05",
-      "stars": 93018
-    },
     {
       "date": "2026-12-06",
       "stars": 93060
@@ -61,10 +57,14 @@
     {
       "date": "2026-12-11",
       "stars": 93197
+    },
+    {
+      "date": "2026-12-12",
+      "stars": 93218
     }
   ],
-  "forks": 3975,
+  "forks": 3978,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 3164
+  "openIssues": 3170
 }

@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/45416?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 336365,
-  "pushedAt": "2026-12-11T00:51:00Z",
+  "stars": 336758,
+  "pushedAt": "2026-12-12T00:33:23Z",
   "topics": [
     "ai",
     "brainstorming",
@@ -34,14 +34,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 3326,
+  "starDelta7d": 3229,
   "releaseDownloads": 0,
-  "trendingScore": 10020.11,
+  "trendingScore": 9729.11,
   "starsHistory": [
-    {
-      "date": "2026-12-05",
-      "stars": 333039
-    },
     {
       "date": "2026-12-06",
       "stars": 333529
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-11",
       "stars": 336365
+    },
+    {
+      "date": "2026-12-12",
+      "stars": 336758
     }
   ],
-  "forks": 30039,
+  "forks": 30056,
   "language": "Shell",
   "license": "MIT",
-  "openIssues": 233
+  "openIssues": 235
 }

@@ -7,32 +7,28 @@
   "platforms": [
     "windows"
   ],
-  "version": "rust-v0.177.1",
+  "version": "rust-v0.177.3",
   "assetName": "codex-aarch64-pc-windows-msvc.exe",
   "repoOwner": "openai",
   "repoName": "codex",
   "repoUrl": "https://github.com/openai/codex",
-  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-aarch64-pc-windows-msvc.exe",
+  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-aarch64-pc-windows-msvc.exe",
   "iconUrl": "https://avatars.githubusercontent.com/u/14957082?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 137967,
-  "pushedAt": "2026-12-11T18:13:38Z",
+  "stars": 138065,
+  "pushedAt": "2026-12-12T16:53:08Z",
   "topics": [],
-  "publishedAt": "2026-12-11T18:13:31.001Z",
+  "publishedAt": "2026-12-12T16:55:35.350Z",
   "description": "Codex CLI is a coding agent from OpenAI that runs locally on your computer.\n\nIf you want Codex in your code editor (VS Code, Cursor, Windsurf), install in your IDE.\n\nIf you want the desktop app experience, run codex app or visit the Codex App page.\n\nIf you are looking for the cloud-based agent from OpenAI, Codex Web, go to chatgpt.com/codex.\n\nInstalling and running Codex CLI\n\nRun the following on Mac or Linux to install Codex CLI:\n\nRun the following on Windows to install Codex CLI:\n\nThe standalone installers download from `https://releases.openai.com/codex` by default and fall back to GitHub Releases if a metadata or asset download is unavailable. To force GitHub Releases, set `CODEX_INSTALLER_USE_RELEASES_OPENAI_COM` to `false` (`0` and `no` are also accepted):",
-  "assetSizeBytes": 328789808,
-  "sha256": "c8d12126f2f04f57329cbf48334f5cae304d6be8593180930d11dfe671b8cd3e",
-  "releaseNotes": "## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.0...rust-v0.177.1",
+  "assetSizeBytes": 328846640,
+  "sha256": "6c349112a1c3e95cabaea1114cb4ef64b9d300a140cf57ccbbc332ebc3a9bd2b",
+  "releaseNotes": "## New Features\n\n- GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. (#67276)\n\n## Bug Fixes\n\n- Hide unsupported Persistent reasoning options on Bedrock and Vertex AI, and Fast mode on Vertex AI. (#67276)\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.1...rust-v0.177.3",
   "promoImages": [],
-  "starDelta7d": 592,
-  "releaseDownloads": 357174,
-  "trendingScore": 1844.32,
+  "starDelta7d": 620,
+  "releaseDownloads": 696928,
+  "trendingScore": 1929.78,
   "starsHistory": [
-    {
-      "date": "2026-12-05",
-      "stars": 137375
-    },
     {
       "date": "2026-12-06",
       "stars": 137445
@@ -56,10 +52,14 @@
     {
       "date": "2026-12-11",
       "stars": 137967
+    },
+    {
+      "date": "2026-12-12",
+      "stars": 138065
     }
   ],
-  "forks": 21844,
+  "forks": 21855,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 30338
+  "openIssues": 30506
 }

@@ -7,17 +7,17 @@
   "platforms": [
     "ai-agent"
   ],
-  "version": "langchain-mistralai==1.2.1",
-  "assetName": "langchain_mistralai-1.2.1.tar.gz",
+  "version": "langchain-openai==1.8.9",
+  "assetName": "langchain_openai-1.8.9.tar.gz",
   "repoOwner": "langchain-ai",
   "repoName": "langchain",
   "repoUrl": "https://github.com/langchain-ai/langchain",
-  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain-mistralai%3D%3D1.2.1/langchain_mistralai-1.2.1.tar.gz",
+  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain-openai%3D%3D1.8.9/langchain_openai-1.8.9.tar.gz",
   "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 150657,
-  "pushedAt": "2026-12-11T17:39:34Z",
+  "stars": 150703,
+  "pushedAt": "2026-12-12T09:23:13Z",
   "topics": [
     "agents",
     "ai",
@@ -28,20 +28,16 @@
     "enterprise",
     "framework"
   ],
-  "publishedAt": "2026-12-11T18:13:31.001Z",
+  "publishedAt": "2026-12-12T16:55:35.350Z",
   "description": "The agent engineering platform.\n\nLangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development — all while future-proofing decisions as the underlying technology evolves.\n\nJust getting started? Check out **Deep Agents** — a higher-level package built on LangChain for agents that have built-in capabilities for common usage patterns such as planning, subagents, file system usage, and more.\n\nIf you're looking for more advanced customization or agent orchestration, check out LangGraph, our framework for building controllable agent workflows.\n\nFor an equivalent JS/TS library, check out LangChain.js.\n\nFor developing, debugging, and deploying AI agents and LLM applications, see LangSmith.\n\nLangChain ecosystem\n\nWhile the LangChain framework can be used standalone, it also integrates seamlessly with any LangChain product, giving developers a full suite of tools when building LLM applications.",
-  "assetSizeBytes": 138300,
-  "sha256": "aa111598fbaa6f0f4b2e6ac2e98fe1a108b068e975ded0556d1f5c7f8fe9b397",
-  "releaseNotes": "Changes since langchain-mistralai==1.2.0\n\nrelease(mistralai): 1.2.1 (#42402)\nfix(mistralai): merge streamed tool call deltas at index 0 (#42399)\nchore(core): bump LangSmith and LangGraph SDK minimums (#42383)\nchore(deps): bump filelock from 4.2.5 to 4.3.0 in /libs/partners/mistralai (#42308)\nrefactor: cleanups after Python 3.10 removal (#41860)\nchore(model-profiles): refresh model profile data (#42259)\nchore(model-profiles): refresh model profile data (#42230)\nchore(model-profiles): refresh model profile data (#42214)\nchore(model-profiles): refresh model profile data (#42203)\nchore(model-profiles): refresh model profile data (#42085)\nchore(model-profiles): refresh model profile data (#42062)\nrelease(standard-tests): 1.2.0 (#41996)\nfix(mistralai): configure structured output in integration tests (#41888)",
+  "assetSizeBytes": 2818325,
+  "sha256": "3a66b97512982f5829976f4aa7556cf777db8666db9e4be9ac5616a897ff6fb3",
+  "releaseNotes": "Changes since langchain-openai==1.8.8\n\ntest(openai): pin `test_tool_use` to Chat Completions (#42427)\ntest(openai): replace retired gpt-5-nano integration model (#42426)\nrelease(openai): 1.8.9 (#42424)\nchore(core): bump LangSmith and LangGraph SDK minimums (#42383)\nfeat(openai): require a finish signal by default on OpenAI's own API (#42351)",
   "promoImages": [],
-  "starDelta7d": 250,
-  "releaseDownloads": 79,
-  "trendingScore": 800.23,
+  "starDelta7d": 261,
+  "releaseDownloads": 44,
+  "trendingScore": 831.98,
   "starsHistory": [
-    {
-      "date": "2026-12-05",
-      "stars": 150407
-    },
     {
       "date": "2026-12-06",
       "stars": 150442
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-11",
       "stars": 150657
+    },
+    {
+      "date": "2026-12-12",
+      "stars": 150703
     }
   ],
-  "forks": 25270,
+  "forks": 25283,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 829
+  "openIssues": 844
 }
