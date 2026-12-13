@@ -25,14 +25,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 4,
+  "starDelta7d": 3,
   "releaseDownloads": 0,
-  "trendingScore": 39.22,
+  "trendingScore": 36.22,
   "starsHistory": [
-    {
-      "date": "2026-12-06",
-      "stars": 59
-    },
     {
       "date": "2026-12-07",
       "stars": 60
@@ -52,10 +48,14 @@
     {
       "date": "2026-12-11",
       "stars": 63
+    },
+    {
+      "date": "2026-12-13",
+      "stars": 63
     }
   ],
   "forks": 22,
   "language": "TypeScript",
   "license": "MIT",
-  "openIssues": 10
+  "openIssues": 11
 }

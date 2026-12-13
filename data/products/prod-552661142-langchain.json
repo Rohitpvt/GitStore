@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 150703,
-  "pushedAt": "2026-12-12T09:23:13Z",
+  "stars": 150736,
+  "pushedAt": "2026-12-13T15:55:11Z",
   "topics": [
     "agents",
     "ai",
@@ -34,14 +34,10 @@
   "sha256": "3a66b97512982f5829976f4aa7556cf777db8666db9e4be9ac5616a897ff6fb3",
   "releaseNotes": "Changes since langchain-openai==1.8.8\n\ntest(openai): pin `test_tool_use` to Chat Completions (#42427)\ntest(openai): replace retired gpt-5-nano integration model (#42426)\nrelease(openai): 1.8.9 (#42424)\nchore(core): bump LangSmith and LangGraph SDK minimums (#42383)\nfeat(openai): require a finish signal by default on OpenAI's own API (#42351)",
   "promoImages": [],
-  "starDelta7d": 261,
-  "releaseDownloads": 44,
-  "trendingScore": 831.98,
+  "starDelta7d": 265,
+  "releaseDownloads": 78,
+  "trendingScore": 845.2,
   "starsHistory": [
-    {
-      "date": "2026-12-06",
-      "stars": 150442
-    },
     {
       "date": "2026-12-07",
       "stars": 150471
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-12",
       "stars": 150703
+    },
+    {
+      "date": "2026-12-13",
+      "stars": 150736
     }
   ],
-  "forks": 25283,
+  "forks": 25289,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 844
+  "openIssues": 847
 }

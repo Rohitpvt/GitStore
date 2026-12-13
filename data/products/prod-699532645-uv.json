@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/115962839?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 93218,
-  "pushedAt": "2026-12-12T10:36:15Z",
+  "stars": 93264,
+  "pushedAt": "2026-12-13T14:29:15Z",
   "topics": [
     "packaging",
     "python",
@@ -30,14 +30,10 @@
   "sha256": "3992b7145b046670430ef0b7797c6df30072f934c944cc3cd0ef67630eef2055",
   "releaseNotes": "## Release Notes\n\nReleased on 2026-12-12.\n\n### Python\n\n- Add CPython 3.14.11 and 3.15.3 ([astral-sh/uv#23535](https://github.com/astral-sh/uv/pull/23535))\n- Update the latest managed CPython 3.11 through 3.16 builds to include pip 26.3.1 and use a single copy of OpenSSL on Linux and macOS ([astral-sh/uv#23696](https://github.com/astral-sh/uv/pull/23696))\n- Support longer installation paths for managed CPython on macOS ([astral-sh/uv#23707](https://github.com/astral-sh/uv/pull/23707))\n- Update PyPy 3.12.15 to build 8.1.1 ([astral-sh/uv#23535](https://github.com/astral-sh/uv/pull/23535))\n\n### Bug fixes\n\n- Apply `--allow-insecure-host` only to matching hosts during trusted publishing and attestation signing in `uv publish` ([astral-sh/uv#23693](https://github.com/astral-sh/uv/pull/23693))\n- Use weak ETags to revalidate cached responses without downloading unchanged content again ([astral-sh/uv#23695](https://github.com/astral-sh/uv/pull/23695))\n- Restart interrupted wheel downloads from the beginning when the original ETag is weak, missing, or has changed ([astral-sh/uv#23695](https://github.com/astral-sh/uv/pull/23695))\n\n## Install uv 0.13.15\n\n### Install prebuilt binaries via shell script\n\n```sh\ncurl --proto '=https' --tlsv1.2 -LsSf https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-installer.sh | sh\n```\n\n### Install prebuilt binaries via powershell script\n\n```sh\npowershell -ExecutionPolicy Bypass -c \"irm https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-installer.ps1 | iex\"\n```\n\n## Download uv 0.13.15\n\n|  File  | Platform | Checksum |\n|--------|----------|----------|\n| [uv-aarch64-apple-darwin.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-aarch64-apple-darwin.tar.gz) | Apple Silicon macOS | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-aarch64-apple-darwin.tar.gz.sha256) |\n| [uv-x86_64-apple-darwin.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-x86_64-apple-darwin.tar.gz) | Intel macOS | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-x86_64-apple-darwin.tar.gz.sha256) |\n| [uv-aarch64-pc-windows-msvc.zip](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-aarch64-pc-windows-msvc.zip) | ARM64 Windows | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-aarch64-pc-windows-msvc.zip.sha256) |\n| [uv-i686-pc-windows-msvc.zip](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-i686-pc-windows-msvc.zip) | x86 Windows | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-i686-pc-windows-msvc.zip.sha256) |\n| [uv-x86_64-pc-windows-msvc.zip](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip) | x64 Windows | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-x86_64-pc-windows-msvc.zip.sha256) |\n| [uv-aarch64-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-aarch64-unknown-linux-gnu.tar.gz) | ARM64 Linux | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-aarch64-unknown-linux-gnu.tar.gz.sha256) |\n| [uv-i686-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-i686-unknown-linux-gnu.tar.gz) | x86 Linux | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-i686-unknown-linux-gnu.tar.gz.sha256) |\n| [uv-powerpc64le-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-powerpc64le-unknown-linux-gnu.tar.gz) | PPC64LE Linux | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-powerpc64le-unknown-linux-gnu.tar.gz.sha256) |\n| [uv-riscv64gc-unknown-linux-gnu.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-riscv64gc-unknown-linux-gnu.tar.gz) | RISCV Linux | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-riscv64",
   "promoImages": [],
-  "starDelta7d": 158,
-  "releaseDownloads": 39290983,
-  "trendingScore": 551.85,
+  "starDelta7d": 131,
+  "releaseDownloads": 41515588,
+  "trendingScore": 470.97,
   "starsHistory": [
-    {
-      "date": "2026-12-06",
-      "stars": 93060
-    },
     {
       "date": "2026-12-07",
       "stars": 93133
@@ -61,10 +57,14 @@
     {
       "date": "2026-12-12",
       "stars": 93218
+    },
+    {
+      "date": "2026-12-13",
+      "stars": 93264
     }
   ],
-  "forks": 3978,
+  "forks": 3985,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 3170
+  "openIssues": 3179
 }

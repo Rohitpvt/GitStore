@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/137048761?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 210230,
-  "pushedAt": "2026-12-12T04:18:38Z",
+  "stars": 211480,
+  "pushedAt": "2026-12-13T04:58:39Z",
   "topics": [
     "agent-skills",
     "ai-agents",
@@ -34,14 +34,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 4596,
+  "starDelta7d": 5194,
   "releaseDownloads": 0,
-  "trendingScore": 13829.29,
+  "trendingScore": 15623.3,
   "starsHistory": [
-    {
-      "date": "2026-12-06",
-      "stars": 205634
-    },
     {
       "date": "2026-12-07",
       "stars": 206286
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-12",
       "stars": 210230
+    },
+    {
+      "date": "2026-12-13",
+      "stars": 211480
     }
   ],
-  "forks": 12392,
+  "forks": 12670,
   "language": "JavaScript",
   "license": "MIT",
-  "openIssues": 344
+  "openIssues": 357
 }

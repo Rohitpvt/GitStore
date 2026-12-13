@@ -7,32 +7,28 @@
   "platforms": [
     "windows"
   ],
-  "version": "rust-v0.177.3",
+  "version": "rust-v0.177.4",
   "assetName": "codex-aarch64-pc-windows-msvc.exe",
   "repoOwner": "openai",
   "repoName": "codex",
   "repoUrl": "https://github.com/openai/codex",
-  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-aarch64-pc-windows-msvc.exe",
+  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-aarch64-pc-windows-msvc.exe",
   "iconUrl": "https://avatars.githubusercontent.com/u/14957082?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 138065,
-  "pushedAt": "2026-12-12T16:53:08Z",
+  "stars": 138213,
+  "pushedAt": "2026-12-13T14:46:41Z",
   "topics": [],
-  "publishedAt": "2026-12-12T16:55:35.350Z",
+  "publishedAt": "2026-12-13T16:00:13.847Z",
   "description": "Codex CLI is a coding agent from OpenAI that runs locally on your computer.\n\nIf you want Codex in your code editor (VS Code, Cursor, Windsurf), install in your IDE.\n\nIf you want the desktop app experience, run codex app or visit the Codex App page.\n\nIf you are looking for the cloud-based agent from OpenAI, Codex Web, go to chatgpt.com/codex.\n\nInstalling and running Codex CLI\n\nRun the following on Mac or Linux to install Codex CLI:\n\nRun the following on Windows to install Codex CLI:\n\nThe standalone installers download from `https://releases.openai.com/codex` by default and fall back to GitHub Releases if a metadata or asset download is unavailable. To force GitHub Releases, set `CODEX_INSTALLER_USE_RELEASES_OPENAI_COM` to `false` (`0` and `no` are also accepted):",
-  "assetSizeBytes": 328846640,
-  "sha256": "6c349112a1c3e95cabaea1114cb4ef64b9d300a140cf57ccbbc332ebc3a9bd2b",
-  "releaseNotes": "## New Features\n\n- GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. (#67276)\n\n## Bug Fixes\n\n- Hide unsupported Persistent reasoning options on Bedrock and Vertex AI, and Fast mode on Vertex AI. (#67276)\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.1...rust-v0.177.3",
+  "assetSizeBytes": 328849200,
+  "sha256": "c47721f18544b3b6c55f1a8da2ef9844ed5f7a47ca55882e4e8fb43818e46d43",
+  "releaseNotes": "## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.3...rust-v0.177.4",
   "promoImages": [],
-  "starDelta7d": 620,
-  "releaseDownloads": 696928,
-  "trendingScore": 1929.78,
+  "starDelta7d": 696,
+  "releaseDownloads": 827638,
+  "trendingScore": 2158.15,
   "starsHistory": [
-    {
-      "date": "2026-12-06",
-      "stars": 137445
-    },
     {
       "date": "2026-12-07",
       "stars": 137517
@@ -56,10 +52,14 @@
     {
       "date": "2026-12-12",
       "stars": 138065
+    },
+    {
+      "date": "2026-12-13",
+      "stars": 138213
     }
   ],
-  "forks": 21855,
+  "forks": 21874,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 30506
+  "openIssues": 30650
 }

@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/50469282?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 81685,
-  "pushedAt": "2026-12-12T16:55:25Z",
+  "stars": 81861,
+  "pushedAt": "2026-12-13T14:56:24Z",
   "topics": [
     "agent-skills",
     "claude-code",
@@ -37,14 +37,10 @@
     "https://skills.sh/b/cathrynlavery/diagram-design?style=flat-square",
     "https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/docs/screenshots/thumbs/import-drawio.webp"
   ],
-  "starDelta7d": 1977,
+  "starDelta7d": 1723,
   "releaseDownloads": 0,
-  "trendingScore": 5970.65,
+  "trendingScore": 5208.65,
   "starsHistory": [
-    {
-      "date": "2026-12-06",
-      "stars": 79708
-    },
     {
       "date": "2026-12-07",
       "stars": 80138
@@ -68,9 +64,13 @@
     {
       "date": "2026-12-12",
       "stars": 81685
+    },
+    {
+      "date": "2026-12-13",
+      "stars": 81861
     }
   ],
-  "forks": 5625,
+  "forks": 5646,
   "language": "HTML",
   "license": "MIT",
   "openIssues": 41
