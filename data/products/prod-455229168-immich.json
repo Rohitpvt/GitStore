@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/109746326?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 121344,
-  "pushedAt": "2026-12-13T15:29:47Z",
+  "stars": 121431,
+  "pushedAt": "2026-12-14T15:45:43Z",
   "topics": [
     "backup-tool",
     "flutter",
@@ -36,14 +36,10 @@
   "promoImages": [
     "https://repobeats.axiom.co/api/embed/9e86d9dc3ddd137161f2f6d2e758d7863b1789cb.svg"
   ],
-  "starDelta7d": 313,
-  "releaseDownloads": 415384,
-  "trendingScore": 1007.43,
+  "starDelta7d": 337,
+  "releaseDownloads": 427454,
+  "trendingScore": 1079.49,
   "starsHistory": [
-    {
-      "date": "2026-12-07",
-      "stars": 121031
-    },
     {
       "date": "2026-12-08",
       "stars": 121094
@@ -67,9 +63,13 @@
     {
       "date": "2026-12-13",
       "stars": 121344
+    },
+    {
+      "date": "2026-12-14",
+      "stars": 121431
     }
   ],
-  "forks": 7854,
+  "forks": 7869,
   "language": "TypeScript",
   "license": "AGPL-3.0",
   "openIssues": 646

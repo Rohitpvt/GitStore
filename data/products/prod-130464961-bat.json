@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/4209276?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 61840,
+  "stars": 61861,
   "pushedAt": "2026-12-13T15:53:34Z",
   "topics": [
     "cli",
@@ -39,13 +39,9 @@
     "https://i.imgur.com/WndGp9H.png"
   ],
   "starDelta7d": 0,
-  "releaseDownloads": 2893866,
-  "trendingScore": 71.47,
+  "releaseDownloads": 2906405,
+  "trendingScore": 71.48,
   "starsHistory": [
-    {
-      "date": "2026-12-07",
-      "stars": 61873
-    },
     {
       "date": "2026-12-08",
       "stars": 61891
@@ -69,10 +65,14 @@
     {
       "date": "2026-12-13",
       "stars": 61840
+    },
+    {
+      "date": "2026-12-14",
+      "stars": 61861
     }
   ],
-  "forks": 2237,
+  "forks": 2241,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 596
+  "openIssues": 600
 }

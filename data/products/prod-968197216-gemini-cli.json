@@ -7,17 +7,17 @@
   "platforms": [
     "plugin"
   ],
-  "version": "v0.75.0-nightly.20261213.g2ecf9dce4",
+  "version": "v0.75.0-nightly.20261214.g1ae374fd5",
   "assetName": "gemini-cli-bundle.zip",
   "repoOwner": "google-gemini",
   "repoName": "gemini-cli",
   "repoUrl": "https://github.com/google-gemini/gemini-cli",
-  "downloadUrl": "https://github.com/google-gemini/gemini-cli/releases/download/v0.75.0-nightly.20261213.g2ecf9dce4/gemini-cli-bundle.zip",
+  "downloadUrl": "https://github.com/google-gemini/gemini-cli/releases/download/v0.75.0-nightly.20261214.g1ae374fd5/gemini-cli-bundle.zip",
   "iconUrl": "https://avatars.githubusercontent.com/u/161781182?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 109939,
-  "pushedAt": "2026-12-13T05:11:36Z",
+  "stars": 109967,
+  "pushedAt": "2026-12-14T11:16:39Z",
   "topics": [
     "ai",
     "ai-agents",
@@ -27,20 +27,16 @@
     "mcp-client",
     "mcp-server"
   ],
-  "publishedAt": "2026-12-13T16:00:13.847Z",
+  "publishedAt": "2026-12-14T17:28:32.481Z",
   "description": "https://github.com/google-gemini/gemini-cli/actions/workflows/ci.yml\n\nhttps://github.com/google-gemini/gemini-cli/actions/workflows/chained_e2e.yml\n\nhttps://www.npmjs.com/package/@google/gemini-cli\n\nhttps://github.com/google-gemini/gemini-cli/blob/main/LICENSE\n\nhttps://codewiki.google/github.com/google-gemini/gemini-cli?utm_source=badge&utm_medium=github&utm_campaign=github.com/google-gemini/gemini-cli\n\n**Read before installing — Gemini CLI status & tool guide**\n\n- **Enterprise Code Assist only:** Designed for **Gemini Code Assist Standard / Enterprise** licenses and **Code Assist for GitHub** on Google Cloud (your access remains unchanged).\n\n- **No free tier or Google AI plans:** Free individual access and **Google AI Pro / Ultra** (Google One) moved to Antigravity CLI on June 18, 2026 (transition post).",
-  "assetSizeBytes": 25477294,
-  "sha256": "dbb7000faceaebc7601338273f018f788681c17f000f08a983d27619200e647d",
-  "releaseNotes": "**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.75.0-nightly.20261212.g2ecf9dce4...v0.75.0-nightly.20261213.g2ecf9dce4",
+  "assetSizeBytes": 25483359,
+  "sha256": "7029f0351f8595bd87d08ae48a0a6141f74fe28cfe2843bd0556e893344948db",
+  "releaseNotes": "## What's Changed\n* fix(core): align shell comment and line-continuation parsing with bash word boundaries by @luisfelipe-alt in https://github.com/google-gemini/gemini-cli/pull/30748\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.75.0-nightly.20261213.g2ecf9dce4...v0.75.0-nightly.20261214.g1ae374fd5",
   "promoImages": [],
-  "starDelta7d": 216,
-  "releaseDownloads": 244,
-  "trendingScore": 700.11,
+  "starDelta7d": 196,
+  "releaseDownloads": 227,
+  "trendingScore": 639.95,
   "starsHistory": [
-    {
-      "date": "2026-12-07",
-      "stars": 109723
-    },
     {
       "date": "2026-12-08",
       "stars": 109771
@@ -64,10 +60,14 @@
     {
       "date": "2026-12-13",
       "stars": 109939
+    },
+    {
+      "date": "2026-12-14",
+      "stars": 109967
     }
   ],
-  "forks": 15151,
+  "forks": 15159,
   "language": "TypeScript",
   "license": "Apache-2.0",
-  "openIssues": 851
+  "openIssues": 857
 }

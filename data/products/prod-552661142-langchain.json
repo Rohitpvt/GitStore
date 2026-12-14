@@ -7,17 +7,17 @@
   "platforms": [
     "ai-agent"
   ],
-  "version": "langchain-openai==1.8.9",
-  "assetName": "langchain_openai-1.8.9.tar.gz",
+  "version": "langchain-openai==1.8.10",
+  "assetName": "langchain_openai-1.8.10.tar.gz",
   "repoOwner": "langchain-ai",
   "repoName": "langchain",
   "repoUrl": "https://github.com/langchain-ai/langchain",
-  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain-openai%3D%3D1.8.9/langchain_openai-1.8.9.tar.gz",
+  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain-openai%3D%3D1.8.10/langchain_openai-1.8.10.tar.gz",
   "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 150736,
-  "pushedAt": "2026-12-13T15:55:11Z",
+  "stars": 150796,
+  "pushedAt": "2026-12-14T16:54:10Z",
   "topics": [
     "agents",
     "ai",
@@ -28,20 +28,16 @@
     "enterprise",
     "framework"
   ],
-  "publishedAt": "2026-12-12T16:55:35.350Z",
+  "publishedAt": "2026-12-14T17:28:32.481Z",
   "description": "The agent engineering platform.\n\nLangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development — all while future-proofing decisions as the underlying technology evolves.\n\nJust getting started? Check out **Deep Agents** — a higher-level package built on LangChain for agents that have built-in capabilities for common usage patterns such as planning, subagents, file system usage, and more.\n\nIf you're looking for more advanced customization or agent orchestration, check out LangGraph, our framework for building controllable agent workflows.\n\nFor an equivalent JS/TS library, check out LangChain.js.\n\nFor developing, debugging, and deploying AI agents and LLM applications, see LangSmith.\n\nLangChain ecosystem\n\nWhile the LangChain framework can be used standalone, it also integrates seamlessly with any LangChain product, giving developers a full suite of tools when building LLM applications.",
-  "assetSizeBytes": 2818325,
-  "sha256": "3a66b97512982f5829976f4aa7556cf777db8666db9e4be9ac5616a897ff6fb3",
-  "releaseNotes": "Changes since langchain-openai==1.8.8\n\ntest(openai): pin `test_tool_use` to Chat Completions (#42427)\ntest(openai): replace retired gpt-5-nano integration model (#42426)\nrelease(openai): 1.8.9 (#42424)\nchore(core): bump LangSmith and LangGraph SDK minimums (#42383)\nfeat(openai): require a finish signal by default on OpenAI's own API (#42351)",
+  "assetSizeBytes": 2820754,
+  "sha256": "10417aff6366a9852cfb779ac657640a088344dab43a6273f5c8858dab801622",
+  "releaseNotes": "Changes since langchain-openai==1.8.9\n\nrelease(openai): 1.8.10 (#42470)\nfeat(openai): add `OpenAIPromptCachingMiddleware` (#42415)\nchore(model-profiles): refresh model profile data (#42440)",
   "promoImages": [],
-  "starDelta7d": 265,
-  "releaseDownloads": 78,
-  "trendingScore": 845.2,
+  "starDelta7d": 277,
+  "releaseDownloads": 67,
+  "trendingScore": 880.88,
   "starsHistory": [
-    {
-      "date": "2026-12-07",
-      "stars": 150471
-    },
     {
       "date": "2026-12-08",
       "stars": 150519
@@ -65,9 +61,13 @@
     {
       "date": "2026-12-13",
       "stars": 150736
+    },
+    {
+      "date": "2026-12-14",
+      "stars": 150796
     }
   ],
-  "forks": 25289,
+  "forks": 25291,
   "language": "Python",
   "license": "MIT",
   "openIssues": 847

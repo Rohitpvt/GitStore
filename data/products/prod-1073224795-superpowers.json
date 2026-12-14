@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/45416?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 337158,
+  "stars": 337739,
   "pushedAt": "2026-12-12T00:33:23Z",
   "topics": [
     "ai",
@@ -38,10 +38,6 @@
   "releaseDownloads": 0,
   "trendingScore": 8937.11,
   "starsHistory": [
-    {
-      "date": "2026-12-07",
-      "stars": 334193
-    },
     {
       "date": "2026-12-08",
       "stars": 334774
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-13",
       "stars": 337158
+    },
+    {
+      "date": "2026-12-14",
+      "stars": 337739
     }
   ],
-  "forks": 30099,
+  "forks": 30162,
   "language": "Shell",
   "license": "MIT",
-  "openIssues": 235
+  "openIssues": 237
 }
