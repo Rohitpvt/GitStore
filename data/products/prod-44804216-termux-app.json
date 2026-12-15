@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/termux?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 67026,
+  "stars": 67126,
   "pushedAt": "2026-12-11T13:05:10Z",
   "topics": [
     "android",
@@ -33,14 +33,10 @@
   "promoImages": [
     "https://jitpack.io/v/termux/termux-app.svg"
   ],
-  "starDelta7d": 463,
+  "starDelta7d": 495,
   "releaseDownloads": 0,
-  "trendingScore": 1428.3,
+  "trendingScore": 1524.31,
   "starsHistory": [
-    {
-      "date": "2026-12-08",
-      "stars": 66563
-    },
     {
       "date": "2026-12-09",
       "stars": 66631
@@ -64,15 +60,19 @@
     {
       "date": "2026-12-14",
       "stars": 67026
+    },
+    {
+      "date": "2026-12-15",
+      "stars": 67126
     }
   ],
   "linkHealth": {
     "ok": false,
     "status": 404,
-    "checkedAt": "2026-12-14T17:29:06.142Z",
+    "checkedAt": "2026-12-15T21:43:33.152Z",
     "error": "HTTP 404"
   },
-  "forks": 8709,
+  "forks": 8724,
   "language": "Java",
   "license": "NOASSERTION",
   "openIssues": 662

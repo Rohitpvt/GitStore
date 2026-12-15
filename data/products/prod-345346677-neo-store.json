@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/101910870?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 5862,
+  "stars": 5868,
   "pushedAt": "2026-12-06T14:50:49Z",
   "topics": [
     "android",
@@ -34,14 +34,10 @@
     "https://hosted.weblate.org/widget/neo-store/matrix-auto.svg",
     "https://api.star-history.com/svg?repos=NeoApplications/Neo-Store&type=Date"
   ],
-  "starDelta7d": 41,
-  "releaseDownloads": 114458,
-  "trendingScore": 171.37,
+  "starDelta7d": 37,
+  "releaseDownloads": 114891,
+  "trendingScore": 159.38,
   "starsHistory": [
-    {
-      "date": "2026-12-08",
-      "stars": 5821
-    },
     {
       "date": "2026-12-09",
       "stars": 5831
@@ -65,6 +61,10 @@
     {
       "date": "2026-12-14",
       "stars": 5862
+    },
+    {
+      "date": "2026-12-15",
+      "stars": 5868
     }
   ],
   "forks": 200,

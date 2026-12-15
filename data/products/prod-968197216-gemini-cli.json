@@ -7,17 +7,17 @@
   "platforms": [
     "plugin"
   ],
-  "version": "v0.75.0-nightly.20261214.g1ae374fd5",
+  "version": "v0.74.0",
   "assetName": "gemini-cli-bundle.zip",
   "repoOwner": "google-gemini",
   "repoName": "gemini-cli",
   "repoUrl": "https://github.com/google-gemini/gemini-cli",
-  "downloadUrl": "https://github.com/google-gemini/gemini-cli/releases/download/v0.75.0-nightly.20261214.g1ae374fd5/gemini-cli-bundle.zip",
+  "downloadUrl": "https://github.com/google-gemini/gemini-cli/releases/download/v0.74.0/gemini-cli-bundle.zip",
   "iconUrl": "https://avatars.githubusercontent.com/u/161781182?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 109967,
-  "pushedAt": "2026-12-14T11:16:39Z",
+  "stars": 110002,
+  "pushedAt": "2026-12-15T21:39:17Z",
   "topics": [
     "ai",
     "ai-agents",
@@ -27,20 +27,16 @@
     "mcp-client",
     "mcp-server"
   ],
-  "publishedAt": "2026-12-14T17:28:32.481Z",
+  "publishedAt": "2026-12-15T21:43:06.334Z",
   "description": "https://github.com/google-gemini/gemini-cli/actions/workflows/ci.yml\n\nhttps://github.com/google-gemini/gemini-cli/actions/workflows/chained_e2e.yml\n\nhttps://www.npmjs.com/package/@google/gemini-cli\n\nhttps://github.com/google-gemini/gemini-cli/blob/main/LICENSE\n\nhttps://codewiki.google/github.com/google-gemini/gemini-cli?utm_source=badge&utm_medium=github&utm_campaign=github.com/google-gemini/gemini-cli\n\n**Read before installing — Gemini CLI status & tool guide**\n\n- **Enterprise Code Assist only:** Designed for **Gemini Code Assist Standard / Enterprise** licenses and **Code Assist for GitHub** on Google Cloud (your access remains unchanged).\n\n- **No free tier or Google AI plans:** Free individual access and **Google AI Pro / Ultra** (Google One) moved to Antigravity CLI on June 18, 2026 (transition post).",
-  "assetSizeBytes": 25483359,
-  "sha256": "7029f0351f8595bd87d08ae48a0a6141f74fe28cfe2843bd0556e893344948db",
-  "releaseNotes": "## What's Changed\n* fix(core): align shell comment and line-continuation parsing with bash word boundaries by @luisfelipe-alt in https://github.com/google-gemini/gemini-cli/pull/30748\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.75.0-nightly.20261213.g2ecf9dce4...v0.75.0-nightly.20261214.g1ae374fd5",
+  "assetSizeBytes": 21260557,
+  "sha256": "b4c6e1f7eec331d17c8b1dc96506953c35c7dc1af3e1b2ecb4d47f62ae2ba552",
+  "releaseNotes": "## What's Changed\n* fix(core): add a time limit to web search and stop retries on abort by @sanvisasanapuri in https://github.com/google-gemini/gemini-cli/pull/30415\n* refactor(docker): ship bundled CLI on clean multi-stage Node 22 runtime by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30601\n* chore(deps): update workspace dependencies and sandbox runtime pins by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30594\n* chore(gcp): tag superseded sandbox images with update-available lifecycle tags by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30629\n* chore(docker): omit global npm/npx from default sandbox image and document opt-in by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30672\n* fix(patch): cherry-pick 35ffa2f to release/v0.74.0-preview.0-pr-30711 to patch version v0.74.0-preview.0 and create version 0.74.0-preview.1 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30836\n\n## New Contributors\n* @sanvisasanapuri made their first contribution in https://github.com/google-gemini/gemini-cli/pull/30415\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.73.0...v0.74.0",
   "promoImages": [],
-  "starDelta7d": 196,
-  "releaseDownloads": 227,
-  "trendingScore": 639.95,
+  "starDelta7d": 186,
+  "releaseDownloads": 96,
+  "trendingScore": 608.1,
   "starsHistory": [
-    {
-      "date": "2026-12-08",
-      "stars": 109771
-    },
     {
       "date": "2026-12-09",
       "stars": 109816
@@ -64,10 +60,14 @@
     {
       "date": "2026-12-14",
       "stars": 109967
+    },
+    {
+      "date": "2026-12-15",
+      "stars": 110002
     }
   ],
-  "forks": 15159,
+  "forks": 15165,
   "language": "TypeScript",
   "license": "Apache-2.0",
-  "openIssues": 857
+  "openIssues": 868
 }

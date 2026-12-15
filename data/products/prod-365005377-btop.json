@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/59659483?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 35735,
-  "pushedAt": "2026-12-13T20:46:02Z",
+  "stars": 35752,
+  "pushedAt": "2026-12-15T11:23:08Z",
   "topics": [],
   "publishedAt": "2026-12-02T16:07:36.080Z",
   "description": "https://paypal.me/aristocratos\n\nhttps://github.com/sponsors/aristocratos\n\nhttps://ko-fi.com/aristocratos\n\nhttps://snapcraft.io/btop\n\nhttps://github.com/aristocratos/btop/actions/workflows/ci.yml\n\nhttps://github.com/aristocratos/btop/actions/workflows/cmake.yml\n\nSupport and funding\n\nPrerequisites (Read this if you are having issues!)",
@@ -32,14 +32,10 @@
     "https://raw.githubusercontent.com/aristocratos/btop/main/Img/alt.png",
     "https://raw.githubusercontent.com/aristocratos/btop/main/Img/main-menu.png"
   ],
-  "starDelta7d": 51,
-  "releaseDownloads": 387304,
-  "trendingScore": 219.15,
+  "starDelta7d": 54,
+  "releaseDownloads": 389356,
+  "trendingScore": 228.16,
   "starsHistory": [
-    {
-      "date": "2026-12-08",
-      "stars": 35684
-    },
     {
       "date": "2026-12-09",
       "stars": 35698
@@ -63,10 +59,14 @@
     {
       "date": "2026-12-14",
       "stars": 35735
+    },
+    {
+      "date": "2026-12-15",
+      "stars": 35752
     }
   ],
-  "forks": 1305,
+  "forks": 1311,
   "language": "C++",
   "license": "Apache-2.0",
-  "openIssues": 644
+  "openIssues": 641
 }
