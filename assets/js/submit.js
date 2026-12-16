@@ -286,7 +286,7 @@ export async function queueProductRemoval(user, item) {
 }
 
 const SKIP_ASSET_RE = /(checksum|sha256|sha512|sha1|md5|sums|\.sig$|\.asc$|\.minisig$|\.pem$|\.sbom|\.spdx|\.intoto|\.jsonl?$|\.txt$|\.blockmap$)/i;
-const VALID_BINARY_EXT_RE = /\.(exe|msi|msix|appx|dmg|pkg|apk|aab|appimage|deb|rpm|snap|flatpak|mcpb|vsix|crx|xpi|zip|tar\.gz|tgz|tar\.xz|txz|tar\.bz2|tbz2|7z|tar|gz|whl|jar|bin|wasm|iso|img)$/i;
+const VALID_BINARY_EXT_RE = /\.(exe|msi|msix|appx|dmg|pkg|apk|aab|ipa|appimage|deb|rpm|snap|flatpak|mcpb|vsix|crx|xpi|ipynb|uf2|hex|ino|stl|3mf|obj|step|stp|gltf|glb|blend|ttf|otf|woff|woff2|zip|tar\.gz|tgz|tar\.xz|txz|tar\.bz2|tbz2|7z|tar|gz|whl|jar|bin|wasm|iso|img|sh|ps1|py)$/i;
 
 export function pickBestReleaseAsset(assets = []) {
   if (!Array.isArray(assets) || assets.length === 0) return null;
@@ -335,6 +335,8 @@ export async function detectRepoSubmissionPayload(rawUrl) {
   let platforms = ["web"];
 
   const bestAsset = pickBestReleaseAsset(assets);
+  const topicText = `${(repoData.topics || []).join(" ")} ${repo} ${repoData.description || ""}`.toLowerCase();
+
   if (bestAsset) {
     assetName = bestAsset.name;
     releaseTag = bestAsset.tag;
@@ -342,36 +344,95 @@ export async function detectRepoSubmissionPayload(rawUrl) {
     if (lower.endsWith(".apk") || lower.endsWith(".aab")) {
       category = "android-apk";
       platforms = ["android"];
+    } else if (lower.endsWith(".ipa")) {
+      category = "android-apk";
+      platforms = ["ios"];
     } else if (lower.endsWith(".dmg") || lower.endsWith(".pkg")) {
       category = "desktop-app";
       platforms = ["macos"];
     } else if (lower.endsWith(".appimage") || lower.endsWith(".deb") || lower.endsWith(".rpm")) {
       category = "desktop-app";
       platforms = ["linux"];
-    } else if (lower.endsWith(".mcpb") || lower.endsWith(".vsix") || lower.endsWith(".crx") || lower.endsWith(".xpi")) {
+    } else if (lower.endsWith(".crx") || lower.endsWith(".xpi")) {
+      category = "browser-extension";
+      platforms = ["browser"];
+    } else if (lower.endsWith(".mcpb") || lower.endsWith(".vsix")) {
       category = "plugin";
       platforms = ["plugin"];
+    } else if (lower.endsWith(".uf2") || lower.endsWith(".hex") || lower.endsWith(".ino")) {
+      category = "iot-hardware";
+      platforms = ["hardware"];
+    } else if (/\.(stl|3mf|obj|step|stp|gltf|glb|blend|ttf|otf|woff2?)$/.test(lower)) {
+      category = "design-3d";
+      platforms = ["cross-platform"];
     } else if (lower.endsWith(".exe") || lower.endsWith(".msi") || lower.endsWith(".msix") || lower.endsWith(".appx")) {
-      category = "desktop-app";
+      category = /\b(game|godot|unity|unreal|mod)\b/i.test(topicText) ? "games-mods" : "desktop-app";
       platforms = ["windows"];
-    } else if ((repoData.topics || []).some((t) => /plugin|mcp/i.test(t)) || /mcp|plugin/i.test(repo)) {
+    } else if (/\b(plugin|mcp)\b/i.test(topicText)) {
       category = "plugin";
       platforms = ["plugin"];
-    } else if ((repoData.topics || []).some((t) => /skill|agent/i.test(t)) || /skill|agent/i.test(repo)) {
+    } else if (/\b(skill|agent-skill)\b/i.test(topicText)) {
       category = "agent-skill";
       platforms = ["ai-agent"];
+    } else if (/\b(cli|terminal|command-line)\b/i.test(topicText)) {
+      category = "cli-tool";
+      platforms = ["cli"];
     } else {
       category = "desktop-app";
       platforms = ["windows"];
     }
-  } else if (hasSkillMd || fileNames.some((n) => n.toLowerCase() === "skills") || (repoData.topics || []).some((t) => /skill|agent/i.test(t))) {
+  } else if (hasSkillMd || fileNames.some((n) => n.toLowerCase() === "skills") || /\b(skill|agent-skill|claude-skill)\b/i.test(topicText)) {
     category = "agent-skill";
     platforms = ["ai-agent"];
     assetName = hasSkillMd || "source-archive.zip";
-  } else if (hasPluginManifest || fileNames.some((n) => [".claude-plugin", ".gemini"].includes(n.toLowerCase())) || (repoData.topics || []).some((t) => /plugin|extension|addon/i.test(t))) {
+  } else if (hasPluginManifest || fileNames.some((n) => [".claude-plugin", ".gemini"].includes(n.toLowerCase())) || /\b(mcp|plugin|vscode-extension)\b/i.test(topicText)) {
     category = "plugin";
     platforms = ["plugin"];
     assetName = hasPluginManifest || "source-archive.zip";
+  } else if (/\b(chrome-extension|firefox-addon|browser-extension|userscript)\b/i.test(topicText) || fileNames.some((n) => n.toLowerCase() === "manifest.json")) {
+    category = "browser-extension";
+    platforms = ["browser"];
+    assetName = "source-archive.zip";
+  } else if (/\b(discord-bot|telegram-bot|whatsapp-bot|twitter-bot|reddit-bot|chatbot|bot)\b/i.test(topicText)) {
+    category = "bots-automation";
+    platforms = ["cross-platform"];
+    assetName = "source-archive.zip";
+  } else if (/\b(llm|machine-learning|deep-learning|pytorch|tensorflow|jupyter|ipynb|stable-diffusion|rag|ai)\b/i.test(topicText) || fileNames.some((n) => n.toLowerCase().endsWith(".ipynb"))) {
+    category = "ai-ml";
+    platforms = ["ai-agent"];
+    assetName = "source-archive.zip";
+  } else if (/\b(game|godot|unity|unreal|shader|gamedev|gamemod)\b/i.test(topicText)) {
+    category = "games-mods";
+    platforms = ["cross-platform"];
+    assetName = "source-archive.zip";
+  } else if (/\b(arduino|raspberry-pi|esp32|iot|robotics|firmware|microcontroller)\b/i.test(topicText)) {
+    category = "iot-hardware";
+    platforms = ["hardware"];
+    assetName = "source-archive.zip";
+  } else if (/\b(awesome|roadmap|interview|study-guide|cheatsheet|curated)\b/i.test(topicText)) {
+    category = "study-guides";
+    platforms = ["web"];
+    assetName = "README.md";
+  } else if (/\b(3d-print|stl|cad|keyboard|keycaps|font|typeface|blender)\b/i.test(topicText)) {
+    category = "design-3d";
+    platforms = ["cross-platform"];
+    assetName = "source-archive.zip";
+  } else if (/\b(theme|colorscheme|vscode-theme|icon-pack|ui-kit|components)\b/i.test(topicText)) {
+    category = "themes-ui";
+    platforms = ["cross-platform"];
+    assetName = "source-archive.zip";
+  } else if (/\b(api|backend|microservice|fastapi|express|nestjs|graphql|rest-api)\b/i.test(topicText)) {
+    category = "api-backend";
+    platforms = ["cross-platform"];
+    assetName = "source-archive.zip";
+  } else if (/\b(library|framework|sdk|package|npm|pypi|crate|toolkit)\b/i.test(topicText)) {
+    category = "library-package";
+    platforms = ["cross-platform"];
+    assetName = "source-archive.zip";
+  } else if (/\b(cli|terminal|script|automation)\b/i.test(topicText)) {
+    category = "cli-tool";
+    platforms = ["cli"];
+    assetName = "source-archive.zip";
   } else {
     const ghPagesUrl = repoData.has_pages ? `https://${owner.toLowerCase()}.github.io/${repo}/` : "";
     const liveWebUrl = (repoData.homepage || "").trim() || ghPagesUrl || parsedMd.liveUrl || "";

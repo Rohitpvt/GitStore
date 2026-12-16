@@ -90,8 +90,19 @@ export function buildInstallSnippets(product = {}, isLiveWeb = false) {
     snippets.push({ id: "npx", label: "NPX", code: `npx -y github:${owner}/${repo}` });
   }
 
-  if (isLiveWeb || snippets.length === 0 || product.category === "plugin") {
-    snippets.push({ id: "clone", label: "GIT CLONE", code: `git clone https://github.com/${owner}/${repo}.git` });
+  if (product.category === "library-package") {
+    const lang = String(product.language || "").toLowerCase();
+    if (lang === "python") {
+      snippets.push({ id: "pip", label: "PIP", code: `pip install git+https://github.com/${owner}/${repo}.git` });
+    } else {
+      snippets.push({ id: "npm", label: "NPM", code: `npm install github:${owner}/${repo}` });
+    }
+  }
+
+  if (isLiveWeb || snippets.length === 0 || !["desktop-app", "android-apk"].includes(product.category)) {
+    if (!snippets.some((s) => s.id === "clone")) {
+      snippets.push({ id: "clone", label: "GIT CLONE", code: `git clone https://github.com/${owner}/${repo}.git` });
+    }
   }
 
   return snippets;

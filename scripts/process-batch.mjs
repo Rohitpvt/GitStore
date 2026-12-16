@@ -15,18 +15,22 @@ import { writeCatalogFeeds } from "./lib/feed.mjs";
 const STORE_OWNER_GITHUB_ID = "78869336";
 
 const ALLOWED_EXTENSIONS = [
-  // Desktop Executables & Installers
+  // Mobile & Desktop Executables & Installers
   ".exe", ".msi", ".msix", ".appx",
   ".dmg", ".pkg",
-  ".apk", ".aab",
+  ".apk", ".aab", ".ipa",
   ".appimage", ".deb", ".rpm", ".snap", ".flatpak",
   // Compressed Archives & Packages
   ".zip", ".tar.gz", ".tgz", ".tar.xz", ".txz", ".tar.bz2", ".tbz2", ".7z", ".tar", ".gz",
-  // AI, Plugins & Extension Bundles
-  ".mcpb", ".vsix", ".crx", ".xpi",
-  // Runtimes, Modules & Manifests
+  // AI, Bots, Plugins & Browser Extension Bundles
+  ".mcpb", ".vsix", ".crx", ".xpi", ".ipynb",
+  // Hardware, 3D Models, Fonts & Runtimes
+  ".uf2", ".hex", ".ino",
+  ".stl", ".3mf", ".obj", ".step", ".stp", ".gltf", ".glb", ".blend",
+  ".ttf", ".otf", ".woff", ".woff2",
   ".whl", ".jar", ".bin", ".wasm", ".iso", ".img",
-  ".md", ".json"
+  ".sh", ".ps1", ".py",
+  ".md", ".json", ".toml", ".yaml", ".yml"
 ];
 
 const SKIP_ASSET_RE = /(checksum|sha256|sha512|sha1|md5|sums|\.sig$|\.asc$|\.minisig$|\.pem$|\.sbom|\.spdx|\.intoto|\.jsonl?$|\.txt$|\.blockmap$)/i;
@@ -82,15 +86,16 @@ async function verifySubmission(sub) {
     throw new Error("Private repositories are not supported.");
   }
 
-  // Source-archive, skill-based, and plugin-based repos can publish directly from default branch without a binary Release
+  // Source-archive, skill, plugin, template, library, AI/ML, bot, IoT, guide, and 3D/design repos can publish directly from default branch
+  const lowerAsset = assetName.toLowerCase();
+  const isSourceManifest = /\.(md|json|ipynb|toml|ya?ml)$/.test(lowerAsset);
   if (
     assetName === "source-archive.zip" ||
-    (sub.productData?.category === "agent-skill" && assetName.toLowerCase().endsWith(".md")) ||
-    (sub.productData?.category === "plugin" && assetName.toLowerCase().endsWith(".json"))
+    (isSourceManifest && sub.productData?.category !== "desktop-app" && sub.productData?.category !== "android-apk")
   ) {
     const branch = repoData.default_branch || "main";
-    if (assetName.toLowerCase().endsWith(".md") || assetName.toLowerCase().endsWith(".json")) {
-      // Best-effort check at root; skill/plugin markdown files may live in subdirectories (e.g. skills/*/SKILL.md)
+    if (isSourceManifest) {
+      // Best-effort check at root; skill/plugin/guide files may live in subdirectories
       await fetchJson(`https://api.github.com/repos/${encodeURIComponent(repoOwner)}/${encodeURIComponent(repoName)}/contents/${encodeURIComponent(assetName)}?ref=${encodeURIComponent(branch)}`).catch(() => null);
     }
     return {
@@ -403,12 +408,22 @@ async function main() {
     await fs.writeFile(catalogPath, JSON.stringify(catalog, null, 2) + "\n", "utf8");
 
     const catMap = new Map([
-      ["desktop-app", "Desktop Apps"],
-      ["android-apk", "Android APK"],
-      ["cli-tool", "CLI Tools"],
-      ["web-template", "Web Templates"],
+      ["desktop-app", "Desktop & Mobile Apps"],
+      ["android-apk", "Android / Mobile"],
+      ["games-mods", "Games & Mods"],
+      ["api-backend", "APIs & Backends"],
+      ["cli-tool", "CLI Tools & Scripts"],
       ["agent-skill", "Agent Skills"],
-      ["plugin", "Plugins"]
+      ["ai-ml", "AI & ML Projects"],
+      ["bots-automation", "Bots & Automation"],
+      ["browser-extension", "Browser Extensions"],
+      ["plugin", "Plugins & MCP"],
+      ["library-package", "Libraries & Packages"],
+      ["web-template", "Web Apps & Starters"],
+      ["themes-ui", "Themes & UI Kits"],
+      ["iot-hardware", "IoT & Hardware"],
+      ["study-guides", "Guides & Lists"],
+      ["design-3d", "3D Models & Design"]
     ]);
     const counts = Object.fromEntries([...catMap.keys()].map((k) => [k, 0]));
     for (const p of catalog.products) {

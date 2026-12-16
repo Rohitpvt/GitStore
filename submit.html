@@ -78,12 +78,30 @@
         <div class="field-group">
           <label class="field-label" for="category">Category *</label>
           <select id="category" class="select" required>
-            <option value="desktop-app">Desktop App</option>
-            <option value="android-apk">Android APK</option>
-            <option value="cli-tool">CLI Tool</option>
-            <option value="web-template">Web App / Template</option>
-            <option value="agent-skill">Agent Skill / Skill Repo</option>
-            <option value="plugin">Plugin / Extension</option>
+            <optgroup label="Software &amp; Apps">
+              <option value="desktop-app">Mobile &amp; Desktop Apps</option>
+              <option value="android-apk">Android APK / Mobile Build</option>
+              <option value="games-mods">Games &amp; Game Mods</option>
+              <option value="api-backend">APIs &amp; Backends</option>
+              <option value="cli-tool">CLI Tools &amp; Scripts</option>
+            </optgroup>
+            <optgroup label="AI, Bots &amp; Automation">
+              <option value="agent-skill">AI Agent Skills</option>
+              <option value="ai-ml">AI &amp; Machine Learning</option>
+              <option value="bots-automation">Bots (Discord, Telegram, X, etc.)</option>
+              <option value="browser-extension">Browser Extensions</option>
+              <option value="plugin">IDE &amp; MCP Plugins</option>
+            </optgroup>
+            <optgroup label="Building Blocks for Developers">
+              <option value="library-package">Libraries, Frameworks &amp; Packages</option>
+              <option value="web-template">Web Apps, Starters &amp; Boilerplates</option>
+              <option value="themes-ui">Themes, Icon Packs &amp; UI Kits</option>
+            </optgroup>
+            <optgroup label="Hardware &amp; Non-Traditional">
+              <option value="iot-hardware">IoT, Robotics &amp; Hardware</option>
+              <option value="study-guides">Curated Lists &amp; Study Guides</option>
+              <option value="design-3d">3D Models, CAD &amp; Fonts</option>
+            </optgroup>
           </select>
         </div>
       </div>
@@ -105,9 +123,14 @@
           <label><input type="checkbox" name="platform" value="macos" /> macOS</label>
           <label><input type="checkbox" name="platform" value="linux" /> Linux</label>
           <label><input type="checkbox" name="platform" value="android" /> Android</label>
+          <label><input type="checkbox" name="platform" value="ios" /> iOS</label>
+          <label><input type="checkbox" name="platform" value="cross-platform" /> Cross-Platform</label>
           <label><input type="checkbox" name="platform" value="web" /> Web</label>
-          <label><input type="checkbox" name="platform" value="ai-agent" /> AI Agent / Skill</label>
-          <label><input type="checkbox" name="platform" value="plugin" /> Plugin / Extension</label>
+          <label><input type="checkbox" name="platform" value="browser" /> Browser Extension</label>
+          <label><input type="checkbox" name="platform" value="cli" /> CLI / Terminal</label>
+          <label><input type="checkbox" name="platform" value="ai-agent" /> AI / Agent</label>
+          <label><input type="checkbox" name="platform" value="plugin" /> Plugin / MCP</label>
+          <label><input type="checkbox" name="platform" value="hardware" /> IoT / Hardware</label>
         </div>
       </div>
 

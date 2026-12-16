@@ -1,40 +1,22 @@
 {
-  "generatedAt": "2026-12-06T08:17:32.770Z",
+  "generatedAt": "2026-12-16T17:30:00.000Z",
   "categories": [
-    {
-      "id": "all",
-      "label": "All Drops",
-      "count": 81
-    },
-    {
-      "id": "desktop-app",
-      "label": "Desktop Apps",
-      "count": 26
-    },
-    {
-      "id": "android-apk",
-      "label": "Android APK",
-      "count": 4
-    },
-    {
-      "id": "cli-tool",
-      "label": "CLI Tools",
-      "count": 0
-    },
-    {
-      "id": "web-template",
-      "label": "Web Templates",
-      "count": 18
-    },
-    {
-      "id": "agent-skill",
-      "label": "Agent Skills",
-      "count": 28
-    },
-    {
-      "id": "plugin",
-      "label": "Plugins",
-      "count": 5
-    }
+    { "id": "all", "label": "All Drops", "count": 80 },
+    { "id": "desktop-app", "label": "Desktop & Mobile Apps", "count": 26 },
+    { "id": "android-apk", "label": "Android / Mobile", "count": 4 },
+    { "id": "games-mods", "label": "Games & Mods", "count": 0 },
+    { "id": "api-backend", "label": "APIs & Backends", "count": 0 },
+    { "id": "cli-tool", "label": "CLI Tools & Scripts", "count": 0 },
+    { "id": "agent-skill", "label": "Agent Skills", "count": 28 },
+    { "id": "ai-ml", "label": "AI & ML Projects", "count": 0 },
+    { "id": "bots-automation", "label": "Bots & Automation", "count": 0 },
+    { "id": "browser-extension", "label": "Browser Extensions", "count": 0 },
+    { "id": "plugin", "label": "Plugins & MCP", "count": 5 },
+    { "id": "library-package", "label": "Libraries & Packages", "count": 0 },
+    { "id": "web-template", "label": "Web Apps & Starters", "count": 17 },
+    { "id": "themes-ui", "label": "Themes & UI Kits", "count": 0 },
+    { "id": "iot-hardware", "label": "IoT & Hardware", "count": 0 },
+    { "id": "study-guides", "label": "Guides & Lists", "count": 0 },
+    { "id": "design-3d", "label": "3D Models & Design", "count": 0 }
   ]
 }
