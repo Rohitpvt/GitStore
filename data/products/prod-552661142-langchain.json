@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 150831,
-  "pushedAt": "2026-12-15T19:21:22Z",
+  "stars": 150860,
+  "pushedAt": "2026-12-16T08:12:36Z",
   "topics": [
     "agents",
     "ai",
@@ -34,14 +34,10 @@
   "sha256": "3bc542540004ad1af9390593f774e16601068eb6e82e1f36364a3b89ef5d74d4",
   "releaseNotes": "Changes since langchain==1.6.0\n\nrelease(langchain): 1.7.0 (#42480)\nperf(langchain): skip scrubbing omitted middleware inputs (#42462)\nfeat(langchain): deprecate the agent's v3 event streaming hooks (#42405)\nfix(langchain): redact `PIIMiddleware` output before it streams or persists (#41580)",
   "promoImages": [],
-  "starDelta7d": 245,
-  "releaseDownloads": 107,
-  "trendingScore": 785.88,
+  "starDelta7d": 246,
+  "releaseDownloads": 134,
+  "trendingScore": 789.37,
   "starsHistory": [
-    {
-      "date": "2026-12-09",
-      "stars": 150586
-    },
     {
       "date": "2026-12-10",
       "stars": 150614
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-15",
       "stars": 150831
+    },
+    {
+      "date": "2026-12-16",
+      "stars": 150860
     }
   ],
-  "forks": 25305,
+  "forks": 25308,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 847
+  "openIssues": 846
 }

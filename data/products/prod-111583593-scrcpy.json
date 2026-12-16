@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/3427627?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 158188,
+  "stars": 158267,
   "pushedAt": "2026-12-14T21:45:14Z",
   "topics": [
     "android",
@@ -36,14 +36,10 @@
   "promoImages": [
     "https://raw.githubusercontent.com/Genymobile/scrcpy/master/assets/screenshot-debian-600.jpg"
   ],
-  "starDelta7d": 1232,
-  "releaseDownloads": 4024487,
-  "trendingScore": 3769.82,
+  "starDelta7d": 1220,
+  "releaseDownloads": 4048447,
+  "trendingScore": 3733.83,
   "starsHistory": [
-    {
-      "date": "2026-12-09",
-      "stars": 156956
-    },
     {
       "date": "2026-12-10",
       "stars": 157047
@@ -67,10 +63,14 @@
     {
       "date": "2026-12-15",
       "stars": 158188
+    },
+    {
+      "date": "2026-12-16",
+      "stars": 158267
     }
   ],
-  "forks": 14542,
+  "forks": 14551,
   "language": "C",
   "license": "Apache-2.0",
-  "openIssues": 2966
+  "openIssues": 2976
 }

@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/119437067?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 9382,
+  "stars": 9432,
   "pushedAt": "2026-12-07T13:44:54Z",
   "topics": [
     "agent-skills",
@@ -41,14 +41,10 @@
     "https://raw.githubusercontent.com/kaankiziltug/logo-design-skill/main/docs/images/zestly-concepts.png",
     "https://raw.githubusercontent.com/kaankiziltug/logo-design-skill/main/docs/images/zestly-board.png"
   ],
-  "starDelta7d": 433,
-  "releaseDownloads": 20764,
-  "trendingScore": 1344.48,
+  "starDelta7d": 384,
+  "releaseDownloads": 20904,
+  "trendingScore": 1197.5,
   "starsHistory": [
-    {
-      "date": "2026-12-09",
-      "stars": 8949
-    },
     {
       "date": "2026-12-10",
       "stars": 9048
@@ -72,9 +68,13 @@
     {
       "date": "2026-12-15",
       "stars": 9382
+    },
+    {
+      "date": "2026-12-16",
+      "stars": 9432
     }
   ],
-  "forks": 711,
+  "forks": 714,
   "language": "HTML",
   "license": "MIT",
   "openIssues": 5

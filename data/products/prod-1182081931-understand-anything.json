@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/257477979?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 96550,
-  "pushedAt": "2026-12-15T20:27:13Z",
+  "stars": 96634,
+  "pushedAt": "2026-12-16T07:41:41Z",
   "topics": [
     "antigravity-skills",
     "business-knowledge",
@@ -34,14 +34,10 @@
   "sha256": "a39024f1599641b75bb1e872c01d334e7af75ba35f59cc4666a44ebaa5b62da7",
   "releaseNotes": "## What's fixed\n\n### Dashboard\n\n- **Export:** PNG and SVG images show layer names and descriptions, file details and complexity, laid out as on screen. (#859)\n- **Search:** results open where they are. A function or class opens the file that contains it, a file inside a collapsed folder opens the folder, and the view centers on the result. Previously the view could move to an empty part of the canvas and stay there after returning to the overview. (#860)\n- **Filters:** turning node types on or off, switching between file and class view, or changing the persona recenters the graph. (#860)\n- **Welcome tour:** the steps describe the current interface, in all seven languages. (#859)\n\n### Understand Anything Cloud\n\n- **Open code** in a published graph opens the file in its GitHub repository. (#859)\n- `/understand-publish --logout` also revokes the token on the server. (#860)\n\n## How to update\n\n- **Claude Code:** run `/plugin` and choose **Installed → understand-anything → Update now**. To receive future versions automatically, open **Marketplaces → understand-anything** and turn on auto-update.\n- **One-line installer** (Codex, Gemini CLI, OpenCode and others): `~/.understand-anything/repo/install.sh --update`, or on Windows `& \"$HOME/.understand-anything/repo/install.ps1\" -Update`.\n- **Cursor / VS Code with a cloned repository:** `git pull`.\n\n## Standalone viewer\n\nThe attached `understand-anything-viewer.tgz` includes the dashboard from this release. Open an already analyzed project with:\n\n```bash\nnpx https://github.com/KnowifyLab/Understand-Anything/releases/download/v2.10.1/understand-anything-viewer.tgz /path/to/analyzed/project\n```\n\nThe viewer requires Node.js 18 or newer.\n\n**Full Changelog**: https://github.com/KnowifyLab/Understand-Anything/compare/v2.10.0...v2.10.1",
   "promoImages": [],
-  "starDelta7d": 574,
-  "releaseDownloads": 33194,
-  "trendingScore": 1784.54,
+  "starDelta7d": 551,
+  "releaseDownloads": 33577,
+  "trendingScore": 1715.57,
   "starsHistory": [
-    {
-      "date": "2026-12-09",
-      "stars": 95976
-    },
     {
       "date": "2026-12-10",
       "stars": 96083
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-15",
       "stars": 96550
+    },
+    {
+      "date": "2026-12-16",
+      "stars": 96634
     }
   ],
-  "forks": 8205,
+  "forks": 8211,
   "language": "TypeScript",
   "license": "MIT",
-  "openIssues": 390
+  "openIssues": 381
 }

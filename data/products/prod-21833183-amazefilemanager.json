@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/TeamAmaze?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 6510,
+  "stars": 6512,
   "pushedAt": "2026-12-12T13:14:38Z",
   "topics": [
     "android",
@@ -36,14 +36,10 @@
   "promoImages": [
     "https://www.appbrain.com/shield/com.amaze.filemanager.svg"
   ],
-  "starDelta7d": 16,
+  "starDelta7d": 17,
   "releaseDownloads": 0,
-  "trendingScore": 83.25,
+  "trendingScore": 86.26,
   "starsHistory": [
-    {
-      "date": "2026-12-09",
-      "stars": 6494
-    },
     {
       "date": "2026-12-10",
       "stars": 6495
@@ -67,16 +63,20 @@
     {
       "date": "2026-12-15",
       "stars": 6510
+    },
+    {
+      "date": "2026-12-16",
+      "stars": 6512
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-15T21:43:27.920Z",
+    "checkedAt": "2026-12-16T13:29:40.390Z",
     "error": ""
   },
   "forks": 1725,
   "language": "Kotlin",
   "license": "GPL-3.0",
-  "openIssues": 663
+  "openIssues": 664
 }

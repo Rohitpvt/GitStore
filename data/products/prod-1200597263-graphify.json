@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/297659074?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 161356,
+  "stars": 161600,
   "pushedAt": "2026-12-13T21:58:48Z",
   "topics": [
     "ai-agents",
@@ -34,14 +34,10 @@
   "sha256": "52f8e27a198bacbd6b787dee0cad5917b53d37fd1ce98e28f4e21c7130a062a2",
   "releaseNotes": "A batch of extractor-accuracy and graph-integrity fixes across Java, Go, Python, C/C++, SQL, JavaScript and Markdown, plus build/export correctness. The Java overload-arity, Python repeated-call-site, Go embedded-method, C/C++ macro-body, SQL DO-block and Markdown image-reference changes alter extraction output, so the AST cache schema bumps (66 to 67) and those inputs re-extract on the first build after upgrading; everything else needs no rebuild.\n\n### Extractor fixes\n- **java** a call never binds an overload its arity rules out — the fallback picks the first-declared overload among those whose arity can take the call (#5968, thanks @ishyverma); a `java.lang` annotation (`@Override`, `@Deprecated`, ...) is dropped from references only once it is still a sourceless stub after resolution, so a project annotation of the same name keeps its edge (#5970, thanks @ishyverma); and a simple same-package type name resolves through enclosing type scopes then package level (JLS 6.4.1), removing the file-order nondeterminism (#5998, thanks @crubn).\n- **go** a method call through an embedded type resolves to the promoted method (shallowest-depth, exactly-one, field-hides-method, opaque outside the type) (#6031, thanks @FazeelUsmani).\n- **python** a function that calls the same callee more than once keeps every call site instead of collapsing them to one (#5969, thanks @rajeshkumarsecure); and `pkg.Name()` resolves through a name re-exported in the package's `__init__.py`, fail-closed on ambiguity (#6030, thanks @FazeelUsmani).\n- **c/c++** a function-like block macro the grammar misparses inside a body has its inner calls walked with the enclosing function instead of dropped (#6006, thanks @Yi-111-a).\n- **sql** a routine created right after a `DO $$...$$` block takes its line from its own name rather than the merged node's start (#6046, thanks @ayushcodes10).\n- **javascript** a workspace export pointing into a dot-prefixed build output dir (`.build/`, `.dist/`, `.out/`) or a `dist/src/` nesting resolves to the source file (#5957, thanks @Deepjyoti-Sarmah).\n- **markdown** an embedded image is recorded as a citable file reference (#5887, thanks @ayushcodes10); and a path-qualified mention (`File.cs::Widget`) prefers the class over its same-named constructor (#5883, thanks @Gaurav-meena95).\n\n### Graph integrity\n- **build** both directions of a mutual call stay visible in undirected builds — the dropped leg is stamped as a `reverse_call` and surfaced through callers/callees/chain and the cli path/explain traversal (#5966, thanks @somdipto).\n- **extract** the `--no-cluster` exclusion path prunes dangling members from surviving hyperedges, drops emptied hyperedges, and prunes the nested `graph.hyperedges` slot (#5961, thanks @somdipto).\n- **serve** a bare class-name query resolves to the class instead of tying with its constructor (#5971, thanks @ishyverma).\n- **pg_introspect** FK DDL is emitted right after the tables so an unparseable view body can no longer swallow the following FK `ALTER TABLE`s and drop their references edges (#6040, thanks @oolonek).\n\n### LLM extraction\n- **llm** an edge or hyperedge whose endpoints are not all AST-derived is never stamped EXTRACTED confidence (#6045, thanks @ayushcodes10); and counter-id rationale stubs (`_rationale_N`) are dropped from the chunked semantic merge (#5884, thanks @ayushcodes10).",
   "promoImages": [],
-  "starDelta7d": 2416,
-  "releaseDownloads": 1231,
-  "trendingScore": 7304.28,
+  "starDelta7d": 2169,
+  "releaseDownloads": 1297,
+  "trendingScore": 6563.4,
   "starsHistory": [
-    {
-      "date": "2026-12-09",
-      "stars": 158940
-    },
     {
       "date": "2026-12-10",
       "stars": 159431
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-15",
       "stars": 161356
+    },
+    {
+      "date": "2026-12-16",
+      "stars": 161600
     }
   ],
-  "forks": 15572,
+  "forks": 15601,
   "language": "Python",
   "license": "Apache-2.0",
-  "openIssues": 2016
+  "openIssues": 2021
 }
