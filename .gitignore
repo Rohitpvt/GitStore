@@ -55,3 +55,4 @@ temp/
 coverage/
 .nyc_output/
 *.log
+brag-output/

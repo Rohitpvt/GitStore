@@ -13,6 +13,18 @@
 
 ---
 
+## Launch Video
+
+<p align="center">
+  <a href="https://github.com/Rohitpvt/GitStore/raw/main/assets/promo/launch-video.mp4">
+    <img src="./assets/promo/launch-video-poster.jpg" alt="Watch GitStore Launch Video" width="100%" />
+  </a>
+  <br />
+  <sub><strong>20-Second Launch Trailer</strong> — <a href="./assets/promo/launch-video.mp4">Watch / Download MP4 (1080p)</a></sub>
+</p>
+
+---
+
 ## Storefront Preview
 
 <p align="center">
