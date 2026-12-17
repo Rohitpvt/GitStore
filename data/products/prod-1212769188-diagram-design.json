@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/50469282?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 82441,
+  "stars": 82579,
   "pushedAt": "2026-12-16T00:51:18Z",
   "topics": [
     "agent-skills",
@@ -37,14 +37,10 @@
     "https://skills.sh/b/cathrynlavery/diagram-design?style=flat-square",
     "https://raw.githubusercontent.com/cathrynlavery/diagram-design/main/docs/screenshots/thumbs/import-drawio.webp"
   ],
-  "starDelta7d": 1169,
+  "starDelta7d": 1070,
   "releaseDownloads": 0,
-  "trendingScore": 3546.66,
+  "trendingScore": 3249.67,
   "starsHistory": [
-    {
-      "date": "2026-12-10",
-      "stars": 81272
-    },
     {
       "date": "2026-12-11",
       "stars": 81509
@@ -68,9 +64,13 @@
     {
       "date": "2026-12-16",
       "stars": 82441
+    },
+    {
+      "date": "2026-12-17",
+      "stars": 82579
     }
   ],
-  "forks": 5690,
+  "forks": 5680,
   "language": "HTML",
   "license": "MIT",
   "openIssues": 33

@@ -25,14 +25,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 1,
+  "starDelta7d": 0,
   "releaseDownloads": 0,
-  "trendingScore": 30.22,
+  "trendingScore": 27.22,
   "starsHistory": [
-    {
-      "date": "2026-12-10",
-      "stars": 62
-    },
     {
       "date": "2026-12-11",
       "stars": 63
@@ -47,6 +43,10 @@
     },
     {
       "date": "2026-12-16",
+      "stars": 63
+    },
+    {
+      "date": "2026-12-17",
       "stars": 63
     }
   ],

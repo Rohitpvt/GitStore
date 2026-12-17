@@ -7,37 +7,33 @@
   "platforms": [
     "windows"
   ],
-  "version": "0.13.16",
+  "version": "0.13.17",
   "assetName": "uv-aarch64-pc-windows-msvc.zip",
   "repoOwner": "astral-sh",
   "repoName": "uv",
   "repoUrl": "https://github.com/astral-sh/uv",
-  "downloadUrl": "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-aarch64-pc-windows-msvc.zip",
+  "downloadUrl": "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-aarch64-pc-windows-msvc.zip",
   "iconUrl": "https://avatars.githubusercontent.com/u/115962839?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 93307,
-  "pushedAt": "2026-12-16T13:17:56Z",
+  "stars": 93344,
+  "pushedAt": "2026-12-17T06:00:12Z",
   "topics": [
     "packaging",
     "python",
     "resolver",
     "uv"
   ],
-  "publishedAt": "2026-12-16T13:29:18.651Z",
+  "publishedAt": "2026-12-17T08:28:44.479Z",
   "description": "An extremely fast Python package and project manager, written in Rust.\n\nInstalling Trio's dependencies with a warm cache.\n\nA single tool to replace `pip`, `pip-tools`, `pipx`, `poetry`, `pyenv`, `twine`, `virtualenv`, and\n\n10-100x faster than `pip`.\n\nProvides comprehensive project management, with a\n\nuniversal lockfile.\n\nRuns scripts, with support for\n\ninline dependency metadata.",
-  "assetSizeBytes": 16354280,
-  "sha256": "9d09bd370f43ddaeca5cafab8e4df35388ddd4997a93313c2e7bcb567f7af2c6",
-  "releaseNotes": "## Release Notes\n\nReleased on 2026-12-16.\n\n### Enhancements\n\n- Write the PEP 838 `python-version` field to `pyvenv.cfg` ([astral-sh/uv#20569](https://github.com/astral-sh/uv/pull/20569))\n- Install wheels without a `RECORD` file by generating one from the extracted files ([astral-sh/uv#23634](https://github.com/astral-sh/uv/pull/23634))\n- Nest hints beneath their warning chains ([astral-sh/uv#22087](https://github.com/astral-sh/uv/pull/22087))\n- Show suggested `--from` commands as hints in `uv tool run` provider warnings ([astral-sh/uv#23899](https://github.com/astral-sh/uv/pull/23899))\n- Format Python pin advice as a standard diagnostic hint ([astral-sh/uv#22085](https://github.com/astral-sh/uv/pull/22085))\n- Use consistent hyphen bullets for package lists in file-conflict warnings ([astral-sh/uv#23896](https://github.com/astral-sh/uv/pull/23896))\n\n### Python\n\n- Add CPython 3.16.0a3 ([astral-sh/uv#23883](https://github.com/astral-sh/uv/pull/23883))\n\n### Preview features\n\n- Configure supported wheel variant properties for target environments with `--variants-target` ([astral-sh/uv#23527](https://github.com/astral-sh/uv/pull/23527))\n- Prevent universal tool resolution from selecting build-requirement wheels for another platform with `tool-install-locks` enabled ([astral-sh/uv#23742](https://github.com/astral-sh/uv/pull/23742))\n\n### Performance\n\n- Avoid repeated platform detection when installing binaries for `uv format` and `uv check` ([astral-sh/uv#23738](https://github.com/astral-sh/uv/pull/23738))\n- Avoid stalling other operations during slow temporary-file moves on Windows ([astral-sh/uv#23871](https://github.com/astral-sh/uv/pull/23871))\n\n### Bug fixes\n\n- Validate URL hashes for build dependencies selected by Python-version markers on pre-release interpreters ([astral-sh/uv#23745](https://github.com/astral-sh/uv/pull/23745))\n- Evaluate reversed compatible-release comparisons in environment markers correctly ([astral-sh/uv#23741](https://github.com/astral-sh/uv/pull/23741))\n- Avoid process lookup errors when an `uv run` child exits during Ctrl-C handling on Unix ([astral-sh/uv#23602](https://github.com/astral-sh/uv/pull/23602))\n- Wait for `uv run` children to finish after Ctrl+Break on Windows ([astral-sh/uv#23734](https://github.com/astral-sh/uv/pull/23734))\n- Accept a trailing comma in PEP 440 version specifiers ([astral-sh/uv#23775](https://github.com/astral-sh/uv/pull/23775))\n- Preserve indentation after explicit line breaks in top-level diagnostics ([astral-sh/uv#22084](https://github.com/astral-sh/uv/pull/22084))\n- Remove blank lines between consecutive hints in errors and warnings ([astral-sh/uv#23894](https://github.com/astral-sh/uv/pull/23894))\n- Remove duplicated bullets from `uv tool run` provider warnings ([astral-sh/uv#23898](https://github.com/astral-sh/uv/pull/23898))\n\n### Documentation\n\n- Clarify how `uv pip` treats the base Conda environment ([astral-sh/uv#23796](https://github.com/astral-sh/uv/pull/23796))\n- Document how uv combines `SSL_CERT_FILE` and `SSL_CERT_DIR` ([astral-sh/uv#23864](https://github.com/astral-sh/uv/pull/23864))\n\n## Install uv 0.13.16\n\n### Install prebuilt binaries via shell script\n\n```sh\ncurl --proto '=https' --tlsv1.2 -LsSf https://releases.astral.sh/github/uv/releases/download/0.13.16/uv-installer.sh | sh\n```\n\n### Install prebuilt binaries via powershell script\n\n```sh\npowershell -ExecutionPolicy Bypass -c \"irm https://releases.astral.sh/github/uv/releases/download/0.13.16/uv-installer.ps1 | iex\"\n```\n\n## Download uv 0.13.16\n\n|  File  | Platform | Checksum |\n|--------|----------|----------|\n| [uv-aarch64-apple-darwin.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.16/uv-aarch64-apple-darwin.tar.gz) | Apple Silicon macOS | [checksum](https://releases.astral.sh/github/uv/releases/download/0.13.16/uv-aarch64-apple-darwin.tar.gz.sha256) |\n| [uv-x86_64-apple-darwin.tar.gz](https://releases.astral.sh/github/uv/releases/download/0.13.16/uv-x86_64-apple-darwin.tar.gz) | Int",
+  "assetSizeBytes": 16357402,
+  "sha256": "7f95115162af9e345304e9b4e3c7a24e0d0e1601220103b4fbffb7c1dd6adfe9",
+  "releaseNotes": "## Release Notes\n\nReleased on 2026-12-16.\n\n### Enhancements\n\n- Allow selection of bundled TLS roots, system TLS roots, or both with `--tls-ca-store` ([astral-sh/uv#23895](https://github.com/astral-sh/uv/pull/23895))\n- Follow PEP 832 `.venv` redirect files, including when creating environments with `uv venv`, without enabling a preview feature ([astral-sh/uv#23813](https://github.com/astral-sh/uv/pull/23813), [astral-sh/uv#23814](https://github.com/astral-sh/uv/pull/23814))\n- Show shell setup commands as hints when installed Python or tool executables are missing from `PATH` ([astral-sh/uv#23913](https://github.com/astral-sh/uv/pull/23913), [astral-sh/uv#23914](https://github.com/astral-sh/uv/pull/23914))\n- Suggest `--active` when the active virtual environment does not match the project environment ([astral-sh/uv#23910](https://github.com/astral-sh/uv/pull/23910))\n- Suggest passing unsupported requirements-file options on the command line ([astral-sh/uv#23906](https://github.com/astral-sh/uv/pull/23906))\n- Show command-line and configuration alternatives as hints when requirements-file settings are ignored ([astral-sh/uv#23912](https://github.com/astral-sh/uv/pull/23912))\n- Show removal or reinstall commands as hints for broken tools ([astral-sh/uv#23908](https://github.com/astral-sh/uv/pull/23908))\n- Show packaging configuration as a hint when `uv sync` skips entry points ([astral-sh/uv#23909](https://github.com/astral-sh/uv/pull/23909))\n- Show how to recover from an outdated `keyring` version as a hint ([astral-sh/uv#23911](https://github.com/astral-sh/uv/pull/23911))\n- Show the recommended shebang as a hint when an existing shebang could bypass inline script metadata ([astral-sh/uv#23907](https://github.com/astral-sh/uv/pull/23907))\n\n### Preview features\n\n- Select the correct index across platforms when explicit index pins use markers in metadata-free locks ([astral-sh/uv#23782](https://github.com/astral-sh/uv/pull/23782))\n- Reuse centralized project environments even when `.venv` is missing, invalid, or cannot be created ([astral-sh/uv#22901](https://github.com/astral-sh/uv/pull/22901))\n- Find interpreters in centralized project environments with `uv python find` ([astral-sh/uv#23701](https://github.com/astral-sh/uv/pull/23701))\n\n### Bug fixes\n\n- Honor declared hashes for local archive URLs during resolution ([astral-sh/uv#23946](https://github.com/astral-sh/uv/pull/23946))\n- Prevent wheel and tool installations from modifying cached files through hardlinks or symlinks ([astral-sh/uv#23947](https://github.com/astral-sh/uv/pull/23947), [astral-sh/uv#23949](https://github.com/astral-sh/uv/pull/23949), [astral-sh/uv#23950](https://github.com/astral-sh/uv/pull/23950))\n- Reject `--all-extras` for PEP 723 scripts without panicking ([astral-sh/uv#23952](https://github.com/astral-sh/uv/pull/23952))\n- Resolve drive-relative local index paths correctly on Windows ([astral-sh/uv#23953](https://github.com/astral-sh/uv/pull/23953))\n- Reject wheels whose `.data` scheme entries are files instead of directories ([astral-sh/uv#23947](https://github.com/astral-sh/uv/pull/23947))\n- Name ignored `--only-binary` requirements-file settings correctly in warnings ([astral-sh/uv#23912](https://github.com/astral-sh/uv/pull/23912))\n\n### Documentation\n\n- Document that workspace per-index settings must be defined at the workspace root ([astral-sh/uv#23848](https://github.com/astral-sh/uv/pull/23848))\n- Document the limits of cache cleaning and pruning across breaking uv releases ([astral-sh/uv#23839](https://github.com/astral-sh/uv/pull/23839))\n- Hide the unsupported `--upgrade-group` option from `uv pip install` and `uv pip compile` help ([astral-sh/uv#23951](https://github.com/astral-sh/uv/pull/23951))\n\n## Install uv 0.13.17\n\n### Install prebuilt binaries via shell script\n\n```sh\ncurl --proto '=https' --tlsv1.2 -LsSf https://releases.astral.sh/github/uv/releases/download/0.13.17/uv-installer.sh | sh\n```\n\n### Install prebuilt binaries via powershell s",
   "promoImages": [],
-  "starDelta7d": 142,
-  "releaseDownloads": 52519707,
-  "trendingScore": 504.48,
+  "starDelta7d": 147,
+  "releaseDownloads": 44361910,
+  "trendingScore": 519.12,
   "starsHistory": [
-    {
-      "date": "2026-12-10",
-      "stars": 93165
-    },
     {
       "date": "2026-12-11",
       "stars": 93197
@@ -61,10 +57,14 @@
     {
       "date": "2026-12-16",
       "stars": 93307
+    },
+    {
+      "date": "2026-12-17",
+      "stars": 93344
     }
   ],
-  "forks": 3995,
+  "forks": 3994,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 3203
+  "openIssues": 3201
 }

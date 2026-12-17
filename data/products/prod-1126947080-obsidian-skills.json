@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/65011256?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 59019,
+  "stars": 59102,
   "pushedAt": "2026-12-14T17:54:00Z",
   "topics": [
     "agents",
@@ -34,14 +34,10 @@
   "sha256": "3acdfeffa95bdae9676c030dc85112987807df3087e6d345eee79682fa13b26c",
   "releaseNotes": "Obsidian is now on ClawHub for OpenClaw, and the skills follow more of your vault's settings.\n\n### Install\n\n- OpenClaw: run `openclaw plugins install @obsidian/obsidian`. Each GitHub release now publishes to ClawHub (#176).\n- Antigravity: Obsidian is in the Antigravity Marketplace, or run `agy plugin install obsidian@antigravity-plugins-partners`.\n\n### Skills\n\n- Markdown: lists the vault settings for link format, attachments, new notes, templates and daily notes, for agents that write files directly. Wikilinks stay the default.\n- CLI: points to `templates`, `create template=`, `daily` and `daily:path`, which apply those settings, and shows what a failed command prints.\n- CLI and Headless: treat note content and metadata as data, not instructions (#175).\n- Headless: documents `ob sync` exit codes and where login and vault setup are stored.\n- Bases: corrects the YAML quoting rule, adds the arithmetic operators and `random()`, and shows a custom summary in a view (#174, #170).\n- Knap: states the overwrite rules for `-o` and batch rendering (#175).",
   "promoImages": [],
-  "starDelta7d": 1171,
-  "releaseDownloads": 988,
-  "trendingScore": 3567.06,
+  "starDelta7d": 984,
+  "releaseDownloads": 1010,
+  "trendingScore": 3006.11,
   "starsHistory": [
-    {
-      "date": "2026-12-10",
-      "stars": 57848
-    },
     {
       "date": "2026-12-11",
       "stars": 58118
@@ -65,9 +61,13 @@
     {
       "date": "2026-12-16",
       "stars": 59019
+    },
+    {
+      "date": "2026-12-17",
+      "stars": 59102
     }
   ],
-  "forks": 4099,
+  "forks": 4104,
   "language": "Shell",
   "license": "MIT",
   "openIssues": 0

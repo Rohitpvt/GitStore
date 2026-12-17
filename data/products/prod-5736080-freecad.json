@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/2306237?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 36619,
-  "pushedAt": "2026-12-16T12:41:57Z",
+  "stars": 36641,
+  "pushedAt": "2026-12-17T04:37:08Z",
   "topics": [
     "3d",
     "3d-printing",
@@ -36,14 +36,10 @@
   "promoImages": [
     "https://d322cqt584bo4o.cloudfront.net/freecad/localized.svg"
   ],
-  "starDelta7d": 193,
-  "releaseDownloads": 520731,
-  "trendingScore": 645.84,
+  "starDelta7d": 181,
+  "releaseDownloads": 547825,
+  "trendingScore": 609.95,
   "starsHistory": [
-    {
-      "date": "2026-12-10",
-      "stars": 36426
-    },
     {
       "date": "2026-12-11",
       "stars": 36460
@@ -67,10 +63,14 @@
     {
       "date": "2026-12-16",
       "stars": 36619
+    },
+    {
+      "date": "2026-12-17",
+      "stars": 36641
     }
   ],
   "forks": 6609,
   "language": "C++",
   "license": "LGPL-2.1",
-  "openIssues": 4195
+  "openIssues": 4183
 }

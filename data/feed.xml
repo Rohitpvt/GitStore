@@ -6,14 +6,38 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 16 Dec 2026 13:29:18 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 08:28:44 GMT</lastBuildDate>
     <item>
-      <title>uv (0.13.16)</title>
+      <title>immich (v3.4.3)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</guid>
+      <pubDate>Thu, 17 Dec 2026 08:28:44 GMT</pubDate>
+      <category>android-apk</category>
+      <description>High performance self-hosted photo and video management solution. | Repo: immich-app/immich | Version: v3.4.3 | Asset: app-x86_64-release.apk</description>
+    </item>
+    <item>
+      <title>uv (0.13.17)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-699532645-uv</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-699532645-uv</guid>
-      <pubDate>Wed, 16 Dec 2026 13:29:18 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 08:28:44 GMT</pubDate>
       <category>desktop-app</category>
-      <description>An extremely fast Python package and project manager, written in Rust. | Repo: astral-sh/uv | Version: 0.13.16 | Asset: uv-aarch64-pc-windows-msvc.zip</description>
+      <description>An extremely fast Python package and project manager, written in Rust. | Repo: astral-sh/uv | Version: 0.13.17 | Asset: uv-aarch64-pc-windows-msvc.zip</description>
+    </item>
+    <item>
+      <title>context7 (mcpb-v4.9.13)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
+      <pubDate>Thu, 17 Dec 2026 08:28:44 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.13 | Asset: context7.mcpb</description>
+    </item>
+    <item>
+      <title>Understand-Anything (v2.10.6)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1182081931-understand-anything</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1182081931-understand-anything</guid>
+      <pubDate>Thu, 17 Dec 2026 08:28:44 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Graphs that teach &gt; graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. | Repo: Egonex-AI/Understand-Anything | Version: v2.10.6 | Asset: understand-anything-viewer.tgz</description>
     </item>
     <item>
       <title>codex (rust-v0.178.0)</title>
@@ -22,14 +46,6 @@
       <pubDate>Wed, 16 Dec 2026 13:29:18 GMT</pubDate>
       <category>desktop-app</category>
       <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.178.0 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
-    </item>
-    <item>
-      <title>context7 (mcpb-v4.9.12)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
-      <pubDate>Wed, 16 Dec 2026 13:29:18 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.12 | Asset: context7.mcpb</description>
     </item>
     <item>
       <title>langchain (langchain==1.7.0)</title>
@@ -62,14 +78,6 @@
       <pubDate>Tue, 15 Dec 2026 21:43:06 GMT</pubDate>
       <category>agent-skill</category>
       <description>Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas. | Repo: obsidianmd/obsidian-skills | Version: 1.2.4 | Asset: obsidian-gemini.tar.gz</description>
-    </item>
-    <item>
-      <title>Understand-Anything (v2.10.1)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1182081931-understand-anything</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1182081931-understand-anything</guid>
-      <pubDate>Tue, 15 Dec 2026 21:43:06 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Graphs that teach &gt; graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. | Repo: Egonex-AI/Understand-Anything | Version: v2.10.1 | Asset: understand-anything-viewer.tgz</description>
     </item>
     <item>
       <title>graphify (v0.9.130)</title>
@@ -158,14 +166,6 @@
       <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
       <category>web-template</category>
       <description>n8n – The Platform for AI Agents and Workflow Automation | Repo: n8n-io/n8n | Version: master | Asset: https://app.n8n.cloud/login</description>
-    </item>
-    <item>
-      <title>immich (v3.4.2)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</guid>
-      <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
-      <category>android-apk</category>
-      <description>High performance self-hosted photo and video management solution. | Repo: immich-app/immich | Version: v3.4.2 | Asset: app-x86_64-release.apk</description>
     </item>
     <item>
       <title>krita (master)</title>

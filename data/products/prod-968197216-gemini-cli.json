@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/161781182?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 110027,
-  "pushedAt": "2026-12-16T05:10:32Z",
+  "stars": 110028,
+  "pushedAt": "2026-12-17T01:16:32Z",
   "topics": [
     "ai",
     "ai-agents",
@@ -33,14 +33,10 @@
   "sha256": "b4c6e1f7eec331d17c8b1dc96506953c35c7dc1af3e1b2ecb4d47f62ae2ba552",
   "releaseNotes": "## What's Changed\n* fix(core): add a time limit to web search and stop retries on abort by @sanvisasanapuri in https://github.com/google-gemini/gemini-cli/pull/30415\n* refactor(docker): ship bundled CLI on clean multi-stage Node 22 runtime by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30601\n* chore(deps): update workspace dependencies and sandbox runtime pins by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30594\n* chore(gcp): tag superseded sandbox images with update-available lifecycle tags by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30629\n* chore(docker): omit global npm/npx from default sandbox image and document opt-in by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30672\n* fix(patch): cherry-pick 35ffa2f to release/v0.74.0-preview.0-pr-30711 to patch version v0.74.0-preview.0 and create version 0.74.0-preview.1 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30836\n\n## New Contributors\n* @sanvisasanapuri made their first contribution in https://github.com/google-gemini/gemini-cli/pull/30415\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.73.0...v0.74.0",
   "promoImages": [],
-  "starDelta7d": 155,
-  "releaseDownloads": 345,
-  "trendingScore": 517.86,
+  "starDelta7d": 120,
+  "releaseDownloads": 617,
+  "trendingScore": 414.12,
   "starsHistory": [
-    {
-      "date": "2026-12-10",
-      "stars": 109872
-    },
     {
       "date": "2026-12-11",
       "stars": 109908
@@ -64,10 +60,14 @@
     {
       "date": "2026-12-16",
       "stars": 110027
+    },
+    {
+      "date": "2026-12-17",
+      "stars": 110028
     }
   ],
-  "forks": 15168,
+  "forks": 15173,
   "language": "TypeScript",
   "license": "Apache-2.0",
-  "openIssues": 849
+  "openIssues": 851
 }
