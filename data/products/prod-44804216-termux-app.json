@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/termux?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 67230,
-  "pushedAt": "2026-12-11T13:05:10Z",
+  "stars": 67306,
+  "pushedAt": "2026-12-17T10:57:51Z",
   "topics": [
     "android",
     "hacktoberfest",
@@ -33,14 +33,10 @@
   "promoImages": [
     "https://jitpack.io/v/termux/termux-app.svg"
   ],
-  "starDelta7d": 449,
+  "starDelta7d": 455,
   "releaseDownloads": 0,
-  "trendingScore": 1386.31,
+  "trendingScore": 1404.31,
   "starsHistory": [
-    {
-      "date": "2026-12-11",
-      "stars": 66781
-    },
     {
       "date": "2026-12-12",
       "stars": 66851
@@ -64,15 +60,19 @@
     {
       "date": "2026-12-17",
       "stars": 67230
+    },
+    {
+      "date": "2026-12-18",
+      "stars": 67306
     }
   ],
   "linkHealth": {
     "ok": false,
     "status": 404,
-    "checkedAt": "2026-12-17T08:29:19.147Z",
+    "checkedAt": "2026-12-18T08:19:02.624Z",
     "error": "HTTP 404"
   },
-  "forks": 8743,
+  "forks": 8757,
   "language": "Java",
   "license": "NOASSERTION",
   "openIssues": 661

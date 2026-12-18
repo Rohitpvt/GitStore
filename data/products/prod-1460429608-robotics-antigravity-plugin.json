@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/8596759?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 580,
-  "pushedAt": "2026-12-16T23:18:12Z",
+  "stars": 585,
+  "pushedAt": "2026-12-18T05:15:40Z",
   "topics": [
     "ai",
     "antigravity",
@@ -31,14 +31,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 19,
+  "starDelta7d": 23,
   "releaseDownloads": 0,
-  "trendingScore": 88.06,
+  "trendingScore": 100.07,
   "starsHistory": [
-    {
-      "date": "2026-12-11",
-      "stars": 561
-    },
     {
       "date": "2026-12-12",
       "stars": 562
@@ -62,16 +58,20 @@
     {
       "date": "2026-12-17",
       "stars": 580
+    },
+    {
+      "date": "2026-12-18",
+      "stars": 585
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-17T08:29:29.469Z",
+    "checkedAt": "2026-12-18T08:19:13.084Z",
     "error": ""
   },
   "forks": 54,
   "language": "Python",
   "license": "Apache-2.0",
-  "openIssues": 10
+  "openIssues": 8
 }

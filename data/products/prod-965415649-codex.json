@@ -7,32 +7,28 @@
   "platforms": [
     "windows"
   ],
-  "version": "rust-v0.178.0",
+  "version": "rust-v0.179.0",
   "assetName": "codex-aarch64-pc-windows-msvc.exe",
   "repoOwner": "openai",
   "repoName": "codex",
   "repoUrl": "https://github.com/openai/codex",
-  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-aarch64-pc-windows-msvc.exe",
+  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-aarch64-pc-windows-msvc.exe",
   "iconUrl": "https://avatars.githubusercontent.com/u/14957082?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 138862,
-  "pushedAt": "2026-12-17T07:15:49Z",
+  "stars": 139005,
+  "pushedAt": "2026-12-18T08:07:08Z",
   "topics": [],
-  "publishedAt": "2026-12-16T13:29:18.651Z",
+  "publishedAt": "2026-12-18T08:18:33.169Z",
   "description": "Codex CLI is a coding agent from OpenAI that runs locally on your computer.\n\nIf you want Codex in your code editor (VS Code, Cursor, Windsurf), install in your IDE.\n\nIf you want the desktop app experience, run codex app or visit the Codex App page.\n\nIf you are looking for the cloud-based agent from OpenAI, Codex Web, go to chatgpt.com/codex.\n\nInstalling and running Codex CLI\n\nRun the following on Mac or Linux to install Codex CLI:\n\nRun the following on Windows to install Codex CLI:\n\nThe standalone installers download from `https://releases.openai.com/codex` by default and fall back to GitHub Releases if a metadata or asset download is unavailable. To force GitHub Releases, set `CODEX_INSTALLER_USE_RELEASES_OPENAI_COM` to `false` (`0` and `no` are also accepted):",
-  "assetSizeBytes": 338316080,
-  "sha256": "e24b00bd63472fbe8fca688d9ebced45d3d08716631d16164e7b5b5413927f37",
-  "releaseNotes": "## New Features\n\n- New chats default to GPT-6.3 Astra for eligible consumer and business accounts with no model configured. Choose **Try in this thread** to switch without changing your saved default. (#67276, #67370, #67380)\n- In supported chats, run `/goal` on its own, then send your task. Use `/persistent` to toggle Persistent mode and `Tab` to steer the current turn, even while it sleeps. (#67312, #67313, #67314, #67315)\n- Windows users can now open Cloud chats through the experimental `/agents` integration. In Cloud chats, type `$` to choose uploaded skills, built-in ChatGPT skills, or skills from installed plugins. (#66826, #66867, #66941, #67294)\n- Choose a custom MCP footer from `/statusline` in local chats without enabling an experimental setting or restarting Codex. (#66774)\n- `/status` shows monthly spending for supported providers and gateways. Codex warns you at 70% and 85% of your spending limit. (#66752, #66772, #66783)\n- `codex exec --json` reports previously missing tool calls, hook prompts, and subagent activity. It also labels warnings so scripts can distinguish them from errors. (#66906)\n\n## Bug Fixes\n\n- Switching, resuming, or forking chats preserves each chat’s permissions and workspace folders. Codex holds queued prompts if it can’t confirm a permission change after reconnecting. (#67507, #67508, #67511, #67512, #67519)\n- `codex exec resume` and `codex exec fork` retain the saved model, provider, and reasoning effort unless overridden. Both now append piped input to an explicit prompt. (#66960, #67523)\n- `codex exec` waits for an active goal’s follow-up turns before returning the final answer. (#66928)\n- Reconnecting to Cloud recovers missed replies and keeps your draft editable. Codex holds messages for review when it can’t tell whether they were delivered. (#67295, #67361)\n- Linux and macOS sandboxes keep protected workspace metadata read-only when writable folders overlap. (#66733, #67048, #67096)\n- On Unix, Codex now stops child processes left behind by local MCP servers during shutdown or after startup fails. (#66779)\n\n## Documentation\n\n- The custom status line guide explains how to check which UI elements a Codex client supports and handle older clients. (#66773)\n- The app-server reference shows how to load images and tool output on demand when reading chat history. (#66785, #67260)\n\n## Chores\n\n- Linux x86-64 musl builds now run on older CPUs that lack AVX or BMI2. (#66998)\n- The exec server now handles up to 32 requests per connection concurrently by default. File changes and writes to each process’s standard input still run in order. (#66666, #67159, #67263)\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.0...rust-v0.178.0\n\n- #66606 Preserve agent messages during hosted turn handoff @jif-oai\n- #66608 Bump `aws-config` to 1.8.13 @andy-tang-oai\n- #66615 Make exec-server file opens safe to cancel @anp-oai\n- #66620 Share MCP tool call event helpers with resource operations @jif-oai\n- #66624 Make Guardian checkpoint recovery expectations explicit @jif-oai\n- #66626 Resolve network approvals alongside their telemetry outcomes @jif-oai\n- #66630 Consolidate `view_image` detail and resolution tests @jif-oai\n- #66631 Expose generated images in thread turn metadata @btraut-openai\n- #66635 Consolidate legacy warning detection in contextual user messages @jif-oai\n- #66636 Centralize tool call and output matching in conversation history @jif-oai\n- #66637 Use a semaphore to serialize session network approvals @jif-oai\n- #66638 Avoid unnecessary clones when filtering tool call metadata @jif-oai\n- #66639 Normalize unsupported images and audio in one pass @jif-oai\n- #66640 Keep TUI prompt text readable on tinted backgrounds @fcoury-oai\n- #66644 Route TUI conversations by the selected view's backend @bc-openai\n- #66647 Test that network approval reads wait for session policy commits @jif-oai\n- #66650 Add metrics for Guardian probe comparisons @jif-oai\n- #66651 Stabilize safety buff",
+  "assetSizeBytes": 343447856,
+  "sha256": "324271badd93dfeec8e27adf65f393e9d8a9b8def4bc6ffacfae9635f81dc10c",
+  "releaseNotes": "## New Features\n\n- Press `Ctrl+X` then `o` to hide both sidebars and focus on the conversation without losing your draft. (#68006)\n- Use Vim-style motions to copy transcript text and press `Enter` to open links in select mode. (#67780, #67667)\n- Pin Cloud tasks in the agents overview, with device-local pins available when shared sections are unavailable. (#68016, #68029)\n- Open files and reveal them in your desktop file manager from the TUI sidebar on macOS and Linux. (#68082, #68294)\n- Expand individual commands within grouped transcript entries. (#68270)\n- Autocomplete MCP server names when using `/mcp login`. (#67641)\n\n## Bug Fixes\n\n- Require separate approval when retrying a sandboxed command without sandbox restrictions. (#67933)\n- Preserve read-only sandbox restrictions when accessing directories through symlinks. (#68036)\n- Restore MCP tools on subsequent turns after temporary HTTP startup failures. (#67948)\n- Keep mouse-wheel scrolling working when TUI mouse capture is disabled. (#67596)\n- Fix pasting clipboard images that are available only as PNGs in WSL. (#67665)\n- Prevent duplicate or incomplete replies from appearing after reconnecting to Cloud threads. (#67796, #68277)\n\n## Documentation\n\n- Refresh the `$openai-docs` skill’s model migration and prompting guidance, including how to update reasoning and Fast mode settings. (#67984)\n\n## Chores\n\n- Bundle a statically linked ripgrep binary for Linux ARM64 so file searches work on Alpine Linux. (#68001)\n- Reduce startup overhead by overlapping Linux accessibility checks and avoiding redundant Git operations. (#67550, #67583, #67700)\n- Reuse HTTP connections across model requests to reduce connection setup overhead. (#68026, #68027, #68028)\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.178.0...rust-v0.179.0\n\n- #67540 Retry interrupted model refreshes during initial TUI thread setup @etraut-openai\n- #67550 Overlap the Linux reduced-motion lookup with TUI startup @fcoury-oai\n- #67583 Reuse the thread's initial Git snapshot in the rollout header @chess-oai\n- #67596 Keep wheel scrolling working when TUI mouse capture is disabled @etraut-openai\n- #67597 Fix bidirectional text rendering in TUI Markdown headings @etraut-openai\n- #67617 Support Vim motions for Command Center navigation in the TUI @bc-openai\n- #67628 Tighten automatic approval criteria for TUI changes @bc-openai\n- #67630 Keep TUI sidebar titles and resize guides aligned across emoji redraws @bc-openai\n- #67635 Preload visible Cloud threads in the TUI agents overview @bc-openai\n- #67641 Add server name completion for `/mcp login` in the TUI @bc-openai\n- #67646 Open Cloud tasks in the TUI editor while they connect @bc-openai\n- #67661 Keep TUI model choices available during workspace routing refreshes @bc-openai\n- #67665 Support pasting PNG-only clipboard images in WSL @bc-openai\n- #67667 Open links with `Enter` in transcript select mode @bc-openai\n- #67680 Require consent to share Cloud thread history with a report @bc-openai\n- #67699 End active TUI voice sessions when Windows goes to sleep @bc-openai\n- #67700 Skip unnecessary Git enrichment and hide Git consoles on Windows @chess-oai\n- #67732 Handle Linux system sleep during TUI voice sessions @bc-openai\n- #67735 Use the live model catalog for managed Guardian reviews @ioanbudea-OAI\n- #67743 Handle existing realtime voice calls in the Cloud app-server client @bc-openai\n- #67745 Detect system sleep during TUI calls on macOS @bc-openai\n- #67747 Keep Cloud voice calls bound to their owning backend and account @bc-openai\n- #67749 Use the same side chat archive prompt for `Ctrl+C` and `/archive` @etraut-openai\n- #67780 Add Vim-style yank motions to TUI transcript select mode @bc-openai\n- #67791 Skip empty drives and unrecognized volumes in the MXC sandbox @chess-oai\n- #67795 Default SQLite to incremental auto-vacuum on Windows @chess-oai\n- #67796 Discard superseded partial replies when reconnecting to Cloud @bc-openai\n- #67809 Avoid rel",
   "promoImages": [],
-  "starDelta7d": 895,
-  "releaseDownloads": 618832,
-  "trendingScore": 2754.53,
+  "starDelta7d": 940,
+  "releaseDownloads": 199813,
+  "trendingScore": 2887.08,
   "starsHistory": [
-    {
-      "date": "2026-12-11",
-      "stars": 137967
-    },
     {
       "date": "2026-12-12",
       "stars": 138065
@@ -56,10 +52,14 @@
     {
       "date": "2026-12-17",
       "stars": 138862
+    },
+    {
+      "date": "2026-12-18",
+      "stars": 139005
     }
   ],
-  "forks": 21975,
+  "forks": 21987,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 31337
+  "openIssues": 31514
 }

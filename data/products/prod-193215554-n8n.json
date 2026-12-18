@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/n8n-io?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 214410,
-  "pushedAt": "2026-12-17T08:28:40Z",
+  "stars": 214519,
+  "pushedAt": "2026-12-18T08:16:28Z",
   "topics": [
     "ai",
     "apis",
@@ -37,14 +37,10 @@
     "https://raw.githubusercontent.com/n8n-io/n8n/master/assets/readme-banner.jpg",
     "https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-screenshot-readme.png"
   ],
-  "starDelta7d": 548,
+  "starDelta7d": 584,
   "releaseDownloads": 0,
-  "trendingScore": 1685.32,
+  "trendingScore": 1793.33,
   "starsHistory": [
-    {
-      "date": "2026-12-11",
-      "stars": 213862
-    },
     {
       "date": "2026-12-12",
       "stars": 213935
@@ -68,16 +64,20 @@
     {
       "date": "2026-12-17",
       "stars": 214410
+    },
+    {
+      "date": "2026-12-18",
+      "stars": 214519
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-17T08:28:48.258Z",
+    "checkedAt": "2026-12-18T08:18:36.702Z",
     "error": ""
   },
-  "forks": 61884,
+  "forks": 61888,
   "language": "TypeScript",
   "license": "NOASSERTION",
-  "openIssues": 1194
+  "openIssues": 1171
 }

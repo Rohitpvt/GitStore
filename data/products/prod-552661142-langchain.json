@@ -7,17 +7,17 @@
   "platforms": [
     "ai-agent"
   ],
-  "version": "langchain==1.7.0",
-  "assetName": "langchain-1.7.0.tar.gz",
+  "version": "langchain-openai==1.8.11",
+  "assetName": "langchain_openai-1.8.11.tar.gz",
   "repoOwner": "langchain-ai",
   "repoName": "langchain",
   "repoUrl": "https://github.com/langchain-ai/langchain",
-  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain%3D%3D1.7.0/langchain-1.7.0.tar.gz",
+  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain-openai%3D%3D1.8.11/langchain_openai-1.8.11.tar.gz",
   "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 150897,
-  "pushedAt": "2026-12-17T08:09:50Z",
+  "stars": 150935,
+  "pushedAt": "2026-12-18T08:09:24Z",
   "topics": [
     "agents",
     "ai",
@@ -28,20 +28,16 @@
     "enterprise",
     "framework"
   ],
-  "publishedAt": "2026-12-15T21:43:06.334Z",
+  "publishedAt": "2026-12-18T08:18:33.169Z",
   "description": "The agent engineering platform.\n\nLangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development — all while future-proofing decisions as the underlying technology evolves.\n\nJust getting started? Check out **Deep Agents** — a higher-level package built on LangChain for agents that have built-in capabilities for common usage patterns such as planning, subagents, file system usage, and more.\n\nIf you're looking for more advanced customization or agent orchestration, check out LangGraph, our framework for building controllable agent workflows.\n\nFor an equivalent JS/TS library, check out LangChain.js.\n\nFor developing, debugging, and deploying AI agents and LLM applications, see LangSmith.\n\nLangChain ecosystem\n\nWhile the LangChain framework can be used standalone, it also integrates seamlessly with any LangChain product, giving developers a full suite of tools when building LLM applications.",
-  "assetSizeBytes": 756447,
-  "sha256": "3bc542540004ad1af9390593f774e16601068eb6e82e1f36364a3b89ef5d74d4",
-  "releaseNotes": "Changes since langchain==1.6.0\n\nrelease(langchain): 1.7.0 (#42480)\nperf(langchain): skip scrubbing omitted middleware inputs (#42462)\nfeat(langchain): deprecate the agent's v3 event streaming hooks (#42405)\nfix(langchain): redact `PIIMiddleware` output before it streams or persists (#41580)",
+  "assetSizeBytes": 2824696,
+  "sha256": "5d7c6f546685d3c6226d0fee2ed1ee979b9c3562ede93f24d691aa69392e2a9d",
+  "releaseNotes": "Changes since langchain-openai==1.8.10\n\nrelease(openai): 1.8.11 (#42522)\nfeat(openai): stream Responses API custom tool call input deltas (#42388)\nfeat(openai): support persistent reasoning output items (#42490)\nchore(model-profiles): refresh model profile data (#42479)\nfix(model-profiles,openai,anthropic,fireworks): drop profiles for models removed from models.dev (#42467)\nfix(model-profiles): preserve reasoning effort levels from models.dev (#42476)\nfix(openai): add reasoning effort levels for GPT-6.3 Astra and GPT-6.1 Sol (#42473)",
   "promoImages": [],
-  "starDelta7d": 240,
-  "releaseDownloads": 142,
-  "trendingScore": 771.49,
+  "starDelta7d": 232,
+  "releaseDownloads": 139,
+  "trendingScore": 747.45,
   "starsHistory": [
-    {
-      "date": "2026-12-11",
-      "stars": 150657
-    },
     {
       "date": "2026-12-12",
       "stars": 150703
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-17",
       "stars": 150897
+    },
+    {
+      "date": "2026-12-18",
+      "stars": 150935
     }
   ],
-  "forks": 25315,
+  "forks": 25323,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 849
+  "openIssues": 846
 }
