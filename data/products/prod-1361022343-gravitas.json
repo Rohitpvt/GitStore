@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/164750393?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 1295,
-  "pushedAt": "2026-12-16T23:58:59Z",
+  "stars": 1296,
+  "pushedAt": "2026-12-18T18:42:32Z",
   "topics": [
     "agent-skills",
     "antigravity-skills",
@@ -43,10 +43,6 @@
   "trendingScore": 155.45,
   "starsHistory": [
     {
-      "date": "2026-12-12",
-      "stars": 1254
-    },
-    {
       "date": "2026-12-13",
       "stars": 1255
     },
@@ -69,10 +65,14 @@
     {
       "date": "2026-12-18",
       "stars": 1295
+    },
+    {
+      "date": "2026-12-19",
+      "stars": 1296
     }
   ],
-  "forks": 108,
+  "forks": 109,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 6
+  "openIssues": 8
 }

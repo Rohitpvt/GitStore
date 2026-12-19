@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/246974152?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 165131,
-  "pushedAt": "2026-12-18T07:04:42Z",
+  "stars": 165456,
+  "pushedAt": "2026-12-18T16:04:35Z",
   "topics": [
     "ai-skills",
     "antigravity",
@@ -36,14 +36,10 @@
   "promoImages": [
     "https://star-history.dera.page/svg?repos=nextlevelbuilder/ui-ux-pro-max-skill&type=Date"
   ],
-  "starDelta7d": 2253,
+  "starDelta7d": 2234,
   "releaseDownloads": 0,
-  "trendingScore": 6799.87,
+  "trendingScore": 6742.87,
   "starsHistory": [
-    {
-      "date": "2026-12-12",
-      "stars": 162878
-    },
     {
       "date": "2026-12-13",
       "stars": 163222
@@ -67,10 +63,14 @@
     {
       "date": "2026-12-18",
       "stars": 165131
+    },
+    {
+      "date": "2026-12-19",
+      "stars": 165456
     }
   ],
-  "forks": 17310,
+  "forks": 17333,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 92
+  "openIssues": 94
 }

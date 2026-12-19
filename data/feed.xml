@@ -6,14 +6,46 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 08:18:33 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 07:56:51 GMT</lastBuildDate>
     <item>
-      <title>langchain (langchain-openai==1.8.11)</title>
+      <title>langchain (langchain-fireworks==1.8.2)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</guid>
-      <pubDate>Fri, 18 Dec 2026 08:18:33 GMT</pubDate>
+      <pubDate>Sat, 19 Dec 2026 07:56:51 GMT</pubDate>
       <category>agent-skill</category>
-      <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain-openai==1.8.11 | Asset: langchain_openai-1.8.11.tar.gz</description>
+      <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain-fireworks==1.8.2 | Asset: langchain_fireworks-1.8.2.tar.gz</description>
+    </item>
+    <item>
+      <title>immich (v4.0.0)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</guid>
+      <pubDate>Sat, 19 Dec 2026 07:56:51 GMT</pubDate>
+      <category>android-apk</category>
+      <description>High performance self-hosted photo and video management solution. | Repo: immich-app/immich | Version: v4.0.0 | Asset: app-x86_64-release.apk</description>
+    </item>
+    <item>
+      <title>desktop (1.27b)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</guid>
+      <pubDate>Sat, 19 Dec 2026 07:56:51 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Welcome to a calmer internet | Repo: zen-browser/desktop | Version: 1.27b | Asset: zen.installer-arm64.exe</description>
+    </item>
+    <item>
+      <title>graphify (v0.9.131)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</guid>
+      <pubDate>Sat, 19 Dec 2026 07:56:51 GMT</pubDate>
+      <category>plugin</category>
+      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.131 | Asset: graphify-self-graph.tar.gz</description>
+    </item>
+    <item>
+      <title>context7 (mcpb-v4.9.15)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
+      <pubDate>Sat, 19 Dec 2026 07:56:51 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.15 | Asset: context7.mcpb</description>
     </item>
     <item>
       <title>ruff (0.17.8)</title>
@@ -48,22 +80,6 @@
       <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.74.1 | Asset: gemini-cli-bundle.zip</description>
     </item>
     <item>
-      <title>context7 (mcpb-v4.9.14)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
-      <pubDate>Fri, 18 Dec 2026 08:18:33 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.14 | Asset: context7.mcpb</description>
-    </item>
-    <item>
-      <title>immich (v3.4.3)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</guid>
-      <pubDate>Thu, 17 Dec 2026 08:28:44 GMT</pubDate>
-      <category>android-apk</category>
-      <description>High performance self-hosted photo and video management solution. | Repo: immich-app/immich | Version: v3.4.3 | Asset: app-x86_64-release.apk</description>
-    </item>
-    <item>
       <title>Understand-Anything (v2.10.6)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1182081931-understand-anything</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1182081931-understand-anything</guid>
@@ -88,14 +104,6 @@
       <description>Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas. | Repo: obsidianmd/obsidian-skills | Version: 1.2.4 | Asset: obsidian-gemini.tar.gz</description>
     </item>
     <item>
-      <title>graphify (v0.9.130)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</guid>
-      <pubDate>Mon, 14 Dec 2026 17:28:32 GMT</pubDate>
-      <category>plugin</category>
-      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.130 | Asset: graphify-self-graph.tar.gz</description>
-    </item>
-    <item>
       <title>yt-dlp (2026.12.12)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-307260205-yt-dlp</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-307260205-yt-dlp</guid>
@@ -110,14 +118,6 @@
       <pubDate>Fri, 11 Dec 2026 18:13:31 GMT</pubDate>
       <category>android-apk</category>
       <description>Bitwarden mobile apps (Password Manager and Authenticator) for Android. | Repo: bitwarden/android | Version: v2026.12.0-bwpm | Asset: com.x8bit.bitwarden-fdroid.apk</description>
-    </item>
-    <item>
-      <title>desktop (1.26b)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</guid>
-      <pubDate>Thu, 10 Dec 2026 16:53:27 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Welcome to a calmer internet | Repo: zen-browser/desktop | Version: 1.26b | Asset: zen.installer-arm64.exe</description>
     </item>
     <item>
       <title>TalentFlow (main)</title>

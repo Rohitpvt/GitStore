@@ -17,7 +17,7 @@
   "featured": false,
   "verifiedOwner": false,
   "stars": 348,
-  "pushedAt": "2026-12-16T19:20:09Z",
+  "pushedAt": "2026-12-18T19:19:47Z",
   "topics": [
     "agents",
     "infrastructure",
@@ -29,18 +29,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 0,
+  "starDelta7d": 1,
   "releaseDownloads": 0,
-  "trendingScore": 30.17,
+  "trendingScore": 33.17,
   "starsHistory": [
-    {
-      "date": "2026-12-11",
-      "stars": 348
-    },
-    {
-      "date": "2026-12-12",
-      "stars": 348
-    },
     {
       "date": "2026-12-16",
       "stars": 347
@@ -48,10 +40,14 @@
     {
       "date": "2026-12-17",
       "stars": 348
+    },
+    {
+      "date": "2026-12-19",
+      "stars": 348
     }
   ],
   "forks": 54,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 52
+  "openIssues": 53
 }

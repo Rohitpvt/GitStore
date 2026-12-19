@@ -7,17 +7,17 @@
   "platforms": [
     "ai-agent"
   ],
-  "version": "langchain-openai==1.8.11",
-  "assetName": "langchain_openai-1.8.11.tar.gz",
+  "version": "langchain-fireworks==1.8.2",
+  "assetName": "langchain_fireworks-1.8.2.tar.gz",
   "repoOwner": "langchain-ai",
   "repoName": "langchain",
   "repoUrl": "https://github.com/langchain-ai/langchain",
-  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain-openai%3D%3D1.8.11/langchain_openai-1.8.11.tar.gz",
+  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain-fireworks%3D%3D1.8.2/langchain_fireworks-1.8.2.tar.gz",
   "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 150935,
-  "pushedAt": "2026-12-18T08:09:24Z",
+  "stars": 150934,
+  "pushedAt": "2026-12-18T14:50:39Z",
   "topics": [
     "agents",
     "ai",
@@ -28,20 +28,16 @@
     "enterprise",
     "framework"
   ],
-  "publishedAt": "2026-12-18T08:18:33.169Z",
+  "publishedAt": "2026-12-19T07:56:51.757Z",
   "description": "The agent engineering platform.\n\nLangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development — all while future-proofing decisions as the underlying technology evolves.\n\nJust getting started? Check out **Deep Agents** — a higher-level package built on LangChain for agents that have built-in capabilities for common usage patterns such as planning, subagents, file system usage, and more.\n\nIf you're looking for more advanced customization or agent orchestration, check out LangGraph, our framework for building controllable agent workflows.\n\nFor an equivalent JS/TS library, check out LangChain.js.\n\nFor developing, debugging, and deploying AI agents and LLM applications, see LangSmith.\n\nLangChain ecosystem\n\nWhile the LangChain framework can be used standalone, it also integrates seamlessly with any LangChain product, giving developers a full suite of tools when building LLM applications.",
-  "assetSizeBytes": 2824696,
-  "sha256": "5d7c6f546685d3c6226d0fee2ed1ee979b9c3562ede93f24d691aa69392e2a9d",
-  "releaseNotes": "Changes since langchain-openai==1.8.10\n\nrelease(openai): 1.8.11 (#42522)\nfeat(openai): stream Responses API custom tool call input deltas (#42388)\nfeat(openai): support persistent reasoning output items (#42490)\nchore(model-profiles): refresh model profile data (#42479)\nfix(model-profiles,openai,anthropic,fireworks): drop profiles for models removed from models.dev (#42467)\nfix(model-profiles): preserve reasoning effort levels from models.dev (#42476)\nfix(openai): add reasoning effort levels for GPT-6.3 Astra and GPT-6.1 Sol (#42473)",
+  "assetSizeBytes": 225939,
+  "sha256": "a5fec42a75337f507b81ecd4c7c735472c05e5f04624d2d505fc0e1180ffa95e",
+  "releaseNotes": "Changes since langchain-fireworks==1.8.1\n\nrelease(fireworks): 1.8.2 (#42533)\nchore(model-profiles): refresh model profile data (#42484)\nchore(model-profiles): refresh model profile data (#42479)\nfix(model-profiles,openai,anthropic,fireworks): drop profiles for models removed from models.dev (#42467)\nfix(fireworks): send langsmith gateway identity headers (#42468)",
   "promoImages": [],
-  "starDelta7d": 232,
-  "releaseDownloads": 139,
-  "trendingScore": 747.45,
+  "starDelta7d": 198,
+  "releaseDownloads": 147,
+  "trendingScore": 645.57,
   "starsHistory": [
-    {
-      "date": "2026-12-12",
-      "stars": 150703
-    },
     {
       "date": "2026-12-13",
       "stars": 150736
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-18",
       "stars": 150935
+    },
+    {
+      "date": "2026-12-19",
+      "stars": 150934
     }
   ],
-  "forks": 25323,
+  "forks": 25330,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 846
+  "openIssues": 848
 }

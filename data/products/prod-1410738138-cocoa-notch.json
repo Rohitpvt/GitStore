@@ -23,12 +23,16 @@
   "stars": 3,
   "starDelta7d": 0,
   "releaseDownloads": 28,
-  "trendingScore": 17.72,
+  "trendingScore": 9.72,
   "pushedAt": "2026-11-18T19:38:54Z",
   "starsHistory": [
     {
-      "date": "2026-12-01",
+      "date": "2026-12-19",
       "stars": 3
     }
-  ]
+  ],
+  "forks": 0,
+  "language": "Swift",
+  "license": "MIT",
+  "openIssues": 0
 }

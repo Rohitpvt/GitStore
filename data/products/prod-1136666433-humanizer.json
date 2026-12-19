@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/1672?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 81952,
+  "stars": 82270,
   "pushedAt": "2026-12-13T07:49:04Z",
   "topics": [
     "agent-skills",
@@ -36,14 +36,10 @@
   "promoImages": [
     "https://skills.sh/b/blader/humanizer"
   ],
-  "starDelta7d": 2104,
+  "starDelta7d": 2081,
   "releaseDownloads": 0,
-  "trendingScore": 6351.65,
+  "trendingScore": 6282.66,
   "starsHistory": [
-    {
-      "date": "2026-12-12",
-      "stars": 79848
-    },
     {
       "date": "2026-12-13",
       "stars": 80189
@@ -67,9 +63,13 @@
     {
       "date": "2026-12-18",
       "stars": 81952
+    },
+    {
+      "date": "2026-12-19",
+      "stars": 82270
     }
   ],
-  "forks": 6519,
+  "forks": 6550,
   "language": "Python",
   "license": "MIT",
   "openIssues": 6

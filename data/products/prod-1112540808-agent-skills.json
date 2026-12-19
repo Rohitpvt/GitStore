@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/108547162?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 36066,
+  "stars": 36104,
   "pushedAt": "2026-12-11T12:34:38Z",
   "topics": [],
   "publishedAt": "2026-12-01T16:27:32.215Z",
@@ -27,14 +27,10 @@
   "promoImages": [
     "https://skills.sh/b/vercel-labs/agent-skills"
   ],
-  "starDelta7d": 222,
+  "starDelta7d": 211,
   "releaseDownloads": 0,
-  "trendingScore": 704.23,
+  "trendingScore": 659.23,
   "starsHistory": [
-    {
-      "date": "2026-12-12",
-      "stars": 35844
-    },
     {
       "date": "2026-12-13",
       "stars": 35893
@@ -58,6 +54,10 @@
     {
       "date": "2026-12-18",
       "stars": 36066
+    },
+    {
+      "date": "2026-12-19",
+      "stars": 36104
     }
   ],
   "forks": 3167,

@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/79589310?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 216376,
-  "pushedAt": "2026-12-17T23:25:05Z",
+  "stars": 216605,
+  "pushedAt": "2026-12-18T23:20:38Z",
   "topics": [
     "cli",
     "downloader",
@@ -35,14 +35,10 @@
   "promoImages": [
     "https://raw.githubusercontent.com/yt-dlp/yt-dlp/master/.github/banner.svg"
   ],
-  "starDelta7d": 1458,
-  "releaseDownloads": 22132243,
-  "trendingScore": 4452.07,
+  "starDelta7d": 1420,
+  "releaseDownloads": 22581122,
+  "trendingScore": 4338.11,
   "starsHistory": [
-    {
-      "date": "2026-12-12",
-      "stars": 214918
-    },
     {
       "date": "2026-12-13",
       "stars": 215185
@@ -66,10 +62,14 @@
     {
       "date": "2026-12-18",
       "stars": 216376
+    },
+    {
+      "date": "2026-12-19",
+      "stars": 216605
     }
   ],
-  "forks": 19217,
+  "forks": 19241,
   "language": "Python",
   "license": "Unlicense",
-  "openIssues": 2737
+  "openIssues": 2739
 }
