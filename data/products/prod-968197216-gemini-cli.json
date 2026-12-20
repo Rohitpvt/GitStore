@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/161781182?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 110070,
-  "pushedAt": "2026-12-19T01:09:12Z",
+  "stars": 110112,
+  "pushedAt": "2026-12-20T01:11:18Z",
   "topics": [
     "ai",
     "ai-agents",
@@ -33,14 +33,10 @@
   "sha256": "7d3c358a993cb526c96e18d50cbea5428f192f927dd349d5af9fde592ff3771b",
   "releaseNotes": "## What's Changed\n* fix(patch): cherry-pick 34a994f to release/v0.74.0-pr-30864 to patch version v0.74.0 and create version 0.74.1 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30908\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.74.0...v0.74.1",
   "promoImages": [],
-  "starDelta7d": 131,
-  "releaseDownloads": 498,
-  "trendingScore": 446.66,
+  "starDelta7d": 145,
+  "releaseDownloads": 787,
+  "trendingScore": 489.65,
   "starsHistory": [
-    {
-      "date": "2026-12-13",
-      "stars": 109939
-    },
     {
       "date": "2026-12-14",
       "stars": 109967
@@ -64,10 +60,14 @@
     {
       "date": "2026-12-19",
       "stars": 110070
+    },
+    {
+      "date": "2026-12-20",
+      "stars": 110112
     }
   ],
-  "forks": 15178,
+  "forks": 15187,
   "language": "TypeScript",
   "license": "Apache-2.0",
-  "openIssues": 873
+  "openIssues": 889
 }

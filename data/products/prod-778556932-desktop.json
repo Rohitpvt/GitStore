@@ -7,37 +7,33 @@
   "platforms": [
     "windows"
   ],
-  "version": "1.27b",
+  "version": "1.27.1b",
   "assetName": "zen.installer-arm64.exe",
   "repoOwner": "zen-browser",
   "repoName": "desktop",
   "repoUrl": "https://github.com/zen-browser/desktop",
-  "downloadUrl": "https://github.com/zen-browser/desktop/releases/download/1.27b/zen.installer-arm64.exe",
+  "downloadUrl": "https://github.com/zen-browser/desktop/releases/download/1.27.1b/zen.installer-arm64.exe",
   "iconUrl": "https://avatars.githubusercontent.com/u/165225155?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 46426,
-  "pushedAt": "2026-12-19T02:38:03Z",
+  "stars": 46448,
+  "pushedAt": "2026-12-20T02:42:54Z",
   "topics": [
     "firefox",
     "firefox-based",
     "firefox-browser",
     "zen-browser"
   ],
-  "publishedAt": "2026-12-19T07:56:51.757Z",
+  "publishedAt": "2026-12-20T08:12:45.553Z",
   "description": "https://github.com/zen-browser/desktop/releases\n\nhttps://crowdin.com/project/zen-browser\n\nhttps://github.com/zen-browser/desktop/actions/workflows/build.yml\n\nZen is a firefox-based browser with the aim of pushing your productivity to a new level!\n\nIf you'd like to report a bug, please do so on our GitHub Issues page and for feature requests, you can use GitHub Discussions.\n\nZen is an open-source project, and we welcome contributions from the community! Please take a look at the contribution guidelines before getting started!\n\nThanks to all the sponsors of Zen for their support and contributions, including:",
-  "assetSizeBytes": 108391096,
-  "sha256": "5ea717aa2aca8128d574996c6a1f53346c373cf729bbc13d2f5268fda27ce64a",
-  "releaseNotes": "# Zen Stable Release\n\n\n## Security\n- https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/\n\n## New Features\n- Updated to Firefox 162.0.1\n- Introducing Integrations! Hover a pinned tab or an Essential to see what's new on it without switching tabs: upcoming events on Google Calendar, unread mail on Gmail, recent pages on Notion and recent files on Figma. You can also create a new event, message, page or file right from the preview.<br/><br/>Google Calendar Essentials can show the time until your next meeting, with a button to join it once it starts. Pull requests in a GitHub Live Folder show their status and checks when hovered.<br/><br/>Integrations use each tab's own session, so nothing is sent anywhere else. Each one can be turned on or off in Settings > Integrations.\n- Introducing site search! Type the name or address of a site like YouTube, GitHub, Reddit or Wikipedia in the address bar and press Tab to search it directly. It also works with your installed search engines and their keywords.\n- Split views can now be added to Essentials! Add them from the tab context menu or by dragging them into Essentials, and they show up as a single tile with the icons of each pane.\n- Added \"Pin to Folder\" actions to the command bar. Press Ctrl+L (Cmd+L on macOS), type \"pin\" and part of a folder's name to move the current tab straight into that folder, even in another space.\n- Added a \"Rename Tab\" keyboard shortcut. It has no key by default and can be set in Settings.\n\n## Fixes\n- Fixed a crash when renaming a tab. ([#16537](https://github.com/zen-browser/desktop/issues/16537))\n- Fixed dragging Little Zen by its address bar opening the address for editing when released. ([#17199](https://github.com/zen-browser/desktop/issues/17199))\n- Fixed the floating address bar leaving an empty box behind when resizing a new window. ([#17212](https://github.com/zen-browser/desktop/issues/17212))\n- Fixed the \"Add New Container\" popup being unusable when the window is maximized. ([#17229](https://github.com/zen-browser/desktop/issues/17229))\n- Fixed the compact mode sidebar staying open while a tooltip is shown. ([#16525](https://github.com/zen-browser/desktop/issues/16525))\n- Fixed the split preview staying open on the wrong side after quickly dragging a tab out of the sidebar. ([#17203](https://github.com/zen-browser/desktop/issues/17203))\n- Fixed the Bookmarks sidebar shifting off screen when entering a split view with the sidebar on the right. ([#17261](https://github.com/zen-browser/desktop/issues/17261))\n- The Library now notices downloaded files that were moved or deleted outside of Zen. ([#15913](https://github.com/zen-browser/desktop/issues/15913))\n- Fixed RSS 1.0 Live Folders, such as Nature and Slashdot, loading empty. ([#13952](https://github.com/zen-browser/desktop/issues/13952))\n- Fixed spaces imported from Arc having their pinned tabs in reverse order and their folders at the end. ([#17301](https://github.com/zen-browser/desktop/issues/17301))\n- Fixed closed windows sometimes staying in memory on macOS. ([#17210](https://github.com/zen-browser/desktop/issues/17210))\n- Fixed Zen sometimes freezing for up to 30 seconds after starting on Windows, most often after an update.\n- Fixed the screen sharing prompt listing every open tab, making it hard to find a window or screen to share.\n- Fixed MitID chip security keys not being detected on Linux.\n- Fixed the macOS Now Playing widget not showing the playback position and duration after seeking in videos.\n- More bug fixes and improvements.\n\n## Changes\n- The \"Move Tab\" context menu has been cleaned up. It now lists your spaces grouped by profile, and each space lets you move tabs to its pinned tabs, today's tabs or any of its folders. The separate \"Move to Folder\" menu has been merged into it.\n- The developer toolbar is no longer shown in Little Zen, which already shows the page address.",
+  "assetSizeBytes": 115526872,
+  "sha256": "3c6656306a8405decdfbd407b94d86fa534f6ae1922702cccfd3405d17f6a6c8",
+  "releaseNotes": "# Zen Stable Release\n\n\n## New Features\n- Restoring a backup now keeps your mods, Boosts, Live Folders and other Zen settings.\n\n## Fixes\n- Fixed several theme issues introduced in 1.27b. ([#17409](https://github.com/zen-browser/desktop/issues/17409))\n- Fixed Little Zen not closing when opening a shared item. ([#17421](https://github.com/zen-browser/desktop/issues/17421))\n- Zen no longer preloads a new tab page in the background when it isn't needed, saving memory. ([#17394](https://github.com/zen-browser/desktop/issues/17394))\n- More bug fixes and improvements.",
   "promoImages": [],
-  "starDelta7d": 116,
-  "releaseDownloads": 1777386,
-  "trendingScore": 417.92,
+  "starDelta7d": 118,
+  "releaseDownloads": 1215973,
+  "trendingScore": 423.09,
   "starsHistory": [
-    {
-      "date": "2026-12-13",
-      "stars": 46310
-    },
     {
       "date": "2026-12-14",
       "stars": 46330
@@ -61,10 +57,14 @@
     {
       "date": "2026-12-19",
       "stars": 46426
+    },
+    {
+      "date": "2026-12-20",
+      "stars": 46448
     }
   ],
-  "forks": 2119,
+  "forks": 2128,
   "language": "C++",
   "license": "MPL-2.0",
-  "openIssues": 974
+  "openIssues": 987
 }

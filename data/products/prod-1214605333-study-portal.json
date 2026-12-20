@@ -23,18 +23,22 @@
   "stars": 2,
   "starDelta7d": 0,
   "releaseDownloads": 0,
-  "trendingScore": 9.91,
+  "trendingScore": 1.91,
   "pushedAt": "2026-11-19T21:43:25Z",
   "starsHistory": [
     {
-      "date": "2026-12-01",
+      "date": "2026-12-20",
       "stars": 2
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-19T07:57:36.911Z",
+    "checkedAt": "2026-12-20T08:13:26.546Z",
     "error": ""
-  }
+  },
+  "forks": 0,
+  "language": "Python",
+  "license": "MIT",
+  "openIssues": 0
 }

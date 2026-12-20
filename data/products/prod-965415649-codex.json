@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/14957082?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 139114,
-  "pushedAt": "2026-12-19T06:57:10Z",
+  "stars": 139249,
+  "pushedAt": "2026-12-20T06:58:10Z",
   "topics": [],
   "publishedAt": "2026-12-18T08:18:33.169Z",
   "description": "Codex CLI is a coding agent from OpenAI that runs locally on your computer.\n\nIf you want Codex in your code editor (VS Code, Cursor, Windsurf), install in your IDE.\n\nIf you want the desktop app experience, run codex app or visit the Codex App page.\n\nIf you are looking for the cloud-based agent from OpenAI, Codex Web, go to chatgpt.com/codex.\n\nInstalling and running Codex CLI\n\nRun the following on Mac or Linux to install Codex CLI:\n\nRun the following on Windows to install Codex CLI:\n\nThe standalone installers download from `https://releases.openai.com/codex` by default and fall back to GitHub Releases if a metadata or asset download is unavailable. To force GitHub Releases, set `CODEX_INSTALLER_USE_RELEASES_OPENAI_COM` to `false` (`0` and `no` are also accepted):",
@@ -25,14 +25,10 @@
   "sha256": "324271badd93dfeec8e27adf65f393e9d8a9b8def4bc6ffacfae9635f81dc10c",
   "releaseNotes": "## New Features\n\n- Press `Ctrl+X` then `o` to hide both sidebars and focus on the conversation without losing your draft. (#68006)\n- Use Vim-style motions to copy transcript text and press `Enter` to open links in select mode. (#67780, #67667)\n- Pin Cloud tasks in the agents overview, with device-local pins available when shared sections are unavailable. (#68016, #68029)\n- Open files and reveal them in your desktop file manager from the TUI sidebar on macOS and Linux. (#68082, #68294)\n- Expand individual commands within grouped transcript entries. (#68270)\n- Autocomplete MCP server names when using `/mcp login`. (#67641)\n\n## Bug Fixes\n\n- Require separate approval when retrying a sandboxed command without sandbox restrictions. (#67933)\n- Preserve read-only sandbox restrictions when accessing directories through symlinks. (#68036)\n- Restore MCP tools on subsequent turns after temporary HTTP startup failures. (#67948)\n- Keep mouse-wheel scrolling working when TUI mouse capture is disabled. (#67596)\n- Fix pasting clipboard images that are available only as PNGs in WSL. (#67665)\n- Prevent duplicate or incomplete replies from appearing after reconnecting to Cloud threads. (#67796, #68277)\n\n## Documentation\n\n- Refresh the `$openai-docs` skill’s model migration and prompting guidance, including how to update reasoning and Fast mode settings. (#67984)\n\n## Chores\n\n- Bundle a statically linked ripgrep binary for Linux ARM64 so file searches work on Alpine Linux. (#68001)\n- Reduce startup overhead by overlapping Linux accessibility checks and avoiding redundant Git operations. (#67550, #67583, #67700)\n- Reuse HTTP connections across model requests to reduce connection setup overhead. (#68026, #68027, #68028)\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.178.0...rust-v0.179.0\n\n- #67540 Retry interrupted model refreshes during initial TUI thread setup @etraut-openai\n- #67550 Overlap the Linux reduced-motion lookup with TUI startup @fcoury-oai\n- #67583 Reuse the thread's initial Git snapshot in the rollout header @chess-oai\n- #67596 Keep wheel scrolling working when TUI mouse capture is disabled @etraut-openai\n- #67597 Fix bidirectional text rendering in TUI Markdown headings @etraut-openai\n- #67617 Support Vim motions for Command Center navigation in the TUI @bc-openai\n- #67628 Tighten automatic approval criteria for TUI changes @bc-openai\n- #67630 Keep TUI sidebar titles and resize guides aligned across emoji redraws @bc-openai\n- #67635 Preload visible Cloud threads in the TUI agents overview @bc-openai\n- #67641 Add server name completion for `/mcp login` in the TUI @bc-openai\n- #67646 Open Cloud tasks in the TUI editor while they connect @bc-openai\n- #67661 Keep TUI model choices available during workspace routing refreshes @bc-openai\n- #67665 Support pasting PNG-only clipboard images in WSL @bc-openai\n- #67667 Open links with `Enter` in transcript select mode @bc-openai\n- #67680 Require consent to share Cloud thread history with a report @bc-openai\n- #67699 End active TUI voice sessions when Windows goes to sleep @bc-openai\n- #67700 Skip unnecessary Git enrichment and hide Git consoles on Windows @chess-oai\n- #67732 Handle Linux system sleep during TUI voice sessions @bc-openai\n- #67735 Use the live model catalog for managed Guardian reviews @ioanbudea-OAI\n- #67743 Handle existing realtime voice calls in the Cloud app-server client @bc-openai\n- #67745 Detect system sleep during TUI calls on macOS @bc-openai\n- #67747 Keep Cloud voice calls bound to their owning backend and account @bc-openai\n- #67749 Use the same side chat archive prompt for `Ctrl+C` and `/archive` @etraut-openai\n- #67780 Add Vim-style yank motions to TUI transcript select mode @bc-openai\n- #67791 Skip empty drives and unrecognized volumes in the MXC sandbox @chess-oai\n- #67795 Default SQLite to incremental auto-vacuum on Windows @chess-oai\n- #67796 Discard superseded partial replies when reconnecting to Cloud @bc-openai\n- #67809 Avoid rel",
   "promoImages": [],
-  "starDelta7d": 901,
-  "releaseDownloads": 539462,
-  "trendingScore": 2772.23,
+  "starDelta7d": 784,
+  "releaseDownloads": 790299,
+  "trendingScore": 2422.06,
   "starsHistory": [
-    {
-      "date": "2026-12-13",
-      "stars": 138213
-    },
     {
       "date": "2026-12-14",
       "stars": 138465
@@ -56,10 +52,14 @@
     {
       "date": "2026-12-19",
       "stars": 139114
+    },
+    {
+      "date": "2026-12-20",
+      "stars": 139249
     }
   ],
-  "forks": 22008,
+  "forks": 22035,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 31679
+  "openIssues": 30341
 }

@@ -17,7 +17,7 @@
   "featured": false,
   "verifiedOwner": false,
   "stars": 36698,
-  "pushedAt": "2026-12-09T10:05:43Z",
+  "pushedAt": "2026-12-19T17:44:05Z",
   "topics": [
     "agent",
     "ai",
@@ -31,14 +31,10 @@
   "sha256": "8438b95a0e2c532e8d2b3fb11345382f67377625f493d3243ee6b11a04056c35",
   "releaseNotes": "Pre-release of the Continue VS Code extension (final-release cleanup).",
   "promoImages": [],
-  "starDelta7d": 31,
-  "releaseDownloads": 8012,
-  "trendingScore": 138.78,
+  "starDelta7d": 21,
+  "releaseDownloads": 8048,
+  "trendingScore": 120.79,
   "starsHistory": [
-    {
-      "date": "2026-12-13",
-      "stars": 36667
-    },
     {
       "date": "2026-12-14",
       "stars": 36677
@@ -62,10 +58,14 @@
     {
       "date": "2026-12-19",
       "stars": 36698
+    },
+    {
+      "date": "2026-12-20",
+      "stars": 36698
     }
   ],
-  "forks": 5645,
+  "forks": 5648,
   "language": "TypeScript",
   "license": "Apache-2.0",
-  "openIssues": 878
+  "openIssues": 889
 }

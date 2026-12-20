@@ -6,7 +6,15 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 19 Dec 2026 07:56:51 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 08:12:45 GMT</lastBuildDate>
+    <item>
+      <title>desktop (1.27.1b)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</guid>
+      <pubDate>Sun, 20 Dec 2026 08:12:45 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Welcome to a calmer internet | Repo: zen-browser/desktop | Version: 1.27.1b | Asset: zen.installer-arm64.exe</description>
+    </item>
     <item>
       <title>langchain (langchain-fireworks==1.8.2)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</link>
@@ -22,14 +30,6 @@
       <pubDate>Sat, 19 Dec 2026 07:56:51 GMT</pubDate>
       <category>android-apk</category>
       <description>High performance self-hosted photo and video management solution. | Repo: immich-app/immich | Version: v4.0.0 | Asset: app-x86_64-release.apk</description>
-    </item>
-    <item>
-      <title>desktop (1.27b)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</guid>
-      <pubDate>Sat, 19 Dec 2026 07:56:51 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Welcome to a calmer internet | Repo: zen-browser/desktop | Version: 1.27b | Asset: zen.installer-arm64.exe</description>
     </item>
     <item>
       <title>graphify (v0.9.131)</title>

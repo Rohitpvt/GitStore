@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/8456633?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 84521,
-  "pushedAt": "2026-12-18T19:37:17Z",
+  "stars": 84544,
+  "pushedAt": "2026-12-19T14:15:18Z",
   "topics": [
     "cli",
     "git",
@@ -29,14 +29,10 @@
   "sha256": "e6f8bd3a97c3d981ca9768da5729702e975397571482706d37a67263c9df182e",
   "releaseNotes": "<!-- Release notes generated using configuration in .github/release.yml at v0.66.3 -->\n\n## What's Changed\n### Fixes 🔧\n* Fix removing a submodule in a linked worktree breaking the submodule in the main worktree by @stefanhaller in https://github.com/jesseduffield/lazygit/pull/6186\n* Ignore submodules whose name or path in .gitmodules leads outside the repository by @stefanhaller in https://github.com/jesseduffield/lazygit/pull/6187\n\n\n**Full Changelog**: https://github.com/jesseduffield/lazygit/compare/v0.66.2...v0.66.3",
   "promoImages": [],
-  "starDelta7d": 36,
-  "releaseDownloads": 582717,
-  "trendingScore": 176.54,
+  "starDelta7d": 40,
+  "releaseDownloads": 591960,
+  "trendingScore": 188.57,
   "starsHistory": [
-    {
-      "date": "2026-12-13",
-      "stars": 84485
-    },
     {
       "date": "2026-12-14",
       "stars": 84504
@@ -60,10 +56,14 @@
     {
       "date": "2026-12-19",
       "stars": 84521
+    },
+    {
+      "date": "2026-12-20",
+      "stars": 84544
     }
   ],
-  "forks": 3262,
+  "forks": 3261,
   "language": "Go",
   "license": "MIT",
-  "openIssues": 1062
+  "openIssues": 1064
 }
