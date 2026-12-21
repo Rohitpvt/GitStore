@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/258253854?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 90433,
+  "stars": 90559,
   "pushedAt": "2026-12-18T16:20:16Z",
   "topics": [
     "agentic-coding",
@@ -34,14 +34,10 @@
   "sha256": "7ce378f64836a3f630f062d287c2618f7fdebc9607ae7dc06f786fbf23e9ab49",
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 576,
-  "releaseDownloads": 111969,
-  "trendingScore": 1793.07,
+  "starDelta7d": 560,
+  "releaseDownloads": 138570,
+  "trendingScore": 1745.54,
   "starsHistory": [
-    {
-      "date": "2026-12-14",
-      "stars": 89857
-    },
     {
       "date": "2026-12-15",
       "stars": 89999
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-20",
       "stars": 90433
+    },
+    {
+      "date": "2026-12-21",
+      "stars": 90559
     }
   ],
-  "forks": 5890,
+  "forks": 5896,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 1784
+  "openIssues": 1780
 }

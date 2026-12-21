@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 209996,
+  "stars": 210363,
   "pushedAt": "2026-12-17T21:38:31Z",
   "topics": [
     "agent-skills"
@@ -29,14 +29,10 @@
   "promoImages": [
     "https://skills.sh/b/anthropics/skills"
   ],
-  "starDelta7d": 1996,
+  "starDelta7d": 1970,
   "releaseDownloads": 0,
-  "trendingScore": 6029.29,
+  "trendingScore": 5951.29,
   "starsHistory": [
-    {
-      "date": "2026-12-14",
-      "stars": 208000
-    },
     {
       "date": "2026-12-15",
       "stars": 208393
@@ -60,10 +56,14 @@
     {
       "date": "2026-12-20",
       "stars": 209996
+    },
+    {
+      "date": "2026-12-21",
+      "stars": 210363
     }
   ],
-  "forks": 24567,
+  "forks": 24621,
   "language": "Python",
   "license": "NONE",
-  "openIssues": 1641
+  "openIssues": 1644
 }

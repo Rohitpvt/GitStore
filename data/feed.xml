@@ -6,7 +6,31 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 08:12:45 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 08:57:00 GMT</lastBuildDate>
+    <item>
+      <title>langchain (langchain==1.7.1)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</guid>
+      <pubDate>Mon, 21 Dec 2026 08:57:00 GMT</pubDate>
+      <category>agent-skill</category>
+      <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain==1.7.1 | Asset: langchain-1.7.1.tar.gz</description>
+    </item>
+    <item>
+      <title>codex (rust-v0.180.0-alpha.15)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
+      <pubDate>Mon, 21 Dec 2026 08:57:00 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.180.0-alpha.15 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
+    </item>
+    <item>
+      <title>graphify (v0.9.132)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</guid>
+      <pubDate>Mon, 21 Dec 2026 08:57:00 GMT</pubDate>
+      <category>plugin</category>
+      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.132 | Asset: graphify-self-graph.tar.gz</description>
+    </item>
     <item>
       <title>desktop (1.27.1b)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</link>
@@ -16,28 +40,12 @@
       <description>Welcome to a calmer internet | Repo: zen-browser/desktop | Version: 1.27.1b | Asset: zen.installer-arm64.exe</description>
     </item>
     <item>
-      <title>langchain (langchain-fireworks==1.8.2)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</guid>
-      <pubDate>Sat, 19 Dec 2026 07:56:51 GMT</pubDate>
-      <category>agent-skill</category>
-      <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain-fireworks==1.8.2 | Asset: langchain_fireworks-1.8.2.tar.gz</description>
-    </item>
-    <item>
       <title>immich (v4.0.0)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</guid>
       <pubDate>Sat, 19 Dec 2026 07:56:51 GMT</pubDate>
       <category>android-apk</category>
       <description>High performance self-hosted photo and video management solution. | Repo: immich-app/immich | Version: v4.0.0 | Asset: app-x86_64-release.apk</description>
-    </item>
-    <item>
-      <title>graphify (v0.9.131)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</guid>
-      <pubDate>Sat, 19 Dec 2026 07:56:51 GMT</pubDate>
-      <category>plugin</category>
-      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.131 | Asset: graphify-self-graph.tar.gz</description>
     </item>
     <item>
       <title>context7 (mcpb-v4.9.15)</title>
@@ -62,14 +70,6 @@
       <pubDate>Fri, 18 Dec 2026 08:18:33 GMT</pubDate>
       <category>desktop-app</category>
       <description>An extremely fast Python package and project manager, written in Rust. | Repo: astral-sh/uv | Version: 0.14.0 | Asset: uv-aarch64-pc-windows-msvc.zip</description>
-    </item>
-    <item>
-      <title>codex (rust-v0.179.0)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
-      <pubDate>Fri, 18 Dec 2026 08:18:33 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.179.0 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
     </item>
     <item>
       <title>gemini-cli (v0.74.1)</title>

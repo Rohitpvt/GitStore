@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/TeamNewPipe?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 41510,
+  "stars": 41535,
   "pushedAt": "2026-12-19T17:42:18Z",
   "topics": [
     "4k",
@@ -34,14 +34,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 99,
+  "starDelta7d": 91,
   "releaseDownloads": 0,
-  "trendingScore": 335.47,
+  "trendingScore": 311.47,
   "starsHistory": [
-    {
-      "date": "2026-12-14",
-      "stars": 41411
-    },
     {
       "date": "2026-12-15",
       "stars": 41444
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-20",
       "stars": 41510
+    },
+    {
+      "date": "2026-12-21",
+      "stars": 41535
     }
   ],
-  "forks": 4128,
+  "forks": 4133,
   "language": "Java",
   "license": "GPL-3.0",
-  "openIssues": 1449
+  "openIssues": 1451
 }

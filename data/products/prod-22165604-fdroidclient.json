@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/f-droid?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 3409,
+  "stars": 3410,
   "pushedAt": "2026-12-16T15:56:43Z",
   "topics": [
     "android",
@@ -32,14 +32,10 @@
   "promoImages": [
     "https://hosted.weblate.org/widgets/f-droid/-/f-droid/multi-auto.svg"
   ],
-  "starDelta7d": 21,
+  "starDelta7d": 17,
   "releaseDownloads": 0,
-  "trendingScore": 97.13,
+  "trendingScore": 85.13,
   "starsHistory": [
-    {
-      "date": "2026-12-14",
-      "stars": 3388
-    },
     {
       "date": "2026-12-15",
       "stars": 3393
@@ -63,15 +59,19 @@
     {
       "date": "2026-12-20",
       "stars": 3409
+    },
+    {
+      "date": "2026-12-21",
+      "stars": 3410
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-20T08:13:11.243Z",
+    "checkedAt": "2026-12-21T08:57:28.554Z",
     "error": ""
   },
-  "forks": 256,
+  "forks": 257,
   "language": "Kotlin",
   "license": "GPL-3.0",
   "openIssues": 1
