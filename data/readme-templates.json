@@ -86,42 +86,6 @@
       "desc": "Spotlights your published GitStore releases with Verified SVG badges."
     },
     {
-      "id": "bento-showcase",
-      "name": "Bento Grid",
-      "mode": "both",
-      "featured": false,
-      "animated": false,
-      "tags": ["Creative", "MIT"],
-      "source": "MIT Open Source",
-      "author": "@GitStore-OSS",
-      "preview": "./assets/readme-banners/obsidian-showcase.svg",
-      "desc": "Two-column HTML table bento layout for repos, stack & highlights."
-    },
-    {
-      "id": "minimal-terminal",
-      "name": "Minimal Terminal",
-      "mode": "both",
-      "featured": false,
-      "animated": false,
-      "tags": ["Minimal", "MIT"],
-      "source": "MIT Open Source",
-      "author": "@GitStore-OSS",
-      "preview": "./assets/readme-banners/matrix-commit-grid.svg",
-      "desc": "Clean bash CLI session aesthetic with zero visual noise."
-    },
-    {
-      "id": "recruiter-clean",
-      "name": "Recruiter Clean",
-      "mode": "profile",
-      "featured": false,
-      "animated": false,
-      "tags": ["Hiring", "MIT"],
-      "source": "MIT Open Source",
-      "author": "@GitStore-OSS",
-      "preview": "./assets/readme-banners/ascii-portrait.svg",
-      "desc": "Hiring-ready summary, skills matrix, top repos & contact links."
-    },
-    {
       "id": "oss-maintainer",
       "name": "OSS Maintainer",
       "mode": "project",
@@ -291,18 +255,6 @@
       "desc": "CLI command headings (~ $ whoami) with ASCII block-bar language charts."
     },
     {
-      "id": "founder-indie",
-      "name": "Founder & Indie",
-      "mode": "profile",
-      "featured": false,
-      "animated": false,
-      "tags": ["Creative"],
-      "source": "GitStore Original",
-      "author": "@Rohitpvt",
-      "preview": "./assets/readme-banners/contribution-skyline.svg",
-      "desc": "Building-in-public narrative with momentum KPIs, products & proof."
-    },
-    {
       "id": "devops-pipeline",
       "name": "DevOps Pipeline",
       "mode": "profile",
@@ -313,30 +265,6 @@
       "author": "@Rohitpvt",
       "preview": "./assets/readme-banners/blueprint-cad.svg",
       "desc": "Reliable systems profile with env-var config block & shipped infrastructure."
-    },
-    {
-      "id": "backend-systems",
-      "name": "Backend Systems",
-      "mode": "profile",
-      "featured": false,
-      "animated": false,
-      "tags": ["Technical"],
-      "source": "GitStore Original",
-      "author": "@Rohitpvt",
-      "preview": "./assets/readme-banners/matrix-commit-grid.svg",
-      "desc": "Runtime config, toolbox CLI prompt, system signals & reliable services."
-    },
-    {
-      "id": "frontend-craft",
-      "name": "Frontend Craft",
-      "mode": "profile",
-      "featured": false,
-      "animated": false,
-      "tags": ["Creative", "Technical"],
-      "source": "GitStore Original",
-      "author": "@Rohitpvt",
-      "preview": "./assets/readme-banners/pixel-dev-room.svg",
-      "desc": "Interface craft spotlight with 2-column case studies & colorful toolkit."
     },
     {
       "id": "data-lab",

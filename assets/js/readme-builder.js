@@ -249,8 +249,8 @@ export function generateReadmeMarkdown(state, activeTemplateObj = null) {
 
   const { mode, templateId, data, custom, blocks } = state;
   const activeBlocks = (blocks || []).filter((b) => b.enabled);
-  const isCentered = ["obsidian-showcase", "contribution-skyline", "pixel-dev-room", "signal-pulse", "gitstore-creator", "bento-showcase", "launch-spotlight", "code-pet", "aquarium-tank", "commit-metro", "project-map", "everything-hub", "resume-readme"].includes(templateId);
-  const isTerminal = templateId === "minimal-terminal" || templateId === "matrix-commit-grid";
+  const isCentered = ["obsidian-showcase", "contribution-skyline", "pixel-dev-room", "signal-pulse", "gitstore-creator", "launch-spotlight", "code-pet", "aquarium-tank", "commit-metro", "project-map", "everything-hub", "resume-readme"].includes(templateId);
+  const isTerminal = templateId === "matrix-commit-grid";
   const siteBase = "https://rohitpvt.github.io/GitStore";
   const sections = [];
 
@@ -320,32 +320,9 @@ export function generateReadmeMarkdown(state, activeTemplateObj = null) {
       return `### \`~ $ whoami\`\n\n\`\`\`text\nNAME     ${name} (@${username})\nROLE     ${role}\nBIO      ${bio}\n\`\`\`\n\n### \`~ $ ls projects --sort=stars\`\n\n| Repository | Description | Stars |\n| :--- | :--- | :---: |\n${projRows}\n\n### \`~ $ cat stack.txt\`\n\n\`\`\`text\n${bars}\n\`\`\`\n\n### \`~ $ stats\`\n\n\`\`\`text\nREPOS: ${data.publicRepos}   STARS: ${data.totalStars}   FOLLOWERS: ${data.followers}\n\`\`\`\n\n### \`~ $ contact\`\n\n[GitHub](https://github.com/${username}) · [GitStore](${siteBase}/developer.html?u=${encodeURIComponent(username)})`;
     }
 
-    if (templateId === "founder-indie") {
-      const cells = repos.slice(0, 4).map((r) =>
-        `    <td width="50%"><strong><a href="${r.url}">${r.name}</a></strong><br/><sub>${r.description}</sub><br/><code>${r.language} · ★ ${r.stars}</code></td>`
-      );
-      const rows = [];
-      for (let i = 0; i < cells.length; i += 2) {
-        rows.push(`  <tr>\n${cells[i]}\n${cells[i + 1] || "    <td></td>"}\n  </tr>`);
-      }
-      return `## Building in public\n\n# ${name}\n> ${role}\n\n## The current loop\n\n> ${bio}\n\n## Products and proof\n\n<table>\n${rows.join("\n")}\n</table>\n\n## Momentum\n\n| Public Repos | Total Stars | Followers |\n| :---: | :---: | :---: |\n| **${data.publicRepos}** | **${data.totalStars}** | **${data.followers}** |\n\n## Start a conversation\n\n[GitHub](https://github.com/${username}) · [GitStore Shelf](${siteBase}/developer.html?u=${encodeURIComponent(username)})`;
-    }
-
-    if (templateId === "devops-pipeline" || templateId === "backend-systems") {
-      const heading = templateId === "devops-pipeline" ? "## Delivery pipeline" : "## Systems profile";
+    if (templateId === "devops-pipeline") {
       const repoBullets = repos.map((r) => `- **[${r.name}](${r.url})** — \`${r.language}\` · ★ ${r.stars} — ${r.description}`).join("\n");
-      return `${heading}\n\n# ${name} (\`@${username}\`)\n\n\`\`\`ini\nROLE=${role}\nPRIMARY_STACK=${langs.slice(0, 3).join(", ")}\nREPOS=${data.publicRepos}\nSTARS=${data.totalStars}\n\`\`\`\n\n> ${bio}\n\n## System signals\n\n| Repositories | Stars | Followers |\n| :---: | :---: | :---: |\n| **${data.publicRepos}** | **${data.totalStars}** | **${data.followers}** |\n\n## Shipped infrastructure & services\n\n${repoBullets}\n\n## Platform toolkit\n\n${renderTechBadgesMarkdown(stack)}`;
-    }
-
-    if (templateId === "frontend-craft") {
-      const cells = repos.slice(0, 4).map((r) =>
-        `    <td width="50%"><strong><a href="${r.url}">${r.name}</a></strong><br/><sub>${r.description}</sub><br/><code>${r.language} · ★ ${r.stars}</code></td>`
-      );
-      const rows = [];
-      for (let i = 0; i < cells.length; i += 2) {
-        rows.push(`  <tr>\n${cells[i]}\n${cells[i + 1] || "    <td></td>"}\n  </tr>`);
-      }
-      return `<p align="center">\n  <img src="${siteBase}/assets/readme-banners/pixel-dev-room.svg" alt="${name} Banner" width="100%" />\n</p>\n\n## Interface engineer\n\n**${name}** — *${role}*\n\n> ${bio}\n\n## Selected interfaces\n\n<table>\n${rows.join("\n")}\n</table>\n\n## Frontend toolkit\n\n${renderTechBadgesMarkdown(stack)}`;
+      return `## Delivery pipeline\n\n# ${name} (\`@${username}\`)\n\n\`\`\`ini\nROLE=${role}\nPRIMARY_STACK=${langs.slice(0, 3).join(", ")}\nREPOS=${data.publicRepos}\nSTARS=${data.totalStars}\n\`\`\`\n\n> ${bio}\n\n## System signals\n\n| Repositories | Stars | Followers |\n| :---: | :---: | :---: |\n| **${data.publicRepos}** | **${data.totalStars}** | **${data.followers}** |\n\n## Shipped infrastructure & services\n\n${repoBullets}\n\n## Platform toolkit\n\n${renderTechBadgesMarkdown(stack)}`;
     }
 
     if (templateId === "data-lab") {
@@ -433,7 +410,7 @@ Explore my open-source releases and tools on **[GitStore](${siteBase}/developer.
       if (blk.id === "projects") {
         const repos = data.repos || [];
         if (repos.length > 0) {
-          if (["bento-showcase", "obsidian-showcase", "code-pet", "aquarium-tank", "commit-metro", "project-map", "blueprint-cad"].includes(templateId)) {
+          if (["obsidian-showcase", "code-pet", "aquarium-tank", "commit-metro", "project-map", "blueprint-cad"].includes(templateId)) {
             const prefix = templateId === "code-pet" ? "TOY" : templateId === "aquarium-tank" ? "SPECIMEN" : templateId === "commit-metro" ? "STATION" : templateId === "blueprint-cad" ? "DWG" : "REPO";
             const cells = repos.slice(0, 4).map((r, idx) =>
               `    <td width="50%"><sub>${prefix} 0${idx + 1}</sub><br /><strong><a href="${r.url}">${r.name}</a></strong><br /><sub>${r.description}</sub><br /><code>${r.language} · ★ ${r.stars}</code></td>`
