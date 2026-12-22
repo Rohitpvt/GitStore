@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Constellation Project Map Banner">
+  <rect width="800" height="450" rx="18" fill="#0d1117"/>
+  <!-- Faint Grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/><line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  <!-- Constellation Edges -->
+  <g stroke="#38bdf8" stroke-width="1.8" opacity="0.45">
+    <line x1="400" y1="225" x2="210" y2="135"/>
+    <line x1="400" y1="225" x2="595" y2="130"/>
+    <line x1="400" y1="225" x2="230" y2="335"/>
+    <line x1="400" y1="225" x2="610" y2="320"/>
+    <line x1="210" y1="135" x2="595" y2="130"/>
+    <line x1="230" y1="335" x2="610" y2="320"/>
+  </g>
+  <!-- Nodes -->
+  <circle cx="210" cy="135" r="32" fill="#0f172a" stroke="#3b82f6" stroke-width="3"/>
+  <text x="210" y="140" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="15" font-weight="700">TS</text>
+  <circle cx="595" cy="130" r="28" fill="#0f172a" stroke="#eab308" stroke-width="3"/>
+  <text x="595" y="135" text-anchor="middle" fill="#fde047" font-family="ui-monospace, monospace" font-size="15" font-weight="700">JS</text>
+  <circle cx="230" cy="335" r="26" fill="#0f172a" stroke="#10b981" stroke-width="3"/>
+  <text x="230" y="340" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="15" font-weight="700">PY</text>
+  <circle cx="610" cy="320" r="24" fill="#0f172a" stroke="#a855f7" stroke-width="3"/>
+  <text x="610" y="325" text-anchor="middle" fill="#d8b4fe" font-family="ui-monospace, monospace" font-size="14" font-weight="700">MD</text>
+
+  <!-- Center Compass Node -->
+  <circle cx="400" cy="225" r="46" fill="#111827" stroke="#f97316" stroke-width="3.5"/>
+  <text x="400" y="170" text-anchor="middle" fill="#fb923c" font-family="ui-monospace, monospace" font-size="12" font-weight="700">▲ N</text>
+  <text x="400" y="230" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="15" font-weight="800">ATLAS</text>
+
+  <text x="36" y="48" fill="#f5efe6" font-family="ui-monospace, monospace" font-size="14" font-weight="700" letter-spacing="2">◆ THE CARTOGRAPHER // REPO CONSTELLATION</text>
+</svg>

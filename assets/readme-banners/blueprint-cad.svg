@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Blueprint CAD Engineering Banner">
+  <rect width="800" height="450" rx="14" fill="#05162b"/>
+  <!-- Fine CAD Grid -->
+  <g stroke="#0e3a66" stroke-width="1">
+    <line x1="0" y1="50" x2="800" y2="50"/><line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="150" x2="800" y2="150"/><line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="250" x2="800" y2="250"/><line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="350" x2="800" y2="350"/><line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="100" y1="0" x2="100" y2="450"/><line x1="200" y1="0" x2="200" y2="450"/>
+    <line x1="300" y1="0" x2="300" y2="450"/><line x1="400" y1="0" x2="400" y2="450"/>
+    <line x1="500" y1="0" x2="500" y2="450"/><line x1="600" y1="0" x2="600" y2="450"/>
+    <line x1="700" y1="0" x2="700" y2="450"/>
+  </g>
+  <!-- Outer Title Block -->
+  <rect x="28" y="28" width="744" height="394" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="28" y="346" width="744" height="76" fill="#071e38" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="230" y1="346" x2="230" y2="422" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="440" y1="346" x2="440" y2="422" stroke="#38bdf8" stroke-width="1.5"/>
+  <line x1="610" y1="346" x2="610" y2="422" stroke="#38bdf8" stroke-width="1.5"/>
+
+  <!-- Crosshairs -->
+  <text x="44" y="54" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="13">DWG NO. GH-BLUEPRINT · REV 2026 · SCALE 1:1</text>
+  <text x="48" y="138" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="36" font-weight="800">ENGINEERING SPEC</text>
+  <text x="48" y="176" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="16">SEC. A-A // ARCHITECTURE &amp; SYSTEMS BLUEPRINT</text>
+  <rect x="48" y="210" width="440" height="58" fill="rgba(14, 165, 233, 0.08)" stroke="#38bdf8" stroke-dasharray="6 4"/>
+  <text x="66" y="244" fill="#bae6fd" font-family="ui-monospace, monospace" font-size="14">NOTE 01: MODULAR ARCHITECTURE · ZERO BLOAT</text>
+
+  <!-- Schematic Isometric Target -->
+  <g transform="translate(630, 185)">
+    <circle cx="0" cy="0" r="78" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 5"/>
+    <circle cx="0" cy="0" r="50" fill="none" stroke="#7dd3fc" stroke-width="1.5"/>
+    <line x1="-90" y1="0" x2="90" y2="0" stroke="#38bdf8" stroke-width="1"/>
+    <line x1="0" y1="-90" x2="0" y2="90" stroke="#38bdf8" stroke-width="1"/>
+    <text x="0" y="102" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="12">FIG 1.0 · ISO CORE</text>
+  </g>
+
+  <!-- Title Block Columns -->
+  <text x="44" y="372" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">AUTHOR</text>
+  <text x="44" y="398" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="15" font-weight="700">SYSTEMS DEV</text>
+  <text x="246" y="372" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">SHEET</text>
+  <text x="246" y="398" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="15" font-weight="700">01 OF 04</text>
+  <text x="456" y="372" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">STATUS</text>
+  <text x="456" y="398" fill="#34d399" font-family="ui-monospace, monospace" font-size="15" font-weight="700">APPROVED</text>
+  <text x="626" y="372" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">BUILD</text>
+  <text x="626" y="398" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="15" font-weight="700">PRODUCTION</text>
+</svg>

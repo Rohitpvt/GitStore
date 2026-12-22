@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Commit Metro Transit Map Banner">
+  <rect width="800" height="450" rx="18" fill="#0b0f14"/>
+  <rect x="24" y="24" width="752" height="402" rx="14" fill="#11161d" stroke="#1e293b" stroke-width="2"/>
+  <text x="48" y="64" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="800">Commit Metro</text>
+  <text x="48" y="88" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13">Every line is a language, every stop is a shipped repository</text>
+
+  <!-- Metro Lines -->
+  <!-- Line 1: Blue (TypeScript) -->
+  <path d="M80 235 L320 235 L400 235 L540 135 L720 135" fill="none" stroke="#3b82f6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Line 2: Yellow (JavaScript) -->
+  <path d="M100 140 L260 140 L400 235 L560 325 L720 325" fill="none" stroke="#eab308" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Line 3: Emerald (Python/AI) -->
+  <path d="M120 340 L280 340 L400 235 L680 235" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stations -->
+  <circle cx="150" cy="235" r="9" fill="#0b0f14" stroke="#3b82f6" stroke-width="4"/>
+  <text x="150" y="264" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="12">web-ui</text>
+
+  <circle cx="220" cy="140" r="9" fill="#0b0f14" stroke="#eab308" stroke-width="4"/>
+  <text x="220" y="122" text-anchor="middle" fill="#fde047" font-family="ui-monospace, monospace" font-size="12">cli-tools</text>
+
+  <circle cx="240" cy="340" r="9" fill="#0b0f14" stroke="#10b981" stroke-width="4"/>
+  <text x="240" y="368" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="12">ai-agent</text>
+
+  <circle cx="590" cy="135" r="9" fill="#0b0f14" stroke="#3b82f6" stroke-width="4"/>
+  <text x="590" y="117" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="12">api-core</text>
+
+  <circle cx="580" cy="235" r="9" fill="#0b0f14" stroke="#10b981" stroke-width="4"/>
+  <text x="580" y="264" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="12">ml-ops</text>
+
+  <circle cx="620" cy="325" r="9" fill="#0b0f14" stroke="#eab308" stroke-width="4"/>
+  <text x="620" y="354" text-anchor="middle" fill="#fde047" font-family="ui-monospace, monospace" font-size="12">sdk-js</text>
+
+  <!-- Central Interchange -->
+  <circle cx="400" cy="235" r="32" fill="#0f172a" stroke="#f8fafc" stroke-width="5"/>
+  <text x="400" y="241" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="14" font-weight="800">HUB</text>
+
+  <!-- Legend -->
+  <rect x="48" y="382" width="14" height="14" rx="3" fill="#3b82f6"/>
+  <text x="70" y="394" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="12">LINE 1 · TS</text>
+  <rect x="180" y="382" width="14" height="14" rx="3" fill="#eab308"/>
+  <text x="202" y="394" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="12">LINE 2 · JS</text>
+  <rect x="312" y="382" width="14" height="14" rx="3" fill="#10b981"/>
+  <text x="334" y="394" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="12">LINE 3 · PY</text>
+</svg>

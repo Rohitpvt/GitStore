@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Aquarium Tank Animated Banner">
+  <defs>
+    <linearGradient id="water" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06192e"/>
+      <stop offset="65%" stop-color="#0a3358"/>
+      <stop offset="100%" stop-color="#0d4a75"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c6848"/>
+      <stop offset="100%" stop-color="#4e402a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" rx="18" fill="url(#water)"/>
+  <!-- Light rays -->
+  <polygon points="150,0 240,0 320,380 180,380" fill="#38bdf8" opacity="0.06"/>
+  <polygon points="440,0 560,0 640,380 480,380" fill="#67e8f9" opacity="0.05"/>
+
+  <!-- Seabed -->
+  <path d="M0 385 Q200 365 400 385 T800 380 L800 450 L0 450 Z" fill="url(#sand)"/>
+
+  <!-- Seaweed -->
+  <path d="M85 400 Q70 350 92 310 Q110 270 88 235" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round"/>
+  <path d="M112 405 Q128 360 108 325 Q95 295 115 265" fill="none" stroke="#059669" stroke-width="8" stroke-linecap="round"/>
+  <path d="M695 400 Q715 350 690 305 Q672 265 696 225" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Rising Bubbles -->
+  <circle cx="195" cy="290" r="6" fill="none" stroke="#bae6fd" stroke-width="2" opacity="0.7">
+    <animate attributeName="cy" values="330;80" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="520" cy="240" r="8" fill="none" stroke="#bae6fd" stroke-width="2" opacity="0.6">
+    <animate attributeName="cy" values="350;60" dur="5.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="620" cy="310" r="5" fill="none" stroke="#bae6fd" stroke-width="2" opacity="0.7">
+    <animate attributeName="cy" values="360;110" dur="3.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Fish 1 (Large TS Blue) -->
+  <g transform="translate(210, 155)">
+    <animateTransform attributeName="transform" type="translate" values="210,155; 235,148; 210,155" dur="4.5s" repeatCount="indefinite"/>
+    <polygon points="0,30 -28,10 -28,50" fill="#2563eb"/>
+    <ellipse cx="45" cy="30" rx="52" ry="28" fill="#3b82f6"/>
+    <circle cx="76" cy="23" r="5" fill="#0f172a"/>
+    <circle cx="78" cy="21" r="2" fill="#ffffff"/>
+    <text x="42" y="35" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, monospace" font-size="13" font-weight="700">CORE_APP</text>
+  </g>
+
+  <!-- Fish 2 (Gold JS) -->
+  <g transform="translate(470, 235)">
+    <animateTransform attributeName="transform" type="translate" values="470,235; 445,242; 470,235" dur="3.8s" repeatCount="indefinite"/>
+    <polygon points="75,24 98,8 98,40" fill="#d97706"/>
+    <ellipse cx="36" cy="24" rx="42" ry="22" fill="#f59e0b"/>
+    <circle cx="14" cy="19" r="4" fill="#0f172a"/>
+    <text x="38" y="29" text-anchor="middle" fill="#1e293b" font-family="ui-monospace, monospace" font-size="12" font-weight="700">CLI_KIT</text>
+  </g>
+
+  <!-- Fish 3 (Emerald) -->
+  <g transform="translate(290, 285)">
+    <polygon points="0,18 -20,5 -20,31" fill="#059669"/>
+    <ellipse cx="32" cy="18" rx="34" ry="17" fill="#10b981"/>
+    <circle cx="52" cy="14" r="3.5" fill="#0f172a"/>
+  </g>
+
+  <text x="40" y="54" fill="#bae6fd" font-family="ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="2">LIVING_AQUARIUM // REPOS_SIZED_BY_STARS</text>
+  <rect x="610" y="34" width="150" height="28" rx="14" fill="rgba(6, 25, 46, 0.75)" stroke="#38bdf8"/>
+  <text x="685" y="52" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="12" font-weight="700">TANK HEALTH: 100%</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Resume Wave Banner">
+  <defs>
+    <linearGradient id="resGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="55%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" rx="18" fill="#0f0c24"/>
+  <path d="M0 0 L800 0 L800 265 Q600 340 400 280 T0 295 Z" fill="url(#resGrad)"/>
+  <text x="400" y="135" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="800">DEVELOPER RÉSUMÉ</text>
+  <text x="400" y="176" text-anchor="middle" fill="#ddd6fe" font-family="ui-monospace, monospace" font-size="16">EXPERIENCE · FEATURED PROJECTS · SKILLS · CERTIFICATIONS</text>
+  <rect x="200" y="345" width="120" height="32" rx="8" fill="#2e1065" stroke="#a78bfa"/>
+  <text x="260" y="366" text-anchor="middle" fill="#e9d5ff" font-family="ui-monospace, monospace" font-size="13" font-weight="700">OPEN TO WORK</text>
+  <rect x="340" y="345" width="120" height="32" rx="8" fill="#2e1065" stroke="#a78bfa"/>
+  <text x="400" y="366" text-anchor="middle" fill="#e9d5ff" font-family="ui-monospace, monospace" font-size="13" font-weight="700">PORTFOLIO</text>
+  <rect x="480" y="345" width="120" height="32" rx="8" fill="#2e1065" stroke="#a78bfa"/>
+  <text x="540" y="366" text-anchor="middle" fill="#e9d5ff" font-family="ui-monospace, monospace" font-size="13" font-weight="700">METRICS</text>
+</svg>
