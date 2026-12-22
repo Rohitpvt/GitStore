@@ -517,6 +517,126 @@ ${bio}
   return `# ${name} (\`@${username}\`)\n\n**${role}**\n\n${bio}`;
 }
 
+function renderThemedStats(templateId, theme, data) {
+  const langs = (data.languages || []).slice(0, 3).join(" · ") || "Polyglot";
+  const [c1, c2, c3] = theme?.colors || ["00ff66", "05d9e8", "ff2a6d"];
+  const h = theme?.headings?.stats || "📊 GitHub Snapshot";
+
+  if (templateId === "industrial-synth") {
+    return `## ${h}\n\n\`\`\`ini\n[CH.01_REPOS]     = ${data.publicRepos}\n[CH.02_STARS]     = ${data.totalStars}\n[CH.03_FOLLOWERS] = ${data.followers}\n[CH.04_OSC_WAVE]  = ${langs}\n\`\`\``;
+  }
+  if (templateId === "solder-mask-pcb") {
+    return `## ${h}\n\n\`\`\`text\nPIN_01 [VCC] : ${String(data.publicRepos).padEnd(4)} REPOS   |   PIN_02 [CLK] : ${String(data.totalStars).padEnd(4)} STARS\nPIN_03 [BUS] : ${String(data.followers).padEnd(4)} ALLY    |   PIN_04 [IO]  : ${langs}\n\`\`\``;
+  }
+  if (templateId === "ops-console") {
+    return `## ${h}\n\n\`\`\`text\n● REPOSITORIES    [OPERATIONAL]   ${data.publicRepos} active services\n● STAR_VELOCITY   [OPERATIONAL]   ${data.totalStars} total stars\n● COMMUNITY_SLAs  [OPERATIONAL]   ${data.followers} subscribers\n● RUNTIME_STACK   [OPERATIONAL]   ${langs}\n\`\`\``;
+  }
+  if (templateId === "stock-ticker") {
+    return `## ${h}\n\n\`\`\`text\n$INDEX: @${(data.username || "DEV").toUpperCase()}  |  SHARES (REPOS): ${data.publicRepos}  |  VALUATION (STARS): ${data.totalStars}  |  HOLDERS: ${data.followers}  ▲ BULLISH\n\`\`\``;
+  }
+  if (templateId === "mixtape-cassette") {
+    return `## ${h}\n\n\`\`\`text\nSIDE_A: ${data.publicRepos} TRACKS   ·   PLAYS: ${data.totalStars} ★   ·   LISTENERS: ${data.followers}   ·   EQ: ▂▃▅▆█▆▅▃▂\n\`\`\``;
+  }
+  if (templateId === "pixel-rpg-hud" || templateId === "signal-run") {
+    return `## ${h}\n\n\`\`\`text\nHP  [██████████] 100%   |   QUESTS (REPOS): ${data.publicRepos}\nXP  [████████░░] ${data.totalStars} ★   |   PARTY (FOLLOWERS): ${data.followers}\nCLASS_SKILLS: ${langs}\n\`\`\``;
+  }
+  if (templateId === "blueprint-cad" || templateId === "commit-metro") {
+    return `## ${h}\n\n\`\`\`text\nSPEC_SHEET // REPOS: ${data.publicRepos}  ·  STARS: ${data.totalStars}  ·  FOLLOWERS: ${data.followers}  ·  LINES: ${langs}\n\`\`\``;
+  }
+  if (["aquarium-tank", "code-pet", "solar-system", "holo-card"].includes(templateId)) {
+    return `## ${h}\n\n<p align="center">\n  <img src="${badgeUrl(`REPOS · ${data.publicRepos}`, c1)}" alt="Repos" />\n  <img src="${badgeUrl(`STARS · ${data.totalStars}`, c2)}" alt="Stars" />\n  <img src="${badgeUrl(`FOLLOWERS · ${data.followers}`, c3)}" alt="Followers" />\n  <img src="${badgeUrl(langs, "1e293b")}" alt="Stack" />\n</p>`;
+  }
+
+  return `## ${h}\n\n| Public Repositories | Followers | Total Stars (Top Repos) | Primary Stack |\n| :---: | :---: | :---: | :---: |\n| **${data.publicRepos}** | **${data.followers}** | **${data.totalStars}** | ${langs} |`;
+}
+
+function renderThemedProjects(templateId, theme, repos) {
+  if (!repos.length) return "";
+  const h = theme?.headings?.projects || "🚀 Featured Repositories";
+  const top = repos.slice(0, 4);
+
+  if (templateId === "mixtape-cassette") {
+    const tracks = top.map((r, i) => `0${i + 1}. **[${r.name}](${r.url})** — *${r.description}* \`[${r.language} · ★ ${r.stars}]\``).join("\n");
+    return `## ${h}\n\n${tracks}`;
+  }
+  if (templateId === "stock-ticker") {
+    const rows = top.map((r) => `| \`$${r.name.toUpperCase()}\` | ${r.description} | \`${r.language}\` | **★ ${r.stars}** ▲ |`).join("\n");
+    return `## ${h}\n\n| Ticker | Asset Description | Sector | Performance |\n| :--- | :--- | :---: | :---: |\n${rows}`;
+  }
+  if (templateId === "ops-console") {
+    const rows = top.map((r) => `| **[${r.name}](${r.url})** | ![OPERATIONAL](https://img.shields.io/badge/STATUS-OPERATIONAL-10b981?style=flat-square) | \`${r.language}\` | ★ ${r.stars} |`).join("\n");
+    return `## ${h}\n\n| Service | Health | Runtime | Stars |\n| :--- | :---: | :---: | :---: |\n${rows}`;
+  }
+  if (templateId === "pixel-rpg-hud" || templateId === "signal-run") {
+    const quests = top.map((r, i) => `- **[QUEST 0${i + 1}: ${r.name}](${r.url})** \`[ACTIVE]\` — ${r.description} *(Reward: ★ ${r.stars} · ${r.language})*`).join("\n");
+    return `## ${h}\n\n${quests}`;
+  }
+  if (templateId === "aquarium-tank") {
+    const fish = top.map((r) => `- 🐠 **[${r.name}](${r.url})** *(Size: ★ ${r.stars} · Species: \`${r.language}\`)* — ${r.description}`).join("\n");
+    return `## ${h}\n\n${fish}`;
+  }
+  if (templateId === "code-pet") {
+    const toys = top.map((r, i) => `- 🐾 **TOY 0${i + 1} · [${r.name}](${r.url})** — ${r.description} \`(${r.language} · ★ ${r.stars})\``).join("\n");
+    return `## ${h}\n\n${toys}`;
+  }
+  if (templateId === "solar-system") {
+    const planets = top.map((r, i) => `- 🪐 **ORBIT 0${i + 1} · [${r.name}](${r.url})** — ${r.description} \`[${r.language} · ★ ${r.stars}]\``).join("\n");
+    return `## ${h}\n\n${planets}`;
+  }
+  if (theme?.prefix) {
+    const cells = top.map((r, idx) =>
+      `    <td width="50%"><sub><code>${theme.prefix} 0${idx + 1}</code></sub><br /><strong><a href="${r.url}">${r.name}</a></strong><br /><sub>${r.description}</sub><br /><code>${r.language} · ★ ${r.stars}</code></td>`
+    );
+    const rows = [];
+    for (let i = 0; i < cells.length; i += 2) {
+      rows.push(`  <tr>\n${cells[i]}\n${cells[i + 1] || "    <td></td>"}\n  </tr>`);
+    }
+    return `## ${h}\n\n<table>\n${rows.join("\n")}\n</table>`;
+  }
+  const lines = repos.map((r) => `- **[${r.name}](${r.url})** (\`${r.language}\` · ★ ${r.stars}) — ${r.description}`).join("\n");
+  return `## ${h}\n\n${lines}`;
+}
+
+function renderThemedSocials(templateId, theme, username, custom, data, siteBase) {
+  const h = theme?.headings?.socials || "📫 Connect";
+  const [c1, c2] = theme?.colors || ["00ff66", "05d9e8"];
+  const ghUrl = `https://github.com/${encodeURIComponent(username)}`;
+  const gsUrl = `${siteBase}/developer.html?u=${encodeURIComponent(username)}`;
+  const webUrl = custom.website || data.blog;
+
+  if (["industrial-synth", "holo-card", "pixel-rpg-hud", "signal-run", "ops-console"].includes(templateId)) {
+    const btns = [
+      `<a href="${ghUrl}"><img src="${badgeUrl("GITHUB", c1, "github", "white")}" alt="GitHub" /></a>`,
+      `<a href="${gsUrl}"><img src="${badgeUrl("GITSTORE", c2)}" alt="GitStore" /></a>`
+    ];
+    if (webUrl) btns.push(`<a href="${webUrl}"><img src="${badgeUrl("WEBSITE", "1e293b")}" alt="Website" /></a>`);
+    if (custom.email) btns.push(`<a href="mailto:${custom.email}"><img src="${badgeUrl("EMAIL", "334155")}" alt="Email" /></a>`);
+    const signOff = templateId === "industrial-synth"
+      ? "<sub><code>128 BPM · END OF SIGNAL CHAIN</code></sub>"
+      : templateId === "ops-console"
+      ? "<sub><code>HTTP 200 OK · ALL ENDPOINTS HEALTHY</code></sub>"
+      : templateId === "pixel-rpg-hud" || templateId === "signal-run"
+      ? "<sub><code>PRESS START TO COLLABORATE</code></sub>"
+      : "<sub><code>COLLECTOR EDITION · VERIFIED</code></sub>";
+    return `## ${h}\n\n<p align="center">\n  ${btns.join("\n  ")}\n</p>\n<p align="center">${signOff}</p>`;
+  }
+
+  if (["solder-mask-pcb", "blueprint-cad", "mixtape-cassette", "stock-ticker"].includes(templateId)) {
+    const links = [`GITHUB=${ghUrl}`, `GITSTORE=${gsUrl}`];
+    if (webUrl) links.push(`WEB=${webUrl}`);
+    if (custom.email) links.push(`MAIL=${custom.email}`);
+    const tag = templateId === "mixtape-cassette" ? "// END OF SIDE A — EJECT TAPE" : templateId === "stock-ticker" ? "// END OF TRADING SESSION" : "// END OF SCHEMATIC · REV 2026";
+    return `## ${h}\n\n\`\`\`ini\n${links.join("\n")}\n\`\`\`\n\n<sub><code>${tag}</code></sub>`;
+  }
+
+  const links = [`[GitHub](${ghUrl})`, `[GitStore Shelf](${gsUrl})`];
+  if (webUrl) links.push(`[Website](${webUrl})`);
+  if (custom.twitter) links.push(`[X / Twitter](https://x.com/${encodeURIComponent(custom.twitter.replace(/^@/, ""))})`);
+  if (custom.linkedin) links.push(`[LinkedIn](${custom.linkedin})`);
+  if (custom.email) links.push(`[Email](mailto:${custom.email})`);
+  return `## ${h}\n\n${links.join(" · ")}`;
+}
+
 export function generateReadmeMarkdown(state, activeTemplateObj = null) {
   if (activeTemplateObj?.markdownTemplate) {
     return renderCustomTemplate(activeTemplateObj.markdownTemplate, state);
@@ -644,31 +764,12 @@ Explore my open-source releases and tools on **[GitStore](${siteBase}/developer.
       }
 
       if (blk.id === "stats") {
-        sections.push(
-`## ${headings.stats}
-
-| Public Repositories | Followers | Total Stars (Top Repos) | Primary Stack |
-| :---: | :---: | :---: | :---: |
-| **${data.publicRepos}** | **${data.followers}** | **${data.totalStars}** | ${(data.languages || []).slice(0, 3).join(", ") || "Polyglot"} |`
-        );
+        sections.push(renderThemedStats(templateId, theme, data));
       }
 
       if (blk.id === "projects") {
-        if (repos.length > 0) {
-          if (theme?.prefix) {
-            const cells = repos.slice(0, 4).map((r, idx) =>
-              `    <td width="50%"><sub><code>${theme.prefix} 0${idx + 1}</code></sub><br /><strong><a href="${r.url}">${r.name}</a></strong><br /><sub>${r.description}</sub><br /><code>${r.language} · ★ ${r.stars}</code></td>`
-            );
-            const rows = [];
-            for (let i = 0; i < cells.length; i += 2) {
-              rows.push(`  <tr>\n${cells[i]}\n${cells[i + 1] || "    <td></td>"}\n  </tr>`);
-            }
-            sections.push(`## ${headings.projects}\n\n<table>\n${rows.join("\n")}\n</table>`);
-          } else {
-            const lines = repos.map((r) => `- **[${r.name}](${r.url})** (\`${r.language}\` · ★ ${r.stars}) — ${r.description}`).join("\n");
-            sections.push(`## ${headings.projects}\n\n${lines}`);
-          }
-        }
+        const proj = renderThemedProjects(templateId, theme, repos);
+        if (proj) sections.push(proj);
       }
 
       if (blk.id === "stack") {
@@ -682,15 +783,7 @@ Explore my open-source releases and tools on **[GitStore](${siteBase}/developer.
       }
 
       if (blk.id === "socials") {
-        const links = [
-          `[GitHub](https://github.com/${encodeURIComponent(username)})`,
-          `[GitStore Shelf](${siteBase}/developer.html?u=${encodeURIComponent(username)})`
-        ];
-        if (custom.website || data.blog) links.push(`[Website](${custom.website || data.blog})`);
-        if (custom.twitter) links.push(`[X / Twitter](https://x.com/${encodeURIComponent(custom.twitter.replace(/^@/, ""))})`);
-        if (custom.linkedin) links.push(`[LinkedIn](${custom.linkedin})`);
-        if (custom.email) links.push(`[Email](mailto:${custom.email})`);
-        sections.push(`## ${headings.socials}\n\n${links.join(" · ")}`);
+        sections.push(renderThemedSocials(templateId, theme, username, custom, data, siteBase));
       }
     }
     const separator = `\n\n${renderThemedDivider(theme, siteBase)}\n\n`;
