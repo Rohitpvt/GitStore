@@ -38,42 +38,6 @@
       "desc": "Animated pixel-art developer desk with glowing terminal & night window."
     },
     {
-      "id": "matrix-commit-grid",
-      "name": "Matrix Commit Grid",
-      "mode": "profile",
-      "featured": false,
-      "animated": false,
-      "tags": ["Technical"],
-      "source": "GitStore Original",
-      "author": "@Rohitpvt",
-      "preview": "./assets/readme-banners/matrix-commit-grid.svg",
-      "desc": "Green dot-matrix portrait & git-log terminal aesthetic."
-    },
-    {
-      "id": "ascii-portrait",
-      "name": "ASCII Spec Profile",
-      "mode": "profile",
-      "featured": false,
-      "animated": false,
-      "tags": ["Creative", "Technical"],
-      "source": "GitStore Original",
-      "author": "@Rohitpvt",
-      "preview": "./assets/readme-banners/ascii-portrait.svg",
-      "desc": "Bold wordmark + dot-matrix ASCII art & clean telemetry bar."
-    },
-    {
-      "id": "signal-pulse",
-      "name": "Signal Pulse",
-      "mode": "profile",
-      "featured": false,
-      "animated": true,
-      "tags": ["Creative", "Animated"],
-      "source": "GitStore Original",
-      "author": "@Rohitpvt",
-      "preview": "./assets/readme-banners/signal-pulse.svg",
-      "desc": "Animated neon signal squares & live GitHub shipping status."
-    },
-    {
       "id": "gitstore-creator",
       "name": "GitStore Creator",
       "mode": "profile",
@@ -171,30 +135,6 @@
       "desc": "Transit map layout where languages are colored lines and repos are stops."
     },
     {
-      "id": "project-map",
-      "name": "Constellation Map",
-      "mode": "profile",
-      "featured": true,
-      "animated": false,
-      "tags": ["Creative", "Technical"],
-      "source": "GitStore Original",
-      "author": "@Rohitpvt",
-      "preview": "./assets/readme-banners/project-map.svg",
-      "desc": "Every repo as a connected constellation node, plus a cartographer bio card."
-    },
-    {
-      "id": "blueprint-cad",
-      "name": "Blueprint CAD",
-      "mode": "profile",
-      "featured": false,
-      "animated": false,
-      "tags": ["Technical"],
-      "source": "GitStore Original",
-      "author": "@Rohitpvt",
-      "preview": "./assets/readme-banners/blueprint-cad.svg",
-      "desc": "Engineering drawing with drafting grid, title block & DWG-01..04 repo sheets."
-    },
-    {
       "id": "front-page",
       "name": "Front Page Times",
       "mode": "profile",
@@ -253,30 +193,6 @@
       "author": "@Rohitpvt",
       "preview": "./assets/readme-banners/matrix-commit-grid.svg",
       "desc": "CLI command headings (~ $ whoami) with ASCII block-bar language charts."
-    },
-    {
-      "id": "devops-pipeline",
-      "name": "DevOps Pipeline",
-      "mode": "profile",
-      "featured": false,
-      "animated": false,
-      "tags": ["Technical"],
-      "source": "GitStore Original",
-      "author": "@Rohitpvt",
-      "preview": "./assets/readme-banners/blueprint-cad.svg",
-      "desc": "Reliable systems profile with env-var config block & shipped infrastructure."
-    },
-    {
-      "id": "data-lab",
-      "name": "Data Lab",
-      "mode": "profile",
-      "featured": false,
-      "animated": false,
-      "tags": ["Technical"],
-      "source": "GitStore Original",
-      "author": "@Rohitpvt",
-      "preview": "./assets/readme-banners/signal-pulse.svg",
-      "desc": "Lab notebook aesthetic with collapsible YAML profile.manifest & experiments."
     },
     {
       "id": "solar-system",
@@ -385,18 +301,6 @@
       "author": "@Rohitpvt",
       "preview": "./assets/readme-banners/ops-console.svg",
       "desc": "Live status page aesthetic with pulsing OPERATIONAL LEDs & service rows."
-    },
-    {
-      "id": "activity-spline",
-      "name": "Activity Spline",
-      "mode": "profile",
-      "featured": false,
-      "animated": true,
-      "tags": ["Technical", "Animated"],
-      "source": "GitStore Original",
-      "author": "@Rohitpvt",
-      "preview": "./assets/readme-banners/activity-spline.svg",
-      "desc": "Glowing 90-day neon velocity curve with animated draw-on & peak beacon."
     }
   ]
 }
