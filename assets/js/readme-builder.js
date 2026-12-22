@@ -707,10 +707,153 @@ export function generateReadmeMarkdown(state, activeTemplateObj = null) {
     }
 
     if (templateId === "resume-readme") {
-      const projRows = repos.slice(0, 4).map((r) =>
-        `| **[${r.name}](${r.url})** | ${r.description} | \`${r.language}\` | ★ ${r.stars} |`
-      ).join("\n");
-      return `<p align="center">\n  <img src="${siteBase}/assets/readme-banners/resume-wave.svg" alt="${name} Resume Banner" width="100%" />\n</p>\n\n<div align="center">\n  <h1>${name}</h1>\n  <p><strong>${role}</strong></p>\n  <p>\n    <img src="${badgeUrl(`@${username}`, "7c3aed", "github", "white")}" alt="GitHub" />\n    <img src="${badgeUrl(`${data.publicRepos} Repos`, "4c1d95")}" alt="Repos" />\n    <img src="${badgeUrl(`${data.totalStars} Stars`, "7c3aed")}" alt="Stars" />\n  </p>\n</div>\n\n## About\n\n| Profile | Details |\n| :--- | :--- |\n| **Role** | ${role} |\n| **Focus** | ${bio} |\n| **Primary Stack** | ${langs.join(", ")} |\n\n## Featured projects\n\n| Project | Summary | Stack | Stars |\n| :--- | :--- | :---: | :---: |\n${projRows}\n\n## Skills\n\n${renderTechBadgesMarkdown(stack)}\n\n## Contact\n\n[GitHub](https://github.com/${username}) · [GitStore](${siteBase}/developer.html?u=${encodeURIComponent(username)})`;
+      const typingLines = encodeURIComponent(langs.slice(0, 4).join(" · ") || "JavaScript · Python · TypeScript");
+      const skillSlugs = langs
+        .map((l) => l.toLowerCase().replace(/[^a-z0-9]/g, ""))
+        .filter(Boolean)
+        .slice(0, 8)
+        .join(",") || "js,py,ts,html,css";
+      const projBlocks = repos.slice(0, 4).map((r) => `### <a href="${r.url}">${r.name}</a>
+
+${r.description}
+
+<table>
+<tbody>
+<tr><td align="left"><b>Stack</b></td><td align="left">${r.language}</td></tr>
+<tr><td align="left"><b>Stars</b></td><td align="left">${r.stars}</td></tr>
+<tr><td align="left"><b>Repository</b></td><td align="left"><a href="${r.url}">${r.name}</a></td></tr>
+</tbody>
+</table>`).join("\n\n");
+
+      return `<div align="center">
+<img src="${siteBase}/assets/readme-banners/resume-wave.svg" width="100%" alt="${name}" />
+<h1>${name}</h1>
+<p><b>${role}</b></p>
+<p><a href="https://github.com/DenverCoder1/readme-typing-svg"><img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&weight=600&size=22&duration=3000&pause=1000&color=A78BFA&center=true&vCenter=true&width=720&lines=${typingLines}" alt="Typing SVG" /></a></p>
+<p>${custom.website || data.blog ? `<a href="${custom.website || data.blog}"><img src="https://img.shields.io/badge/Portfolio-Live-7c3aed?style=for-the-badge&amp;labelColor=1e1b4b&amp;logo=googlechrome&amp;logoColor=white" alt="Portfolio: Live" /></a>\n` : ""}<a href="https://github.com/${encodeURIComponent(username)}"><img src="https://img.shields.io/badge/GitHub-Follow-24292f?style=for-the-badge&amp;labelColor=1e1b4b&amp;logo=github&amp;logoColor=white" alt="GitHub: Follow" /></a></p>
+<p><img src="https://komarev.com/ghpvc/?username=${encodeURIComponent(username)}&label=Profile%20views&color=7c3aed&style=flat" alt="Profile views" />
+<img src="https://img.shields.io/github/followers/${encodeURIComponent(username)}?label=Followers&style=flat&color=7c3aed&labelColor=1e1b4b&logo=github" alt="GitHub followers" />
+<img src="https://img.shields.io/github/stars/${encodeURIComponent(username)}?affiliations=OWNER&label=Stars&style=flat&color=7c3aed&labelColor=1e1b4b&logo=github" alt="GitHub stars" /></p>
+</div>
+
+## About
+
+<table>
+<tbody>
+<tr><td align="left"><b>Core stack</b></td><td align="left">${langs.join(" · ")}</td></tr>
+<tr><td align="left"><b>On GitHub</b></td><td align="left">${data.publicRepos} repositories · ${data.totalStars} stars · ${data.followers} followers</td></tr>
+<tr><td align="left"><b>Focus</b></td><td align="left">${bio}</td></tr>
+</tbody>
+</table>
+
+## Featured projects
+
+${projBlocks}
+
+## Skills
+
+### Languages & Tools
+
+<p><img src="https://skillicons.dev/icons?i=${skillSlugs}&theme=dark&perline=12" alt="${langs.join(", ")}" /></p>
+
+## GitHub activity
+
+<table>
+<thead><tr><th align="right">Repositories</th><th align="right">Stars (Top Repos)</th><th align="right">Followers</th><th align="right">Primary Language</th></tr></thead>
+<tbody>
+<tr><td align="right">${data.publicRepos}</td><td align="right">${data.totalStars}</td><td align="right">${data.followers}</td><td align="right">${langs[0] || "JavaScript"}</td></tr>
+</tbody>
+</table>
+
+## Contact
+
+<a href="https://github.com/${encodeURIComponent(username)}">GitHub</a> &nbsp;·&nbsp; <a href="${siteBase}/developer.html?u=${encodeURIComponent(username)}">GitStore</a>${custom.website || data.blog ? ` &nbsp;·&nbsp; <a href="${custom.website || data.blog}">Website</a>` : ""}
+
+<sub>Résumé README · generated with <a href="${siteBase}/readme-builder.html">GitStore</a></sub>`;
+    }
+
+    if (templateId === "recruiter-ready") {
+      const leadRepo = repos[0];
+      const restRepos = repos.slice(1, 4);
+      const langCells = langs.slice(0, 5).map((l, i) => `<td width="20%" align="center"><strong>${l}</strong><br /><sub>#${i + 1} Stack</sub></td>`).join("\n");
+      const restCells = restRepos.map((r) => `<td width="33%" valign="top"><h3><a href="${r.url}">${r.name}</a></h3><p>${r.description}</p><p><sub>${r.language} · ⭐ ${r.stars}</sub></p></td>`).join("\n");
+
+      return `<div align="center">
+<table width="100%">
+<tr>
+<td width="64%" valign="middle">
+<p><sub>RECRUITER SIGNAL BRIEF · ${username}</sub></p>
+<h1>${name}</h1>
+<h2>${role}</h2>
+<p>${bio}</p>
+<p><strong>● Building and sharing work in public</strong></p>
+<p><a href="https://github.com/${encodeURIComponent(username)}">GitHub</a> &nbsp;·&nbsp; <a href="${siteBase}/developer.html?u=${encodeURIComponent(username)}">GitStore</a>${custom.website || data.blog ? ` &nbsp;·&nbsp; <a href="${custom.website || data.blog}">Website</a>` : ""}</p>
+</td>
+<td width="36%" valign="middle" align="center">
+<img src="${data.avatarUrl}" width="180" alt="${name} GitHub avatar" />
+</td>
+</tr>
+</table>
+</div>
+
+<h2>What teams can evaluate quickly</h2>
+
+<table width="100%">
+<tr>
+<td width="33%" valign="top"><h3>Role fit</h3><p>${role} · ${langs.slice(0, 3).join(" · ")}</p></td>
+<td width="33%" valign="top"><h3>Public proof</h3><p>${data.publicRepos} repositories · ${data.totalStars} stars</p></td>
+<td width="33%" valign="top"><h3>Momentum</h3><p>${data.followers} followers · Active open-source shipping</p></td>
+</tr>
+</table>
+
+<h2>Proof at a glance</h2>
+
+<table width="100%">
+<tr>
+<td width="25%" align="center"><strong>${data.publicRepos}</strong><br /><sub>Repositories</sub></td>
+<td width="25%" align="center"><strong>${data.totalStars}</strong><br /><sub>Stars</sub></td>
+<td width="25%" align="center"><strong>${langs[0] || "Polyglot"}</strong><br /><sub>Primary</sub></td>
+<td width="25%" align="center"><strong>${data.followers}</strong><br /><sub>Followers</sub></td>
+</tr>
+</table>
+
+${leadRepo ? `<h2>Selected work</h2>
+
+<table width="100%">
+<tr>
+<td width="100%" valign="top">
+<h3><a href="${leadRepo.url}">${leadRepo.name}</a></h3>
+<p>${leadRepo.description}</p>
+<p><sub>${leadRepo.language} · ⭐ ${leadRepo.stars}</sub></p>
+<p><a href="${leadRepo.url}">Read the repository →</a></p>
+</td>
+</tr>
+</table>` : ""}
+
+${restRepos.length ? `<table width="100%">
+<tr>
+${restCells}
+</tr>
+</table>` : ""}
+
+<h2>Technical toolkit</h2>
+
+<table width="100%">
+<tr>
+${langCells}
+</tr>
+</table>
+
+<hr />
+
+<table width="100%">
+<tr>
+<td width="62%" valign="middle"><h2>Let’s talk about the next build</h2><p>Open to thoughtful teams, ambitious products, and useful engineering work.</p></td>
+<td width="38%" valign="middle" align="right"><a href="https://github.com/${encodeURIComponent(username)}">GitHub</a><br /><a href="${siteBase}/developer.html?u=${encodeURIComponent(username)}">GitStore</a>${custom.website || data.blog ? `<br /><a href="${custom.website || data.blog}">Website</a>` : ""}</td>
+</tr>
+</table>
+
+<p align="center"><sub>${name} · recruiter-ready profile generated with <a href="${siteBase}/readme-builder.html">GitStore</a></sub></p>`;
     }
 
     if (templateId === "plain-terminal") {

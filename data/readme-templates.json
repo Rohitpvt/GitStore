@@ -135,6 +135,42 @@
       "desc": "Transit map layout where languages are colored lines and repos are stops."
     },
     {
+      "id": "project-map",
+      "name": "Project Map",
+      "mode": "profile",
+      "featured": true,
+      "animated": false,
+      "tags": ["Creative", "Technical"],
+      "source": "GitStore Original",
+      "author": "@Rohitpvt",
+      "preview": "./assets/readme-banners/project-map.svg",
+      "desc": "Every repo as a connected map, then your projects up close."
+    },
+    {
+      "id": "blueprint-cad",
+      "name": "Blueprint CAD",
+      "mode": "profile",
+      "featured": false,
+      "animated": false,
+      "tags": ["Technical"],
+      "source": "GitStore Original",
+      "author": "@Rohitpvt",
+      "preview": "./assets/readme-banners/blueprint-cad.svg",
+      "desc": "Architectural Blueprint CAD skin with drafting grid & DWG-01..04 repo sheets."
+    },
+    {
+      "id": "recruiter-ready",
+      "name": "Recruiter-ready",
+      "mode": "profile",
+      "featured": true,
+      "animated": false,
+      "tags": ["Recruiter"],
+      "source": "GitStore Original",
+      "author": "@Rohitpvt",
+      "preview": "./assets/readme-banners/resume-wave.svg",
+      "desc": "Hiring-optimized signal brief, proof at a glance & selected work."
+    },
+    {
       "id": "front-page",
       "name": "Front Page Times",
       "mode": "profile",
