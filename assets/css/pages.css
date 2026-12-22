@@ -504,6 +504,10 @@ main,
   text-align: center;
 }
 
+.github-readme [align="center"] img {
+  display: inline-block;
+}
+
 @media (max-width: 640px) {
   .github-readme {
     padding: 16px;

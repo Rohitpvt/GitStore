@@ -179,6 +179,7 @@ function ensureSharedFooter() {
           <div class="footer-col-title">Developers</div>
           <ul class="footer-links">
             <li><a href="./submit.html">Drop a Release</a></li>
+            <li><a href="./readme-builder.html">README Builder</a></li>
             <li><a href="./dashboard.html">Batch Queue</a></li>
             <li><a href="./my-releases.html">All Releases</a></li>
             <li><a href="./profile.html">Developer Profile</a></li>

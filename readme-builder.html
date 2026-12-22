@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://github.com; object-src 'none'; base-uri 'self';" />
+  <title>README Builder // GitStore</title>
+  <meta name="description" content="Free GitHub Profile & Project README Builder with live GitStore app badges, block reordering, and 1-click GitHub editor export." />
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+  <style>
+    .rb-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .rb-mode-toggle {
+      display: inline-flex;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-secondary);
+      padding: 4px;
+      gap: 4px;
+    }
+    .rb-workspace {
+      display: grid;
+      grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .rb-template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .rb-tpl-card {
+      text-align: left;
+      padding: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+    .rb-tpl-card:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+    .rb-tpl-card.active {
+      border-color: var(--accent-green);
+      background: rgba(0, 255, 102, 0.08);
+    }
+    .rb-block-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-secondary);
+    }
+    .rb-code-pre {
+      margin: 0;
+      padding: 20px;
+      background: #040405;
+      color: var(--accent-green);
+      font-family: var(--font-tech);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .rb-gate-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(4, 4, 6, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    @media (max-width: 980px) {
+      .rb-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 540px) {
+      .rb-template-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./explore.html">Explore</a></li>
+        <li><a href="./readme-builder.html" style="color:var(--accent-green);">README Builder</a></li>
+        <li><a href="./submit.html">Submit</a></li>
+        <li><a href="./dashboard.html">Queue</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="./login.html?next=./readme-builder.html" data-auth-guest>Sign In</a>
+        <a class="btn btn-sm" href="./profile.html" data-auth-user style="display:none;">Profile</a>
+        <a class="btn btn-sm btn-primary" href="./submit.html">+ Drop App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 108px;">
+    <div class="rb-top-bar">
+      <div>
+        <span class="tech-label text-green">README_STUDIO // 100%_FREE_TEMPLATES</span>
+        <h1 class="section-title" style="margin: 6px 0 6px;">GitStore README Builder</h1>
+        <p class="text-muted" style="font-size:0.95rem;">
+          All 8 templates &amp; blocks are 100% free. Personalize live with GitHub data — sign in with GitHub to export or publish.
+        </p>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+        <div class="rb-mode-toggle" role="group" aria-label="README Mode">
+          <button id="mode-profile-btn" type="button" class="btn btn-sm btn-green">Profile README</button>
+          <button id="mode-project-btn" type="button" class="btn btn-sm">Project README</button>
+        </div>
+        <span id="rb-auth-pill" class="badge badge-cyan">GUEST PREVIEW // SIGN IN TO EXPORT</span>
+      </div>
+    </div>
+
+    <!-- GitHub Personalization Bar -->
+    <form id="personalize-form" class="glass-panel crosshair-box" style="margin-bottom: 20px; padding: 16px;">
+      <div class="input-action-row">
+        <label class="sr-only" for="gh-target-input">GitHub Username or owner/repo</label>
+        <input id="gh-target-input" class="input" type="text" value="Rohitpvt" placeholder="GitHub username (e.g. Rohitpvt) or owner/repo" required />
+        <button id="personalize-btn" type="submit" class="btn btn-green" style="white-space:nowrap; flex-shrink:0;">Personalize Live</button>
+      </div>
+      <div id="rb-status" style="margin-top: 10px;"></div>
+    </form>
+
+    <div class="rb-workspace">
+      <!-- Left Pane: Templates + Block Customizer -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <section class="glass-panel crosshair-box" style="padding: 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tech-label text-cyan">01 // FREE_TEMPLATES (8/8 UNLOCKED)</span>
+            <span class="badge badge-green">ALL FREE</span>
+          </div>
+          <div id="template-grid" class="rb-template-grid"></div>
+        </section>
+
+        <section class="glass-panel crosshair-box" style="padding: 18px;">
+          <span class="tech-label text-cyan">02 // BLOCKS_&_ORDER</span>
+          <p class="text-muted" style="font-size:0.82rem; margin: 4px 0 12px;">Toggle sections on/off or reorder them.</p>
+          <div id="blocks-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </section>
+
+        <section class="glass-panel crosshair-box" style="padding: 18px;">
+          <span class="tech-label text-cyan">03 // CUSTOMIZE_CONTENT</span>
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:12px;">
+            <div class="field-group" style="margin:0;">
+              <label class="field-label" for="custom-name">Display Name / Title</label>
+              <input id="custom-name" class="input" type="text" placeholder="Auto-filled from GitHub" />
+            </div>
+            <div id="role-wrap" class="field-group" style="margin:0;">
+              <label class="field-label" for="custom-role">Headline / Role</label>
+              <input id="custom-role" class="input" type="text" placeholder="Full-Stack Developer & Open Source Builder" />
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label class="field-label" for="custom-bio">Bio / Tagline</label>
+              <textarea id="custom-bio" class="textarea" rows="2" placeholder="Auto-filled from GitHub"></textarea>
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label class="field-label" for="custom-stack">Tech Stack (comma-separated)</label>
+              <input id="custom-stack" class="input" type="text" placeholder="JavaScript, TypeScript, Python, React, Firebase" />
+            </div>
+            <div id="project-fields-wrap" style="display:none; flex-direction:column; gap:12px;">
+              <div class="field-group" style="margin:0;">
+                <label class="field-label" for="custom-features">Key Features (one per line)</label>
+                <textarea id="custom-features" class="textarea" rows="3" placeholder="Zero-config setup&#10;Clean modular architecture&#10;Verified GitHub Release delivery"></textarea>
+              </div>
+              <div class="field-group" style="margin:0;">
+                <label class="field-label" for="custom-install">Quick Start Command</label>
+                <input id="custom-install" class="input" type="text" placeholder="git clone https://github.com/owner/repo.git" />
+              </div>
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label class="field-label" for="custom-mermaid">Mermaid Diagram</label>
+              <textarea id="custom-mermaid" class="textarea" rows="3" placeholder="flowchart LR&#10;  Idea[Idea] --> Code[GitHub Repo]&#10;  Code --> Store[GitStore]"></textarea>
+            </div>
+            <div id="social-fields-wrap" style="display:flex; flex-direction:column; gap:10px;">
+              <div class="form-grid-2">
+                <div class="field-group" style="margin:0;">
+                  <label class="field-label" for="custom-website">Website URL</label>
+                  <input id="custom-website" class="input" type="url" placeholder="https://..." />
+                </div>
+                <div class="field-group" style="margin:0;">
+                  <label class="field-label" for="custom-twitter">X / Twitter</label>
+                  <input id="custom-twitter" class="input" type="text" placeholder="@handle" />
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field-group" style="margin:0;">
+                  <label class="field-label" for="custom-linkedin">LinkedIn URL</label>
+                  <input id="custom-linkedin" class="input" type="url" placeholder="https://linkedin.com/in/..." />
+                </div>
+                <div class="field-group" style="margin:0;">
+                  <label class="field-label" for="custom-email">Email</label>
+                  <input id="custom-email" class="input" type="email" placeholder="you@example.com" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Pane: Live GitHub Preview & Code + Account-Gated Export -->
+      <div style="display:flex; flex-direction:column; gap:14px; position:sticky; top:92px;">
+        <div class="glass-panel crosshair-box" style="padding: 14px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div style="display:flex; gap:8px;">
+            <button id="tab-preview-btn" type="button" class="btn btn-sm btn-green">Preview</button>
+            <button id="tab-code-btn" type="button" class="btn btn-sm">Code</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="export-copy-btn" type="button" class="btn btn-sm">Copy README</button>
+            <button id="export-download-btn" type="button" class="btn btn-sm">Download .md</button>
+            <button id="export-publish-btn" type="button" class="btn btn-sm btn-primary">Publish to GitHub &nearr;</button>
+          </div>
+        </div>
+
+        <div class="readme-box" style="margin-top:0;">
+          <div class="readme-box-header">
+            <span id="preview-file-label" class="tech-label text-cyan">Rohitpvt / README.md</span>
+            <span class="tech-label" style="color:var(--text-muted);">GITHUB_FLAVORED_MARKDOWN</span>
+          </div>
+          <div id="preview-pane" class="github-readme" style="max-height: 74vh; overflow-y: auto;"></div>
+          <pre id="code-pane" class="rb-code-pre" style="display:none; max-height: 74vh; overflow-y: auto;"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Account Gate Modal -->
+  <div id="auth-gate-modal" class="rb-gate-modal" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="glass-panel crosshair-box" style="max-width: 460px; width: 100%; padding: 28px;">
+      <span class="tech-label text-green">ACCOUNT_GATE // FREE_FOREVER</span>
+      <h2 id="gate-title" class="section-title" style="font-size: 1.7rem; margin: 8px 0 10px;">Sign in to Export</h2>
+      <p class="text-muted" style="font-size: 0.94rem; margin-bottom: 20px;">
+        All 8 templates and blocks are <strong>100% free</strong> with zero paywalls. Sign in with your GitHub account to copy, download, or publish directly to GitHub. Your current draft is saved automatically.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a id="gate-signin-link" class="btn btn-primary" style="width:100%;" href="./login.html?next=./readme-builder.html">Continue with GitHub &rarr;</a>
+        <button id="gate-close-btn" type="button" class="btn btn-sm" style="width:100%;">Keep Previewing</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { watchAuth, syncNavAuth, getGithubProviderInfo } from "./assets/js/auth.js";
+    import { loadCatalog, escapeHtml } from "./assets/js/catalog.js";
+    import { renderGitHubReadme } from "./assets/js/readme.js";
+    import {
+      README_TEMPLATES,
+      DEFAULT_PROFILE_BLOCKS,
+      DEFAULT_PROJECT_BLOCKS,
+      fetchGitHubBuilderData,
+      generateReadmeMarkdown
+    } from "./assets/js/readme-builder.js";
+
+    syncNavAuth();
+
+    const DRAFT_KEY = "gitstore_readme_builder_draft_v1";
+    let currentUser = null;
+    let catalogProducts = [];
+    let activeTab = "preview";
+
+    const state = {
+      mode: "profile",
+      templateId: "obsidian-cyber",
+      targetInput: "Rohitpvt",
+      blocks: structuredClone(DEFAULT_PROFILE_BLOCKS),
+      data: {
+        mode: "profile",
+        username: "Rohitpvt",
+        name: "Rohit Ghosh",
+        bio: "Building open-source tools, web apps, and developer utilities on GitHub.",
+        blog: "",
+        followers: 0,
+        publicRepos: 0,
+        totalStars: 0,
+        languages: ["JavaScript", "Python", "HTML"],
+        avatarUrl: "https://avatars.githubusercontent.com/u/78869336?v=4",
+        repos: [],
+        gitstoreApps: []
+      },
+      custom: {
+        displayName: "",
+        role: "",
+        bio: "",
+        stack: "",
+        features: "",
+        installCmd: "",
+        mermaid: "",
+        website: "",
+        twitter: "",
+        linkedin: "",
+        email: ""
+      }
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+      if (saved && saved.mode && saved.templateId) {
+        state.mode = saved.mode;
+        state.templateId = saved.templateId;
+        state.targetInput = saved.targetInput || state.targetInput;
+        if (Array.isArray(saved.blocks)) state.blocks = saved.blocks;
+        if (saved.custom) state.custom = { ...state.custom, ...saved.custom };
+      }
+    } catch {}
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({
+          mode: state.mode,
+          templateId: state.templateId,
+          targetInput: state.targetInput,
+          blocks: state.blocks,
+          custom: state.custom
+        }));
+      } catch {}
+    }
+
+    const modeProfileBtn = document.getElementById("mode-profile-btn");
+    const modeProjectBtn = document.getElementById("mode-project-btn");
+    const targetInputEl = document.getElementById("gh-target-input");
+    const personalizeForm = document.getElementById("personalize-form");
+    const personalizeBtn = document.getElementById("personalize-btn");
+    const statusEl = document.getElementById("rb-status");
+    const templateGrid = document.getElementById("template-grid");
+    const blocksList = document.getElementById("blocks-list");
+    const previewPane = document.getElementById("preview-pane");
+    const codePane = document.getElementById("code-pane");
+    const fileLabel = document.getElementById("preview-file-label");
+    const authPill = document.getElementById("rb-auth-pill");
+    const gateModal = document.getElementById("auth-gate-modal");
+
+    const customInputs = {
+      displayName: document.getElementById("custom-name"),
+      role: document.getElementById("custom-role"),
+      bio: document.getElementById("custom-bio"),
+      stack: document.getElementById("custom-stack"),
+      features: document.getElementById("custom-features"),
+      installCmd: document.getElementById("custom-install"),
+      mermaid: document.getElementById("custom-mermaid"),
+      website: document.getElementById("custom-website"),
+      twitter: document.getElementById("custom-twitter"),
+      linkedin: document.getElementById("custom-linkedin"),
+      email: document.getElementById("custom-email")
+    };
+
+    function syncCustomInputs() {
+      for (const [k, el] of Object.entries(customInputs)) {
+        if (el) el.value = state.custom[k] || "";
+      }
+      document.getElementById("role-wrap").style.display = state.mode === "profile" ? "flex" : "none";
+      document.getElementById("social-fields-wrap").style.display = state.mode === "profile" ? "flex" : "none";
+      document.getElementById("project-fields-wrap").style.display = state.mode === "project" ? "flex" : "none";
+      modeProfileBtn.classList.toggle("btn-green", state.mode === "profile");
+      modeProjectBtn.classList.toggle("btn-green", state.mode === "project");
+      targetInputEl.value = state.targetInput;
+    }
+
+    function renderTemplates() {
+      const visible = README_TEMPLATES.filter((t) => t.mode === "both" || t.mode === state.mode);
+      if (!visible.some((t) => t.id === state.templateId)) {
+        state.templateId = visible[0].id;
+      }
+      templateGrid.innerHTML = visible.map((t) => `
+        <button type="button" class="rb-tpl-card ${t.id === state.templateId ? "active" : ""}" data-tpl="${escapeHtml(t.id)}">
+          <div style="display:flex; flex-direction:column; align-items:flex-start; gap:5px; margin-bottom:6px;">
+            <span class="badge badge-cyan" style="font-size:0.6rem; white-space:nowrap;">${escapeHtml(t.tag)}</span>
+            <strong style="font-family:var(--font-display); font-size:0.95rem; line-height:1.2;">${escapeHtml(t.name)}</strong>
+          </div>
+          <div class="text-muted" style="font-size:0.78rem; line-height:1.35;">${escapeHtml(t.desc)}</div>
+        </button>
+      `).join("");
+    }
+
+    function renderBlocks() {
+      blocksList.innerHTML = state.blocks.map((b, idx) => `
+        <div class="rb-block-row">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.86rem;">
+            <input type="checkbox" data-block-toggle="${escapeHtml(b.id)}" ${b.enabled ? "checked" : ""} />
+            <span>${escapeHtml(b.label)}</span>
+          </label>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="btn btn-sm" style="padding:2px 8px;" data-block-up="${idx}" ${idx === 0 ? "disabled" : ""} aria-label="Move up">&uarr;</button>
+            <button type="button" class="btn btn-sm" style="padding:2px 8px;" data-block-down="${idx}" ${idx === state.blocks.length - 1 ? "disabled" : ""} aria-label="Move down">&darr;</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderOutput() {
+      saveDraft();
+      const md = generateReadmeMarkdown(state);
+      const owner = state.mode === "profile" ? (state.data.username || "user") : (state.data.owner || "owner");
+      const repo = state.mode === "profile" ? (state.data.username || "user") : (state.data.repo || "repo");
+      fileLabel.textContent = `${owner}/${repo} / README.md`;
+      previewPane.innerHTML = renderGitHubReadme(md, { owner, repo, branch: state.data.branch || "main" });
+      codePane.textContent = md;
+      return md;
+    }
+
+    async function runPersonalize(target) {
+      personalizeBtn.disabled = true;
+      personalizeBtn.textContent = "Loading...";
+      statusEl.innerHTML = "";
+      try {
+        state.targetInput = target;
+        state.data = await fetchGitHubBuilderData(state.mode, target, catalogProducts);
+        renderOutput();
+        if (state.data.rateLimited) {
+          statusEl.innerHTML = `<div class="status-banner">GitHub API rate limit reached for this IP — showing cached/fallback preview for <strong>${escapeHtml(target)}</strong>.</div>`;
+        } else {
+          const countMsg = state.mode === "profile" && state.data.gitstoreApps?.length
+            ? ` · Found ${state.data.gitstoreApps.length} GitStore release(s)!`
+            : "";
+          statusEl.innerHTML = `<div class="status-banner success">Personalized for <strong>${escapeHtml(fileLabel.textContent)}</strong>${countMsg}</div>`;
+        }
+      } catch (err) {
+        statusEl.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+      } finally {
+        personalizeBtn.disabled = false;
+        personalizeBtn.textContent = "Personalize Live";
+      }
+    }
+
+    function requireAccountForExport(actionFn) {
+      if (!currentUser) {
+        saveDraft();
+        gateModal.style.display = "flex";
+        return;
+      }
+      actionFn();
+    }
+
+    modeProfileBtn.addEventListener("click", () => {
+      if (state.mode === "profile") return;
+      state.mode = "profile";
+      state.blocks = structuredClone(DEFAULT_PROFILE_BLOCKS);
+      state.targetInput = state.targetInput.includes("/") ? state.targetInput.split("/")[0] : state.targetInput;
+      syncCustomInputs();
+      renderTemplates();
+      renderBlocks();
+      runPersonalize(state.targetInput);
+    });
+
+    modeProjectBtn.addEventListener("click", () => {
+      if (state.mode === "project") return;
+      state.mode = "project";
+      state.blocks = structuredClone(DEFAULT_PROJECT_BLOCKS);
+      if (!state.targetInput.includes("/")) {
+        state.targetInput = `${state.targetInput || "Rohitpvt"}/GitStore`;
+      }
+      syncCustomInputs();
+      renderTemplates();
+      renderBlocks();
+      runPersonalize(state.targetInput);
+    });
+
+    personalizeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = targetInputEl.value.trim();
+      if (val) runPersonalize(val);
+    });
+
+    templateGrid.addEventListener("click", (e) => {
+      const card = e.target.closest("button[data-tpl]");
+      if (!card) return;
+      state.templateId = card.dataset.tpl;
+      renderTemplates();
+      renderOutput();
+    });
+
+    blocksList.addEventListener("change", (e) => {
+      const cb = e.target.closest("input[data-block-toggle]");
+      if (!cb) return;
+      const blk = state.blocks.find((b) => b.id === cb.dataset.blockToggle);
+      if (blk) {
+        blk.enabled = cb.checked;
+        renderOutput();
+      }
+    });
+
+    blocksList.addEventListener("click", (e) => {
+      const upBtn = e.target.closest("button[data-block-up]");
+      const downBtn = e.target.closest("button[data-block-down]");
+      if (upBtn) {
+        const i = Number(upBtn.dataset.blockUp);
+        if (i > 0) {
+          [state.blocks[i - 1], state.blocks[i]] = [state.blocks[i], state.blocks[i - 1]];
+          renderBlocks();
+          renderOutput();
+        }
+      } else if (downBtn) {
+        const i = Number(downBtn.dataset.blockDown);
+        if (i < state.blocks.length - 1) {
+          [state.blocks[i], state.blocks[i + 1]] = [state.blocks[i + 1], state.blocks[i]];
+          renderBlocks();
+          renderOutput();
+        }
+      }
+    });
+
+    for (const [k, el] of Object.entries(customInputs)) {
+      el?.addEventListener("input", () => {
+        state.custom[k] = el.value;
+        renderOutput();
+      });
+    }
+
+    const tabPreviewBtn = document.getElementById("tab-preview-btn");
+    const tabCodeBtn = document.getElementById("tab-code-btn");
+    tabPreviewBtn.addEventListener("click", () => {
+      activeTab = "preview";
+      tabPreviewBtn.classList.add("btn-green");
+      tabCodeBtn.classList.remove("btn-green");
+      previewPane.style.display = "block";
+      codePane.style.display = "none";
+    });
+    tabCodeBtn.addEventListener("click", () => {
+      activeTab = "code";
+      tabCodeBtn.classList.add("btn-green");
+      tabPreviewBtn.classList.remove("btn-green");
+      previewPane.style.display = "none";
+      codePane.style.display = "block";
+    });
+
+    document.getElementById("export-copy-btn").addEventListener("click", () => {
+      requireAccountForExport(async () => {
+        const md = generateReadmeMarkdown(state);
+        await navigator.clipboard.writeText(md);
+        const btn = document.getElementById("export-copy-btn");
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy README"; }, 1800);
+      });
+    });
+
+    document.getElementById("export-download-btn").addEventListener("click", () => {
+      requireAccountForExport(() => {
+        const md = generateReadmeMarkdown(state);
+        const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "README.md";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    });
+
+    document.getElementById("export-publish-btn").addEventListener("click", () => {
+      requireAccountForExport(async () => {
+        const md = generateReadmeMarkdown(state);
+        try { await navigator.clipboard.writeText(md); } catch {}
+        const owner = state.mode === "profile" ? (state.data.username || "Rohitpvt") : (state.data.owner || "Rohitpvt");
+        const repo = state.mode === "profile" ? (state.data.username || "Rohitpvt") : (state.data.repo || "GitStore");
+        const branch = state.data.branch || "main";
+        const base = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/new/${encodeURIComponent(branch)}`;
+        const qs = new URLSearchParams({ filename: "README.md" });
+        if (md.length <= 5000) qs.set("value", md);
+        window.open(`${base}?${qs.toString()}`, "_blank", "noopener,noreferrer");
+      });
+    });
+
+    document.getElementById("gate-close-btn").addEventListener("click", () => {
+      gateModal.style.display = "none";
+    });
+    gateModal.addEventListener("click", (e) => {
+      if (e.target === gateModal) gateModal.style.display = "none";
+    });
+
+    watchAuth((user) => {
+      currentUser = user;
+      if (user) {
+        const gh = getGithubProviderInfo(user);
+        authPill.className = "badge badge-green";
+        authPill.textContent = `@${gh.githubUsername.toUpperCase()} // EXPORT UNLOCKED`;
+        if (!localStorage.getItem(DRAFT_KEY) && gh.githubUsername) {
+          state.targetInput = state.mode === "profile" ? gh.githubUsername : `${gh.githubUsername}/GitStore`;
+          syncCustomInputs();
+          runPersonalize(state.targetInput);
+        }
+      } else {
+        authPill.className = "badge badge-cyan";
+        authPill.textContent = "GUEST PREVIEW // SIGN IN TO EXPORT";
+      }
+    });
+
+    syncCustomInputs();
+    renderTemplates();
+    renderBlocks();
+    loadCatalog()
+      .then((cat) => { catalogProducts = cat.products || []; })
+      .catch(() => {})
+      .finally(() => runPersonalize(state.targetInput));
+  </script>
+</body>
+</html>
