@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 28" width="800" height="28" role="img" aria-label="PCB Trace Divider">
+  <rect width="800" height="28" fill="none"/>
+  <path d="M24 14 L260 14 L280 6 L520 6 L540 14 L776 14" fill="none" stroke="#1b4332" stroke-width="3"/>
+  <circle cx="24" cy="14" r="5" fill="#081c15" stroke="#d4af37" stroke-width="2"/>
+  <circle cx="776" cy="14" r="5" fill="#081c15" stroke="#d4af37" stroke-width="2"/>
+  <circle r="4" fill="#fde047">
+    <animateMotion dur="3.2s" repeatCount="indefinite" path="M24 14 L260 14 L280 6 L520 6 L540 14 L776 14"/>
+  </circle>
+</svg>

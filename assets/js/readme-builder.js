@@ -252,6 +252,271 @@ function renderCustomTemplate(tplString, state) {
     .replaceAll("{{socials}}", socials);
 }
 
+const TEMPLATE_THEMES = {
+  "obsidian-showcase": {
+    divider: "divider-pulse",
+    colors: ["00ff66", "05d9e8", "ff2a6d"],
+    heroStyle: "card",
+    eyebrow: "OBSIDIAN_SHOWCASE // VERIFIED",
+    prefix: "REPO",
+    headings: { gitstore: "📦 GitStore Releases", stats: "📊 Live Telemetry", projects: "🚀 Featured Repositories", stack: "🛠️ Tech Stack", diagram: "🧩 How I Ship", socials: "📫 Connect" }
+  },
+  "contribution-skyline": {
+    divider: "divider-pulse",
+    colors: ["10b981", "38bdf8", "a855f7"],
+    heroStyle: "card",
+    eyebrow: "CONTRIBUTION_SKYLINE // 3D_YEAR",
+    prefix: "TOWER",
+    headings: { gitstore: "🏙️ GitStore Towers", stats: "📈 Skyline Metrics", projects: "🏗️ Flagship Builds", stack: "🧰 Skyline Stack", diagram: "🗺️ Build Pipeline", socials: "🌐 City Directory" }
+  },
+  "pixel-dev-room": {
+    divider: "divider-arcade",
+    colors: ["38bdf8", "a855f7", "34d399"],
+    heroStyle: "hardware",
+    eyebrow: "PIXEL_STUDIO // DESK_SESSION",
+    prefix: "SLOT",
+    headings: { gitstore: "💾 Cartridge Releases", stats: "🕹️ Studio HUD", projects: "🖥️ Desk Projects", stack: "📚 Bookshelf Stack", diagram: "⚡ Workflow Loop", socials: "📡 Studio Links" }
+  },
+  "code-pet": {
+    divider: "divider-arcade",
+    colors: ["38bdf8", "10b981", "a855f7"],
+    heroStyle: "marine",
+    eyebrow: "🐾 PET_OWNER // STREAK_COMPANION",
+    prefix: "TOY",
+    headings: { gitstore: "🎁 Pet Treats on GitStore", stats: "⚡ Companion Vitals", projects: "🧸 Toy Box (Top Repos)", stack: "🧪 Food & Stack", diagram: "🔄 Care Routine", socials: "💬 Say Hi" }
+  },
+  "aquarium-tank": {
+    divider: "divider-pulse",
+    colors: ["0ea5e9", "f59e0b", "10b981"],
+    heroStyle: "marine",
+    eyebrow: "🐠 TANK_KEEPER // LIVING_AQUARIUM",
+    prefix: "SPECIMEN",
+    headings: { gitstore: "🐚 Reef Releases", stats: "🌊 Tank Water Quality", projects: "🐟 Tank Specimens", stack: "🪸 Coral Stack", diagram: "💧 Ecosystem Flow", socials: "⚓ Harbor Links" }
+  },
+  "commit-metro": {
+    divider: "divider-arcade",
+    colors: ["3b82f6", "eab308", "10b981"],
+    heroStyle: "hardware",
+    eyebrow: "🚇 CENTRAL_INTERCHANGE // TRANSIT_MAP",
+    prefix: "STATION",
+    headings: { gitstore: "🎫 Express Passes (GitStore)", stats: "🚉 Ridership Metrics", projects: "🚆 Line Stations", stack: "🛤️ Rail Lines", diagram: "🗺️ Route Map", socials: "📢 Announcements" }
+  },
+  "project-map": {
+    divider: "divider-pulse",
+    colors: ["f97316", "38bdf8", "10b981"],
+    heroStyle: "card",
+    eyebrow: "◆ THE_CARTOGRAPHER // ATLAS",
+    prefix: "NODE",
+    headings: { gitstore: "🧭 Charted Releases", stats: "🔭 Observatory Metrics", projects: "🌌 Up Close (Constellations)", stack: "📐 Mapping Tools", diagram: "🗺️ Navigation Path", socials: "✉️ Coordinates" }
+  },
+  "blueprint-cad": {
+    divider: "divider-pcb",
+    colors: ["0284c7", "38bdf8", "0f172a"],
+    heroStyle: "hardware",
+    eyebrow: "DWG NO. GH-SPEC // REV 2026",
+    prefix: "DWG",
+    headings: { gitstore: "📐 SEC. A-A // GITSTORE_RELEASES", stats: "📏 SEC. B-B // SPECIFICATIONS", projects: "🗂️ SEC. C-C // PROJECT_SHEETS", stack: "🔧 BILL_OF_MATERIALS", diagram: "🏗️ SYSTEM_SCHEMATIC", socials: "📋 TITLE_BLOCK_LINKS" }
+  },
+  "solar-system": {
+    divider: "divider-pulse",
+    colors: ["f59e0b", "3b82f6", "a855f7"],
+    heroStyle: "marine",
+    eyebrow: "☀️ CORE_STAR // ORBITAL_SYSTEM",
+    prefix: "PLANET",
+    headings: { gitstore: "🛰️ Deep Space Probes (GitStore)", stats: "🪐 Orbital Telemetry", projects: "🌌 Planetary Repos", stack: "✨ Spectral Elements", diagram: "🚀 Launch Trajectory", socials: "📡 Subspace Comms" }
+  },
+  "holo-card": {
+    divider: "divider-pulse",
+    colors: ["a855f7", "00f0ff", "fde047"],
+    heroStyle: "collector",
+    eyebrow: "★ LEGENDARY_FOIL // EDITION #001",
+    prefix: "CARD",
+    headings: { gitstore: "🏆 Mythic Drops (GitStore)", stats: "💎 Card Power Stats", projects: "🃏 Foil Collection", stack: "⚡ Element Affinities", diagram: "🔮 Evolution Tree", socials: "🤝 Trade & Connect" }
+  },
+  "mixtape-cassette": {
+    divider: "divider-synth",
+    colors: ["f97316", "38bdf8", "a855f7"],
+    heroStyle: "hardware",
+    eyebrow: "🎧 SIDE_A // LINER_NOTES",
+    prefix: "TRACK",
+    headings: { gitstore: "💿 Bonus Tracks (GitStore)", stats: "🎚️ Studio Equalizer", projects: "🎵 Side A Tracklist", stack: "🎸 Gear & Instruments", diagram: "🎛️ Signal Routing", socials: "📻 Booking & Links" }
+  },
+  "stock-ticker": {
+    divider: "divider-synth",
+    colors: ["10b981", "38bdf8", "eab308"],
+    heroStyle: "hardware",
+    eyebrow: "🏛️ COMPANY_PROFILE // $GITHUB_INDEX",
+    prefix: "HOLDING",
+    headings: { gitstore: "📈 Listed Assets (GitStore)", stats: "💹 Market Fundamentals", projects: "💼 Core Holdings", stack: "🏦 Sector Allocation", diagram: "📊 Revenue Pipeline", socials: "🔔 Investor Relations" }
+  },
+  "industrial-synth": {
+    divider: "divider-synth",
+    colors: ["f97316", "38bdf8", "10b981"],
+    heroStyle: "hardware",
+    eyebrow: "OP-DEV // FIELD SYNTH · MODULE 07",
+    prefix: "MOD",
+    headings: { gitstore: "🔊 Sound Packs (GitStore)", stats: "🎛️ CH.01-04 // TELEMETRY", projects: "🎹 Patch Modules", stack: "🔌 Signal Chain", diagram: "〰️ Modulation Matrix", socials: "📡 Patch Out" }
+  },
+  "solder-mask-pcb": {
+    divider: "divider-pcb",
+    colors: ["d4af37", "10b981", "059669"],
+    heroStyle: "hardware",
+    eyebrow: "SILKSCREEN // U1_SOC · 3.3V",
+    prefix: "CHIP",
+    headings: { gitstore: "🔋 Firmware Drops (GitStore)", stats: "📌 PINOUT // TELEMETRY", projects: "🔲 BUS_01 // IC_MODULES", stack: "⚡ Copper Traces", diagram: "🔌 Schematic Flow", socials: "📟 Serial UART" }
+  },
+  "signal-run": {
+    divider: "divider-arcade",
+    colors: ["00ff66", "38bdf8", "fde047"],
+    heroStyle: "rpg",
+    eyebrow: "🚀 PILOT_PROFILE // HI-SCORE_RUN",
+    prefix: "MISSION",
+    headings: { gitstore: "🛸 Supply Drops (GitStore)", stats: "👾 Arcade Scoreboard", projects: "🎯 Active Missions", stack: "⚡ Ship Power-Ups", diagram: "🗺️ Sector Map", socials: "📻 Comms Channel" }
+  },
+  "pixel-rpg-hud": {
+    divider: "divider-arcade",
+    colors: ["eab308", "3b82f6", "10b981"],
+    heroStyle: "rpg",
+    eyebrow: "⚔️ CLASS: ARCHITECT · LVL 99",
+    prefix: "QUEST",
+    headings: { gitstore: "🏆 Legendary Loot (GitStore)", stats: "🛡️ Character Attributes", projects: "📜 Active Quest Log", stack: "🎒 Equipped Inventory", diagram: "🗺️ Dungeon Map", socials: "🏰 Guild Hall" }
+  },
+  "ops-console": {
+    divider: "divider-pcb",
+    colors: ["10b981", "38bdf8", "6366f1"],
+    heroStyle: "hardware",
+    eyebrow: "🟢 ALL SYSTEMS OPERATIONAL // 99.98%",
+    prefix: "SERVICE",
+    headings: { gitstore: "📦 Production Artifacts", stats: "📊 Uptime & SLAs", projects: "🛰️ Deployed Services", stack: "⚙️ Runtime Infrastructure", diagram: "🔄 Incident & CI Flow", socials: "📟 On-Call & Contact" }
+  },
+  "activity-spline": {
+    divider: "divider-pulse",
+    colors: ["00f0ff", "3b82f6", "10b981"],
+    heroStyle: "card",
+    eyebrow: "📈 VELOCITY_CURVE // 90-DAY_PEAK",
+    prefix: "MILESTONE",
+    headings: { gitstore: "🚀 Shipped Releases", stats: "📉 Velocity Metrics", projects: "⚡ High-Impact Repos", stack: "🛠️ Core Stack", diagram: "📐 Delivery Curve", socials: "🔗 Connect" }
+  },
+  "signal-pulse": {
+    divider: "divider-pulse",
+    colors: ["00ff66", "05d9e8", "a855f7"],
+    heroStyle: "card",
+    eyebrow: "📡 LIVE_SIGNAL // SHIPPING",
+    prefix: "PULSE",
+    headings: { gitstore: "📦 GitStore Signals", stats: "📊 Signal Strength", projects: "⚡ Active Repositories", stack: "🛠️ Signal Stack", diagram: "🌊 Data Flow", socials: "📡 Open Channel" }
+  }
+};
+
+function renderThemedDivider(theme, siteBase) {
+  if (theme?.divider) {
+    return `<p align="center">\n  <img src="${siteBase}/assets/readme-banners/${theme.divider}.svg" alt="divider" width="100%" />\n</p>`;
+  }
+  return "---";
+}
+
+function renderProfileHero(templateId, theme, data, custom, bannerHtml, siteBase) {
+  const username = data.username || "developer";
+  const name = custom.displayName || data.name || username;
+  const role = custom.role || "Full-Stack Developer & Open Source Builder";
+  const bio = custom.bio || data.bio || "";
+  const [c1, c2, c3] = theme?.colors || ["00ff66", "05d9e8", "ff2a6d"];
+  const eyebrow = theme?.eyebrow || "DEVELOPER_PROFILE";
+
+  if (templateId === "ascii-portrait") {
+    return `${bannerHtml}\`\`\`text
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ${name.toUpperCase()} (@${username})
+  ║  ${role}
+  ╚══════════════════════════════════════════════════════════╝
+\`\`\`
+
+${bio}`;
+  }
+
+  if (templateId === "matrix-commit-grid") {
+    return `${bannerHtml}\`\`\`bash
+$ whoami
+${name} (@${username}) — ${role}
+$ cat bio.txt
+${bio}
+\`\`\``;
+  }
+
+  if (theme?.heroStyle === "hardware") {
+    return `${bannerHtml}<table>
+  <tr>
+    <td width="72%" valign="top">
+      <sub><code>${eyebrow}</code></sub>
+      <h2>${name} (<code>@${username}</code>)</h2>
+      <p><strong>${role}</strong></p>
+      <p>${bio}</p>
+      <p>
+        <img src="${badgeUrl(`@${username}`, c1, "github", "white")}" alt="GitHub" />
+        <img src="${badgeUrl(`${data.publicRepos} REPOS`, c2)}" alt="Repos" />
+        <img src="${badgeUrl(`${data.totalStars} STARS`, c3)}" alt="Stars" />
+      </p>
+    </td>
+    <td width="28%" align="center" valign="middle">
+      <img src="${data.avatarUrl}" alt="${name}" width="110" height="110" /><br/>
+      <sub><code>STATUS: ONLINE</code></sub>
+    </td>
+  </tr>
+</table>`;
+  }
+
+  if (theme?.heroStyle === "rpg" || theme?.heroStyle === "collector") {
+    return `${bannerHtml}<table>
+  <tr>
+    <td width="26%" align="center" valign="middle">
+      <img src="${data.avatarUrl}" alt="${name}" width="108" height="108" /><br/>
+      <sub><strong>${eyebrow}</strong></sub>
+    </td>
+    <td width="74%" valign="top">
+      <h2>${name} · <code>@${username}</code></h2>
+      <p><strong>${role}</strong></p>
+      <blockquote>${bio}</blockquote>
+      <p>
+        <img src="${badgeUrl(`LVL ${Math.max(10, data.publicRepos)}`, c1)}" alt="Level" />
+        <img src="${badgeUrl(`XP ${data.totalStars}`, c2)}" alt="XP" />
+        <img src="${badgeUrl(`ALLY ${data.followers}`, c3)}" alt="Followers" />
+      </p>
+    </td>
+  </tr>
+</table>`;
+  }
+
+  if (theme?.heroStyle === "marine") {
+    return `${bannerHtml}<div align="center">
+  <sub><code>${eyebrow}</code></sub>
+  <h2>${name} · <code>@${username}</code></h2>
+  <p><strong>${role}</strong></p>
+  <p>${bio}</p>
+  <p>
+    <img src="${badgeUrl(`@${username}`, c1, "github", "white")}" alt="GitHub" />
+    <img src="${badgeUrl(`${data.publicRepos} REPOS`, c2)}" alt="Repos" />
+    <img src="${badgeUrl(`${data.followers} FOLLOWERS`, c3)}" alt="Followers" />
+  </p>
+</div>`;
+  }
+
+  if (["obsidian-showcase", "contribution-skyline", "gitstore-creator", "launch-spotlight", "project-map", "activity-spline", "signal-pulse"].includes(templateId)) {
+    return `${bannerHtml}<div align="center">
+  <sub><code>${eyebrow}</code></sub><br/>
+  <img src="${data.avatarUrl}" alt="${name}" width="84" height="84" />
+  <h1>${name}</h1>
+  <p><strong>${role}</strong></p>
+  <p>${bio}</p>
+  <p>
+    <img src="${badgeUrl(`@${username}`, c1, "github", "white")}" alt="GitHub" />
+    <img src="${badgeUrl(`${data.publicRepos} Repos`, c2)}" alt="Repos" />
+    <img src="${badgeUrl(`${data.followers} Followers`, c3)}" alt="Followers" />
+  </p>
+</div>`;
+  }
+
+  return `# ${name} (\`@${username}\`)\n\n**${role}**\n\n${bio}`;
+}
+
 export function generateReadmeMarkdown(state, activeTemplateObj = null) {
   if (activeTemplateObj?.markdownTemplate) {
     return renderCustomTemplate(activeTemplateObj.markdownTemplate, state);
@@ -260,8 +525,16 @@ export function generateReadmeMarkdown(state, activeTemplateObj = null) {
   const { mode, templateId, data, custom, blocks } = state;
   const activeBlocks = (blocks || []).filter((b) => b.enabled);
   const isCentered = ["obsidian-showcase", "contribution-skyline", "pixel-dev-room", "signal-pulse", "gitstore-creator", "launch-spotlight", "code-pet", "aquarium-tank", "commit-metro", "project-map", "everything-hub", "resume-readme", "solar-system", "holo-card", "mixtape-cassette", "stock-ticker", "industrial-synth", "solder-mask-pcb", "signal-run", "pixel-rpg-hud", "ops-console", "activity-spline"].includes(templateId);
-  const isTerminal = templateId === "matrix-commit-grid";
   const siteBase = "https://rohitpvt.github.io/GitStore";
+  const theme = TEMPLATE_THEMES[templateId] || null;
+  const headings = theme?.headings || {
+    gitstore: "📦 My Releases on GitStore",
+    stats: "📊 GitHub Snapshot",
+    projects: "🚀 Featured Repositories",
+    stack: "🛠️ Tech Stack",
+    diagram: "🧩 How I Ship",
+    socials: "📫 Connect"
+  };
   const sections = [];
 
   if (mode === "profile") {
@@ -345,44 +618,7 @@ export function generateReadmeMarkdown(state, activeTemplateObj = null) {
         const bannerHtml = BANNER_TEMPLATE_IDS.has(templateId)
           ? `<p align="center">\n  <img src="${siteBase}/assets/readme-banners/${templateId}.svg" alt="${name} Banner" width="100%" />\n</p>\n\n`
           : "";
-
-        if (templateId === "ascii-portrait") {
-          sections.push(
-`${bannerHtml}\`\`\`text
-  ╔══════════════════════════════════════════════════════════╗
-  ║  ${name.toUpperCase()} (@${username})
-  ║  ${role}
-  ╚══════════════════════════════════════════════════════════╝
-\`\`\`
-
-${bio}`
-          );
-        } else if (isTerminal) {
-          sections.push(
-`${bannerHtml}\`\`\`bash
-$ whoami
-${name} (@${username}) — ${role}
-$ cat bio.txt
-${bio}
-\`\`\``
-          );
-        } else if (isCentered) {
-          sections.push(
-`${bannerHtml}<div align="center">
-  <img src="${data.avatarUrl}" alt="${name}" width="84" height="84" />
-  <h1>Hey, I'm ${name} 👋</h1>
-  <p><strong>${role}</strong></p>
-  <p>${bio}</p>
-  <p>
-    <img src="${badgeUrl(`@${username}`, "00ff66", "github", "white")}" alt="GitHub" />
-    <img src="${badgeUrl(`${data.publicRepos} Repos`, "05d9e8")}" alt="Repos" />
-    <img src="${badgeUrl(`${data.followers} Followers`, "ff2a6d")}" alt="Followers" />
-  </p>
-</div>`
-          );
-        } else {
-          sections.push(`# ${name} (\`@${username}\`)\n\n**${role}**\n\n${bio}`);
-        }
+        sections.push(renderProfileHero(templateId, theme, data, custom, bannerHtml, siteBase));
       }
 
       if (blk.id === "gitstore") {
@@ -392,7 +628,7 @@ ${bio}
             `| **[${a.displayName}](${siteBase}/product.html?id=${encodeURIComponent(a.id)})** | ${a.category} | \`${a.version || "latest"}\` | [![Verified on GitStore](${siteBase}/data/badges/${encodeURIComponent(a.id)}.svg)](${siteBase}/product.html?id=${encodeURIComponent(a.id)}) |`
           ).join("\n");
           sections.push(
-`## 📦 My Releases on GitStore
+`## ${headings.gitstore}
 
 | App / Repo | Category | Version | GitStore Badge |
 | :--- | :--- | :--- | :--- |
@@ -400,7 +636,7 @@ ${cards}`
           );
         } else {
           sections.push(
-`## 📦 Software & Releases
+`## ${headings.gitstore}
 
 Explore my open-source releases and tools on **[GitStore](${siteBase}/developer.html?u=${encodeURIComponent(username)})**.`
           );
@@ -409,7 +645,7 @@ Explore my open-source releases and tools on **[GitStore](${siteBase}/developer.
 
       if (blk.id === "stats") {
         sections.push(
-`## 📊 GitHub Snapshot
+`## ${headings.stats}
 
 | Public Repositories | Followers | Total Stars (Top Repos) | Primary Stack |
 | :---: | :---: | :---: | :---: |
@@ -418,47 +654,31 @@ Explore my open-source releases and tools on **[GitStore](${siteBase}/developer.
       }
 
       if (blk.id === "projects") {
-        const repos = data.repos || [];
         if (repos.length > 0) {
-          if (["obsidian-showcase", "code-pet", "aquarium-tank", "commit-metro", "project-map", "blueprint-cad", "holo-card", "mixtape-cassette", "industrial-synth", "solder-mask-pcb", "signal-run", "pixel-rpg-hud", "stock-ticker", "ops-console"].includes(templateId)) {
-            const prefixMap = {
-              "code-pet": "TOY",
-              "aquarium-tank": "SPECIMEN",
-              "commit-metro": "STATION",
-              "blueprint-cad": "DWG",
-              "holo-card": "CARD",
-              "mixtape-cassette": "TRACK",
-              "industrial-synth": "MOD",
-              "solder-mask-pcb": "CHIP",
-              "signal-run": "MISSION",
-              "pixel-rpg-hud": "QUEST",
-              "stock-ticker": "HOLDING",
-              "ops-console": "SERVICE"
-            };
-            const prefix = prefixMap[templateId] || "REPO";
+          if (theme?.prefix) {
             const cells = repos.slice(0, 4).map((r, idx) =>
-              `    <td width="50%"><sub>${prefix} 0${idx + 1}</sub><br /><strong><a href="${r.url}">${r.name}</a></strong><br /><sub>${r.description}</sub><br /><code>${r.language} · ★ ${r.stars}</code></td>`
+              `    <td width="50%"><sub><code>${theme.prefix} 0${idx + 1}</code></sub><br /><strong><a href="${r.url}">${r.name}</a></strong><br /><sub>${r.description}</sub><br /><code>${r.language} · ★ ${r.stars}</code></td>`
             );
             const rows = [];
             for (let i = 0; i < cells.length; i += 2) {
               rows.push(`  <tr>\n${cells[i]}\n${cells[i + 1] || "    <td></td>"}\n  </tr>`);
             }
-            sections.push(`## 🚀 Featured Repositories\n\n<table>\n${rows.join("\n")}\n</table>`);
+            sections.push(`## ${headings.projects}\n\n<table>\n${rows.join("\n")}\n</table>`);
           } else {
             const lines = repos.map((r) => `- **[${r.name}](${r.url})** (\`${r.language}\` · ★ ${r.stars}) — ${r.description}`).join("\n");
-            sections.push(`## 🚀 Featured Repositories\n\n${lines}`);
+            sections.push(`## ${headings.projects}\n\n${lines}`);
           }
         }
       }
 
       if (blk.id === "stack") {
         const badges = renderTechBadgesMarkdown(stack);
-        if (badges) sections.push(`## 🛠️ Tech Stack\n\n${badges}`);
+        if (badges) sections.push(`## ${headings.stack}\n\n${badges}`);
       }
 
       if (blk.id === "diagram") {
         const mmd = custom.mermaid || `flowchart LR\n  Idea[Idea] --> Code[GitHub Repo]\n  Code --> Release[GitHub Actions]\n  Release --> Store[GitStore Storefront]`;
-        sections.push(`## 🧩 How I Ship\n\n\`\`\`mermaid\n${mmd}\n\`\`\``);
+        sections.push(`## ${headings.diagram}\n\n\`\`\`mermaid\n${mmd}\n\`\`\``);
       }
 
       if (blk.id === "socials") {
@@ -470,10 +690,11 @@ Explore my open-source releases and tools on **[GitStore](${siteBase}/developer.
         if (custom.twitter) links.push(`[X / Twitter](https://x.com/${encodeURIComponent(custom.twitter.replace(/^@/, ""))})`);
         if (custom.linkedin) links.push(`[LinkedIn](${custom.linkedin})`);
         if (custom.email) links.push(`[Email](mailto:${custom.email})`);
-        sections.push(`## 📫 Connect\n\n${links.join(" · ")}`);
+        sections.push(`## ${headings.socials}\n\n${links.join(" · ")}`);
       }
     }
-    return sections.join("\n\n---\n\n");
+    const separator = `\n\n${renderThemedDivider(theme, siteBase)}\n\n`;
+    return sections.join(separator);
   }
 
   // Project / Repo README Mode

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 28" width="800" height="28" role="img" aria-label="Neon Pulse Divider">
+  <rect width="800" height="28" fill="none"/>
+  <line x1="20" y1="14" x2="780" y2="14" stroke="#1e293b" stroke-width="2"/>
+  <rect x="20" y="12" width="120" height="4" rx="2" fill="#00f0ff">
+    <animate attributeName="x" values="20;660;20" dur="4.2s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="400" cy="14" r="5" fill="#10b981"/>
+</svg>
