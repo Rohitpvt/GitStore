@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Industrial Synth Animated Banner">
+  <rect width="800" height="450" rx="18" fill="#121316"/>
+  <rect x="24" y="24" width="752" height="402" rx="14" fill="#181a1f" stroke="#2d3139" stroke-width="2"/>
+  <text x="48" y="60" fill="#f97316" font-family="ui-monospace, monospace" font-size="13" font-weight="800">OP-DEV // FIELD SYNTH · MODULE 07</text>
+  <text x="752" y="60" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13">128 BPM · LIVE</text>
+
+  <!-- Speaker Grille -->
+  <g fill="#2d3139">
+    <circle cx="72" cy="110" r="4"/><circle cx="92" cy="110" r="4"/><circle cx="112" cy="110" r="4"/><circle cx="132" cy="110" r="4"/>
+    <circle cx="72" cy="130" r="4"/><circle cx="92" cy="130" r="4"/><circle cx="112" cy="130" r="4"/><circle cx="132" cy="130" r="4"/>
+    <circle cx="72" cy="150" r="4"/><circle cx="92" cy="150" r="4"/><circle cx="112" cy="150" r="4"/><circle cx="132" cy="150" r="4"/>
+    <circle cx="72" cy="170" r="4"/><circle cx="92" cy="170" r="4"/><circle cx="112" cy="170" r="4"/><circle cx="132" cy="170" r="4"/>
+    <circle cx="72" cy="190" r="4"/><circle cx="92" cy="190" r="4"/><circle cx="112" cy="190" r="4"/><circle cx="132" cy="190" r="4"/>
+  </g>
+
+  <!-- OLED Waveform Screen -->
+  <rect x="176" y="92" width="380" height="145" rx="10" fill="#070a0e" stroke="#334155" stroke-width="2"/>
+  <path d="M196 165 Q236 105 276 165 T356 165 T436 165 T516 165" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round">
+    <animate attributeName="d" values="M196 165 Q236 105 276 165 T356 165 T436 165 T516 165;M196 165 Q236 225 276 165 T356 165 T436 165 T516 165;M196 165 Q236 105 276 165 T356 165 T436 165 T516 165" dur="1.8s" repeatCount="indefinite"/>
+  </path>
+  <text x="196" y="118" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11">OLED // COMMIT_WAVEFORM</text>
+
+  <!-- 4 Rotary Encoders -->
+  <g transform="translate(615, 130)">
+    <circle cx="0" cy="0" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/><line x1="0" y1="0" x2="14" y2="-14" stroke="#38bdf8" stroke-width="3"/>
+    <text x="0" y="42" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">FREQ</text>
+  </g>
+  <g transform="translate(700, 130)">
+    <circle cx="0" cy="0" r="24" fill="#0f172a" stroke="#f97316" stroke-width="3"/><line x1="0" y1="0" x2="-14" y2="-14" stroke="#f97316" stroke-width="3"/>
+    <text x="0" y="42" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">RESO</text>
+  </g>
+  <g transform="translate(615, 222)">
+    <circle cx="0" cy="0" r="24" fill="#0f172a" stroke="#10b981" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="-20" stroke="#10b981" stroke-width="3"/>
+    <text x="0" y="42" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">GATE</text>
+  </g>
+  <g transform="translate(700, 222)">
+    <circle cx="0" cy="0" r="24" fill="#0f172a" stroke="#e2e8f0" stroke-width="3"/><line x1="0" y1="0" x2="16" y2="8" stroke="#e2e8f0" stroke-width="3"/>
+    <text x="0" y="42" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">TUNE</text>
+  </g>
+
+  <!-- LCD Channel Readouts -->
+  <rect x="48" y="302" width="164" height="92" rx="8" fill="#0b0e14" stroke="#2d3139"/>
+  <text x="64" y="328" fill="#f97316" font-family="ui-monospace, monospace" font-size="11">CH.01 // REPOS</text>
+  <text x="64" y="368" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="24" font-weight="800">ACTIVE</text>
+
+  <rect x="228" y="302" width="164" height="92" rx="8" fill="#0b0e14" stroke="#2d3139"/>
+  <text x="244" y="328" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11">CH.02 // STARS</text>
+  <text x="244" y="368" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="24" font-weight="800">RISING</text>
+
+  <rect x="408" y="302" width="164" height="92" rx="8" fill="#0b0e14" stroke="#2d3139"/>
+  <text x="424" y="328" fill="#10b981" font-family="ui-monospace, monospace" font-size="11">CH.03 // BUILD</text>
+  <text x="424" y="368" fill="#34d399" font-family="ui-monospace, monospace" font-size="24" font-weight="800">100%</text>
+
+  <rect x="588" y="302" width="164" height="92" rx="8" fill="#0b0e14" stroke="#2d3139"/>
+  <text x="604" y="328" fill="#a855f7" font-family="ui-monospace, monospace" font-size="11">CH.04 // SYNC</text>
+  <text x="604" y="368" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="24" font-weight="800">LOCKED</text>
+</svg>

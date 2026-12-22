@@ -111,7 +111,17 @@ const BANNER_TEMPLATE_IDS = new Set([
   "aquarium-tank",
   "commit-metro",
   "project-map",
-  "blueprint-cad"
+  "blueprint-cad",
+  "solar-system",
+  "holo-card",
+  "mixtape-cassette",
+  "stock-ticker",
+  "industrial-synth",
+  "solder-mask-pcb",
+  "signal-run",
+  "pixel-rpg-hud",
+  "ops-console",
+  "activity-spline"
 ]);
 
 function badgeUrl(label, color = "00ff66", logo = "", logoColor = "white") {
@@ -249,7 +259,7 @@ export function generateReadmeMarkdown(state, activeTemplateObj = null) {
 
   const { mode, templateId, data, custom, blocks } = state;
   const activeBlocks = (blocks || []).filter((b) => b.enabled);
-  const isCentered = ["obsidian-showcase", "contribution-skyline", "pixel-dev-room", "signal-pulse", "gitstore-creator", "launch-spotlight", "code-pet", "aquarium-tank", "commit-metro", "project-map", "everything-hub", "resume-readme"].includes(templateId);
+  const isCentered = ["obsidian-showcase", "contribution-skyline", "pixel-dev-room", "signal-pulse", "gitstore-creator", "launch-spotlight", "code-pet", "aquarium-tank", "commit-metro", "project-map", "everything-hub", "resume-readme", "solar-system", "holo-card", "mixtape-cassette", "stock-ticker", "industrial-synth", "solder-mask-pcb", "signal-run", "pixel-rpg-hud", "ops-console", "activity-spline"].includes(templateId);
   const isTerminal = templateId === "matrix-commit-grid";
   const siteBase = "https://rohitpvt.github.io/GitStore";
   const sections = [];
@@ -410,8 +420,22 @@ Explore my open-source releases and tools on **[GitStore](${siteBase}/developer.
       if (blk.id === "projects") {
         const repos = data.repos || [];
         if (repos.length > 0) {
-          if (["obsidian-showcase", "code-pet", "aquarium-tank", "commit-metro", "project-map", "blueprint-cad"].includes(templateId)) {
-            const prefix = templateId === "code-pet" ? "TOY" : templateId === "aquarium-tank" ? "SPECIMEN" : templateId === "commit-metro" ? "STATION" : templateId === "blueprint-cad" ? "DWG" : "REPO";
+          if (["obsidian-showcase", "code-pet", "aquarium-tank", "commit-metro", "project-map", "blueprint-cad", "holo-card", "mixtape-cassette", "industrial-synth", "solder-mask-pcb", "signal-run", "pixel-rpg-hud", "stock-ticker", "ops-console"].includes(templateId)) {
+            const prefixMap = {
+              "code-pet": "TOY",
+              "aquarium-tank": "SPECIMEN",
+              "commit-metro": "STATION",
+              "blueprint-cad": "DWG",
+              "holo-card": "CARD",
+              "mixtape-cassette": "TRACK",
+              "industrial-synth": "MOD",
+              "solder-mask-pcb": "CHIP",
+              "signal-run": "MISSION",
+              "pixel-rpg-hud": "QUEST",
+              "stock-ticker": "HOLDING",
+              "ops-console": "SERVICE"
+            };
+            const prefix = prefixMap[templateId] || "REPO";
             const cells = repos.slice(0, 4).map((r, idx) =>
               `    <td width="50%"><sub>${prefix} 0${idx + 1}</sub><br /><strong><a href="${r.url}">${r.name}</a></strong><br /><sub>${r.description}</sub><br /><code>${r.language} · ★ ${r.stars}</code></td>`
             );

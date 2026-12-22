@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Holo Card Animated Banner">
+  <defs>
+    <linearGradient id="foilBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="33%" stop-color="#a855f7"/>
+      <stop offset="66%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="2 0" dur="3.4s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" rx="18" fill="#07090f"/>
+  <!-- Holographic Collector Card Frame -->
+  <rect x="34" y="28" width="732" height="394" rx="16" fill="#0d111a" stroke="url(#foilBorder)" stroke-width="4"/>
+  <rect x="34" y="28" width="732" height="394" rx="16" fill="url(#sheen)"/>
+
+  <rect x="58" y="52" width="160" height="26" rx="13" fill="#2e1065" stroke="#c084fc"/>
+  <text x="138" y="69" text-anchor="middle" fill="#f3e8ff" font-family="ui-monospace, monospace" font-size="11" font-weight="800">★ LEGENDARY · 2026</text>
+  <text x="740" y="70" text-anchor="end" fill="#fde047" font-family="ui-monospace, monospace" font-size="16" font-weight="800">FOIL EDITION #001</text>
+
+  <!-- Left Portrait Frame -->
+  <rect x="58" y="98" width="210" height="230" rx="12" fill="#111827" stroke="url(#foilBorder)" stroke-width="2.5"/>
+  <circle cx="163" cy="188" r="52" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+  <text x="163" y="195" text-anchor="middle" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="24" font-weight="800">&lt;/&gt;</text>
+  <text x="163" y="276" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="18" font-weight="800">COLLECTOR</text>
+  <text x="163" y="302" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12">OPEN SOURCE BUILDER</text>
+
+  <!-- Right Stats Grid -->
+  <text x="304" y="128" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="32" font-weight="800">Holographic Profile</text>
+  <text x="304" y="158" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="14">VERIFIED ON GITHUB // FOIL_SERIES</text>
+
+  <rect x="304" y="182" width="205" height="68" rx="10" fill="#111827" stroke="#1e293b"/>
+  <text x="322" y="206" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">PWR · PRIMARY</text>
+  <text x="322" y="232" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="18" font-weight="800">TYPESCRIPT</text>
+
+  <rect x="525" y="182" width="215" height="68" rx="10" fill="#111827" stroke="#1e293b"/>
+  <text x="543" y="206" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">RARITY · TIER</text>
+  <text x="543" y="232" fill="#fde047" font-family="ui-monospace, monospace" font-size="18" font-weight="800">MYTHIC SHIPPER</text>
+
+  <rect x="304" y="264" width="436" height="64" rx="10" fill="#111827" stroke="#1e293b"/>
+  <text x="322" y="290" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">SPECIAL ABILITY</text>
+  <text x="322" y="314" fill="#34d399" font-family="ui-monospace, monospace" font-size="14" font-weight="700">ZERO-DOWNTIME DEPLOYMENT · +100% VELOCITY</text>
+
+  <text x="58" y="388" fill="#64748b" font-family="ui-monospace, monospace" font-size="12">GITSTORE COLLECTOR'S EDITION · ALL TEMPLATES 100% FREE</text>
+</svg>

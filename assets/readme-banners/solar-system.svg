@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Solar System Animated Banner">
+  <defs>
+    <radialGradient id="spaceBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </radialGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" rx="18" fill="url(#spaceBg)"/>
+  <!-- Twinkling Stars -->
+  <circle cx="95" cy="80" r="1.5" fill="#fff" opacity="0.7"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.5s" repeatCount="indefinite"/></circle>
+  <circle cx="680" cy="95" r="2" fill="#38bdf8" opacity="0.8"><animate attributeName="opacity" values="0.3;1;0.3" dur="3.1s" repeatCount="indefinite"/></circle>
+  <circle cx="150" cy="360" r="1.5" fill="#a855f7" opacity="0.6"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.8s" repeatCount="indefinite"/></circle>
+  <circle cx="710" cy="350" r="1.8" fill="#fff" opacity="0.7"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" repeatCount="indefinite"/></circle>
+
+  <!-- Orbits -->
+  <ellipse cx="400" cy="235" rx="115" ry="52" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <ellipse cx="400" cy="235" rx="195" ry="88" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <ellipse cx="400" cy="235" rx="285" ry="128" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+  <!-- Sun -->
+  <circle cx="400" cy="235" r="64" fill="url(#sunGlow)" opacity="0.45"/>
+  <circle cx="400" cy="235" r="36" fill="#f59e0b" stroke="#fde047" stroke-width="3"/>
+  <text x="400" y="240" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, monospace" font-size="13" font-weight="800">CORE</text>
+
+  <!-- Orbiting Planet 1: TypeScript -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 400 235" to="360 400 235" dur="10s" repeatCount="indefinite"/>
+    <circle cx="515" cy="235" r="16" fill="#3b82f6" stroke="#93c5fd" stroke-width="2"/>
+    <text x="515" y="239" text-anchor="middle" fill="#fff" font-family="ui-monospace, monospace" font-size="10" font-weight="700">TS</text>
+  </g>
+
+  <!-- Orbiting Planet 2: Python -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="120 400 235" to="480 400 235" dur="16s" repeatCount="indefinite"/>
+    <circle cx="595" cy="235" r="18" fill="#10b981" stroke="#6ee7b7" stroke-width="2"/>
+    <text x="595" y="239" text-anchor="middle" fill="#052e16" font-family="ui-monospace, monospace" font-size="10" font-weight="700">PY</text>
+  </g>
+
+  <!-- Orbiting Planet 3: JavaScript + Moon -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="240 400 235" to="600 400 235" dur="22s" repeatCount="indefinite"/>
+    <circle cx="685" cy="235" r="20" fill="#eab308" stroke="#fef08a" stroke-width="2"/>
+    <text x="685" y="239" text-anchor="middle" fill="#1e293b" font-family="ui-monospace, monospace" font-size="10" font-weight="800">JS</text>
+    <circle cx="716" cy="218" r="6" fill="#a855f7"/>
+  </g>
+
+  <text x="36" y="48" fill="#fde047" font-family="ui-monospace, monospace" font-size="14" font-weight="700" letter-spacing="2">SOLAR_SYSTEM // LANGUAGE_ORBITS</text>
+  <text x="764" y="48" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12">LIVE ORBITAL TELEMETRY</text>
+</svg>

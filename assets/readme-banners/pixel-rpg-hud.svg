@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Pixel RPG HUD Animated Banner">
+  <rect width="800" height="450" rx="14" fill="#0a0e1a"/>
+  <rect x="20" y="20" width="760" height="410" rx="8" fill="#111827" stroke="#eab308" stroke-width="4"/>
+  <rect x="28" y="28" width="744" height="394" rx="4" fill="none" stroke="#3b82f6" stroke-width="2"/>
+
+  <text x="48" y="64" fill="#fde047" font-family="ui-monospace, monospace" font-size="16" font-weight="800">CLASS: FULL-STACK ARCHITECT · LVL 99</text>
+  <text x="752" y="64" text-anchor="end" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="14" font-weight="700">GUILD: OPEN SOURCE</text>
+
+  <!-- Pixel Avatar Frame -->
+  <rect x="48" y="92" width="150" height="150" rx="8" fill="#0f172a" stroke="#eab308" stroke-width="3"/>
+  <text x="123" y="176" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="40" font-weight="800">⚔️</text>
+
+  <!-- HP / MP / XP Bars -->
+  <text x="228" y="112" fill="#f87171" font-family="ui-monospace, monospace" font-size="14" font-weight="800">HP  999 / 999</text>
+  <rect x="360" y="96" width="380" height="20" rx="4" fill="#1e293b" stroke="#475569"/>
+  <rect x="362" y="98" width="376" height="16" rx="3" fill="#ef4444"/>
+
+  <text x="228" y="156" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="14" font-weight="800">MP  450 / 450</text>
+  <rect x="360" y="140" width="380" height="20" rx="4" fill="#1e293b" stroke="#475569"/>
+  <rect x="362" y="142" width="330" height="16" rx="3" fill="#3b82f6"/>
+
+  <text x="228" y="200" fill="#34d399" font-family="ui-monospace, monospace" font-size="14" font-weight="800">XP  SHIPPING</text>
+  <rect x="360" y="184" width="380" height="20" rx="4" fill="#1e293b" stroke="#475569"/>
+  <rect x="362" y="186" width="360" height="16" rx="3" fill="#10b981">
+    <animate attributeName="width" values="180;376;340;376" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Quest Log -->
+  <rect x="48" y="268" width="692" height="130" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="68" y="298" fill="#fde047" font-family="ui-monospace, monospace" font-size="14" font-weight="800">ACTIVE QUESTS // SHIPPED REPOSITORIES</text>
+  <text x="68" y="330" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">▶ [MAIN QUEST] Build &amp; ship open-source developer tools</text>
+  <text x="68" y="356" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13">▶ [SIDE QUEST] Maintain 100% uptime &amp; clean documentation</text>
+  <text x="68" y="382" fill="#34d399" font-family="ui-monospace, monospace" font-size="13">★ REWARD: VERIFIED ON GITSTORE BADGE UNLOCKED</text>
+</svg>

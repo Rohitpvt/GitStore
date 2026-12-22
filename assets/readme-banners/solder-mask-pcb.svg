@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Solder Mask PCB Animated Banner">
+  <rect width="800" height="450" rx="16" fill="#081c15"/>
+  <!-- ENIG Gold Frame & Corner Mounting Vias -->
+  <rect x="20" y="20" width="760" height="410" rx="12" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+  <circle cx="42" cy="42" r="10" fill="#081c15" stroke="#d4af37" stroke-width="4"/>
+  <circle cx="758" cy="42" r="10" fill="#081c15" stroke="#d4af37" stroke-width="4"/>
+  <circle cx="42" cy="408" r="10" fill="#081c15" stroke="#d4af37" stroke-width="4"/>
+  <circle cx="758" cy="408" r="10" fill="#081c15" stroke="#d4af37" stroke-width="4"/>
+
+  <!-- Copper Traces -->
+  <g stroke="#1b4332" stroke-width="4" fill="none">
+    <path d="M90 120 L210 120 L260 170 L340 170"/>
+    <path d="M90 180 L190 180 L230 220 L340 220"/>
+    <path d="M90 270 L210 270 L260 240 L340 240"/>
+    <path d="M460 170 L560 170 L610 120 L710 120"/>
+    <path d="M460 230 L580 230 L630 280 L710 280"/>
+  </g>
+  <!-- Animated Gold Signal Pulse -->
+  <circle r="4.5" fill="#fde047">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M90 120 L210 120 L260 170 L340 170"/>
+  </circle>
+  <circle r="4.5" fill="#34d399">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M460 170 L560 170 L610 120 L710 120"/>
+  </circle>
+
+  <!-- Central IC Chip -->
+  <rect x="330" y="135" width="140" height="140" rx="8" fill="#0f291e" stroke="#d4af37" stroke-width="3"/>
+  <text x="400" y="196" text-anchor="middle" fill="#fde047" font-family="ui-monospace, monospace" font-size="18" font-weight="800">U1 · SOC</text>
+  <text x="400" y="222" text-anchor="middle" fill="#95d5b2" font-family="ui-monospace, monospace" font-size="11">3.3V · REV 2.6</text>
+
+  <!-- Silkscreen Labels -->
+  <text x="72" y="56" fill="#d8f3dc" font-family="ui-monospace, monospace" font-size="14" font-weight="800">SILKSCREEN // SOLDER_MASK_PCB</text>
+  <rect x="64" y="340" width="150" height="54" rx="6" fill="#0b241b" stroke="#2d6a4f"/>
+  <text x="80" y="362" fill="#d4af37" font-family="ui-monospace, monospace" font-size="11">PIN 01 · VCC</text>
+  <text x="80" y="382" fill="#d8f3dc" font-family="ui-monospace, monospace" font-size="14" font-weight="700">ONLINE</text>
+
+  <rect x="234" y="340" width="150" height="54" rx="6" fill="#0b241b" stroke="#2d6a4f"/>
+  <text x="250" y="362" fill="#d4af37" font-family="ui-monospace, monospace" font-size="11">PIN 02 · CLK</text>
+  <text x="250" y="382" fill="#d8f3dc" font-family="ui-monospace, monospace" font-size="14" font-weight="700">128 MHz</text>
+
+  <rect x="404" y="340" width="150" height="54" rx="6" fill="#0b241b" stroke="#2d6a4f"/>
+  <text x="420" y="362" fill="#d4af37" font-family="ui-monospace, monospace" font-size="11">PIN 03 · BUS</text>
+  <text x="420" y="382" fill="#34d399" font-family="ui-monospace, monospace" font-size="14" font-weight="700">SYNCED</text>
+
+  <rect x="574" y="340" width="160" height="54" rx="6" fill="#0b241b" stroke="#2d6a4f"/>
+  <text x="590" y="362" fill="#d4af37" font-family="ui-monospace, monospace" font-size="11">PIN 04 · GND</text>
+  <text x="590" y="382" fill="#d8f3dc" font-family="ui-monospace, monospace" font-size="14" font-weight="700">VERIFIED</text>
+</svg>

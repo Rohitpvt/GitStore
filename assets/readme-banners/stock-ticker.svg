@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Stock Ticker Financial Terminal Banner">
+  <rect width="800" height="450" rx="18" fill="#06090f"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#0b101b" stroke="#1e293b" stroke-width="2"/>
+  <text x="48" y="64" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="24" font-weight="800">$DEV · GITHUB_INDEX</text>
+  <text x="48" y="88" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13">SECTOR: OPEN SOURCE // REAL-TIME MOMENTUM</text>
+  <text x="752" y="64" text-anchor="end" fill="#34d399" font-family="ui-monospace, monospace" font-size="26" font-weight="800">$311.70</text>
+  <text x="752" y="88" text-anchor="end" fill="#10b981" font-family="ui-monospace, monospace" font-size="13" font-weight="700">▲ +263.3% (30D)</text>
+
+  <!-- Grid -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="48" y1="140" x2="752" y2="140"/><line x1="48" y1="200" x2="752" y2="200"/>
+    <line x1="48" y1="260" x2="752" y2="260"/><line x1="48" y1="320" x2="752" y2="320"/>
+  </g>
+
+  <!-- Candlesticks -->
+  <g transform="translate(68, 0)">
+    <line x1="15" y1="240" x2="15" y2="305" stroke="#10b981" stroke-width="2"/><rect x="7" y="255" width="16" height="36" fill="#10b981"/>
+    <line x1="65" y1="220" x2="65" y2="285" stroke="#10b981" stroke-width="2"/><rect x="57" y="232" width="16" height="40" fill="#10b981"/>
+    <line x1="115" y1="230" x2="115" y2="290" stroke="#ef4444" stroke-width="2"/><rect x="107" y="242" width="16" height="32" fill="#ef4444"/>
+    <line x1="165" y1="195" x2="165" y2="265" stroke="#10b981" stroke-width="2"/><rect x="157" y="208" width="16" height="44" fill="#10b981"/>
+    <line x1="215" y1="175" x2="215" y2="245" stroke="#10b981" stroke-width="2"/><rect x="207" y="186" width="16" height="42" fill="#10b981"/>
+    <line x1="265" y1="185" x2="265" y2="240" stroke="#ef4444" stroke-width="2"/><rect x="257" y="195" width="16" height="28" fill="#ef4444"/>
+    <line x1="315" y1="155" x2="315" y2="230" stroke="#10b981" stroke-width="2"/><rect x="307" y="168" width="16" height="48" fill="#10b981"/>
+    <line x1="365" y1="135" x2="365" y2="210" stroke="#10b981" stroke-width="2"/><rect x="357" y="148" width="16" height="45" fill="#10b981"/>
+    <line x1="415" y1="125" x2="415" y2="195" stroke="#10b981" stroke-width="2"/><rect x="407" y="138" width="16" height="40" fill="#10b981"/>
+    <line x1="465" y1="140" x2="465" y2="205" stroke="#ef4444" stroke-width="2"/><rect x="457" y="152" width="16" height="32" fill="#ef4444"/>
+    <line x1="515" y1="118" x2="515" y2="188" stroke="#10b981" stroke-width="2"/><rect x="507" y="128" width="16" height="46" fill="#10b981"/>
+    <line x1="565" y1="108" x2="565" y2="178" stroke="#10b981" stroke-width="2"/><rect x="557" y="118" width="16" height="44" fill="#10b981"/>
+    <line x1="615" y1="98" x2="615" y2="168" stroke="#10b981" stroke-width="2"/><rect x="607" y="108" width="16" height="48" fill="#10b981"/>
+  </g>
+
+  <!-- Ticker Tape -->
+  <rect x="24" y="368" width="752" height="58" rx="0" fill="#070a12"/>
+  <text x="48" y="402" fill="#34d399" font-family="ui-monospace, monospace" font-size="14" font-weight="700">
+    CORE_APP ▲ +14.2%   ·   CLI_TOOLS ▲ +8.9%   ·   AI_AGENTS ▲ +32.1%   ·   GITSTORE ▲ +45.0%
+    <animate attributeName="x" values="48;-260;48" dur="10s" repeatCount="indefinite"/>
+  </text>
+</svg>

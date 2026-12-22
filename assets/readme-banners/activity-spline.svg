@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Activity Spline Animated Banner">
+  <defs>
+    <linearGradient id="splineArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" rx="18" fill="#050811"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#090f1d" stroke="#1e293b" stroke-width="2"/>
+  <text x="48" y="64" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="15" font-weight="800">ACTIVITY_SPLINE // 90-DAY COMMIT VELOCITY</text>
+  <text x="752" y="64" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12">PEAK VELOCITY TRACKED</text>
+
+  <!-- Area & Glowing Curve -->
+  <path d="M56 340 C140 310, 190 250, 270 265 C350 280, 410 155, 495 130 C565 110, 630 190, 744 140 L744 360 L56 360 Z" fill="url(#splineArea)"/>
+  <path d="M56 340 C140 310, 190 250, 270 265 C350 280, 410 155, 495 130 C565 110, 630 190, 744 140" fill="none" stroke="#00f0ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" values="900;0" dur="2.6s" repeatCount="1"/>
+  </path>
+
+  <!-- Pulsing Peak Beacon -->
+  <circle cx="495" cy="130" r="14" fill="#00f0ff" opacity="0.25">
+    <animate attributeName="r" values="8;20;8" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="495" cy="130" r="6" fill="#ffffff" stroke="#00f0ff" stroke-width="3"/>
+  <rect x="425" y="82" width="140" height="28" rx="6" fill="#0f172a" stroke="#00f0ff"/>
+  <text x="495" y="100" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="11" font-weight="800">PEAK DAY · ACTIVE</text>
+
+  <text x="56" y="396" fill="#64748b" font-family="ui-monospace, monospace" font-size="12">DAY 01</text>
+  <text x="400" y="396" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="12">DAY 45</text>
+  <text x="744" y="396" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="12">DAY 90</text>
+</svg>

@@ -277,6 +277,126 @@
       "author": "@Rohitpvt",
       "preview": "./assets/readme-banners/signal-pulse.svg",
       "desc": "Lab notebook aesthetic with collapsible YAML profile.manifest & experiments."
+    },
+    {
+      "id": "solar-system",
+      "name": "Solar System",
+      "mode": "profile",
+      "featured": true,
+      "animated": true,
+      "tags": ["Creative", "Animated"],
+      "source": "GitStore Original",
+      "author": "@Rohitpvt",
+      "preview": "./assets/readme-banners/solar-system.svg",
+      "desc": "You are the sun; your languages orbit as planets in a live cosmic starfield."
+    },
+    {
+      "id": "holo-card",
+      "name": "Holo Card",
+      "mode": "profile",
+      "featured": true,
+      "animated": true,
+      "tags": ["Creative", "Animated"],
+      "source": "GitStore Original",
+      "author": "@Rohitpvt",
+      "preview": "./assets/readme-banners/holo-card.svg",
+      "desc": "Iridescent holographic collector trading card with animated foil sheen & CARD 01-04."
+    },
+    {
+      "id": "mixtape-cassette",
+      "name": "Mixtape Cassette",
+      "mode": "profile",
+      "featured": true,
+      "animated": true,
+      "tags": ["Creative", "Animated"],
+      "source": "GitStore Original",
+      "author": "@Rohitpvt",
+      "preview": "./assets/readme-banners/mixtape-cassette.svg",
+      "desc": "Spinning cassette tape reels, animated 52-week equalizer & SIDE A repo tracklist."
+    },
+    {
+      "id": "stock-ticker",
+      "name": "Stock Ticker",
+      "mode": "profile",
+      "featured": false,
+      "animated": true,
+      "tags": ["Technical", "Animated"],
+      "source": "GitStore Original",
+      "author": "@Rohitpvt",
+      "preview": "./assets/readme-banners/stock-ticker.svg",
+      "desc": "Financial terminal with candlestick chart, scrolling repo ticker & holdings."
+    },
+    {
+      "id": "industrial-synth",
+      "name": "Industrial Synth",
+      "mode": "profile",
+      "featured": true,
+      "animated": true,
+      "tags": ["Creative", "Animated"],
+      "source": "GitStore Original",
+      "author": "@Rohitpvt",
+      "preview": "./assets/readme-banners/industrial-synth.svg",
+      "desc": "OP-1 hardware synth panel with rotary encoders, OLED waveform & MOD-01..04."
+    },
+    {
+      "id": "solder-mask-pcb",
+      "name": "Solder Mask PCB",
+      "mode": "profile",
+      "featured": false,
+      "animated": true,
+      "tags": ["Technical", "Animated"],
+      "source": "GitStore Original",
+      "author": "@Rohitpvt",
+      "preview": "./assets/readme-banners/solder-mask-pcb.svg",
+      "desc": "Circuit board with ENIG gold vias, pulsing copper traces & IC chip repo bus."
+    },
+    {
+      "id": "signal-run",
+      "name": "Signal Run Arcade",
+      "mode": "profile",
+      "featured": true,
+      "animated": true,
+      "tags": ["Creative", "Animated"],
+      "source": "GitStore Original",
+      "author": "@Rohitpvt",
+      "preview": "./assets/readme-banners/signal-run.svg",
+      "desc": "Retro arcade starship flying across your contribution grid with MISSION cards."
+    },
+    {
+      "id": "pixel-rpg-hud",
+      "name": "Pixel RPG HUD",
+      "mode": "profile",
+      "featured": false,
+      "animated": true,
+      "tags": ["Creative", "Animated"],
+      "source": "GitStore Original",
+      "author": "@Rohitpvt",
+      "preview": "./assets/readme-banners/pixel-rpg-hud.svg",
+      "desc": "16-bit RPG character sheet with animated HP/MP/XP bars & QUEST 01-04 log."
+    },
+    {
+      "id": "ops-console",
+      "name": "Ops Console",
+      "mode": "profile",
+      "featured": false,
+      "animated": true,
+      "tags": ["Technical", "Animated"],
+      "source": "GitStore Original",
+      "author": "@Rohitpvt",
+      "preview": "./assets/readme-banners/ops-console.svg",
+      "desc": "Live status page aesthetic with pulsing OPERATIONAL LEDs & service rows."
+    },
+    {
+      "id": "activity-spline",
+      "name": "Activity Spline",
+      "mode": "profile",
+      "featured": false,
+      "animated": true,
+      "tags": ["Technical", "Animated"],
+      "source": "GitStore Original",
+      "author": "@Rohitpvt",
+      "preview": "./assets/readme-banners/activity-spline.svg",
+      "desc": "Glowing 90-day neon velocity curve with animated draw-on & peak beacon."
     }
   ]
 }

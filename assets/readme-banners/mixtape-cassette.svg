@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Mixtape Cassette Animated Banner">
+  <rect width="800" height="450" rx="18" fill="#0d1117"/>
+  <!-- Cassette Shell -->
+  <rect x="44" y="34" width="712" height="270" rx="18" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+  <!-- Cream Label -->
+  <rect x="72" y="56" width="656" height="175" rx="10" fill="#f5efe6"/>
+  <rect x="72" y="56" width="656" height="36" rx="10" fill="#f97316"/>
+  <text x="92" y="80" fill="#fff" font-family="ui-monospace, monospace" font-size="14" font-weight="800">SIDE A · GREATEST HITS 2026</text>
+  <text x="708" y="80" text-anchor="end" fill="#fff" font-family="ui-monospace, monospace" font-size="14" font-weight="800">90 MIN // HIFI</text>
+  <text x="400" y="122" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Developer Mixtape</text>
+
+  <!-- Tape Window & Spinning Reels -->
+  <rect x="190" y="138" width="420" height="72" rx="36" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+  <g transform="translate(260, 174)">
+    <circle r="24" fill="#334155" stroke="#e2e8f0" stroke-width="3"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3s" repeatCount="indefinite"/>
+      <line x1="-16" y1="0" x2="16" y2="0" stroke="#f8fafc" stroke-width="3"/>
+      <line x1="0" y1="-16" x2="0" y2="16" stroke="#f8fafc" stroke-width="3"/>
+    </g>
+  </g>
+  <g transform="translate(540, 174)">
+    <circle r="24" fill="#334155" stroke="#e2e8f0" stroke-width="3"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3s" repeatCount="indefinite"/>
+      <line x1="-16" y1="0" x2="16" y2="0" stroke="#f8fafc" stroke-width="3"/>
+      <line x1="0" y1="-16" x2="0" y2="16" stroke="#f8fafc" stroke-width="3"/>
+    </g>
+  </g>
+  <rect x="330" y="162" width="140" height="24" rx="4" fill="#1e293b"/>
+  <text x="400" y="179" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">NOW PLAYING</text>
+
+  <!-- Bottom Equalizer Bars -->
+  <text x="48" y="338" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">52-WEEK CONTRIBUTION EQUALIZER</text>
+  <g transform="translate(48, 352)">
+    <rect x="0" y="20" width="18" height="44" rx="3" fill="#38bdf8"><animate attributeName="height" values="20;56;20" dur="1.1s" repeatCount="indefinite"/><animate attributeName="y" values="44;8;44" dur="1.1s" repeatCount="indefinite"/></rect>
+    <rect x="26" y="10" width="18" height="54" rx="3" fill="#38bdf8"><animate attributeName="height" values="48;18;48" dur="0.9s" repeatCount="indefinite"/><animate attributeName="y" values="16;46;16" dur="0.9s" repeatCount="indefinite"/></rect>
+    <rect x="52" y="24" width="18" height="40" rx="3" fill="#60a5fa"><animate attributeName="height" values="28;60;28" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="36;4;36" dur="1.3s" repeatCount="indefinite"/></rect>
+    <rect x="78" y="14" width="18" height="50" rx="3" fill="#60a5fa"><animate attributeName="height" values="52;22;52" dur="1.0s" repeatCount="indefinite"/><animate attributeName="y" values="12;42;12" dur="1.0s" repeatCount="indefinite"/></rect>
+    <rect x="104" y="28" width="18" height="36" rx="3" fill="#818cf8"><animate attributeName="height" values="24;50;24" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y" values="40;14;40" dur="1.2s" repeatCount="indefinite"/></rect>
+    <rect x="130" y="8" width="18" height="56" rx="3" fill="#a78bfa"><animate attributeName="height" values="56;26;56" dur="0.85s" repeatCount="indefinite"/><animate attributeName="y" values="8;38;8" dur="0.85s" repeatCount="indefinite"/></rect>
+    <rect x="156" y="18" width="18" height="46" rx="3" fill="#38bdf8"/>
+    <rect x="182" y="12" width="18" height="52" rx="3" fill="#38bdf8"/>
+    <rect x="208" y="26" width="18" height="38" rx="3" fill="#60a5fa"/>
+    <rect x="234" y="14" width="18" height="50" rx="3" fill="#60a5fa"/>
+    <rect x="260" y="22" width="18" height="42" rx="3" fill="#818cf8"/>
+    <rect x="286" y="10" width="18" height="54" rx="3" fill="#a78bfa"/>
+    <rect x="312" y="20" width="18" height="44" rx="3" fill="#38bdf8"/>
+    <rect x="338" y="14" width="18" height="50" rx="3" fill="#38bdf8"/>
+    <rect x="364" y="28" width="18" height="36" rx="3" fill="#60a5fa"/>
+    <rect x="390" y="16" width="18" height="48" rx="3" fill="#60a5fa"/>
+    <rect x="416" y="8" width="18" height="56" rx="3" fill="#818cf8"/>
+    <rect x="442" y="22" width="18" height="42" rx="3" fill="#a78bfa"/>
+    <rect x="468" y="12" width="18" height="52" rx="3" fill="#38bdf8"/>
+    <rect x="494" y="24" width="18" height="40" rx="3" fill="#38bdf8"/>
+    <rect x="520" y="16" width="18" height="48" rx="3" fill="#60a5fa"/>
+    <rect x="546" y="10" width="18" height="54" rx="3" fill="#818cf8"/>
+    <rect x="572" y="20" width="18" height="44" rx="3" fill="#a78bfa"/>
+    <rect x="598" y="14" width="18" height="50" rx="3" fill="#38bdf8"/>
+    <rect x="624" y="26" width="18" height="38" rx="3" fill="#38bdf8"/>
+    <rect x="650" y="12" width="18" height="52" rx="3" fill="#60a5fa"/>
+    <rect x="676" y="18" width="18" height="46" rx="3" fill="#818cf8"/>
+  </g>
+</svg>
