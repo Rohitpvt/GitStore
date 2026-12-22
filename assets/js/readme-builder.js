@@ -1,63 +1,68 @@
-// GitStore README Builder — 100% Free Templates, Zero-Server Markdown + Mermaid + SVG Badges
+// GitStore README Builder — 100% Free Templates, Zero-Server Markdown + Mermaid + SVG Banners
 
-export const README_TEMPLATES = [
+export const FALLBACK_TEMPLATES = [
   {
-    id: "obsidian-cyber",
-    name: "Obsidian Cyber",
+    id: "obsidian-showcase",
+    name: "Obsidian Showcase",
     mode: "both",
-    tag: "Visual",
-    desc: "Centered hero, for-the-badge pills, GitStore showcase & structured sections."
+    featured: true,
+    animated: false,
+    tags: ["Creative", "Featured"],
+    source: "GitStore Original",
+    author: "@Rohitpvt",
+    preview: "./assets/readme-banners/obsidian-showcase.svg",
+    desc: "Full dark neon hero card, live stats strip, GitStore badges & project cards."
   },
   {
-    id: "gitstore-creator",
-    name: "GitStore Creator",
+    id: "contribution-skyline",
+    name: "Contribution Skyline",
     mode: "profile",
-    tag: "Storefront",
-    desc: "Highlights your live GitStore apps with self-hosted Verified SVG badges."
+    featured: true,
+    animated: true,
+    tags: ["Creative", "Animated"],
+    source: "GitStore Original",
+    author: "@Rohitpvt",
+    preview: "./assets/readme-banners/contribution-skyline.svg",
+    desc: "3D isometric neon contribution skyline banner + activity metrics."
   },
   {
-    id: "minimal-terminal",
-    name: "Minimal Terminal",
-    mode: "both",
-    tag: "Minimal",
-    desc: "Clean monospace aesthetic with crisp bulleted specs and zero clutter."
-  },
-  {
-    id: "bento-showcase",
-    name: "Bento Showcase",
-    mode: "both",
-    tag: "Visual",
-    desc: "Two-column HTML table grid for featured projects, stats & stack."
-  },
-  {
-    id: "recruiter-clean",
-    name: "Recruiter Clean",
+    id: "pixel-dev-room",
+    name: "Pixel Dev Room",
     mode: "profile",
-    tag: "Hiring",
-    desc: "Impact summary, skills matrix, top repositories & contact links."
+    featured: true,
+    animated: true,
+    tags: ["Creative", "Animated"],
+    source: "GitStore Original",
+    author: "@Rohitpvt",
+    preview: "./assets/readme-banners/pixel-dev-room.svg",
+    desc: "Animated pixel-art developer desk with glowing terminal & night window."
   },
   {
-    id: "oss-maintainer",
-    name: "OSS Maintainer",
-    mode: "project",
-    tag: "Technical",
-    desc: "Release badges, installation tabs, Mermaid architecture & project tree."
-  },
-  {
-    id: "ai-agent-skill",
-    name: "AI Skill / MCP",
-    mode: "project",
-    tag: "AI & MCP",
-    desc: "Built for SKILL.md, .mcpb & LLM tools with npx/MCP config snippets."
-  },
-  {
-    id: "launch-spotlight",
-    name: "Launch Spotlight",
-    mode: "project",
-    tag: "Visual",
-    desc: "Hero banner, feature breakdown, quick-start guide & contributor credits."
+    id: "matrix-commit-grid",
+    name: "Matrix Commit Grid",
+    mode: "profile",
+    featured: false,
+    animated: false,
+    tags: ["Technical"],
+    source: "GitStore Original",
+    author: "@Rohitpvt",
+    preview: "./assets/readme-banners/matrix-commit-grid.svg",
+    desc: "Green dot-matrix portrait & git-log terminal aesthetic."
   }
 ];
+
+export async function loadReadmeTemplates() {
+  try {
+    const res = await fetch("./data/readme-templates.json", { cache: "no-store" });
+    if (res.ok) {
+      const json = await res.json();
+      if (Array.isArray(json?.templates) && json.templates.length > 0) {
+        return json.templates;
+      }
+    }
+  } catch {}
+  return FALLBACK_TEMPLATES;
+}
 
 export const DEFAULT_PROFILE_BLOCKS = [
   { id: "hero", label: "Header & Bio", enabled: true },
@@ -94,6 +99,15 @@ const TECH_BADGE_MAP = {
   kotlin: ["Kotlin", "7F52FF", "white", "kotlin"],
   git: ["Git", "F05032", "white", "git"]
 };
+
+const BANNER_TEMPLATE_IDS = new Set([
+  "obsidian-showcase",
+  "contribution-skyline",
+  "pixel-dev-room",
+  "matrix-commit-grid",
+  "ascii-portrait",
+  "signal-pulse"
+]);
 
 function badgeUrl(label, color = "00ff66", logo = "", logoColor = "white") {
   const cleanLabel = encodeURIComponent(String(label).replace(/-/g, "--"));
@@ -197,13 +211,42 @@ export async function fetchGitHubBuilderData(mode, targetInput, catalogProducts 
   };
 }
 
-export function generateReadmeMarkdown(state) {
+function renderCustomTemplate(tplString, state) {
+  const { data, custom } = state;
+  const username = data.username || data.owner || "developer";
+  const name = custom.displayName || data.name || data.displayName || username;
+  const role = custom.role || "Open Source Developer";
+  const bio = custom.bio || data.bio || data.tagline || "";
+  const stack = renderTechBadgesMarkdown(custom.stack || (data.languages || []).join(", "));
+  const repos = (data.repos || [])
+    .map((r) => `- **[${r.name}](${r.url})** (\`${r.language}\` · ★ ${r.stars}) — ${r.description}`)
+    .join("\n") || `- [${username} on GitHub](https://github.com/${encodeURIComponent(username)})`;
+  const socials = [
+    `[GitHub](https://github.com/${encodeURIComponent(username)})`,
+    `[GitStore](https://rohitpvt.github.io/GitStore/developer.html?u=${encodeURIComponent(username)})`
+  ].join(" · ");
+
+  return String(tplString)
+    .replaceAll("{{username}}", username)
+    .replaceAll("{{name}}", name)
+    .replaceAll("{{role}}", role)
+    .replaceAll("{{bio}}", bio)
+    .replaceAll("{{avatar}}", data.avatarUrl || "")
+    .replaceAll("{{repos}}", repos)
+    .replaceAll("{{stack}}", stack)
+    .replaceAll("{{socials}}", socials);
+}
+
+export function generateReadmeMarkdown(state, activeTemplateObj = null) {
+  if (activeTemplateObj?.markdownTemplate) {
+    return renderCustomTemplate(activeTemplateObj.markdownTemplate, state);
+  }
+
   const { mode, templateId, data, custom, blocks } = state;
   const activeBlocks = (blocks || []).filter((b) => b.enabled);
-  const isCentered = ["obsidian-cyber", "gitstore-creator", "bento-showcase", "launch-spotlight"].includes(templateId);
-  const isTerminal = templateId === "minimal-terminal";
+  const isCentered = ["obsidian-showcase", "contribution-skyline", "pixel-dev-room", "signal-pulse", "gitstore-creator", "bento-showcase", "launch-spotlight"].includes(templateId);
+  const isTerminal = templateId === "minimal-terminal" || templateId === "matrix-commit-grid";
   const siteBase = "https://rohitpvt.github.io/GitStore";
-
   const sections = [];
 
   if (mode === "profile") {
@@ -215,10 +258,34 @@ export function generateReadmeMarkdown(state) {
 
     for (const blk of activeBlocks) {
       if (blk.id === "hero") {
-        if (isCentered) {
+        const bannerHtml = BANNER_TEMPLATE_IDS.has(templateId)
+          ? `<p align="center">\n  <img src="${siteBase}/assets/readme-banners/${templateId}.svg" alt="${name} Banner" width="100%" />\n</p>\n\n`
+          : "";
+
+        if (templateId === "ascii-portrait") {
           sections.push(
-`<div align="center">
-  <img src="${data.avatarUrl}" alt="${name}" width="88" height="88" />
+`${bannerHtml}\`\`\`text
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ${name.toUpperCase()} (@${username})
+  ║  ${role}
+  ╚══════════════════════════════════════════════════════════╝
+\`\`\`
+
+${bio}`
+          );
+        } else if (isTerminal) {
+          sections.push(
+`${bannerHtml}\`\`\`bash
+$ whoami
+${name} (@${username}) — ${role}
+$ cat bio.txt
+${bio}
+\`\`\``
+          );
+        } else if (isCentered) {
+          sections.push(
+`${bannerHtml}<div align="center">
+  <img src="${data.avatarUrl}" alt="${name}" width="84" height="84" />
   <h1>Hey, I'm ${name} 👋</h1>
   <p><strong>${role}</strong></p>
   <p>${bio}</p>
@@ -229,23 +296,8 @@ export function generateReadmeMarkdown(state) {
   </p>
 </div>`
           );
-        } else if (isTerminal) {
-          sections.push(
-`\`\`\`bash
-$ whoami
-${name} (@${username}) — ${role}
-$ cat bio.txt
-${bio}
-\`\`\``
-          );
         } else {
-          sections.push(
-`# ${name} (\`@${username}\`)
-
-**${role}**
-
-${bio}`
-          );
+          sections.push(`# ${name} (\`@${username}\`)\n\n**${role}**\n\n${bio}`);
         }
       }
 
@@ -284,7 +336,7 @@ Explore my open-source releases and tools on **[GitStore](${siteBase}/developer.
       if (blk.id === "projects") {
         const repos = data.repos || [];
         if (repos.length > 0) {
-          if (templateId === "bento-showcase") {
+          if (templateId === "bento-showcase" || templateId === "obsidian-showcase") {
             const cells = repos.slice(0, 4).map((r) =>
               `    <td width="50%"><strong><a href="${r.url}">${r.name}</a></strong><br /><sub>${r.description}</sub><br /><code>${r.language} · ★ ${r.stars}</code></td>`
             );
@@ -302,9 +354,7 @@ Explore my open-source releases and tools on **[GitStore](${siteBase}/developer.
 
       if (blk.id === "stack") {
         const badges = renderTechBadgesMarkdown(stack);
-        if (badges) {
-          sections.push(`## 🛠️ Tech Stack\n\n${badges}`);
-        }
+        if (badges) sections.push(`## 🛠️ Tech Stack\n\n${badges}`);
       }
 
       if (blk.id === "diagram") {
@@ -370,13 +420,7 @@ Explore my open-source releases and tools on **[GitStore](${siteBase}/developer.
     }
 
     if (blk.id === "install") {
-      sections.push(
-`## ⚡ Quick Start
-
-\`\`\`bash
-${installCmd}
-\`\`\``
-      );
+      sections.push(`## ⚡ Quick Start\n\n\`\`\`bash\n${installCmd}\n\`\`\``);
     }
 
     if (blk.id === "diagram") {
@@ -386,11 +430,7 @@ ${installCmd}
 
     if (blk.id === "structure") {
       const badges = renderTechBadgesMarkdown(stack);
-      sections.push(
-`## 🛠️ Built With
-
-${badges || `\`${data.language || "Code"}\``}`
-      );
+      sections.push(`## 🛠️ Built With\n\n${badges || `\`${data.language || "Code"}\``}`);
     }
 
     if (blk.id === "contributing") {

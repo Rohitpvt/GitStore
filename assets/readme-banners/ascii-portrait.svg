@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#07080c"/>
+  <rect x="24" y="24" width="592" height="312" fill="none" stroke="rgba(255,255,255,0.12)"/>
+  <text x="48" y="76" fill="#05d9e8" font-family="monospace" font-size="13" letter-spacing="2">PROFILE_SPEC // ASCII_EDITION</text>
+  <text x="48" y="142" fill="#f0f0f0" font-family="system-ui,sans-serif" font-size="46" font-weight="800">WOW PROFILE</text>
+  <text x="48" y="182" fill="#888" font-family="monospace" font-size="15">3D Wordmark · Dot-Matrix Art · Clean Specs</text>
+  <text x="430" y="96" fill="#00ff66" font-family="monospace" font-size="12">..::::::..</text>
+  <text x="430" y="114" fill="#00ff66" font-family="monospace" font-size="12">.::######::.</text>
+  <text x="430" y="132" fill="#00ff66" font-family="monospace" font-size="12">::##  ##  ##</text>
+  <text x="430" y="150" fill="#00ff66" font-family="monospace" font-size="12">::##########</text>
+  <text x="430" y="168" fill="#00ff66" font-family="monospace" font-size="12">'::########'</text>
+  <text x="430" y="186" fill="#00ff66" font-family="monospace" font-size="12">  '::::::'</text>
+  <rect x="48" y="238" width="544" height="58" fill="#0c0e14" stroke="rgba(255,255,255,0.1)"/>
+  <text x="72" y="272" fill="#f0f0f0" font-family="monospace" font-size="15">REPOS: 40+   |   STARS: 1.2k   |   GITSTORE: VERIFIED</text>
+</svg>

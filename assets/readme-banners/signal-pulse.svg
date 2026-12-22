@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#06070a"/>
+  <!-- Contribution Signal Squares -->
+  <g transform="translate(64, 58)">
+    <rect x="0" y="0" width="24" height="24" fill="#0d2618"/>
+    <rect x="32" y="0" width="24" height="24" fill="#007a31"/>
+    <rect x="64" y="0" width="24" height="24" fill="#00ff66">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="32" y="32" width="24" height="24" fill="#00ff66"/>
+    <rect x="64" y="32" width="24" height="24" fill="#00b84a"/>
+    <rect x="96" y="32" width="24" height="24" fill="#00ff66"/>
+    <rect x="64" y="64" width="24" height="24" fill="#05d9e8"/>
+    <rect x="128" y="64" width="24" height="24" fill="#ff2a6d"/>
+    <rect x="32" y="96" width="24" height="24" fill="#007a31"/>
+    <rect x="96" y="96" width="24" height="24" fill="#00ff66"/>
+  </g>
+  <text x="310" y="102" fill="#f0f0f0" font-family="system-ui,sans-serif" font-size="34" font-weight="800">Signal Pulse</text>
+  <text x="310" y="134" fill="#05d9e8" font-family="monospace" font-size="14">LIVE CONTRIBUTION TELEMETRY</text>
+  <rect x="310" y="160" width="260" height="2" fill="rgba(255,255,255,0.14)"/>
+  <text x="310" y="192" fill="#888" font-family="monospace" font-size="13">STATUS: SHIPPING ON GITHUB</text>
+  <text x="310" y="218" fill="#00ff66" font-family="monospace" font-size="13">STOREFRONT: GITSTORE.DEV</text>
+</svg>

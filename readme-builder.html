@@ -40,8 +40,149 @@
     .rb-template-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .rb-tpl-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .rb-tpl-card:hover {
+      transform: translateY(-2px);
+    }
+    .rb-tpl-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #070b12;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .rb-tpl-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rb-tpl-badge-top-right {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(16, 185, 129, 0.92);
+      color: #03150e;
+      border: 1px solid rgba(110, 231, 183, 0.7);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+    }
+    .rb-tpl-badge-bottom-left {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      background: rgba(5, 150, 105, 0.94);
+      color: #ecfdf5;
+      border: 1px solid rgba(52, 211, 153, 0.6);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+    }
+    .rb-tpl-badge-bottom-right {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      background: rgba(6, 182, 212, 0.92);
+      color: #041921;
+      border: 1px solid rgba(103, 232, 249, 0.7);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+    }
+    .rb-tpl-body {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .rb-tpl-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .rb-tpl-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-muted);
+    }
+    .rb-tpl-tag.is-animated {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #34d399;
+    }
+    .rb-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-top: 10px;
+    }
+    .rb-filter-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .rb-filter-pill.active {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.14);
+      color: var(--cyan);
+    }
+    .rb-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .rb-modal-backdrop.open {
+      display: flex;
+    }
+    .rb-modal {
+      width: min(640px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      border-radius: 12px;
+      background: #0a0f18;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
     }
     .rb-tpl-card {
       text-align: left;
@@ -131,7 +272,7 @@
         <span class="tech-label text-green">README_STUDIO // 100%_FREE_TEMPLATES</span>
         <h1 class="section-title" style="margin: 6px 0 6px;">GitStore README Builder</h1>
         <p class="text-muted" style="font-size:0.95rem;">
-          All 8 templates &amp; blocks are 100% free. Personalize live with GitHub data — sign in with GitHub to export or publish.
+          All 14 templates &amp; blocks are 100% free. Personalize live with GitHub data — sign in with GitHub to export or publish.
         </p>
       </div>
       <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
@@ -158,8 +299,20 @@
       <div style="display:flex; flex-direction:column; gap:18px;">
         <section class="glass-panel crosshair-box" style="padding: 18px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="tech-label text-cyan">01 // FREE_TEMPLATES (8/8 UNLOCKED)</span>
-            <span class="badge badge-green">ALL FREE</span>
+            <span class="tech-label text-cyan">01 // FREE_TEMPLATES (<span id="tpl-count">14/14</span> UNLOCKED)</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" id="open-submit-tpl-btn" class="btn btn-ghost" style="padding:4px 9px; font-size:0.68rem;">+ SUBMIT TEMPLATE</button>
+              <span class="badge badge-green">ALL FREE</span>
+            </div>
+          </div>
+          <div id="template-filters" class="rb-filter-pills">
+            <button type="button" class="rb-filter-pill active" data-filter="all">All</button>
+            <button type="button" class="rb-filter-pill" data-filter="featured">Featured</button>
+            <button type="button" class="rb-filter-pill" data-filter="animated">Animated</button>
+            <button type="button" class="rb-filter-pill" data-filter="Creative">Creative</button>
+            <button type="button" class="rb-filter-pill" data-filter="Technical">Technical</button>
+            <button type="button" class="rb-filter-pill" data-filter="MIT">MIT</button>
+            <button type="button" class="rb-filter-pill" data-filter="Community">Community</button>
           </div>
           <div id="template-grid" class="rb-template-grid"></div>
         </section>
@@ -270,17 +423,73 @@
     </div>
   </div>
 
+  <div id="submit-tpl-modal" class="rb-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="submit-tpl-title">
+    <div class="rb-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <span class="tech-label text-cyan">COMMUNITY_TEMPLATES // OPEN_CATALOG</span>
+          <h2 id="submit-tpl-title" style="margin:4px 0 0; font-family:var(--font-display); font-size:1.15rem;">Submit a Free README Template</h2>
+        </div>
+        <button type="button" id="close-submit-tpl-btn" class="btn btn-ghost" style="padding:6px 10px;">✕</button>
+      </div>
+      <p class="text-muted" style="font-size:0.82rem; line-height:1.45; margin-bottom:14px;">
+        Test your custom <code>{{variable}}</code> template live in your browser, or submit it to <code>data/readme-templates.json</code> on GitHub so every developer can use it for free. Supported variables: <code>{{name}}</code>, <code>{{username}}</code>, <code>{{tagline}}</code>, <code>{{bio}}</code>, <code>{{avatarUrl}}</code>, <code>{{repoUrl}}</code>, <code>{{stars}}</code>, <code>{{forks}}</code>, <code>{{followers}}</code>, <code>{{publicRepos}}</code>, <code>{{language}}</code>, <code>{{license}}</code>, <code>{{techBadges}}</code>, <code>{{year}}</code>.
+      </p>
+      <div style="display:grid; gap:10px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <label class="tech-label" style="display:grid; gap:4px;">TEMPLATE NAME
+            <input id="custom-tpl-name" class="input" type="text" placeholder="e.g. Neon Terminal Card" />
+          </label>
+          <label class="tech-label" style="display:grid; gap:4px;">AUTHOR HANDLE
+            <input id="custom-tpl-author" class="input" type="text" placeholder="e.g. @yourhandle" />
+          </label>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <label class="tech-label" style="display:grid; gap:4px;">MODE
+            <select id="custom-tpl-mode" class="input">
+              <option value="both">Both (Profile &amp; Project)</option>
+              <option value="profile">Profile Only</option>
+              <option value="project">Project Only</option>
+            </select>
+          </label>
+          <label class="tech-label" style="display:grid; gap:4px;">DESCRIPTION
+            <input id="custom-tpl-desc" class="input" type="text" placeholder="Short one-line summary" />
+          </label>
+        </div>
+        <label class="tech-label" style="display:grid; gap:4px;">MARKDOWN TEMPLATE ({{PLACEHOLDERS}})
+          <textarea id="custom-tpl-md" class="input" rows="8" style="font-family:var(--font-mono); font-size:0.78rem;"># {{name}} (@{{username}})
+
+&gt; {{tagline}}
+
+{{bio}}
+
+- **Stars:** {{stars}} | **Followers:** {{followers}} | **Repos:** {{publicRepos}}
+- **Stack:** {{techBadges}}
+- **GitHub:** {{repoUrl}}</textarea>
+        </label>
+        <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-top:6px;">
+          <button type="button" id="test-custom-tpl-btn" class="btn btn-primary">Preview Live in Builder</button>
+          <button type="button" id="submit-github-tpl-btn" class="btn btn-ghost">Submit to GitHub Catalog ↗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import { watchAuth, syncNavAuth, getGithubProviderInfo } from "./assets/js/auth.js";
     import { loadCatalog, escapeHtml } from "./assets/js/catalog.js";
     import { renderGitHubReadme } from "./assets/js/readme.js";
     import {
-      README_TEMPLATES,
+      loadReadmeTemplates,
+      FALLBACK_TEMPLATES,
       DEFAULT_PROFILE_BLOCKS,
       DEFAULT_PROJECT_BLOCKS,
       fetchGitHubBuilderData,
       generateReadmeMarkdown
     } from "./assets/js/readme-builder.js";
+
+    let loadedTemplates = [...FALLBACK_TEMPLATES];
+    let activeTemplateFilter = "all";
 
     syncNavAuth();
 
@@ -386,20 +595,49 @@
       targetInputEl.value = state.targetInput;
     }
 
+    function getFilteredTemplates() {
+      const modeMatches = loadedTemplates.filter((t) => t.mode === "both" || t.mode === state.mode);
+      if (activeTemplateFilter === "all") return modeMatches;
+      if (activeTemplateFilter === "featured") return modeMatches.filter((t) => t.featured);
+      if (activeTemplateFilter === "animated") return modeMatches.filter((t) => t.animated);
+      return modeMatches.filter((t) => Array.isArray(t.tags) && t.tags.includes(activeTemplateFilter));
+    }
+
     function renderTemplates() {
-      const visible = README_TEMPLATES.filter((t) => t.mode === "both" || t.mode === state.mode);
-      if (!visible.some((t) => t.id === state.templateId)) {
+      const modeTotal = loadedTemplates.filter((t) => t.mode === "both" || t.mode === state.mode);
+      const visible = getFilteredTemplates();
+      const tplCountEl = document.getElementById("tpl-count");
+      if (tplCountEl) {
+        tplCountEl.textContent = `${modeTotal.length}/${modeTotal.length}`;
+      }
+      if (visible.length && !visible.some((t) => t.id === state.templateId)) {
         state.templateId = visible[0].id;
       }
-      templateGrid.innerHTML = visible.map((t) => `
+      if (!visible.length) {
+        templateGrid.innerHTML = `<div class="text-muted" style="grid-column:1 / -1; padding:14px; font-size:0.8rem;">No templates match this filter for ${escapeHtml(state.mode)} mode.</div>`;
+        return;
+      }
+      templateGrid.innerHTML = visible.map((t) => {
+        const tags = Array.isArray(t.tags) ? t.tags : [];
+        const previewSrc = t.preview || "./assets/readme-banners/obsidian-showcase.svg";
+        return `
         <button type="button" class="rb-tpl-card ${t.id === state.templateId ? "active" : ""}" data-tpl="${escapeHtml(t.id)}">
-          <div style="display:flex; flex-direction:column; align-items:flex-start; gap:5px; margin-bottom:6px;">
-            <span class="badge badge-cyan" style="font-size:0.6rem; white-space:nowrap;">${escapeHtml(t.tag)}</span>
-            <strong style="font-family:var(--font-display); font-size:0.95rem; line-height:1.2;">${escapeHtml(t.name)}</strong>
+          <div class="rb-tpl-thumb">
+            <img src="${escapeHtml(previewSrc)}" alt="${escapeHtml(t.name)} preview" loading="lazy" />
+            <span class="rb-tpl-badge-top-right">FREE</span>
+            ${t.featured ? `<span class="rb-tpl-badge-bottom-left">Featured</span>` : ""}
+            ${t.animated ? `<span class="rb-tpl-badge-bottom-right">ANIMATED</span>` : ""}
           </div>
-          <div class="text-muted" style="font-size:0.78rem; line-height:1.35;">${escapeHtml(t.desc)}</div>
-        </button>
-      `).join("");
+          <div class="rb-tpl-body">
+            <strong style="font-family:var(--font-display); font-size:0.95rem; line-height:1.2; color:var(--text-primary);">${escapeHtml(t.name)}</strong>
+            <div class="text-muted" style="font-size:0.75rem; line-height:1.35;">${escapeHtml(t.desc)}</div>
+            <div class="rb-tpl-tags">
+              ${tags.map((tag) => `<span class="rb-tpl-tag ${tag === "Animated" ? "is-animated" : ""}">${escapeHtml(tag)}</span>`).join("")}
+              ${t.author ? `<span class="rb-tpl-tag">${escapeHtml(t.author)}</span>` : ""}
+            </div>
+          </div>
+        </button>`;
+      }).join("");
     }
 
     function renderBlocks() {
@@ -419,7 +657,8 @@
 
     function renderOutput() {
       saveDraft();
-      const md = generateReadmeMarkdown(state);
+      const activeTemplateObj = loadedTemplates.find((t) => t.id === state.templateId) || null;
+      const md = generateReadmeMarkdown(state, activeTemplateObj);
       const owner = state.mode === "profile" ? (state.data.username || "user") : (state.data.owner || "owner");
       const repo = state.mode === "profile" ? (state.data.username || "user") : (state.data.repo || "repo");
       fileLabel.textContent = `${owner}/${repo} / README.md`;
@@ -619,10 +858,111 @@
     syncCustomInputs();
     renderTemplates();
     renderBlocks();
-    loadCatalog()
-      .then((cat) => { catalogProducts = cat.products || []; })
-      .catch(() => {})
-      .finally(() => runPersonalize(state.targetInput));
+    const tplFiltersEl = document.getElementById("template-filters");
+    if (tplFiltersEl) {
+      tplFiltersEl.addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-filter]");
+        if (!pill) return;
+        activeTemplateFilter = pill.getAttribute("data-filter") || "all";
+        tplFiltersEl.querySelectorAll(".rb-filter-pill").forEach((el) => {
+          el.classList.toggle("active", el === pill);
+        });
+        renderTemplates();
+        renderOutput();
+      });
+    }
+
+    const submitTplModal = document.getElementById("submit-tpl-modal");
+    const openSubmitTplBtn = document.getElementById("open-submit-tpl-btn");
+    const closeSubmitTplBtn = document.getElementById("close-submit-tpl-btn");
+    const testCustomTplBtn = document.getElementById("test-custom-tpl-btn");
+    const submitGithubTplBtn = document.getElementById("submit-github-tpl-btn");
+
+    if (openSubmitTplBtn && submitTplModal) {
+      openSubmitTplBtn.addEventListener("click", () => submitTplModal.classList.add("open"));
+    }
+    if (closeSubmitTplBtn && submitTplModal) {
+      closeSubmitTplBtn.addEventListener("click", () => submitTplModal.classList.remove("open"));
+    }
+    if (submitTplModal) {
+      submitTplModal.addEventListener("click", (e) => {
+        if (e.target === submitTplModal) submitTplModal.classList.remove("open");
+      });
+    }
+    if (testCustomTplBtn) {
+      testCustomTplBtn.addEventListener("click", () => {
+        const name = (document.getElementById("custom-tpl-name")?.value || "").trim() || "Custom Community Card";
+        const author = (document.getElementById("custom-tpl-author")?.value || "").trim() || "@community";
+        const mode = document.getElementById("custom-tpl-mode")?.value || "both";
+        const desc = (document.getElementById("custom-tpl-desc")?.value || "").trim() || "Live custom community template";
+        const markdownTemplate = document.getElementById("custom-tpl-md")?.value || "";
+        const customId = "custom-preview-tpl";
+        const customObj = {
+          id: customId,
+          name,
+          mode,
+          featured: true,
+          animated: false,
+          tags: ["Community", "Custom"],
+          source: "community",
+          author,
+          preview: "./assets/readme-banners/obsidian-showcase.svg",
+          desc,
+          markdownTemplate
+        };
+        loadedTemplates = [customObj, ...loadedTemplates.filter((t) => t.id !== customId)];
+        if (mode !== "both" && state.mode !== mode) {
+          state.mode = mode;
+        }
+        state.templateId = customId;
+        activeTemplateFilter = "all";
+        if (tplFiltersEl) {
+          tplFiltersEl.querySelectorAll(".rb-filter-pill").forEach((el) => {
+            el.classList.toggle("active", el.getAttribute("data-filter") === "all");
+          });
+        }
+        submitTplModal.classList.remove("open");
+        renderTemplates();
+        renderOutput();
+      });
+    }
+    if (submitGithubTplBtn) {
+      submitGithubTplBtn.addEventListener("click", () => {
+        const name = (document.getElementById("custom-tpl-name")?.value || "").trim() || "Community README Template";
+        const author = (document.getElementById("custom-tpl-author")?.value || "").trim() || "@developer";
+        const mode = document.getElementById("custom-tpl-mode")?.value || "both";
+        const desc = (document.getElementById("custom-tpl-desc")?.value || "").trim() || "Community contributed README template";
+        const markdownTemplate = document.getElementById("custom-tpl-md")?.value || "";
+        const payload = JSON.stringify({
+          id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "community-template",
+          name,
+          mode,
+          featured: false,
+          animated: false,
+          tags: ["Community"],
+          source: "community",
+          author,
+          preview: "./assets/readme-banners/obsidian-showcase.svg",
+          desc,
+          markdownTemplate
+        }, null, 2);
+        const title = encodeURIComponent(`[Template Submission] ${name}`);
+        const body = encodeURIComponent(`### Community README Template Submission\n\nPlease add this template to \`data/readme-templates.json\`:\n\n\`\`\`json\n${payload}\n\`\`\`\n`);
+        window.open(`https://github.com/Rohitpvt/GitStore/issues/new?title=${title}&body=${body}`, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    Promise.all([
+      loadCatalog().then((cat) => { catalogProducts = cat.products || []; }).catch(() => {}),
+      loadReadmeTemplates().then((tpls) => {
+        if (Array.isArray(tpls) && tpls.length) {
+          loadedTemplates = tpls;
+        }
+      }).catch(() => {})
+    ]).finally(() => {
+      renderTemplates();
+      runPersonalize(state.targetInput);
+    });
   </script>
 </body>
 </html>

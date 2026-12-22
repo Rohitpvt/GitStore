@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#040405"/>
+  <ellipse cx="320" cy="240" rx="260" ry="90" fill="rgba(0,255,102,0.08)"/>
+  <text x="40" y="54" fill="#00ff66" font-family="monospace" font-size="13" letter-spacing="2">CONTRIBUTION_SKYLINE // 365D</text>
+  <text x="40" y="88" fill="#f0f0f0" font-family="system-ui,sans-serif" font-size="28" font-weight="800">Building Every Single Day</text>
+  <!-- Isometric 3D Neon Skyline Bars -->
+  <g transform="translate(80, 260)">
+    <polygon points="0,0 18,-10 36,0 18,10" fill="#00ff66"/>
+    <polygon points="0,0 18,10 18,-40 0,-50" fill="#00b84a"/>
+    <polygon points="36,0 18,10 18,-40 36,-30" fill="#007a31"/>
+    <polygon points="0,-50 18,-60 36,-50 18,-40" fill="#4dff94"/>
+
+    <g transform="translate(48, 8)">
+      <polygon points="0,0 18,10 18,-78 0,-88" fill="#05d9e8"/>
+      <polygon points="36,0 18,10 18,-78 36,-68" fill="#0398a3"/>
+      <polygon points="0,-88 18,-98 36,-88 18,-78" fill="#6bf2ff"/>
+    </g>
+    <g transform="translate(96, -6)">
+      <polygon points="0,0 18,10 18,-115 0,-125" fill="#00ff66"/>
+      <polygon points="36,0 18,10 18,-115 36,-105" fill="#009e3f"/>
+      <polygon points="0,-125 18,-135 36,-125 18,-115" fill="#80ffb3">
+        <animate attributeName="opacity" values="1;0.65;1" dur="2.2s" repeatCount="indefinite"/>
+      </polygon>
+    </g>
+    <g transform="translate(144, 10)">
+      <polygon points="0,0 18,10 18,-60 0,-70" fill="#ff2a6d"/>
+      <polygon points="36,0 18,10 18,-60 36,-50" fill="#b31b4a"/>
+      <polygon points="0,-70 18,-80 36,-70 18,-60" fill="#ff7aa3"/>
+    </g>
+    <g transform="translate(192, -4)">
+      <polygon points="0,0 18,10 18,-95 0,-105" fill="#00ff66"/>
+      <polygon points="36,0 18,10 18,-95 36,-85" fill="#008f38"/>
+      <polygon points="0,-105 18,-115 36,-105 18,-95" fill="#6bffa6"/>
+    </g>
+    <g transform="translate(240, 12)">
+      <polygon points="0,0 18,10 18,-50 0,-60" fill="#05d9e8"/>
+      <polygon points="36,0 18,10 18,-50 36,-40" fill="#038f99"/>
+      <polygon points="0,-60 18,-70 36,-60 18,-50" fill="#6bf2ff"/>
+    </g>
+    <g transform="translate(288, -10)">
+      <polygon points="0,0 18,10 18,-130 0,-140" fill="#00ff66"/>
+      <polygon points="36,0 18,10 18,-130 36,-120" fill="#009e3f"/>
+      <polygon points="0,-140 18,-150 36,-140 18,-130" fill="#99ffc2"/>
+    </g>
+    <g transform="translate(336, 4)">
+      <polygon points="0,0 18,10 18,-82 0,-92" fill="#ff2a6d"/>
+      <polygon points="36,0 18,10 18,-82 36,-72" fill="#b31b4a"/>
+      <polygon points="0,-92 18,-102 36,-92 18,-82" fill="#ff7aa3"/>
+    </g>
+    <g transform="translate(384, -8)">
+      <polygon points="0,0 18,10 18,-105 0,-115" fill="#05d9e8"/>
+      <polygon points="36,0 18,10 18,-105 36,-95" fill="#038f99"/>
+      <polygon points="0,-115 18,-125 36,-115 18,-105" fill="#6bf2ff"/>
+    </g>
+    <g transform="translate(432, 6)">
+      <polygon points="0,0 18,10 18,-68 0,-78" fill="#00ff66"/>
+      <polygon points="36,0 18,10 18,-68 36,-58" fill="#008f38"/>
+      <polygon points="0,-78 18,-88 36,-78 18,-68" fill="#6bffa6"/>
+    </g>
+  </g>
+  <line x1="40" y1="308" x2="600" y2="308" stroke="rgba(255,255,255,0.12)"/>
+  <text x="40" y="334" fill="#888" font-family="monospace" font-size="12">GITSTORE // ISOMETRIC ACTIVITY ENGINE</text>
+</svg>
