@@ -7,32 +7,28 @@
   "platforms": [
     "windows"
   ],
-  "version": "rust-v0.180.0-alpha.15",
+  "version": "rust-v0.180.0-alpha.24",
   "assetName": "codex-aarch64-pc-windows-msvc.exe",
   "repoOwner": "openai",
   "repoName": "codex",
   "repoUrl": "https://github.com/openai/codex",
-  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.180.0-alpha.15/codex-aarch64-pc-windows-msvc.exe",
+  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.180.0-alpha.24/codex-aarch64-pc-windows-msvc.exe",
   "iconUrl": "https://avatars.githubusercontent.com/u/14957082?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 139438,
-  "pushedAt": "2026-12-21T06:43:39Z",
+  "stars": 139592,
+  "pushedAt": "2026-12-22T08:53:51Z",
   "topics": [],
-  "publishedAt": "2026-12-21T08:57:00.180Z",
+  "publishedAt": "2026-12-22T08:56:11.745Z",
   "description": "Codex CLI is a coding agent from OpenAI that runs locally on your computer.\n\nIf you want Codex in your code editor (VS Code, Cursor, Windsurf), install in your IDE.\n\nIf you want the desktop app experience, run codex app or visit the Codex App page.\n\nIf you are looking for the cloud-based agent from OpenAI, Codex Web, go to chatgpt.com/codex.\n\nInstalling and running Codex CLI\n\nRun the following on Mac or Linux to install Codex CLI:\n\nRun the following on Windows to install Codex CLI:\n\nThe standalone installers download from `https://releases.openai.com/codex` by default and fall back to GitHub Releases if a metadata or asset download is unavailable. To force GitHub Releases, set `CODEX_INSTALLER_USE_RELEASES_OPENAI_COM` to `false` (`0` and `no` are also accepted):",
-  "assetSizeBytes": 351293232,
-  "sha256": "18065cd99c1c038662fb3df09142a89d0a9cde3f999436f54275ae8ba4e001d1",
-  "releaseNotes": "Release 0.180.0-alpha.15",
+  "assetSizeBytes": 354245424,
+  "sha256": "4e67beaf94fcdfe5d06d3e84b6228a5a19a95533e5b29cb88363fd19fa1c98c6",
+  "releaseNotes": "Release 0.180.0-alpha.24",
   "promoImages": [],
-  "starDelta7d": 784,
-  "releaseDownloads": 241385,
-  "trendingScore": 2419.49,
+  "starDelta7d": 829,
+  "releaseDownloads": 85024,
+  "trendingScore": 2552.23,
   "starsHistory": [
-    {
-      "date": "2026-12-15",
-      "stars": 138654
-    },
     {
       "date": "2026-12-16",
       "stars": 138763
@@ -56,10 +52,14 @@
     {
       "date": "2026-12-21",
       "stars": 139438
+    },
+    {
+      "date": "2026-12-22",
+      "stars": 139592
     }
   ],
-  "forks": 22070,
+  "forks": 22109,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 30333
+  "openIssues": 30490
 }

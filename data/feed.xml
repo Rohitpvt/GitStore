@@ -6,7 +6,23 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 08:57:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 08:56:11 GMT</lastBuildDate>
+    <item>
+      <title>immich (v4.0.1)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</guid>
+      <pubDate>Tue, 22 Dec 2026 08:56:11 GMT</pubDate>
+      <category>android-apk</category>
+      <description>High performance self-hosted photo and video management solution. | Repo: immich-app/immich | Version: v4.0.1 | Asset: app-x86_64-release.apk</description>
+    </item>
+    <item>
+      <title>codex (rust-v0.180.0-alpha.24)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
+      <pubDate>Tue, 22 Dec 2026 08:56:11 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.180.0-alpha.24 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
+    </item>
     <item>
       <title>langchain (langchain==1.7.1)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</link>
@@ -14,14 +30,6 @@
       <pubDate>Mon, 21 Dec 2026 08:57:00 GMT</pubDate>
       <category>agent-skill</category>
       <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain==1.7.1 | Asset: langchain-1.7.1.tar.gz</description>
-    </item>
-    <item>
-      <title>codex (rust-v0.180.0-alpha.15)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
-      <pubDate>Mon, 21 Dec 2026 08:57:00 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.180.0-alpha.15 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
     </item>
     <item>
       <title>graphify (v0.9.132)</title>
@@ -38,14 +46,6 @@
       <pubDate>Sun, 20 Dec 2026 08:12:45 GMT</pubDate>
       <category>desktop-app</category>
       <description>Welcome to a calmer internet | Repo: zen-browser/desktop | Version: 1.27.1b | Asset: zen.installer-arm64.exe</description>
-    </item>
-    <item>
-      <title>immich (v4.0.0)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-455229168-immich</guid>
-      <pubDate>Sat, 19 Dec 2026 07:56:51 GMT</pubDate>
-      <category>android-apk</category>
-      <description>High performance self-hosted photo and video management solution. | Repo: immich-app/immich | Version: v4.0.0 | Asset: app-x86_64-release.apk</description>
     </item>
     <item>
       <title>context7 (mcpb-v4.9.15)</title>
