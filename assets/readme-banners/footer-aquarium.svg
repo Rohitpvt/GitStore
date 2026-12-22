@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 90" width="800" height="90" role="img" aria-label="Aquarium Seabed Footer">
+  <rect width="800" height="90" rx="12" fill="#07223a"/>
+  <path d="M0 64 Q200 50 400 66 T800 62 L800 90 L0 90 Z" fill="#6b5839"/>
+  <path d="M70 72 Q60 44 78 24" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+  <path d="M730 74 Q742 46 724 22" fill="none" stroke="#059669" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="180" cy="45" r="4" fill="none" stroke="#bae6fd" stroke-width="1.5"><animate attributeName="cy" values="65;12" dur="3.4s" repeatCount="indefinite"/></circle>
+  <circle cx="620" cy="50" r="3" fill="none" stroke="#bae6fd" stroke-width="1.5"><animate attributeName="cy" values="68;14" dur="2.9s" repeatCount="indefinite"/></circle>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="120,34; 640,28; 120,34" dur="12s" repeatCount="indefinite"/>
+    <polygon points="0,10 -14,2 -14,18" fill="#f59e0b"/>
+    <ellipse cx="16" cy="10" rx="18" ry="9" fill="#fbbf24"/>
+  </g>
+  <text x="400" y="81" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11" font-weight="700">DEEP_REEF // END OF TANK</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 84" width="800" height="84" role="img" aria-label="RPG Save Point Footer">
+  <rect x="4" y="4" width="792" height="76" rx="8" fill="#111827" stroke="#eab308" stroke-width="3"/>
+  <text x="40" y="38" fill="#fde047" font-family="ui-monospace, monospace" font-size="15" font-weight="800">⚔️ SAVE POINT REACHED · PROGRESS SAVED</text>
+  <text x="40" y="60" fill="#34d399" font-family="ui-monospace, monospace" font-size="12">PRESS START TO COLLABORATE · GUILD: OPEN SOURCE</text>
+  <rect x="650" y="26" width="110" height="30" rx="6" fill="#064e3b" stroke="#34d399"/>
+  <text x="705" y="46" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="12" font-weight="800">READY
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite"/>
+  </text>
+</svg>

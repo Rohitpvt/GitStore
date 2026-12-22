@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 84" width="800" height="84" role="img" aria-label="Holo Foil Seal Footer">
+  <defs>
+    <linearGradient id="holoF" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f0ff"/><stop offset="50%" stop-color="#a855f7"/><stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+    <linearGradient id="holoSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity="0.28"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="2 0" dur="3s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="792" height="76" rx="14" fill="#0d111a" stroke="url(#holoF)" stroke-width="2.5"/>
+  <rect x="4" y="4" width="792" height="76" rx="14" fill="url(#holoSweep)"/>
+  <text x="400" y="38" text-anchor="middle" fill="#f3e8ff" font-family="ui-monospace, monospace" font-size="14" font-weight="800">★ COLLECTOR'S EDITION · AUTHENTICATED FOIL ★</text>
+  <text x="400" y="59" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11">SERIAL #2026-GS · ALL CARDS UNLOCKED</text>
+</svg>

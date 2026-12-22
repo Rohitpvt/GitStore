@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 84" width="800" height="84" role="img" aria-label="Synth Spectrum Analyzer Footer">
+  <rect width="800" height="84" rx="12" fill="#121316" stroke="#2d3139" stroke-width="2"/>
+  <g transform="translate(48, 18)">
+    <rect x="0" y="14" width="16" height="32" rx="2" fill="#f97316"><animate attributeName="height" values="14;40;14" dur="0.9s" repeatCount="indefinite"/><animate attributeName="y" values="32;6;32" dur="0.9s" repeatCount="indefinite"/></rect>
+    <rect x="26" y="8" width="16" height="38" rx="2" fill="#38bdf8"><animate attributeName="height" values="38;12;38" dur="1.1s" repeatCount="indefinite"/><animate attributeName="y" values="8;34;8" dur="1.1s" repeatCount="indefinite"/></rect>
+    <rect x="52" y="20" width="16" height="26" rx="2" fill="#10b981"><animate attributeName="height" values="18;42;18" dur="0.8s" repeatCount="indefinite"/><animate attributeName="y" values="28;4;28" dur="0.8s" repeatCount="indefinite"/></rect>
+    <rect x="78" y="10" width="16" height="36" rx="2" fill="#f97316"><animate attributeName="height" values="36;16;36" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y" values="10;30;10" dur="1.2s" repeatCount="indefinite"/></rect>
+    <rect x="104" y="16" width="16" height="30" rx="2" fill="#38bdf8"><animate attributeName="height" values="20;44;20" dur="1.0s" repeatCount="indefinite"/><animate attributeName="y" values="26;2;26" dur="1.0s" repeatCount="indefinite"/></rect>
+    <rect x="130" y="12" width="16" height="34" rx="2" fill="#10b981"/>
+  </g>
+  <text x="752" y="42" text-anchor="end" fill="#f97316" font-family="ui-monospace, monospace" font-size="14" font-weight="800">PATCH_OUT // 128 BPM</text>
+  <text x="752" y="62" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">MASTER_BUS: -0.3 dB · SIGNAL LOCKED</text>
+</svg>

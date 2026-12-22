@@ -254,7 +254,7 @@ function renderCustomTemplate(tplString, state) {
 
 const TEMPLATE_THEMES = {
   "obsidian-showcase": {
-    divider: "divider-pulse",
+    footer: "divider-pulse",
     colors: ["00ff66", "05d9e8", "ff2a6d"],
     heroStyle: "card",
     eyebrow: "OBSIDIAN_SHOWCASE // VERIFIED",
@@ -262,7 +262,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "📦 GitStore Releases", stats: "📊 Live Telemetry", projects: "🚀 Featured Repositories", stack: "🛠️ Tech Stack", diagram: "🧩 How I Ship", socials: "📫 Connect" }
   },
   "contribution-skyline": {
-    divider: "divider-pulse",
+    footer: "divider-pulse",
     colors: ["10b981", "38bdf8", "a855f7"],
     heroStyle: "card",
     eyebrow: "CONTRIBUTION_SKYLINE // 3D_YEAR",
@@ -270,7 +270,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "🏙️ GitStore Towers", stats: "📈 Skyline Metrics", projects: "🏗️ Flagship Builds", stack: "🧰 Skyline Stack", diagram: "🗺️ Build Pipeline", socials: "🌐 City Directory" }
   },
   "pixel-dev-room": {
-    divider: "divider-arcade",
+    footer: "divider-arcade",
     colors: ["38bdf8", "a855f7", "34d399"],
     heroStyle: "hardware",
     eyebrow: "PIXEL_STUDIO // DESK_SESSION",
@@ -278,7 +278,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "💾 Cartridge Releases", stats: "🕹️ Studio HUD", projects: "🖥️ Desk Projects", stack: "📚 Bookshelf Stack", diagram: "⚡ Workflow Loop", socials: "📡 Studio Links" }
   },
   "code-pet": {
-    divider: "divider-arcade",
+    footer: "divider-arcade",
     colors: ["38bdf8", "10b981", "a855f7"],
     heroStyle: "marine",
     eyebrow: "🐾 PET_OWNER // STREAK_COMPANION",
@@ -286,7 +286,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "🎁 Pet Treats on GitStore", stats: "⚡ Companion Vitals", projects: "🧸 Toy Box (Top Repos)", stack: "🧪 Food & Stack", diagram: "🔄 Care Routine", socials: "💬 Say Hi" }
   },
   "aquarium-tank": {
-    divider: "divider-pulse",
+    footer: "footer-aquarium",
     colors: ["0ea5e9", "f59e0b", "10b981"],
     heroStyle: "marine",
     eyebrow: "🐠 TANK_KEEPER // LIVING_AQUARIUM",
@@ -294,7 +294,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "🐚 Reef Releases", stats: "🌊 Tank Water Quality", projects: "🐟 Tank Specimens", stack: "🪸 Coral Stack", diagram: "💧 Ecosystem Flow", socials: "⚓ Harbor Links" }
   },
   "commit-metro": {
-    divider: "divider-arcade",
+    footer: "footer-metro",
     colors: ["3b82f6", "eab308", "10b981"],
     heroStyle: "hardware",
     eyebrow: "🚇 CENTRAL_INTERCHANGE // TRANSIT_MAP",
@@ -302,7 +302,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "🎫 Express Passes (GitStore)", stats: "🚉 Ridership Metrics", projects: "🚆 Line Stations", stack: "🛤️ Rail Lines", diagram: "🗺️ Route Map", socials: "📢 Announcements" }
   },
   "project-map": {
-    divider: "divider-pulse",
+    footer: "footer-solar",
     colors: ["f97316", "38bdf8", "10b981"],
     heroStyle: "card",
     eyebrow: "◆ THE_CARTOGRAPHER // ATLAS",
@@ -310,7 +310,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "🧭 Charted Releases", stats: "🔭 Observatory Metrics", projects: "🌌 Up Close (Constellations)", stack: "📐 Mapping Tools", diagram: "🗺️ Navigation Path", socials: "✉️ Coordinates" }
   },
   "blueprint-cad": {
-    divider: "divider-pcb",
+    footer: "footer-pcb",
     colors: ["0284c7", "38bdf8", "0f172a"],
     heroStyle: "hardware",
     eyebrow: "DWG NO. GH-SPEC // REV 2026",
@@ -318,7 +318,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "📐 SEC. A-A // GITSTORE_RELEASES", stats: "📏 SEC. B-B // SPECIFICATIONS", projects: "🗂️ SEC. C-C // PROJECT_SHEETS", stack: "🔧 BILL_OF_MATERIALS", diagram: "🏗️ SYSTEM_SCHEMATIC", socials: "📋 TITLE_BLOCK_LINKS" }
   },
   "solar-system": {
-    divider: "divider-pulse",
+    footer: "footer-solar",
     colors: ["f59e0b", "3b82f6", "a855f7"],
     heroStyle: "marine",
     eyebrow: "☀️ CORE_STAR // ORBITAL_SYSTEM",
@@ -326,7 +326,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "🛰️ Deep Space Probes (GitStore)", stats: "🪐 Orbital Telemetry", projects: "🌌 Planetary Repos", stack: "✨ Spectral Elements", diagram: "🚀 Launch Trajectory", socials: "📡 Subspace Comms" }
   },
   "holo-card": {
-    divider: "divider-pulse",
+    footer: "footer-holo",
     colors: ["a855f7", "00f0ff", "fde047"],
     heroStyle: "collector",
     eyebrow: "★ LEGENDARY_FOIL // EDITION #001",
@@ -334,7 +334,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "🏆 Mythic Drops (GitStore)", stats: "💎 Card Power Stats", projects: "🃏 Foil Collection", stack: "⚡ Element Affinities", diagram: "🔮 Evolution Tree", socials: "🤝 Trade & Connect" }
   },
   "mixtape-cassette": {
-    divider: "divider-synth",
+    footer: "footer-synth",
     colors: ["f97316", "38bdf8", "a855f7"],
     heroStyle: "hardware",
     eyebrow: "🎧 SIDE_A // LINER_NOTES",
@@ -342,7 +342,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "💿 Bonus Tracks (GitStore)", stats: "🎚️ Studio Equalizer", projects: "🎵 Side A Tracklist", stack: "🎸 Gear & Instruments", diagram: "🎛️ Signal Routing", socials: "📻 Booking & Links" }
   },
   "stock-ticker": {
-    divider: "divider-synth",
+    footer: "footer-ticker",
     colors: ["10b981", "38bdf8", "eab308"],
     heroStyle: "hardware",
     eyebrow: "🏛️ COMPANY_PROFILE // $GITHUB_INDEX",
@@ -350,7 +350,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "📈 Listed Assets (GitStore)", stats: "💹 Market Fundamentals", projects: "💼 Core Holdings", stack: "🏦 Sector Allocation", diagram: "📊 Revenue Pipeline", socials: "🔔 Investor Relations" }
   },
   "industrial-synth": {
-    divider: "divider-synth",
+    footer: "footer-synth",
     colors: ["f97316", "38bdf8", "10b981"],
     heroStyle: "hardware",
     eyebrow: "OP-DEV // FIELD SYNTH · MODULE 07",
@@ -358,7 +358,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "🔊 Sound Packs (GitStore)", stats: "🎛️ CH.01-04 // TELEMETRY", projects: "🎹 Patch Modules", stack: "🔌 Signal Chain", diagram: "〰️ Modulation Matrix", socials: "📡 Patch Out" }
   },
   "solder-mask-pcb": {
-    divider: "divider-pcb",
+    footer: "footer-pcb",
     colors: ["d4af37", "10b981", "059669"],
     heroStyle: "hardware",
     eyebrow: "SILKSCREEN // U1_SOC · 3.3V",
@@ -366,7 +366,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "🔋 Firmware Drops (GitStore)", stats: "📌 PINOUT // TELEMETRY", projects: "🔲 BUS_01 // IC_MODULES", stack: "⚡ Copper Traces", diagram: "🔌 Schematic Flow", socials: "📟 Serial UART" }
   },
   "signal-run": {
-    divider: "divider-arcade",
+    footer: "footer-rpg",
     colors: ["00ff66", "38bdf8", "fde047"],
     heroStyle: "rpg",
     eyebrow: "🚀 PILOT_PROFILE // HI-SCORE_RUN",
@@ -374,7 +374,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "🛸 Supply Drops (GitStore)", stats: "👾 Arcade Scoreboard", projects: "🎯 Active Missions", stack: "⚡ Ship Power-Ups", diagram: "🗺️ Sector Map", socials: "📻 Comms Channel" }
   },
   "pixel-rpg-hud": {
-    divider: "divider-arcade",
+    footer: "footer-rpg",
     colors: ["eab308", "3b82f6", "10b981"],
     heroStyle: "rpg",
     eyebrow: "⚔️ CLASS: ARCHITECT · LVL 99",
@@ -382,7 +382,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "🏆 Legendary Loot (GitStore)", stats: "🛡️ Character Attributes", projects: "📜 Active Quest Log", stack: "🎒 Equipped Inventory", diagram: "🗺️ Dungeon Map", socials: "🏰 Guild Hall" }
   },
   "ops-console": {
-    divider: "divider-pcb",
+    footer: "footer-pcb",
     colors: ["10b981", "38bdf8", "6366f1"],
     heroStyle: "hardware",
     eyebrow: "🟢 ALL SYSTEMS OPERATIONAL // 99.98%",
@@ -390,7 +390,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "📦 Production Artifacts", stats: "📊 Uptime & SLAs", projects: "🛰️ Deployed Services", stack: "⚙️ Runtime Infrastructure", diagram: "🔄 Incident & CI Flow", socials: "📟 On-Call & Contact" }
   },
   "activity-spline": {
-    divider: "divider-pulse",
+    footer: "footer-ticker",
     colors: ["00f0ff", "3b82f6", "10b981"],
     heroStyle: "card",
     eyebrow: "📈 VELOCITY_CURVE // 90-DAY_PEAK",
@@ -398,7 +398,7 @@ const TEMPLATE_THEMES = {
     headings: { gitstore: "🚀 Shipped Releases", stats: "📉 Velocity Metrics", projects: "⚡ High-Impact Repos", stack: "🛠️ Core Stack", diagram: "📐 Delivery Curve", socials: "🔗 Connect" }
   },
   "signal-pulse": {
-    divider: "divider-pulse",
+    footer: "divider-pulse",
     colors: ["00ff66", "05d9e8", "a855f7"],
     heroStyle: "card",
     eyebrow: "📡 LIVE_SIGNAL // SHIPPING",
@@ -407,11 +407,11 @@ const TEMPLATE_THEMES = {
   }
 };
 
-function renderThemedDivider(theme, siteBase) {
-  if (theme?.divider) {
-    return `<p align="center">\n  <img src="${siteBase}/assets/readme-banners/${theme.divider}.svg" alt="divider" width="100%" />\n</p>`;
+function renderThemedFooter(theme, siteBase) {
+  if (theme?.footer) {
+    return `<p align="center">\n  <img src="${siteBase}/assets/readme-banners/${theme.footer}.svg" alt="footer" width="100%" />\n</p>`;
   }
-  return "---";
+  return "";
 }
 
 function renderProfileHero(templateId, theme, data, custom, bannerHtml, siteBase) {
@@ -786,8 +786,9 @@ Explore my open-source releases and tools on **[GitStore](${siteBase}/developer.
         sections.push(renderThemedSocials(templateId, theme, username, custom, data, siteBase));
       }
     }
-    const separator = `\n\n${renderThemedDivider(theme, siteBase)}\n\n`;
-    return sections.join(separator);
+    const footerSvg = renderThemedFooter(theme, siteBase);
+    if (footerSvg) sections.push(footerSvg);
+    return sections.join("\n\n---\n\n");
   }
 
   // Project / Repo README Mode

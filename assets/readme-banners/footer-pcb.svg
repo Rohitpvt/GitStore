@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 80" width="800" height="80" role="img" aria-label="PCB Circuit Bus Footer">
+  <rect width="800" height="80" rx="12" fill="#081c15" stroke="#d4af37" stroke-width="2"/>
+  <path d="M36 28 L240 28 L265 44 L535 44 L560 28 L764 28" fill="none" stroke="#2d6a4f" stroke-width="3"/>
+  <circle cx="36" cy="28" r="6" fill="#081c15" stroke="#d4af37" stroke-width="2.5"/>
+  <circle cx="764" cy="28" r="6" fill="#081c15" stroke="#d4af37" stroke-width="2.5"/>
+  <circle r="5" fill="#fde047"><animateMotion dur="2.6s" repeatCount="indefinite" path="M36 28 L240 28 L265 44 L535 44 L560 28 L764 28"/></circle>
+  <text x="400" y="66" text-anchor="middle" fill="#95d5b2" font-family="ui-monospace, monospace" font-size="11" font-weight="700">GND // END OF SCHEMATIC · 3.3V VERIFIED</text>
+</svg>
