@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/165225155?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 46497,
-  "pushedAt": "2026-12-22T05:09:37Z",
+  "stars": 46529,
+  "pushedAt": "2026-12-23T03:32:21Z",
   "topics": [
     "firefox",
     "firefox-based",
@@ -30,14 +30,10 @@
   "sha256": "3c6656306a8405decdfbd407b94d86fa534f6ae1922702cccfd3405d17f6a6c8",
   "releaseNotes": "# Zen Stable Release\n\n\n## New Features\n- Restoring a backup now keeps your mods, Boosts, Live Folders and other Zen settings.\n\n## Fixes\n- Fixed several theme issues introduced in 1.27b. ([#17409](https://github.com/zen-browser/desktop/issues/17409))\n- Fixed Little Zen not closing when opening a shared item. ([#17421](https://github.com/zen-browser/desktop/issues/17421))\n- Zen no longer preloads a new tab page in the background when it isn't needed, saving memory. ([#17394](https://github.com/zen-browser/desktop/issues/17394))\n- More bug fixes and improvements.",
   "promoImages": [],
-  "starDelta7d": 116,
-  "releaseDownloads": 1411933,
-  "trendingScore": 417.42,
+  "starDelta7d": 133,
+  "releaseDownloads": 1477933,
+  "trendingScore": 468.52,
   "starsHistory": [
-    {
-      "date": "2026-12-16",
-      "stars": 46381
-    },
     {
       "date": "2026-12-17",
       "stars": 46396
@@ -61,10 +57,14 @@
     {
       "date": "2026-12-22",
       "stars": 46497
+    },
+    {
+      "date": "2026-12-23",
+      "stars": 46529
     }
   ],
-  "forks": 2133,
+  "forks": 2139,
   "language": "C++",
   "license": "MPL-2.0",
-  "openIssues": 1002
+  "openIssues": 995
 }

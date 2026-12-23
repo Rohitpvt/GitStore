@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/15990069?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 9826,
-  "pushedAt": "2026-12-21T22:57:10Z",
+  "stars": 9831,
+  "pushedAt": "2026-12-23T07:34:09Z",
   "topics": [
     "android",
     "bitwarden",
@@ -31,14 +31,10 @@
   "sha256": "d48b2ac731fa540de33a87e2949951985644cde3f49feb66c64e8886861a859a",
   "releaseNotes": "# Overview\r\n* Improved account security\r\n* Fixed the Use accessibility setting showing as off when turned on\r\n\r\n<!-- Release notes generated using configuration in .github/release.yml at release/2026.11-rc67 -->\r\n\r\n## What's Changed\r\n### ✨ Community Highlight\r\n* [PM-46511] [PM-41337] fix: use distinct vault icon for My Vault quick-action tile by @rack0911 in https://github.com/bitwarden/android/pull/7584\r\n* [PM-46627] fix: Don't force Key Connector users promoted to admin to set a master password by @acul021 in https://github.com/bitwarden/android/pull/7594\r\n* [PM-46955] [PM-43426] fix: Read identity titles case-insensitively by @feather2222 in https://github.com/bitwarden/android/pull/7616\r\n* [PM-40773] bug: Track accessibility service connection state from the service by @7heMech in https://github.com/bitwarden/android/pull/7302\r\n### :shipit: Feature Development\r\n* [PM-45372] feat: Add Navigation3 base classes and tools to the UI module by @david-livefront in https://github.com/bitwarden/android/pull/7507\r\n* PM-45252: feat: Premium upgrade paths by @david-livefront in https://github.com/bitwarden/android/pull/7579\r\n* PM-45252: feat: Update the Premium dialog copy and preserve the plan badge state on soft-logout by @david-livefront in https://github.com/bitwarden/android/pull/7607\r\n* PM-47137: feat: Hover states to support HorizonOS by @david-livefront in https://github.com/bitwarden/android/pull/7623\r\n* PM-45495: feat: Update onboarding flow by @david-livefront in https://github.com/bitwarden/android/pull/7614\r\n* [PM-45793] feat: Add feature flag for SDK cipher operations by @aj-rosado in https://github.com/bitwarden/android/pull/7634\r\n* [Pm 45495] feat: final step live checks by @merrick-cr in https://github.com/bitwarden/android/pull/7645\r\n* [PM-45495] feat: Update onboarding unlock setup copy by @merrick-cr in https://github.com/bitwarden/android/pull/7646\r\n* 🍒 [PM-48424] feat: Pass the p384-passkeys flag to the SDK by @vvolkgang in https://github.com/bitwarden/android/pull/7708\r\n### 🐛 Bug fixes\r\n* [Pm-46191] bug: kdf upgrade refactor by @merrick-cr in https://github.com/bitwarden/android/pull/7565\r\n* PM-46434: bug: Handle multiple sync requests by @david-livefront in https://github.com/bitwarden/android/pull/7580\r\n* [PM-46700] fix: Share a single server config state flow instance by @merrick-cr in https://github.com/bitwarden/android/pull/7603\r\n* PM-45475: bug: Sync before updating password to ensure correct policies are in place by @david-livefront in https://github.com/bitwarden/android/pull/7573\r\n* [PM-10886] fix: Avoid crash when user state is null in VaultItemListingViewModel by @aj-rosado in https://github.com/bitwarden/android/pull/7608\r\n* [PM-42224] fix: Poll login-with-device updates only while foregrounded by @aj-rosado in https://github.com/bitwarden/android/pull/7602\r\n* [BWA-115] fix: Add a clear button to the Authenticator Edit Item key field by @aj-rosado in https://github.com/bitwarden/android/pull/7629\r\n* [PM-47529] fix: Send trimmed, lowercased master password salt on registration by @mpbw2 in https://github.com/bitwarden/android/pull/7642\r\n* [PM-47648] fix: Show card brand once in vault screen subtitles by @paolomolo in https://github.com/bitwarden/android/pull/7648\r\n* 🍒 [PM-48637] fix: Pass rpID instead of origin to passkey-rs verification by @aj-rosado in https://github.com/bitwarden/android/pull/7717\r\n### ⚙️ Maintenance\r\n* [PM-46482] chore: Fix broken doc links and add docs README by @merrick-cr in https://github.com/bitwarden/android/pull/7583\r\n* [PM-45372] refactor: Migrate the Authenticator module to Navigation3 by @david-livefront in https://github.com/bitwarden/android/pull/7509\r\n* [PM-45372] refactor: Migrate the Test Harness module to Navigation3 by @david-livefront in https://github.com/bitwarden/android/pull/7508\r\n* [PM-45372] refactor: Migrate the App module to Navigation3 by @david-livefront in https://github.com/bitwarden/android/pull/7510\r\n* Crowdin Pull by @bw-ghapp[bot] in https://g",
   "promoImages": [],
-  "starDelta7d": 26,
-  "releaseDownloads": 286506,
-  "trendingScore": 141.26,
+  "starDelta7d": 28,
+  "releaseDownloads": 290228,
+  "trendingScore": 147.28,
   "starsHistory": [
-    {
-      "date": "2026-12-16",
-      "stars": 9800
-    },
     {
       "date": "2026-12-17",
       "stars": 9803
@@ -62,10 +58,14 @@
     {
       "date": "2026-12-22",
       "stars": 9826
+    },
+    {
+      "date": "2026-12-23",
+      "stars": 9831
     }
   ],
   "forks": 1155,
   "language": "Kotlin",
   "license": "GPL-3.0",
-  "openIssues": 204
+  "openIssues": 207
 }

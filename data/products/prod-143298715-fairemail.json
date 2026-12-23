@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/259573?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 4911,
-  "pushedAt": "2026-12-22T08:20:40Z",
+  "stars": 4910,
+  "pushedAt": "2026-12-23T08:03:09Z",
   "topics": [
     "android",
     "app",
@@ -33,14 +33,10 @@
   "promoImages": [
     "https://raw.githubusercontent.com/M66B/FairEmail/master/images/localization-at-white-rounded-bordered@1x.png"
   ],
-  "starDelta7d": 24,
-  "releaseDownloads": 25311,
-  "trendingScore": 128.78,
+  "starDelta7d": 20,
+  "releaseDownloads": 26681,
+  "trendingScore": 116.9,
   "starsHistory": [
-    {
-      "date": "2026-12-16",
-      "stars": 4887
-    },
     {
       "date": "2026-12-17",
       "stars": 4890
@@ -64,6 +60,10 @@
     {
       "date": "2026-12-22",
       "stars": 4911
+    },
+    {
+      "date": "2026-12-23",
+      "stars": 4910
     }
   ],
   "forks": 720,

@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/n8n-io?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 214934,
-  "pushedAt": "2026-12-22T08:55:28Z",
+  "stars": 215023,
+  "pushedAt": "2026-12-23T08:47:29Z",
   "topics": [
     "ai",
     "apis",
@@ -42,10 +42,6 @@
   "trendingScore": 1880.33,
   "starsHistory": [
     {
-      "date": "2026-12-16",
-      "stars": 214321
-    },
-    {
       "date": "2026-12-17",
       "stars": 214410
     },
@@ -68,16 +64,20 @@
     {
       "date": "2026-12-22",
       "stars": 214934
+    },
+    {
+      "date": "2026-12-23",
+      "stars": 215023
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-22T08:56:14.978Z",
+    "checkedAt": "2026-12-23T08:48:38.023Z",
     "error": ""
   },
-  "forks": 61926,
+  "forks": 61946,
   "language": "TypeScript",
   "license": "NOASSERTION",
-  "openIssues": 1153
+  "openIssues": 1169
 }

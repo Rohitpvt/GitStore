@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/115962839?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 52119,
-  "pushedAt": "2026-12-22T07:32:19Z",
+  "stars": 52150,
+  "pushedAt": "2026-12-23T08:38:25Z",
   "topics": [
     "linter",
     "pep8",
@@ -34,14 +34,10 @@
   "sha256": "fddc23e264ebc264a3cb9bd756de5790aebf207537a21c29b135e8895dedf6b3",
   "releaseNotes": "## Release Notes\n\nReleased on 2026-12-17.\n\n### Preview features\n\n- Update categories of 224 rules ([#31689](https://github.com/astral-sh/ruff/pull/31689), [#31690](https://github.com/astral-sh/ruff/pull/31690), [#31694](https://github.com/astral-sh/ruff/pull/31694), [#31695](https://github.com/astral-sh/ruff/pull/31695), [#31697](https://github.com/astral-sh/ruff/pull/31697), [#31698](https://github.com/astral-sh/ruff/pull/31698), [#31700](https://github.com/astral-sh/ruff/pull/31700), [#31701](https://github.com/astral-sh/ruff/pull/31701), [#31734](https://github.com/astral-sh/ruff/pull/31734), [#31735](https://github.com/astral-sh/ruff/pull/31735), [#31756](https://github.com/astral-sh/ruff/pull/31756), [#31758](https://github.com/astral-sh/ruff/pull/31758), [#31760](https://github.com/astral-sh/ruff/pull/31760), [#31831](https://github.com/astral-sh/ruff/pull/31831), [#31832](https://github.com/astral-sh/ruff/pull/31832), [#31839](https://github.com/astral-sh/ruff/pull/31839), [#31894](https://github.com/astral-sh/ruff/pull/31894), [#31897](https://github.com/astral-sh/ruff/pull/31897))\n\n    The following rules are now enabled by default:\n\n    <details markdown=\"1\">\n    <summary>Rules</summary>\n\n    - `not-in-test` (`E713`)\n    - `not-is-test` (`E714`)\n    - `unexpected-special-method-signature` (`PLE0302`)\n    - `unspecified-encoding` (`PLW1514`) for targets before Python 3.15\n    - `pytest-extraneous-scope-function` (`PT003`)\n    - `path-constructor-current-directory` (`PTH201`)\n    - `unclear-boolean-precedence` (`RUF021`)\n    - `noqa-comments` (`RUF105`)\n    - `rule-codes-in-selectors` (`RUF201`)\n    - `suspicious-mktemp-usage` (`S306`)\n    - `suspicious-unverified-context-usage` (`S323`)\n    - `suspicious-telnetlib-import` (`S401`)\n    - `request-with-no-cert-validation` (`S501`)\n    - `ssl-insecure-version` (`S502`)\n    - `ssl-with-bad-defaults` (`S503`)\n    - `ssl-with-no-version` (`S504`)\n    - `weak-cryptographic-key` (`S505`)\n    - `unsafe-yaml-load` (`S506`)\n    - `ssh-no-host-key-verification` (`S507`)\n    - `snmp-insecure-version` (`S508`)\n    - `snmp-weak-cryptography` (`S509`)\n    - `dict-get-with-none-default` (`SIM910`)\n    - `functional-typed-dict` (`UP013`)\n    - `redundant-open-modes` (`UP015`)\n\n    </details>\n\n    The following rules are no longer enabled by default:\n\n    <details markdown=\"1\">\n    <summary>Rules</summary>\n\n    - `django-model-without-dunder-str` (`DJ008`)\n    - `pandas-use-of-dot-is-null` (`PD003`)\n    - `pandas-use-of-dot-not-null` (`PD004`)\n    - `useless-import-alias` (`PLC0414`)\n    - `pytest-parameter-with-default-value` (`PT028`)\n    - `float-equality-comparison` (`RUF069`)\n    - `in-dict-keys` (`SIM118`)\n    - `unnecessary-class-parentheses` (`UP039`)\n\n    </details>\n\n    The `security` category has been removed. The full list of category changes is shown below:\n\n    <details markdown=\"1\">\n    <summary>Rule category changes</summary>\n\n    | Code       | Rule                                                | Old category  | New category  |\n    | ---------- | --------------------------------------------------- | ------------- | ------------- |\n    | `ANN001`   | `unannotated-parameter`                             | `pedantic`    | `restriction` |\n    | `ANN002`   | `unannotated-args`                                  | `pedantic`    | `restriction` |\n    | `ANN003`   | `unannotated-kwargs`                                | `pedantic`    | `restriction` |\n    | `ANN201`   | `missing-return-annotation-for-public-function`     | `pedantic`    | `restriction` |\n    | `ANN202`   | `missing-return-annotation-for-private-function`    | `pedantic`    | `restriction` |\n    | `ANN204`   | `missing-return-annotation-for-special-method`      | `pedantic`    | `restriction` |\n    | `ANN205`   | `missing-return-annotation-for-static-method`       | `pedantic`    | `restriction` |\n    | `ANN206`   | `missing-return-annotation-for-class-method`        | `pedantic`    | `restriction` |\n    | `ASYNC11",
   "promoImages": [],
-  "starDelta7d": 178,
-  "releaseDownloads": 2834913,
-  "trendingScore": 605.13,
+  "starDelta7d": 189,
+  "releaseDownloads": 2931757,
+  "trendingScore": 638.2,
   "starsHistory": [
-    {
-      "date": "2026-12-16",
-      "stars": 51941
-    },
     {
       "date": "2026-12-17",
       "stars": 51961
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-22",
       "stars": 52119
+    },
+    {
+      "date": "2026-12-23",
+      "stars": 52150
     }
   ],
-  "forks": 2834,
+  "forks": 2846,
   "language": "Rust",
   "license": "MIT",
-  "openIssues": 2365
+  "openIssues": 2364
 }
