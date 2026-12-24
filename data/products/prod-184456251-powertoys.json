@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 142791,
-  "pushedAt": "2026-12-23T08:03:38Z",
+  "stars": 142862,
+  "pushedAt": "2026-12-24T08:30:37Z",
   "topics": [
     "advanced-paste",
     "color-picker",
@@ -36,14 +36,10 @@
   "promoImages": [
     "https://raw.githubusercontent.com/microsoft/PowerToys/main/doc/images/readme/Release-Banner.png"
   ],
-  "starDelta7d": 346,
-  "releaseDownloads": 3517643,
-  "trendingScore": 1111.35,
+  "starDelta7d": 360,
+  "releaseDownloads": 693095,
+  "trendingScore": 1149.82,
   "starsHistory": [
-    {
-      "date": "2026-12-17",
-      "stars": 142445
-    },
     {
       "date": "2026-12-18",
       "stars": 142502
@@ -67,10 +63,14 @@
     {
       "date": "2026-12-23",
       "stars": 142791
+    },
+    {
+      "date": "2026-12-24",
+      "stars": 142862
     }
   ],
-  "forks": 8799,
+  "forks": 8790,
   "language": "C",
   "license": "MIT",
-  "openIssues": 6330
+  "openIssues": 6337
 }

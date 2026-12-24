@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/14312869?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 11034,
-  "pushedAt": "2026-12-23T04:19:38Z",
+  "stars": 11043,
+  "pushedAt": "2026-12-24T02:09:15Z",
   "topics": [],
   "publishedAt": "2026-12-02T17:07:36.102Z",
   "description": "| CI Name     | Master | Stable | Release |\n\n| ------------------- | ---------------- | ------ | ------- |\n\n| Pipeline | https://invent.kde.org/graphics/krita/-/commits/master | https://invent.kde.org/graphics/krita/-/commits/krita/5.2 | https://invent.kde.org/graphics/krita/-/releases |\n\nNote: Nightly builds are not covered by this table atm\n\nKrita is a free and open source digital painting application. It is for artists who want to create professional work from start to end. Krita is used by comic book artists, illustrators, concept artists, matte and texture painters and in the digital VFX industry.\n\nIf you are reading this on GitHub, be aware that this is just a mirror. Our real code repository is provided by KDE: https://invent.kde.org/graphics/krita.git\n\nRepository Status\n\nFor branch: `master`",
@@ -28,14 +28,10 @@
     "https://krita.org/images/krita-logo-light.svg",
     "https://krita.org/images/hero-image-50.webp"
   ],
-  "starDelta7d": 60,
+  "starDelta7d": 61,
   "releaseDownloads": 0,
-  "trendingScore": 216.17,
+  "trendingScore": 219.17,
   "starsHistory": [
-    {
-      "date": "2026-12-17",
-      "stars": 10974
-    },
     {
       "date": "2026-12-18",
       "stars": 10982
@@ -59,15 +55,19 @@
     {
       "date": "2026-12-23",
       "stars": 11034
+    },
+    {
+      "date": "2026-12-24",
+      "stars": 11043
     }
   ],
   "linkHealth": {
     "ok": false,
     "status": 403,
-    "checkedAt": "2026-12-23T08:48:40.708Z",
+    "checkedAt": "2026-12-24T08:53:15.101Z",
     "error": "HTTP 403"
   },
-  "forks": 973,
+  "forks": 976,
   "language": "C++",
   "license": "GPL-3.0",
   "openIssues": 0

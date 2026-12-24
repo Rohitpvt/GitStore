@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 151123,
-  "pushedAt": "2026-12-23T08:10:04Z",
+  "stars": 151136,
+  "pushedAt": "2026-12-24T08:10:03Z",
   "topics": [
     "agents",
     "ai",
@@ -34,14 +34,10 @@
   "sha256": "b3d50cf02ab6cbe7a3c158a0aa8cf7d4058322f225f493f23f7e64da533bd3b9",
   "releaseNotes": "Changes since langchain-anthropic==1.9.2\n\nrelease(anthropic): 1.9.3 (#42594)\nfix(anthropic,langchain): parse structured output from the last text block (#42593)\nfeat(anthropic): support Claude Opus 5.6 and Sonnet 5.6 (#42592)",
   "promoImages": [],
-  "starDelta7d": 226,
-  "releaseDownloads": 110,
-  "trendingScore": 728.94,
+  "starDelta7d": 201,
+  "releaseDownloads": 131,
+  "trendingScore": 654.32,
   "starsHistory": [
-    {
-      "date": "2026-12-17",
-      "stars": 150897
-    },
     {
       "date": "2026-12-18",
       "stars": 150935
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-23",
       "stars": 151123
+    },
+    {
+      "date": "2026-12-24",
+      "stars": 151136
     }
   ],
-  "forks": 25386,
+  "forks": 25380,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 862
+  "openIssues": 873
 }

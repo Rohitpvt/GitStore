@@ -7,37 +7,33 @@
   "platforms": [
     "windows"
   ],
-  "version": "1.27.1b",
+  "version": "1.28b",
   "assetName": "zen.installer-arm64.exe",
   "repoOwner": "zen-browser",
   "repoName": "desktop",
   "repoUrl": "https://github.com/zen-browser/desktop",
-  "downloadUrl": "https://github.com/zen-browser/desktop/releases/download/1.27.1b/zen.installer-arm64.exe",
+  "downloadUrl": "https://github.com/zen-browser/desktop/releases/download/1.28b/zen.installer-arm64.exe",
   "iconUrl": "https://avatars.githubusercontent.com/u/165225155?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 46529,
-  "pushedAt": "2026-12-23T03:32:21Z",
+  "stars": 46547,
+  "pushedAt": "2026-12-24T00:06:35Z",
   "topics": [
     "firefox",
     "firefox-based",
     "firefox-browser",
     "zen-browser"
   ],
-  "publishedAt": "2026-12-20T08:12:45.553Z",
+  "publishedAt": "2026-12-24T08:53:09.732Z",
   "description": "https://github.com/zen-browser/desktop/releases\n\nhttps://crowdin.com/project/zen-browser\n\nhttps://github.com/zen-browser/desktop/actions/workflows/build.yml\n\nZen is a firefox-based browser with the aim of pushing your productivity to a new level!\n\nIf you'd like to report a bug, please do so on our GitHub Issues page and for feature requests, you can use GitHub Discussions.\n\nZen is an open-source project, and we welcome contributions from the community! Please take a look at the contribution guidelines before getting started!\n\nThanks to all the sponsors of Zen for their support and contributions, including:",
-  "assetSizeBytes": 115526872,
-  "sha256": "3c6656306a8405decdfbd407b94d86fa534f6ae1922702cccfd3405d17f6a6c8",
-  "releaseNotes": "# Zen Stable Release\n\n\n## New Features\n- Restoring a backup now keeps your mods, Boosts, Live Folders and other Zen settings.\n\n## Fixes\n- Fixed several theme issues introduced in 1.27b. ([#17409](https://github.com/zen-browser/desktop/issues/17409))\n- Fixed Little Zen not closing when opening a shared item. ([#17421](https://github.com/zen-browser/desktop/issues/17421))\n- Zen no longer preloads a new tab page in the background when it isn't needed, saving memory. ([#17394](https://github.com/zen-browser/desktop/issues/17394))\n- More bug fixes and improvements.",
+  "assetSizeBytes": 115537264,
+  "sha256": "55fcdef99c91655508675b41ddc75380a1632547b12ace12a1c3d007b2ce42ef",
+  "releaseNotes": "# Zen Stable Release\r\nThis release marks a huge milestone for Zen. DRM-protected content now works! So you can watch your favorite streaming services right in Zen.\r\n\r\nMaking this happen takes time and resources, and Zen is built by a small team. If you enjoy Zen, please consider <a href=\"https://zen-browser.app/donate\" class=\"zen-link\">supporting us with a donation</a>. Thank you!\r\n\r\n## Security\r\n\r\n## New Features\r\n- Updated to Firefox 162.0.2\r\n- Boosts can now run your own JavaScript! Switch to the new JS tab in the Boosts editor to add scripts next to your CSS, then refresh the page to run them. For your security, Boosts with JavaScript can't be shared, imported or exported.\r\n\r\n## Fixes\r\n- Fixed DRM-protected content, such as videos or songs on some streaming services, not playing. ([#17511](https://github.com/zen-browser/desktop/issues/17511))\r\n- Fixed Ctrl+L (Cmd+L on macOS) followed by Enter opening a top site instead of reloading the current page. ([#17495](https://github.com/zen-browser/desktop/issues/17495))\r\n- Selecting part of the address in the developer toolbar now opens the address bar with the same part selected. ([#17489](https://github.com/zen-browser/desktop/issues/17489))\r\n- Improved startup and address bar performance and memory usage when having many tabs open.\r\n- Fixed right-to-left text, such as Hebrew and Arabic, appearing with its letters reversed on sites like X and YouTube.\r\n- Fixed incoming WebRTC calls failing to connect in some web-based phone systems.\r\n- Fixed tabs crashing on some websites that use certain SVG text effects.\r\n- Fixed a crash when deleting a large number of history entries in the Library window.\r\n- Fixed some websites showing a blank page after following a link.\r\n- More bug fixes and improvements.\r\n\r\n## Changes\r\n- Copying the current URL now copies it as plain text again, which pastes better in apps like Slack.",
   "promoImages": [],
-  "starDelta7d": 133,
-  "releaseDownloads": 1477933,
-  "trendingScore": 468.52,
+  "starDelta7d": 132,
+  "releaseDownloads": 1345871,
+  "trendingScore": 465.32,
   "starsHistory": [
-    {
-      "date": "2026-12-17",
-      "stars": 46396
-    },
     {
       "date": "2026-12-18",
       "stars": 46415
@@ -61,10 +57,14 @@
     {
       "date": "2026-12-23",
       "stars": 46529
+    },
+    {
+      "date": "2026-12-24",
+      "stars": 46547
     }
   ],
-  "forks": 2139,
+  "forks": 2143,
   "language": "C++",
   "license": "MPL-2.0",
-  "openIssues": 995
+  "openIssues": 1005
 }
