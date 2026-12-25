@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/165225155?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 46547,
-  "pushedAt": "2026-12-24T00:06:35Z",
+  "stars": 46589,
+  "pushedAt": "2026-12-25T04:26:43Z",
   "topics": [
     "firefox",
     "firefox-based",
@@ -30,14 +30,10 @@
   "sha256": "55fcdef99c91655508675b41ddc75380a1632547b12ace12a1c3d007b2ce42ef",
   "releaseNotes": "# Zen Stable Release\r\nThis release marks a huge milestone for Zen. DRM-protected content now works! So you can watch your favorite streaming services right in Zen.\r\n\r\nMaking this happen takes time and resources, and Zen is built by a small team. If you enjoy Zen, please consider <a href=\"https://zen-browser.app/donate\" class=\"zen-link\">supporting us with a donation</a>. Thank you!\r\n\r\n## Security\r\n\r\n## New Features\r\n- Updated to Firefox 162.0.2\r\n- Boosts can now run your own JavaScript! Switch to the new JS tab in the Boosts editor to add scripts next to your CSS, then refresh the page to run them. For your security, Boosts with JavaScript can't be shared, imported or exported.\r\n\r\n## Fixes\r\n- Fixed DRM-protected content, such as videos or songs on some streaming services, not playing. ([#17511](https://github.com/zen-browser/desktop/issues/17511))\r\n- Fixed Ctrl+L (Cmd+L on macOS) followed by Enter opening a top site instead of reloading the current page. ([#17495](https://github.com/zen-browser/desktop/issues/17495))\r\n- Selecting part of the address in the developer toolbar now opens the address bar with the same part selected. ([#17489](https://github.com/zen-browser/desktop/issues/17489))\r\n- Improved startup and address bar performance and memory usage when having many tabs open.\r\n- Fixed right-to-left text, such as Hebrew and Arabic, appearing with its letters reversed on sites like X and YouTube.\r\n- Fixed incoming WebRTC calls failing to connect in some web-based phone systems.\r\n- Fixed tabs crashing on some websites that use certain SVG text effects.\r\n- Fixed a crash when deleting a large number of history entries in the Library window.\r\n- Fixed some websites showing a blank page after following a link.\r\n- More bug fixes and improvements.\r\n\r\n## Changes\r\n- Copying the current URL now copies it as plain text again, which pastes better in apps like Slack.",
   "promoImages": [],
-  "starDelta7d": 132,
-  "releaseDownloads": 1345871,
-  "trendingScore": 465.32,
+  "starDelta7d": 163,
+  "releaseDownloads": 1362110,
+  "trendingScore": 558.34,
   "starsHistory": [
-    {
-      "date": "2026-12-18",
-      "stars": 46415
-    },
     {
       "date": "2026-12-19",
       "stars": 46426
@@ -61,10 +57,14 @@
     {
       "date": "2026-12-24",
       "stars": 46547
+    },
+    {
+      "date": "2026-12-25",
+      "stars": 46589
     }
   ],
-  "forks": 2143,
+  "forks": 2148,
   "language": "C++",
   "license": "MPL-2.0",
-  "openIssues": 1005
+  "openIssues": 1013
 }

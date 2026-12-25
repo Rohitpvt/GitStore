@@ -7,32 +7,28 @@
   "platforms": [
     "windows"
   ],
-  "version": "rust-v0.180.0",
+  "version": "rust-v0.181.0-alpha.22",
   "assetName": "codex-aarch64-pc-windows-msvc.exe",
   "repoOwner": "openai",
   "repoName": "codex",
   "repoUrl": "https://github.com/openai/codex",
-  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-aarch64-pc-windows-msvc.exe",
+  "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.181.0-alpha.22/codex-aarch64-pc-windows-msvc.exe",
   "iconUrl": "https://avatars.githubusercontent.com/u/14957082?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 139851,
-  "pushedAt": "2026-12-24T03:42:23Z",
+  "stars": 139990,
+  "pushedAt": "2026-12-25T04:44:10Z",
   "topics": [],
-  "publishedAt": "2026-12-23T08:48:34.427Z",
+  "publishedAt": "2026-12-25T09:02:01.403Z",
   "description": "Codex CLI is a coding agent from OpenAI that runs locally on your computer.\n\nIf you want Codex in your code editor (VS Code, Cursor, Windsurf), install in your IDE.\n\nIf you want the desktop app experience, run codex app or visit the Codex App page.\n\nIf you are looking for the cloud-based agent from OpenAI, Codex Web, go to chatgpt.com/codex.\n\nInstalling and running Codex CLI\n\nRun the following on Mac or Linux to install Codex CLI:\n\nRun the following on Windows to install Codex CLI:\n\nThe standalone installers download from `https://releases.openai.com/codex` by default and fall back to GitHub Releases if a metadata or asset download is unavailable. To force GitHub Releases, set `CODEX_INSTALLER_USE_RELEASES_OPENAI_COM` to `false` (`0` and `no` are also accepted):",
-  "assetSizeBytes": 348007728,
-  "sha256": "f2e2da1d579b6e5793345761d3344b82fabd907974ce3bc8e5764f2c80ea6e8b",
-  "releaseNotes": "## New Features\n\n- Set reasoning effort with `--effort` in `codex exec` and `codex review`. Local runs also support `--verbosity` and `--reasoning-summary`. (#68370, #68374, #68378)\n- Control service tier, approval reviewer, web search, and memory reads directly from local `codex exec` commands. (#68914, #68935, #68944, #68947)\n- Eligible `workspace-write` sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies. (#68884)\n- Codex can follow long-running MCP tasks to completion and display live progress in the TUI and `codex exec`. (#68372, #68972)\n- Start a new session, resume a thread by name or ID, or open settings while a turn is running. (#68939)\n- Open file links from either chat in split view, with local documents and media opening in their desktop apps and source locations staying in the sidebar. (#68566, #68986, #68987)\n\n## Bug Fixes\n\n- Fixed `/export` silently omitting messages when conversation history was only partially loaded. (#68976)\n- Reopening a disconnected Cloud thread now avoids resending confirmed messages and preserves interrupted input for review. (#68767)\n- Automatic context compaction now accounts for incoming prompt text before starting a turn, reducing context overflows. (#68618)\n- Fixed Enter and Backspace not working correctly in external editors on Windows. (#68642)\n- Corrected right-to-left rendering for Markdown tables and prose containing inline hex colors. (#68760, #68908)\n- Fixed Linux sandbox permission enforcement across symlinks and bind mounts, and prevented concurrent sandbox runs from removing mount points still in use. (#68890, #68907)\n\n## Documentation\n\n- Added configuration examples for applying shared OpenTelemetry resource attributes to logs, traces, and metrics. (#68881)\n- Documented how app-server clients receive progress updates for long-running MCP tasks. (#68972)\n\n## Chores\n\n- Reduced project configuration discovery overhead by reusing Git checkout lookups and checking configuration directories concurrently. (#68969, #68970)\n- Enabled rotating TUI diagnostic logs by default and included recent session logs in diagnostic reports. (#68619, #68620)\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.179.0...rust-v0.180.0\n\n- #68367 Extract JSON equivalence checking into `codex-utils-json-equality` @shaqayeq-openai\n- #68370 Add `--effort` to `codex exec` and `codex review` @bc-openai\n- #68372 Support MCP tool calls that return tasks @callie-openai\n- #68374 Add `--verbosity` to local `codex exec` and `codex review` @bc-openai\n- #68378 Add `--reasoning-summary` to local `exec` and `review` @bc-openai\n- #68384 Review HTTPS requests individually on intercepted CONNECT tunnels @viyatb-oai\n- #68387 Honor saved Daybreak preferences when model metadata is incomplete @sayan-oai\n- #68391 Split image detail budget and Top Chats tests into named cases @dylan-hurd-oai\n- #68392 Add opt-in support for mixed output from direct MCP tool calls @shaqayeq-openai\n- #68393 Use structured warnings for analytics delivery failures and queue drops @anorth-oai\n- #68396 Count image edit calls by reference source @verma-oai\n- #68399 Honor saved Daybreak choices for goal turns after an account switch @sayan-oai\n- #68404 Separate host permissions from feature release stages @celia-oai\n- #68422 Enforce host feature policy in managed settings and feature lists @celia-oai\n- #68425 Fix background terminal checks for `/cd` and managed worktree creation @etraut-openai\n- #68431 Enforce host feature policy before merging config layers @celia-oai\n- #68436 Respect feature policy in the CLI and in-process app server @celia-oai\n- #68439 Avoid sharing violations during Windows sandbox profile ACL updates @zm-oai\n- #68448 Gate Windows sandbox profile listing on read access @zm-oai\n- #68460 Let `config/read` clients opt out of origin metadata @btraut-openai\n- #68467 Add name filtering and compact responses to `experimentalFeature/list` @btraut-",
+  "assetSizeBytes": 354749232,
+  "sha256": "79659ef42f53a6617f22bbcc8031e02f2109363639ca461f59d715719cfc102e",
+  "releaseNotes": "Release 0.181.0-alpha.22",
   "promoImages": [],
-  "starDelta7d": 846,
-  "releaseDownloads": 476664,
-  "trendingScore": 2606.97,
+  "starDelta7d": 876,
+  "releaseDownloads": 91546,
+  "trendingScore": 2693.39,
   "starsHistory": [
-    {
-      "date": "2026-12-18",
-      "stars": 139005
-    },
     {
       "date": "2026-12-19",
       "stars": 139114
@@ -56,10 +52,14 @@
     {
       "date": "2026-12-24",
       "stars": 139851
+    },
+    {
+      "date": "2026-12-25",
+      "stars": 139990
     }
   ],
-  "forks": 22151,
+  "forks": 22173,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 30786
+  "openIssues": 30917
 }

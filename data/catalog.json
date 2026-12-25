@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T08:53:09.732Z",
-  "batchNumber": 41,
+  "generatedAt": "2026-12-25T09:02:01.403Z",
+  "batchNumber": 42,
   "totalProducts": 81,
   "products": [
     {
@@ -47,13 +47,13 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/211522643?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 24215,
+      "stars": 24216,
       "pushedAt": "2026-05-15T18:08:47Z",
       "topics": [],
       "publishedAt": "2026-12-02T17:07:36.102Z",
       "starDelta7d": 0,
-      "releaseDownloads": 16113,
-      "trendingScore": 38.57
+      "releaseDownloads": 16248,
+      "trendingScore": 38.59
     },
     {
       "id": "prod-824874689-cline",
@@ -73,13 +73,13 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/184127137?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 72327,
+      "stars": 72345,
       "pushedAt": "2026-12-23T21:24:18Z",
       "topics": [],
       "publishedAt": "2026-12-02T17:07:36.102Z",
-      "starDelta7d": 73,
-      "releaseDownloads": 33802,
-      "trendingScore": 281.08
+      "starDelta7d": 112,
+      "releaseDownloads": 36135,
+      "trendingScore": 398.23
     },
     {
       "id": "prod-644686905-continue",
@@ -99,7 +99,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/127876214?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 36727,
+      "stars": 36729,
       "pushedAt": "2026-12-24T07:39:23Z",
       "topics": [
         "agent",
@@ -109,9 +109,9 @@
         "open-source"
       ],
       "publishedAt": "2026-12-02T17:07:36.102Z",
-      "starDelta7d": 28,
-      "releaseDownloads": 8197,
-      "trendingScore": 141.83
+      "starDelta7d": 31,
+      "releaseDownloads": 8251,
+      "trendingScore": 150.84
     },
     {
       "id": "prod-552661142-langchain",
@@ -131,8 +131,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 151136,
-      "pushedAt": "2026-12-24T08:10:03Z",
+      "stars": 151171,
+      "pushedAt": "2026-12-25T08:09:30Z",
       "topics": [
         "agents",
         "ai",
@@ -144,9 +144,9 @@
         "framework"
       ],
       "publishedAt": "2026-12-23T08:48:34.427Z",
-      "starDelta7d": 201,
-      "releaseDownloads": 131,
-      "trendingScore": 654.32
+      "starDelta7d": 237,
+      "releaseDownloads": 160,
+      "trendingScore": 762.75
     },
     {
       "id": "prod-193215554-n8n",
@@ -166,8 +166,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/n8n-io?size=160",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 215292,
-      "pushedAt": "2026-12-24T08:47:54Z",
+      "stars": 215477,
+      "pushedAt": "2026-12-25T08:19:12Z",
       "topics": [
         "ai",
         "apis",
@@ -179,13 +179,13 @@
         "integrations"
       ],
       "publishedAt": "2026-12-02T17:07:36.102Z",
-      "starDelta7d": 773,
+      "starDelta7d": 854,
       "releaseDownloads": 0,
-      "trendingScore": 2360.33,
+      "trendingScore": 2603.33,
       "linkHealth": {
         "ok": true,
         "status": 200,
-        "checkedAt": "2026-12-24T08:53:12.601Z",
+        "checkedAt": "2026-12-25T09:02:04.840Z",
         "error": ""
       }
     },
@@ -207,8 +207,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/109746326?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 123795,
-      "pushedAt": "2026-12-24T08:51:51Z",
+      "stars": 123967,
+      "pushedAt": "2026-12-25T02:32:56Z",
       "topics": [
         "backup-tool",
         "flutter",
@@ -220,9 +220,9 @@
         "nodejs"
       ],
       "publishedAt": "2026-12-22T08:56:11.745Z",
-      "starDelta7d": 2035,
-      "releaseDownloads": 203923,
-      "trendingScore": 6171.92
+      "starDelta7d": 2067,
+      "releaseDownloads": 224151,
+      "trendingScore": 6268.13
     },
     {
       "id": "prod-778556932-desktop",
@@ -242,8 +242,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/165225155?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 46547,
-      "pushedAt": "2026-12-24T00:06:35Z",
+      "stars": 46589,
+      "pushedAt": "2026-12-25T04:26:43Z",
       "topics": [
         "firefox",
         "firefox-based",
@@ -251,9 +251,9 @@
         "zen-browser"
       ],
       "publishedAt": "2026-12-24T08:53:09.732Z",
-      "starDelta7d": 132,
-      "releaseDownloads": 1345871,
-      "trendingScore": 465.32
+      "starDelta7d": 163,
+      "releaseDownloads": 1362110,
+      "trendingScore": 558.34
     },
     {
       "id": "prod-5736080-freecad",
@@ -273,8 +273,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/2306237?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 36876,
-      "pushedAt": "2026-12-24T08:07:14Z",
+      "stars": 36914,
+      "pushedAt": "2026-12-24T21:58:03Z",
       "topics": [
         "3d",
         "3d-printing",
@@ -286,9 +286,9 @@
         "coin"
       ],
       "publishedAt": "2026-12-04T03:12:59.948Z",
-      "starDelta7d": 192,
-      "releaseDownloads": 773738,
-      "trendingScore": 643.71
+      "starDelta7d": 212,
+      "releaseDownloads": 804190,
+      "trendingScore": 703.8
     },
     {
       "id": "prod-43975673-krita",
@@ -308,17 +308,17 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/14312869?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 11043,
+      "stars": 11051,
       "pushedAt": "2026-12-24T02:09:15Z",
       "topics": [],
       "publishedAt": "2026-12-02T17:07:36.102Z",
-      "starDelta7d": 61,
+      "starDelta7d": 63,
       "releaseDownloads": 0,
-      "trendingScore": 219.17,
+      "trendingScore": 225.17,
       "linkHealth": {
         "ok": false,
         "status": 403,
-        "checkedAt": "2026-12-24T08:53:15.101Z",
+        "checkedAt": "2026-12-25T09:02:07.701Z",
         "error": "HTTP 403"
       }
     },
@@ -340,8 +340,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/1285584?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 57801,
-      "pushedAt": "2026-12-23T22:35:26Z",
+      "stars": 57809,
+      "pushedAt": "2026-12-25T01:27:08Z",
       "topics": [
         "android",
         "dropbox",
@@ -353,9 +353,9 @@
         "nextcloud"
       ],
       "publishedAt": "2026-12-02T17:07:36.102Z",
-      "starDelta7d": 118,
-      "releaseDownloads": 879314,
-      "trendingScore": 422.77
+      "starDelta7d": 111,
+      "releaseDownloads": 893320,
+      "trendingScore": 401.8
     },
     {
       "id": "prod-578822531-localsend",
@@ -375,7 +375,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/120677616?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 105934,
+      "stars": 106177,
       "pushedAt": "2026-12-14T16:11:33Z",
       "topics": [
         "dart",
@@ -384,9 +384,9 @@
         "flutter-apps"
       ],
       "publishedAt": "2026-12-02T17:07:36.102Z",
-      "starDelta7d": 1317,
-      "releaseDownloads": 5393937,
-      "trendingScore": 4012.76
+      "starDelta7d": 1377,
+      "releaseDownloads": 5454654,
+      "trendingScore": 4192.79
     },
     {
       "id": "prod-213916896-blender",
@@ -406,8 +406,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/52924476?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 24192,
-      "pushedAt": "2026-12-23T13:56:50Z",
+      "stars": 24288,
+      "pushedAt": "2026-12-24T22:51:50Z",
       "topics": [
         "3d",
         "animation",
@@ -417,13 +417,13 @@
         "rendering"
       ],
       "publishedAt": "2026-12-02T17:07:36.102Z",
-      "starDelta7d": 281,
+      "starDelta7d": 326,
       "releaseDownloads": 0,
-      "trendingScore": 880.53,
+      "trendingScore": 1015.54,
       "linkHealth": {
         "ok": true,
         "status": 200,
-        "checkedAt": "2026-12-24T08:53:17.218Z",
+        "checkedAt": "2026-12-25T09:02:10.044Z",
         "error": ""
       }
     },
@@ -445,8 +445,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/7725691?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 81566,
-      "pushedAt": "2026-12-24T00:40:53Z",
+      "stars": 81660,
+      "pushedAt": "2026-12-24T23:48:12Z",
       "topics": [
         "c",
         "c-plus-plus",
@@ -458,9 +458,9 @@
         "screen-capture"
       ],
       "publishedAt": "2026-12-02T16:07:36.080Z",
-      "starDelta7d": 427,
-      "releaseDownloads": 1787146,
-      "trendingScore": 1351.91
+      "starDelta7d": 453,
+      "releaseDownloads": 1808198,
+      "trendingScore": 1429.93
     },
     {
       "id": "prod-299354207-rustdesk",
@@ -480,8 +480,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/71636191?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 137333,
-      "pushedAt": "2026-12-24T08:48:37Z",
+      "stars": 137492,
+      "pushedAt": "2026-12-25T08:47:42Z",
       "topics": [
         "android",
         "anydesk",
@@ -493,9 +493,9 @@
         "linux"
       ],
       "publishedAt": "2026-12-02T16:07:36.080Z",
-      "starDelta7d": 1198,
-      "releaseDownloads": 12381688,
-      "trendingScore": 3670.02
+      "starDelta7d": 1189,
+      "releaseDownloads": 12579177,
+      "trendingScore": 3643.05
     },
     {
       "id": "prod-184456251-powertoys",
@@ -515,8 +515,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/6154722?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 142862,
-      "pushedAt": "2026-12-24T08:30:37Z",
+      "stars": 142930,
+      "pushedAt": "2026-12-25T08:51:45Z",
       "topics": [
         "advanced-paste",
         "color-picker",
@@ -528,9 +528,9 @@
         "powerrename"
       ],
       "publishedAt": "2026-12-02T16:07:36.080Z",
-      "starDelta7d": 360,
-      "releaseDownloads": 693095,
-      "trendingScore": 1149.82
+      "starDelta7d": 393,
+      "releaseDownloads": 899884,
+      "trendingScore": 1249.39
     },
     {
       "id": "prod-111583593-scrcpy",
@@ -550,7 +550,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/3427627?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 159009,
+      "stars": 159098,
       "pushedAt": "2026-12-23T08:52:48Z",
       "topics": [
         "android",
@@ -563,9 +563,9 @@
         "screen"
       ],
       "publishedAt": "2026-12-02T16:07:36.080Z",
-      "starDelta7d": 559,
-      "releaseDownloads": 3482345,
-      "trendingScore": 1750.52
+      "starDelta7d": 557,
+      "releaseDownloads": 3524993,
+      "trendingScore": 1744.54
     },
     {
       "id": "prod-5101141-jq",
@@ -585,15 +585,15 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/104800540?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 36536,
+      "stars": 36539,
       "pushedAt": "2026-12-23T23:48:47Z",
       "topics": [
         "jq"
       ],
       "publishedAt": "2026-12-02T16:07:36.080Z",
       "starDelta7d": 0,
-      "releaseDownloads": 131212157,
-      "trendingScore": 78.84
+      "releaseDownloads": 131573590,
+      "trendingScore": 78.85
     },
     {
       "id": "prod-523043277-ruff",
@@ -613,8 +613,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/115962839?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 52090,
-      "pushedAt": "2026-12-23T22:29:26Z",
+      "stars": 52141,
+      "pushedAt": "2026-12-24T18:00:34Z",
       "topics": [
         "linter",
         "pep8",
@@ -626,9 +626,9 @@
         "static-analysis"
       ],
       "publishedAt": "2026-12-18T08:18:33.169Z",
-      "starDelta7d": 93,
-      "releaseDownloads": 3019987,
-      "trendingScore": 350.27
+      "starDelta7d": 111,
+      "releaseDownloads": 3102592,
+      "trendingScore": 404.33
     },
     {
       "id": "prod-699532645-uv",
@@ -648,8 +648,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/115962839?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 93749,
-      "pushedAt": "2026-12-24T04:26:49Z",
+      "stars": 93798,
+      "pushedAt": "2026-12-24T18:38:23Z",
       "topics": [
         "packaging",
         "python",
@@ -657,9 +657,9 @@
         "uv"
       ],
       "publishedAt": "2026-12-18T08:18:33.169Z",
-      "starDelta7d": 341,
-      "releaseDownloads": 48398449,
-      "trendingScore": 1101.31
+      "starDelta7d": 340,
+      "releaseDownloads": 51694659,
+      "trendingScore": 1098.46
     },
     {
       "id": "prod-212613049-cli",
@@ -679,8 +679,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/59704711?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 47766,
-      "pushedAt": "2026-12-23T17:26:44Z",
+      "stars": 47787,
+      "pushedAt": "2026-12-24T14:02:30Z",
       "topics": [
         "cli",
         "git",
@@ -688,9 +688,9 @@
         "golang"
       ],
       "publishedAt": "2026-12-02T16:07:36.080Z",
-      "starDelta7d": 160,
-      "releaseDownloads": 7880614,
-      "trendingScore": 553.2
+      "starDelta7d": 169,
+      "releaseDownloads": 8151262,
+      "trendingScore": 580.27
     },
     {
       "id": "prod-365005377-btop",
@@ -710,13 +710,13 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/59659483?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 35831,
+      "stars": 35839,
       "pushedAt": "2026-12-16T07:34:45Z",
       "topics": [],
       "publishedAt": "2026-12-02T16:07:36.080Z",
-      "starDelta7d": 64,
-      "releaseDownloads": 404337,
-      "trendingScore": 246.25
+      "starDelta7d": 63,
+      "releaseDownloads": 405848,
+      "trendingScore": 243.26
     },
     {
       "id": "prod-130464961-bat",
@@ -736,7 +736,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/4209276?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 61859,
+      "stars": 61873,
       "pushedAt": "2026-12-23T09:17:46Z",
       "topics": [
         "cli",
@@ -749,9 +749,9 @@
         "tool"
       ],
       "publishedAt": "2026-12-02T16:07:36.080Z",
-      "starDelta7d": 23,
-      "releaseDownloads": 3016423,
-      "trendingScore": 140.56
+      "starDelta7d": 14,
+      "releaseDownloads": 3026470,
+      "trendingScore": 113.57
     },
     {
       "id": "prod-1438029127-reanimate",
@@ -771,7 +771,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/77217706?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 4288,
+      "stars": 4312,
       "pushedAt": "2026-10-31T12:49:35Z",
       "topics": [
         "agent-skills",
@@ -783,9 +783,9 @@
         "playwright"
       ],
       "publishedAt": "2026-12-02T09:47:29.111Z",
-      "starDelta7d": 232,
+      "starDelta7d": 224,
       "releaseDownloads": 0,
-      "trendingScore": 710.53
+      "trendingScore": 686.54
     },
     {
       "id": "prod-134017286-lazygit",
@@ -805,17 +805,17 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/8456633?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 84663,
-      "pushedAt": "2026-12-24T07:23:04Z",
+      "stars": 84684,
+      "pushedAt": "2026-12-24T14:12:22Z",
       "topics": [
         "cli",
         "git",
         "terminal"
       ],
       "publishedAt": "2026-12-02T04:47:29.301Z",
-      "starDelta7d": 151,
-      "releaseDownloads": 633691,
-      "trendingScore": 521.72
+      "starDelta7d": 163,
+      "releaseDownloads": 643258,
+      "trendingScore": 557.75
     },
     {
       "id": "prod-965415649-codex",
@@ -826,22 +826,22 @@
       "platforms": [
         "windows"
       ],
-      "version": "rust-v0.180.0",
+      "version": "rust-v0.181.0-alpha.22",
       "assetName": "codex-aarch64-pc-windows-msvc.exe",
       "repoOwner": "openai",
       "repoName": "codex",
       "repoUrl": "https://github.com/openai/codex",
-      "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-aarch64-pc-windows-msvc.exe",
+      "downloadUrl": "https://github.com/openai/codex/releases/download/rust-v0.181.0-alpha.22/codex-aarch64-pc-windows-msvc.exe",
       "iconUrl": "https://avatars.githubusercontent.com/u/14957082?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 139851,
-      "pushedAt": "2026-12-24T03:42:23Z",
+      "stars": 139990,
+      "pushedAt": "2026-12-25T04:44:10Z",
       "topics": [],
-      "publishedAt": "2026-12-23T08:48:34.427Z",
-      "starDelta7d": 846,
-      "releaseDownloads": 476664,
-      "trendingScore": 2606.97
+      "publishedAt": "2026-12-25T09:02:01.403Z",
+      "starDelta7d": 876,
+      "releaseDownloads": 91546,
+      "trendingScore": 2693.39
     },
     {
       "id": "prod-1139971460-rtk",
@@ -861,7 +861,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/258253854?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 90994,
+      "stars": 91097,
       "pushedAt": "2026-12-23T13:50:08Z",
       "topics": [
         "agentic-coding",
@@ -874,9 +874,9 @@
         "developer-tools"
       ],
       "publishedAt": "2026-12-15T21:43:06.334Z",
-      "starDelta7d": 758,
-      "releaseDownloads": 241697,
-      "trendingScore": 2340.75
+      "starDelta7d": 761,
+      "releaseDownloads": 272580,
+      "trendingScore": 2350.02
     },
     {
       "id": "prod-307260205-yt-dlp",
@@ -896,7 +896,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/79589310?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 217921,
+      "stars": 218205,
       "pushedAt": "2026-12-22T19:44:16Z",
       "topics": [
         "cli",
@@ -908,9 +908,9 @@
         "yt-dlp"
       ],
       "publishedAt": "2026-12-13T16:00:13.847Z",
-      "starDelta7d": 1545,
-      "releaseDownloads": 24828032,
-      "trendingScore": 4713.33
+      "starDelta7d": 1600,
+      "releaseDownloads": 25255804,
+      "trendingScore": 4878.37
     },
     {
       "id": "prod-1112540808-agent-skills",
@@ -930,13 +930,13 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/108547162?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 36306,
+      "stars": 36343,
       "pushedAt": "2026-12-11T12:34:38Z",
       "topics": [],
       "publishedAt": "2026-12-01T16:27:32.215Z",
-      "starDelta7d": 240,
+      "starDelta7d": 239,
       "releaseDownloads": 0,
-      "trendingScore": 746.24
+      "trendingScore": 743.24
     },
     {
       "id": "prod-13807606-fzf",
@@ -956,8 +956,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/700826?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 84977,
-      "pushedAt": "2026-12-21T13:41:56Z",
+      "stars": 84998,
+      "pushedAt": "2026-12-25T02:31:11Z",
       "topics": [
         "bash",
         "cli",
@@ -969,9 +969,9 @@
         "unix"
       ],
       "publishedAt": "2026-12-01T08:27:27.410Z",
-      "starDelta7d": 37,
-      "releaseDownloads": 1953835,
-      "trendingScore": 182.17
+      "starDelta7d": 46,
+      "releaseDownloads": 1970942,
+      "trendingScore": 209.19
     },
     {
       "id": "prod-53631945-ripgrep",
@@ -991,7 +991,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/456674?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 71209,
+      "stars": 71230,
       "pushedAt": "2026-12-23T18:01:37Z",
       "topics": [
         "cli",
@@ -1004,9 +1004,9 @@
         "ripgrep"
       ],
       "publishedAt": "2026-12-01T08:27:27.410Z",
-      "starDelta7d": 120,
-      "releaseDownloads": 78152589,
-      "trendingScore": 438.87
+      "starDelta7d": 110,
+      "releaseDownloads": 78606105,
+      "trendingScore": 408.89
     },
     {
       "id": "prod-968197216-gemini-cli",
@@ -1026,7 +1026,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/161781182?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 110220,
+      "stars": 110250,
       "pushedAt": "2026-12-24T01:27:37Z",
       "topics": [
         "ai",
@@ -1038,9 +1038,9 @@
         "mcp-server"
       ],
       "publishedAt": "2026-12-18T08:18:33.169Z",
-      "starDelta7d": 168,
-      "releaseDownloads": 2376,
-      "trendingScore": 561.05
+      "starDelta7d": 180,
+      "releaseDownloads": 2854,
+      "trendingScore": 597.45
     },
     {
       "id": "prod-345346677-neo-store",
@@ -1060,7 +1060,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/101910870?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 5906,
+      "stars": 5917,
       "pushedAt": "2026-12-06T14:50:49Z",
       "topics": [
         "android",
@@ -1069,9 +1069,9 @@
         "hacktoberfest"
       ],
       "publishedAt": "2026-12-01T08:27:27.410Z",
-      "starDelta7d": 27,
-      "releaseDownloads": 118496,
-      "trendingScore": 129.45
+      "starDelta7d": 33,
+      "releaseDownloads": 119005,
+      "trendingScore": 147.47
     },
     {
       "id": "prod-143298715-fairemail",
@@ -1091,8 +1091,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/259573?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 4913,
-      "pushedAt": "2026-12-24T07:47:35Z",
+      "stars": 4916,
+      "pushedAt": "2026-12-25T07:40:48Z",
       "topics": [
         "android",
         "app",
@@ -1101,9 +1101,9 @@
         "security"
       ],
       "publishedAt": "2026-12-01T08:27:27.410Z",
-      "starDelta7d": 19,
-      "releaseDownloads": 27899,
-      "trendingScore": 113.99
+      "starDelta7d": 20,
+      "releaseDownloads": 28966,
+      "trendingScore": 117.08
     },
     {
       "id": "prod-57452143-android",
@@ -1123,8 +1123,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/15990069?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 9835,
-      "pushedAt": "2026-12-24T04:42:51Z",
+      "stars": 9838,
+      "pushedAt": "2026-12-24T13:26:51Z",
       "topics": [
         "android",
         "bitwarden",
@@ -1134,8 +1134,8 @@
       ],
       "publishedAt": "2026-12-11T18:13:31.001Z",
       "starDelta7d": 26,
-      "releaseDownloads": 293812,
-      "trendingScore": 141.31
+      "releaseDownloads": 297277,
+      "trendingScore": 141.34
     },
     {
       "id": "prod-21833183-amazefilemanager",
@@ -1155,7 +1155,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/TeamAmaze?size=160",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 6529,
+      "stars": 6533,
       "pushedAt": "2026-12-22T10:57:22Z",
       "topics": [
         "android",
@@ -1174,7 +1174,7 @@
       "linkHealth": {
         "ok": true,
         "status": 200,
-        "checkedAt": "2026-12-24T08:53:29.791Z",
+        "checkedAt": "2026-12-25T09:02:24.667Z",
         "error": ""
       }
     },
@@ -1196,7 +1196,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/AntennaPod?size=160",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 8486,
+      "stars": 8488,
       "pushedAt": "2026-12-23T20:31:55Z",
       "topics": [
         "android",
@@ -1211,7 +1211,7 @@
       "linkHealth": {
         "ok": false,
         "status": 0,
-        "checkedAt": "2026-12-24T08:53:30.415Z",
+        "checkedAt": "2026-12-25T09:02:25.348Z",
         "error": "fetch failed"
       }
     },
@@ -1233,7 +1233,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/videolan?size=160",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 4235,
+      "stars": 4240,
       "pushedAt": "2026-12-18T08:42:26Z",
       "topics": [
         "android",
@@ -1244,13 +1244,13 @@
         "vlc"
       ],
       "publishedAt": "2026-12-01T08:07:28.505Z",
-      "starDelta7d": 13,
+      "starDelta7d": 17,
       "releaseDownloads": 0,
       "trendingScore": 73.51,
       "linkHealth": {
         "ok": true,
         "status": 200,
-        "checkedAt": "2026-12-24T08:53:31.933Z",
+        "checkedAt": "2026-12-25T09:02:27.212Z",
         "error": ""
       }
     },
@@ -1272,8 +1272,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/organicmaps?size=160",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 16427,
-      "pushedAt": "2026-12-24T08:33:35Z",
+      "stars": 16430,
+      "pushedAt": "2026-12-25T06:53:52Z",
       "topics": [
         "android",
         "app",
@@ -1285,13 +1285,13 @@
         "java"
       ],
       "publishedAt": "2026-12-01T08:07:28.505Z",
-      "starDelta7d": 58,
+      "starDelta7d": 60,
       "releaseDownloads": 0,
-      "trendingScore": 210.86,
+      "trendingScore": 216.86,
       "linkHealth": {
         "ok": true,
         "status": 200,
-        "checkedAt": "2026-12-24T08:53:32.751Z",
+        "checkedAt": "2026-12-25T09:02:27.987Z",
         "error": ""
       }
     },
@@ -1313,8 +1313,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/KDE?size=160",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 1575,
-      "pushedAt": "2026-12-23T13:52:21Z",
+      "stars": 1577,
+      "pushedAt": "2026-12-25T02:38:01Z",
       "topics": [],
       "publishedAt": "2026-12-01T08:07:28.505Z",
       "starDelta7d": 14,
@@ -1323,7 +1323,7 @@
       "linkHealth": {
         "ok": false,
         "status": 403,
-        "checkedAt": "2026-12-24T08:53:33.357Z",
+        "checkedAt": "2026-12-25T09:02:28.717Z",
         "error": "HTTP 403"
       }
     },
@@ -1345,7 +1345,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/f-droid?size=160",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 3417,
+      "stars": 3418,
       "pushedAt": "2026-12-16T15:56:43Z",
       "topics": [
         "android",
@@ -1354,13 +1354,13 @@
         "store"
       ],
       "publishedAt": "2026-12-01T08:07:28.505Z",
-      "starDelta7d": 21,
+      "starDelta7d": 14,
       "releaseDownloads": 0,
-      "trendingScore": 85.14,
+      "trendingScore": 64.14,
       "linkHealth": {
         "ok": true,
         "status": 200,
-        "checkedAt": "2026-12-24T08:53:33.866Z",
+        "checkedAt": "2026-12-25T09:02:29.167Z",
         "error": ""
       }
     },
@@ -1382,7 +1382,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/ImranR98?size=160",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 23016,
+      "stars": 23047,
       "pushedAt": "2026-12-23T19:05:21Z",
       "topics": [
         "android",
@@ -1395,13 +1395,13 @@
         "github"
       ],
       "publishedAt": "2026-12-01T08:07:28.505Z",
-      "starDelta7d": 271,
+      "starDelta7d": 255,
       "releaseDownloads": 0,
-      "trendingScore": 850.45,
+      "trendingScore": 802.45,
       "linkHealth": {
         "ok": true,
         "status": 200,
-        "checkedAt": "2026-12-24T08:53:34.308Z",
+        "checkedAt": "2026-12-25T09:02:29.561Z",
         "error": ""
       }
     },
@@ -1423,7 +1423,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/termux?size=160",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 67757,
+      "stars": 67831,
       "pushedAt": "2026-12-19T23:24:42Z",
       "topics": [
         "android",
@@ -1435,11 +1435,11 @@
       "publishedAt": "2026-12-01T08:07:28.505Z",
       "starDelta7d": 451,
       "releaseDownloads": 0,
-      "trendingScore": 1392.32,
+      "trendingScore": 1392.33,
       "linkHealth": {
         "ok": false,
         "status": 404,
-        "checkedAt": "2026-12-24T08:53:35.088Z",
+        "checkedAt": "2026-12-25T09:02:30.672Z",
         "error": "HTTP 404"
       }
     },
@@ -1461,7 +1461,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/TeamNewPipe?size=160",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 41593,
+      "stars": 41608,
       "pushedAt": "2026-12-22T12:28:42Z",
       "topics": [
         "4k",
@@ -1474,9 +1474,9 @@
         "translation"
       ],
       "publishedAt": "2026-12-01T08:07:28.505Z",
-      "starDelta7d": 112,
+      "starDelta7d": 114,
       "releaseDownloads": 0,
-      "trendingScore": 374.48
+      "trendingScore": 380.48
     },
     {
       "id": "prod-1134426800-agentic-awesome-skills",
@@ -1496,8 +1496,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/sickn33?size=160",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 54790,
-      "pushedAt": "2026-12-23T16:57:50Z",
+      "stars": 54981,
+      "pushedAt": "2026-12-25T08:29:48Z",
       "topics": [
         "agent-skills",
         "agentic-skills",
@@ -1509,9 +1509,9 @@
         "antigravity-skills"
       ],
       "publishedAt": "2026-12-01T08:07:28.505Z",
-      "starDelta7d": 3098,
+      "starDelta7d": 3206,
       "releaseDownloads": 0,
-      "trendingScore": 9332.95
+      "trendingScore": 9656.96
     },
     {
       "id": "prod-1126947080-obsidian-skills",
@@ -1531,7 +1531,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/65011256?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 59774,
+      "stars": 59868,
       "pushedAt": "2026-12-14T17:54:00Z",
       "topics": [
         "agents",
@@ -1544,9 +1544,9 @@
         "cli"
       ],
       "publishedAt": "2026-12-15T21:43:06.334Z",
-      "starDelta7d": 578,
-      "releaseDownloads": 1173,
-      "trendingScore": 1776.45
+      "starDelta7d": 584,
+      "releaseDownloads": 1194,
+      "trendingScore": 1794.5
     },
     {
       "id": "prod-1000362065-awesome-copilot",
@@ -1566,8 +1566,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/9919?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 42395,
-      "pushedAt": "2026-12-23T05:51:00Z",
+      "stars": 42414,
+      "pushedAt": "2026-12-24T14:49:06Z",
       "topics": [
         "agent-skills",
         "agents",
@@ -1579,9 +1579,9 @@
         "prompt-engineering"
       ],
       "publishedAt": "2026-12-01T07:47:32.033Z",
-      "starDelta7d": 156,
+      "starDelta7d": 153,
       "releaseDownloads": 0,
-      "trendingScore": 506.51
+      "trendingScore": 497.51
     },
     {
       "id": "prod-1078079172-awesome-claude-skills",
@@ -1601,7 +1601,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/128464815?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 82161,
+      "stars": 82215,
       "pushedAt": "2026-09-18T07:16:11Z",
       "topics": [
         "agent-skills",
@@ -1614,9 +1614,9 @@
         "composio"
       ],
       "publishedAt": "2026-12-01T07:47:32.033Z",
-      "starDelta7d": 327,
+      "starDelta7d": 336,
       "releaseDownloads": 0,
-      "trendingScore": 1000.66
+      "trendingScore": 1027.66
     },
     {
       "id": "prod-1200597263-graphify",
@@ -1636,7 +1636,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/297659074?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 164481,
+      "stars": 164770,
       "pushedAt": "2026-12-23T23:33:17Z",
       "topics": [
         "ai-agents",
@@ -1649,9 +1649,9 @@
         "cursor"
       ],
       "publishedAt": "2026-12-24T08:53:09.732Z",
-      "starDelta7d": 2224,
-      "releaseDownloads": 1655,
-      "trendingScore": 6728.96
+      "starDelta7d": 2227,
+      "releaseDownloads": 1762,
+      "trendingScore": 6738.1
     },
     {
       "id": "prod-1106996539-ui-ux-pro-max-skill",
@@ -1671,8 +1671,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/246974152?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 168996,
-      "pushedAt": "2026-12-24T07:07:32Z",
+      "stars": 170809,
+      "pushedAt": "2026-12-25T07:11:45Z",
       "topics": [
         "ai-skills",
         "antigravity",
@@ -1684,9 +1684,9 @@
         "cursor-ai"
       ],
       "publishedAt": "2026-12-01T07:47:32.033Z",
-      "starDelta7d": 3865,
+      "starDelta7d": 5353,
       "releaseDownloads": 0,
-      "trendingScore": 11635.91
+      "trendingScore": 16099.93
     },
     {
       "id": "prod-1061953414-skills",
@@ -1706,15 +1706,15 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/76263028?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 211456,
+      "stars": 212079,
       "pushedAt": "2026-12-22T19:50:01Z",
       "topics": [
         "agent-skills"
       ],
       "publishedAt": "2026-12-01T07:47:32.033Z",
-      "starDelta7d": 2252,
+      "starDelta7d": 2455,
       "releaseDownloads": 0,
-      "trendingScore": 6797.3
+      "trendingScore": 7406.31
     },
     {
       "id": "prod-1073224795-superpowers",
@@ -1734,7 +1734,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/45416?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 343064,
+      "stars": 343465,
       "pushedAt": "2026-12-24T02:10:43Z",
       "topics": [
         "ai",
@@ -1747,9 +1747,9 @@
         "superpowers"
       ],
       "publishedAt": "2026-12-01T07:47:32.033Z",
-      "starDelta7d": 3054,
+      "starDelta7d": 2891,
       "releaseDownloads": 0,
-      "trendingScore": 9204.14
+      "trendingScore": 8715.14
     },
     {
       "id": "prod-1148788086-skills",
@@ -1769,13 +1769,13 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/28293365?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 356513,
+      "stars": 357162,
       "pushedAt": "2026-12-23T14:30:54Z",
       "topics": [],
       "publishedAt": "2026-12-01T07:47:32.033Z",
-      "starDelta7d": 5238,
+      "starDelta7d": 4806,
       "releaseDownloads": 0,
-      "trendingScore": 15756.21
+      "trendingScore": 14460.21
     },
     {
       "id": "prod-1439406376-gitstore",
@@ -1796,7 +1796,7 @@
       "featured": false,
       "verifiedOwner": true,
       "stars": 0,
-      "pushedAt": "2026-12-23T08:49:18Z",
+      "pushedAt": "2026-12-24T08:53:50Z",
       "topics": [],
       "publishedAt": "2026-11-29T19:27:29.347Z",
       "starDelta7d": 0,
@@ -1805,7 +1805,7 @@
       "linkHealth": {
         "ok": true,
         "status": 200,
-        "checkedAt": "2026-12-24T08:53:38.991Z",
+        "checkedAt": "2026-12-25T09:02:35.870Z",
         "error": ""
       }
     },
@@ -1827,8 +1827,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/74989412?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 66894,
-      "pushedAt": "2026-12-24T08:35:56Z",
+      "stars": 66931,
+      "pushedAt": "2026-12-25T09:02:33Z",
       "topics": [
         "llm",
         "mcp",
@@ -1836,9 +1836,9 @@
         "vibe-coding"
       ],
       "publishedAt": "2026-12-23T08:48:34.427Z",
-      "starDelta7d": 312,
-      "releaseDownloads": 77,
-      "trendingScore": 984.76
+      "starDelta7d": 280,
+      "releaseDownloads": 82,
+      "trendingScore": 888.9
     },
     {
       "id": "prod-1182081931-understand-anything",
@@ -1858,7 +1858,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/257477979?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 97510,
+      "stars": 97598,
       "pushedAt": "2026-12-23T15:38:47Z",
       "topics": [
         "antigravity-skills",
@@ -1871,9 +1871,9 @@
         "developer-tools-ai-agent"
       ],
       "publishedAt": "2026-12-17T08:28:44.479Z",
-      "starDelta7d": 633,
-      "releaseDownloads": 40163,
-      "trendingScore": 1961.98
+      "starDelta7d": 611,
+      "releaseDownloads": 40991,
+      "trendingScore": 1896.02
     },
     {
       "id": "prod-1158722119-agent-skills",
@@ -1893,7 +1893,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/110953?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 126548,
+      "stars": 126672,
       "pushedAt": "2026-12-23T22:32:00Z",
       "topics": [
         "agent-skills",
@@ -1904,9 +1904,9 @@
         "skills"
       ],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 1014,
+      "starDelta7d": 1000,
       "releaseDownloads": 0,
-      "trendingScore": 3082.41
+      "trendingScore": 3040.41
     },
     {
       "id": "prod-1142983825-andrej-karpathy-skills",
@@ -1926,13 +1926,13 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/254743058?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 242936,
+      "stars": 243081,
       "pushedAt": "2026-04-20T10:05:04Z",
       "topics": [],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 1120,
+      "starDelta7d": 1128,
       "releaseDownloads": 0,
-      "trendingScore": 3381.54
+      "trendingScore": 3405.54
     },
     {
       "id": "prod-1433651946-skills",
@@ -1956,9 +1956,9 @@
       "pushedAt": "2026-11-18T06:39:49Z",
       "topics": [],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 10,
+      "starDelta7d": 9,
       "releaseDownloads": 0,
-      "trendingScore": 42.94
+      "trendingScore": 39.94
     },
     {
       "id": "prod-1212769188-diagram-design",
@@ -1978,7 +1978,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/50469282?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 83851,
+      "stars": 83972,
       "pushedAt": "2026-12-22T19:59:33Z",
       "topics": [
         "agent-skills",
@@ -1991,9 +1991,9 @@
         "svg"
       ],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 1072,
+      "starDelta7d": 1063,
       "releaseDownloads": 0,
-      "trendingScore": 3255.69
+      "trendingScore": 3228.7
     },
     {
       "id": "prod-1154880547-agent-skills",
@@ -2013,13 +2013,13 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/1335026?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 559,
-      "pushedAt": "2026-12-23T17:46:25Z",
+      "stars": 562,
+      "pushedAt": "2026-12-24T19:50:40Z",
       "topics": [],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 9,
+      "starDelta7d": 11,
       "releaseDownloads": 0,
-      "trendingScore": 57.99
+      "trendingScore": 64
     },
     {
       "id": "prod-1151113612-gemini-skills",
@@ -2039,7 +2039,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/161781182?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 7961,
+      "stars": 8111,
       "pushedAt": "2026-12-18T16:38:38Z",
       "topics": [
         "gemini",
@@ -2047,9 +2047,9 @@
         "skills"
       ],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 1732,
+      "starDelta7d": 1402,
       "releaseDownloads": 0,
-      "trendingScore": 5231.6
+      "trendingScore": 4241.64
     },
     {
       "id": "prod-1222917575-hallmark",
@@ -2069,13 +2069,13 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/63742054?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 72429,
+      "stars": 72644,
       "pushedAt": "2026-11-11T11:56:16Z",
       "topics": [],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 1256,
+      "starDelta7d": 1300,
       "releaseDownloads": 0,
-      "trendingScore": 3787.44
+      "trendingScore": 3919.44
     },
     {
       "id": "prod-1189825116-modern-web-guidance",
@@ -2095,13 +2095,13 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/1778935?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 31479,
+      "stars": 31612,
       "pushedAt": "2026-12-14T14:55:30Z",
       "topics": [],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 389,
+      "starDelta7d": 452,
       "releaseDownloads": 0,
-      "trendingScore": 1192.99
+      "trendingScore": 1382
     },
     {
       "id": "prod-1127614661-railway-skills",
@@ -2121,7 +2121,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/66716858?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 348,
+      "stars": 349,
       "pushedAt": "2026-12-18T19:19:47Z",
       "topics": [
         "agents",
@@ -2129,9 +2129,9 @@
         "railway"
       ],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 0,
+      "starDelta7d": 1,
       "releaseDownloads": 0,
-      "trendingScore": 30.17
+      "trendingScore": 33.18
     },
     {
       "id": "prod-1438623288-unslop",
@@ -2151,13 +2151,13 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/97800728?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 33377,
+      "stars": 33665,
       "pushedAt": "2026-12-18T15:01:16Z",
       "topics": [],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 1976,
+      "starDelta7d": 1972,
       "releaseDownloads": 0,
-      "trendingScore": 5966.09
+      "trendingScore": 5954.11
     },
     {
       "id": "prod-1172750294-vercel-plugin",
@@ -2177,13 +2177,13 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/14985020?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 376,
-      "pushedAt": "2026-12-22T12:05:44Z",
+      "stars": 378,
+      "pushedAt": "2026-12-24T20:51:08Z",
       "topics": [],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 1,
+      "starDelta7d": 3,
       "releaseDownloads": 0,
-      "trendingScore": 33.31
+      "trendingScore": 39.31
     },
     {
       "id": "prod-872119017-scrapling",
@@ -2203,8 +2203,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/20604835?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 110431,
-      "pushedAt": "2026-12-23T12:00:57Z",
+      "stars": 110511,
+      "pushedAt": "2026-12-25T02:28:09Z",
       "topics": [
         "ai",
         "ai-scraping",
@@ -2216,13 +2216,13 @@
         "data-extraction"
       ],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 629,
+      "starDelta7d": 611,
       "releaseDownloads": 0,
-      "trendingScore": 1927.17,
+      "trendingScore": 1873.17,
       "linkHealth": {
         "ok": true,
         "status": 200,
-        "checkedAt": "2026-12-24T08:53:44.561Z",
+        "checkedAt": "2026-12-25T09:02:41.226Z",
         "error": ""
       }
     },
@@ -2244,7 +2244,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/8596759?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 620,
+      "stars": 626,
       "pushedAt": "2026-12-18T18:52:13Z",
       "topics": [
         "ai",
@@ -2254,13 +2254,13 @@
         "robotics"
       ],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 35,
+      "starDelta7d": 37,
       "releaseDownloads": 0,
-      "trendingScore": 136.17,
+      "trendingScore": 142.19,
       "linkHealth": {
         "ok": true,
         "status": 200,
-        "checkedAt": "2026-12-24T08:53:45.243Z",
+        "checkedAt": "2026-12-25T09:02:41.782Z",
         "error": ""
       }
     },
@@ -2282,8 +2282,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/76467478?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 509320,
-      "pushedAt": "2026-12-24T08:42:42Z",
+      "stars": 510286,
+      "pushedAt": "2026-12-25T09:02:38Z",
       "topics": [
         "agent-skills",
         "ai",
@@ -2295,9 +2295,9 @@
         "html"
       ],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 6019,
+      "starDelta7d": 6070,
       "releaseDownloads": 0,
-      "trendingScore": 18099.83
+      "trendingScore": 18252.83
     },
     {
       "id": "prod-1266797999-ponytail",
@@ -2317,7 +2317,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/137048761?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 219034,
+      "stars": 219470,
       "pushedAt": "2026-12-14T17:44:57Z",
       "topics": [
         "agent-skills",
@@ -2330,9 +2330,9 @@
         "llm"
       ],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 3391,
+      "starDelta7d": 3268,
       "releaseDownloads": 0,
-      "trendingScore": 10202.36
+      "trendingScore": 9833.37
     },
     {
       "id": "prod-1104896279-context-and-tools",
@@ -2378,8 +2378,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/164750393?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 1311,
-      "pushedAt": "2026-12-23T12:27:04Z",
+      "stars": 1315,
+      "pushedAt": "2026-12-24T15:39:45Z",
       "topics": [
         "agent-skills",
         "antigravity-skills",
@@ -2388,9 +2388,9 @@
         "skills"
       ],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 16,
+      "starDelta7d": 19,
       "releaseDownloads": 0,
-      "trendingScore": 80.47
+      "trendingScore": 89.48
     },
     {
       "id": "prod-1054793726-chrome-devtools-mcp",
@@ -2410,8 +2410,8 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/11260967?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 64413,
-      "pushedAt": "2026-12-23T16:10:19Z",
+      "stars": 64673,
+      "pushedAt": "2026-12-24T10:13:33Z",
       "topics": [
         "browser",
         "chrome",
@@ -2423,9 +2423,9 @@
         "puppeteer"
       ],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 521,
+      "starDelta7d": 731,
       "releaseDownloads": 0,
-      "trendingScore": 1602.24
+      "trendingScore": 2232.24
     },
     {
       "id": "prod-1114822980-canva-skills",
@@ -2449,9 +2449,9 @@
       "pushedAt": "2026-12-21T04:32:46Z",
       "topics": [],
       "publishedAt": "2026-11-29T18:07:29.456Z",
-      "starDelta7d": 8,
+      "starDelta7d": 6,
       "releaseDownloads": 0,
-      "trendingScore": 53.35
+      "trendingScore": 47.35
     },
     {
       "id": "prod-1141663197-skills",
@@ -2472,7 +2472,7 @@
       "featured": false,
       "verifiedOwner": false,
       "stars": 43,
-      "pushedAt": "2026-12-24T08:20:36Z",
+      "pushedAt": "2026-12-24T17:27:39Z",
       "topics": [],
       "publishedAt": "2026-11-29T18:07:29.456Z",
       "starDelta7d": 1,
@@ -2497,7 +2497,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/119437067?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 9920,
+      "stars": 9968,
       "pushedAt": "2026-12-07T13:44:54Z",
       "topics": [
         "agent-skills",
@@ -2510,9 +2510,9 @@
         "svg"
       ],
       "publishedAt": "2026-11-29T16:47:27.772Z",
-      "starDelta7d": 349,
-      "releaseDownloads": 22966,
-      "trendingScore": 1092.79
+      "starDelta7d": 347,
+      "releaseDownloads": 23201,
+      "trendingScore": 1086.82
     },
     {
       "id": "prod-1136666433-humanizer",
@@ -2532,7 +2532,7 @@
       "iconUrl": "https://avatars.githubusercontent.com/u/1672?v=4",
       "featured": false,
       "verifiedOwner": false,
-      "stars": 84012,
+      "stars": 84289,
       "pushedAt": "2026-12-24T07:18:52Z",
       "topics": [
         "agent-skills",
@@ -2545,9 +2545,9 @@
         "cursor"
       ],
       "publishedAt": "2026-11-29T16:47:27.772Z",
-      "starDelta7d": 2060,
+      "starDelta7d": 2019,
       "releaseDownloads": 0,
-      "trendingScore": 6219.7
+      "trendingScore": 6096.7
     },
     {
       "id": "prod-1329069034-fairtab",
@@ -2576,7 +2576,7 @@
       "linkHealth": {
         "ok": true,
         "status": 200,
-        "checkedAt": "2026-12-24T08:53:48.554Z",
+        "checkedAt": "2026-12-25T09:02:45.553Z",
         "error": ""
       }
     },
@@ -2607,7 +2607,7 @@
       "linkHealth": {
         "ok": true,
         "status": 200,
-        "checkedAt": "2026-12-24T08:53:49.047Z",
+        "checkedAt": "2026-12-25T09:02:46.180Z",
         "error": ""
       }
     },

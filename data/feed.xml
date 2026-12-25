@@ -6,7 +6,15 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 08:53:09 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 09:02:01 GMT</lastBuildDate>
+    <item>
+      <title>codex (rust-v0.181.0-alpha.22)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
+      <pubDate>Fri, 25 Dec 2026 09:02:01 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.181.0-alpha.22 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
+    </item>
     <item>
       <title>desktop (1.28b)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</link>
@@ -30,14 +38,6 @@
       <pubDate>Wed, 23 Dec 2026 08:48:34 GMT</pubDate>
       <category>agent-skill</category>
       <description>The agent engineering platform. | Repo: langchain-ai/langchain | Version: langchain-anthropic==1.9.3 | Asset: langchain_anthropic-1.9.3.tar.gz</description>
-    </item>
-    <item>
-      <title>codex (rust-v0.180.0)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex</guid>
-      <pubDate>Wed, 23 Dec 2026 08:48:34 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.180.0 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
     </item>
     <item>
       <title>context7 (mcpb-v4.9.19)</title>

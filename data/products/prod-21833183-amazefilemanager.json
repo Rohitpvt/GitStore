@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/TeamAmaze?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 6529,
+  "stars": 6533,
   "pushedAt": "2026-12-22T10:57:22Z",
   "topics": [
     "android",
@@ -41,10 +41,6 @@
   "trendingScore": 59.26,
   "starsHistory": [
     {
-      "date": "2026-12-18",
-      "stars": 6521
-    },
-    {
       "date": "2026-12-19",
       "stars": 6525
     },
@@ -67,15 +63,19 @@
     {
       "date": "2026-12-24",
       "stars": 6529
+    },
+    {
+      "date": "2026-12-25",
+      "stars": 6533
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-24T08:53:29.791Z",
+    "checkedAt": "2026-12-25T09:02:24.667Z",
     "error": ""
   },
-  "forks": 1728,
+  "forks": 1729,
   "language": "Kotlin",
   "license": "GPL-3.0",
   "openIssues": 676

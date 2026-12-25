@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/297659074?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 164481,
+  "stars": 164770,
   "pushedAt": "2026-12-23T23:33:17Z",
   "topics": [
     "ai-agents",
@@ -34,14 +34,10 @@
   "sha256": "af1e6677e02146e4d8e0528d11003a7489c455c558c9d505a2219268978f7182",
   "releaseNotes": "A resolver-accuracy and incremental-correctness release across Rust, Kotlin, Java, C#, Objective-C, Pascal, Python, TypeScript/JavaScript and PHP, plus a set of watch/incremental fixes. The Rust, Kotlin, Java, C#, Objective-C, Pascal and Python extractor changes alter extraction output, so the AST cache schema bumps (70 to 71) and those inputs re-extract on the first build after upgrading; the TS/JS fixes and the watch/incremental fixes need no rebuild.\n\n### Rust\n- Method calls resolve on struct-literal receivers (#6243) and chained factory receivers (#6245). Thanks @Gaurav-meena95.\n\n### Kotlin\n- Same-file object calls resolve through their declared owner (#6234); chained calls no longer bind to unrelated anonymous objects (#6235); a parameter that shadows a member call is respected (#6237). Thanks @xiongjianxu. `super.method()` resolves along the base chain (#6238, thanks @Gaurav-meena95).\n\n### Java\n- Qualified constructor calls resolve through the declaring type (#6254, thanks @xiongjianxu); method calls on package-qualified enum constants resolve (#6187, thanks @Gaurav-meena95).\n\n### C#\n- Calls in field and property initializers are credited to the enclosing class (#6262, thanks @FazeelUsmani).\n\n### Objective-C\n- The receiver is checked before dot syntax is linked to a sibling getter (#6252); getter reads stay separate from explicit message sends (#6253). Thanks @xiongjianxu.\n\n### Pascal\n- The regex fallback handles bodyless classes, class-of references, and implementation types (#6257, thanks @kvnloo).\n\n### Python\n- A parameter or local named like an imported module is no longer treated as that module (#6169, thanks @koustavx08); external imports are respected when resolving annotation references (#6176, thanks @Rishi94523); submodule imports and calls from from-imports resolve (#6197, thanks @Gaurav-meena95); distinct import-guided call sites are preserved (#6220, thanks @samonide).\n\n### TypeScript / JavaScript\n- `export * as` namespace member calls resolve (#6090); namespace-qualified heritage clauses resolve (#6145) — thanks @Gaurav-meena95; a capitalized `this` field resolves through its declared type (#6124, thanks @saad1mtiaz).\n\n### PHP\n- `$this->prop->m()` no longer self-binds (#6085, thanks @Yi-111-a).\n\n### Incremental & watch\n- JVM supertypes resolve against unchanged files on an incremental rebuild (#6201, thanks @noahkwon-web); Java imports are revisited when a same-named file is added (#6236, thanks @xiongjianxu) and importers refresh after a Java provider declaration edit (#6271, thanks @Samearth17); JS/TS resolution-input invalidation is scoped to the enclosing root (#6200, thanks @sawgatio); a source that never parses no longer blocks the manifest after a JS/TS resolver change (#6260, thanks @FazeelUsmani); an unchanged SQL referrer re-extracts when the file defining its table is deleted (#6276), a re-extracted Python importer's `uses` edge resolves against unchanged modules (#6278), and a TS/JS static-factory receiver stays typed across a run (#6274) — thanks @0xkaushik-ai. Exact graph comparisons reuse serialized records (#6177, thanks @Rishi94523); Python alias and wrapper transitions gain update coverage (#6261, thanks @zzaratustraa).",
   "promoImages": [],
-  "starDelta7d": 2224,
-  "releaseDownloads": 1655,
-  "trendingScore": 6728.96,
+  "starDelta7d": 2227,
+  "releaseDownloads": 1762,
+  "trendingScore": 6738.1,
   "starsHistory": [
-    {
-      "date": "2026-12-18",
-      "stars": 162257
-    },
     {
       "date": "2026-12-19",
       "stars": 162543
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-24",
       "stars": 164481
+    },
+    {
+      "date": "2026-12-25",
+      "stars": 164770
     }
   ],
-  "forks": 15898,
+  "forks": 15923,
   "language": "Python",
   "license": "Apache-2.0",
-  "openIssues": 2059
+  "openIssues": 2065
 }

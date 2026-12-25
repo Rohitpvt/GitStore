@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/456674?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 71209,
+  "stars": 71230,
   "pushedAt": "2026-12-23T18:01:37Z",
   "topics": [
     "cli",
@@ -36,14 +36,10 @@
   "promoImages": [
     "https://burntsushi.net/stuff/ripgrep1.png"
   ],
-  "starDelta7d": 120,
-  "releaseDownloads": 78152589,
-  "trendingScore": 438.87,
+  "starDelta7d": 110,
+  "releaseDownloads": 78606105,
+  "trendingScore": 408.89,
   "starsHistory": [
-    {
-      "date": "2026-12-18",
-      "stars": 71089
-    },
     {
       "date": "2026-12-19",
       "stars": 71120
@@ -67,10 +63,14 @@
     {
       "date": "2026-12-24",
       "stars": 71209
+    },
+    {
+      "date": "2026-12-25",
+      "stars": 71230
     }
   ],
-  "forks": 3116,
+  "forks": 3119,
   "language": "Rust",
   "license": "Unlicense",
-  "openIssues": 116
+  "openIssues": 120
 }

@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/76467478?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 509320,
-  "pushedAt": "2026-12-24T08:42:42Z",
+  "stars": 510286,
+  "pushedAt": "2026-12-25T09:02:38Z",
   "topics": [
     "agent-skills",
     "ai",
@@ -37,14 +37,10 @@
     "https://skills.sh/b/morluto/rea?style=flat-square",
     "https://raw.githubusercontent.com/morluto/rea/main/website/public/assets/figures/rea-investigation-flow.svg"
   ],
-  "starDelta7d": 6019,
+  "starDelta7d": 6070,
   "releaseDownloads": 0,
-  "trendingScore": 18099.83,
+  "trendingScore": 18252.83,
   "starsHistory": [
-    {
-      "date": "2026-12-18",
-      "stars": 503301
-    },
     {
       "date": "2026-12-19",
       "stars": 504216
@@ -68,10 +64,14 @@
     {
       "date": "2026-12-24",
       "stars": 509320
+    },
+    {
+      "date": "2026-12-25",
+      "stars": 510286
     }
   ],
-  "forks": 121242,
+  "forks": 121358,
   "language": "TypeScript",
   "license": "MIT",
-  "openIssues": 1240
+  "openIssues": 1148
 }
