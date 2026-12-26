@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/14312869?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 11051,
-  "pushedAt": "2026-12-24T02:09:15Z",
+  "stars": 11059,
+  "pushedAt": "2026-12-26T04:40:19Z",
   "topics": [],
   "publishedAt": "2026-12-02T17:07:36.102Z",
   "description": "| CI Name     | Master | Stable | Release |\n\n| ------------------- | ---------------- | ------ | ------- |\n\n| Pipeline | https://invent.kde.org/graphics/krita/-/commits/master | https://invent.kde.org/graphics/krita/-/commits/krita/5.2 | https://invent.kde.org/graphics/krita/-/releases |\n\nNote: Nightly builds are not covered by this table atm\n\nKrita is a free and open source digital painting application. It is for artists who want to create professional work from start to end. Krita is used by comic book artists, illustrators, concept artists, matte and texture painters and in the digital VFX industry.\n\nIf you are reading this on GitHub, be aware that this is just a mirror. Our real code repository is provided by KDE: https://invent.kde.org/graphics/krita.git\n\nRepository Status\n\nFor branch: `master`",
@@ -28,14 +28,10 @@
     "https://krita.org/images/krita-logo-light.svg",
     "https://krita.org/images/hero-image-50.webp"
   ],
-  "starDelta7d": 63,
+  "starDelta7d": 59,
   "releaseDownloads": 0,
-  "trendingScore": 225.17,
+  "trendingScore": 213.18,
   "starsHistory": [
-    {
-      "date": "2026-12-19",
-      "stars": 10988
-    },
     {
       "date": "2026-12-20",
       "stars": 11000
@@ -59,15 +55,19 @@
     {
       "date": "2026-12-25",
       "stars": 11051
+    },
+    {
+      "date": "2026-12-26",
+      "stars": 11059
     }
   ],
   "linkHealth": {
-    "ok": false,
-    "status": 403,
-    "checkedAt": "2026-12-25T09:02:07.701Z",
-    "error": "HTTP 403"
+    "ok": true,
+    "status": 200,
+    "checkedAt": "2026-12-26T08:40:49.181Z",
+    "error": ""
   },
-  "forks": 978,
+  "forks": 981,
   "language": "C++",
   "license": "GPL-3.0",
   "openIssues": 0

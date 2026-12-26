@@ -6,6 +6,62 @@
   "description": "Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.",
   "items": [
     {
+      "id": "prod-1139971460-rtk",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1139971460-rtk",
+      "external_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.1-rc.740/rtk-0.49.0-1.x86_64.rpm",
+      "title": "rtk (dev-1.4.1-rc.740)",
+      "summary": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
+      "image": "https://avatars.githubusercontent.com/u/258253854?v=4",
+      "date_published": "2026-12-26T08:40:41.516Z",
+      "authors": [
+        {
+          "name": "@rtk-ai",
+          "url": "https://github.com/rtk-ai"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "linux"
+      ],
+      "_gitstore": {
+        "repoOwner": "rtk-ai",
+        "repoName": "rtk",
+        "version": "dev-1.4.1-rc.740",
+        "assetName": "rtk-0.49.0-1.x86_64.rpm",
+        "stars": 91198,
+        "starDelta7d": 765,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-955620917-context7",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7",
+      "external_url": "https://github.com/upstash/context7/releases/download/mcpb-v4.9.20/context7.mcpb",
+      "title": "context7 (mcpb-v4.9.20)",
+      "summary": "Context7 Platform -- Up-to-date docs for AI agents",
+      "image": "https://avatars.githubusercontent.com/u/74989412?v=4",
+      "date_published": "2026-12-26T08:40:41.516Z",
+      "authors": [
+        {
+          "name": "@upstash",
+          "url": "https://github.com/upstash"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "upstash",
+        "repoName": "context7",
+        "version": "mcpb-v4.9.20",
+        "assetName": "context7.mcpb",
+        "stars": 66974,
+        "starDelta7d": 269,
+        "verifiedOwner": false
+      }
+    },
+    {
       "id": "prod-965415649-codex",
       "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-965415649-codex",
       "external_url": "https://github.com/openai/codex/releases/download/rust-v0.181.0-alpha.22/codex-aarch64-pc-windows-msvc.exe",
@@ -28,8 +84,8 @@
         "repoName": "codex",
         "version": "rust-v0.181.0-alpha.22",
         "assetName": "codex-aarch64-pc-windows-msvc.exe",
-        "stars": 139990,
-        "starDelta7d": 876,
+        "stars": 140099,
+        "starDelta7d": 850,
         "verifiedOwner": false
       }
     },
@@ -56,8 +112,8 @@
         "repoName": "desktop",
         "version": "1.28b",
         "assetName": "zen.installer-arm64.exe",
-        "stars": 46589,
-        "starDelta7d": 163,
+        "stars": 46613,
+        "starDelta7d": 165,
         "verifiedOwner": false
       }
     },
@@ -84,8 +140,8 @@
         "repoName": "graphify",
         "version": "v0.9.133",
         "assetName": "graphify-self-graph.tar.gz",
-        "stars": 164770,
-        "starDelta7d": 2227,
+        "stars": 165049,
+        "starDelta7d": 2115,
         "verifiedOwner": false
       }
     },
@@ -112,36 +168,8 @@
         "repoName": "langchain",
         "version": "langchain-anthropic==1.9.3",
         "assetName": "langchain_anthropic-1.9.3.tar.gz",
-        "stars": 151171,
-        "starDelta7d": 237,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-955620917-context7",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7",
-      "external_url": "https://github.com/upstash/context7/releases/download/mcpb-v4.9.19/context7.mcpb",
-      "title": "context7 (mcpb-v4.9.19)",
-      "summary": "Context7 Platform -- Up-to-date docs for AI agents",
-      "image": "https://avatars.githubusercontent.com/u/74989412?v=4",
-      "date_published": "2026-12-23T08:48:34.427Z",
-      "authors": [
-        {
-          "name": "@upstash",
-          "url": "https://github.com/upstash"
-        }
-      ],
-      "tags": [
-        "desktop-app",
-        "windows"
-      ],
-      "_gitstore": {
-        "repoOwner": "upstash",
-        "repoName": "context7",
-        "version": "mcpb-v4.9.19",
-        "assetName": "context7.mcpb",
-        "stars": 66931,
-        "starDelta7d": 280,
+        "stars": 151196,
+        "starDelta7d": 224,
         "verifiedOwner": false
       }
     },
@@ -168,8 +196,8 @@
         "repoName": "immich",
         "version": "v4.0.1",
         "assetName": "app-x86_64-release.apk",
-        "stars": 123967,
-        "starDelta7d": 2067,
+        "stars": 124166,
+        "starDelta7d": 1654,
         "verifiedOwner": false
       }
     },
@@ -196,7 +224,7 @@
         "repoName": "ruff",
         "version": "0.17.8",
         "assetName": "ruff-aarch64-pc-windows-msvc.zip",
-        "stars": 52141,
+        "stars": 52175,
         "starDelta7d": 111,
         "verifiedOwner": false
       }
@@ -224,8 +252,8 @@
         "repoName": "uv",
         "version": "0.14.0",
         "assetName": "uv-aarch64-pc-windows-msvc.zip",
-        "stars": 93798,
-        "starDelta7d": 340,
+        "stars": 93842,
+        "starDelta7d": 327,
         "verifiedOwner": false
       }
     },
@@ -252,8 +280,8 @@
         "repoName": "gemini-cli",
         "version": "v0.74.1",
         "assetName": "gemini-cli-bundle.zip",
-        "stars": 110250,
-        "starDelta7d": 180,
+        "stars": 110278,
+        "starDelta7d": 166,
         "verifiedOwner": false
       }
     },
@@ -280,36 +308,8 @@
         "repoName": "Understand-Anything",
         "version": "v2.10.6",
         "assetName": "understand-anything-viewer.tgz",
-        "stars": 97598,
-        "starDelta7d": 611,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1139971460-rtk",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1139971460-rtk",
-      "external_url": "https://github.com/rtk-ai/rtk/releases/download/dev-1.4.0-rc.725/rtk-0.49.0-1.x86_64.rpm",
-      "title": "rtk (dev-1.4.0-rc.725)",
-      "summary": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
-      "image": "https://avatars.githubusercontent.com/u/258253854?v=4",
-      "date_published": "2026-12-15T21:43:06.334Z",
-      "authors": [
-        {
-          "name": "@rtk-ai",
-          "url": "https://github.com/rtk-ai"
-        }
-      ],
-      "tags": [
-        "desktop-app",
-        "linux"
-      ],
-      "_gitstore": {
-        "repoOwner": "rtk-ai",
-        "repoName": "rtk",
-        "version": "dev-1.4.0-rc.725",
-        "assetName": "rtk-0.49.0-1.x86_64.rpm",
-        "stars": 91097,
-        "starDelta7d": 761,
+        "stars": 97703,
+        "starDelta7d": 599,
         "verifiedOwner": false
       }
     },
@@ -336,8 +336,8 @@
         "repoName": "obsidian-skills",
         "version": "1.2.4",
         "assetName": "obsidian-gemini.tar.gz",
-        "stars": 59868,
-        "starDelta7d": 584,
+        "stars": 59945,
+        "starDelta7d": 577,
         "verifiedOwner": false
       }
     },
@@ -364,8 +364,8 @@
         "repoName": "yt-dlp",
         "version": "2026.12.12",
         "assetName": "yt-dlp.exe",
-        "stars": 218205,
-        "starDelta7d": 1600,
+        "stars": 218458,
+        "starDelta7d": 1572,
         "verifiedOwner": false
       }
     },
@@ -392,8 +392,8 @@
         "repoName": "android",
         "version": "v2026.12.0-bwpm",
         "assetName": "com.x8bit.bitwarden-fdroid.apk",
-        "stars": 9838,
-        "starDelta7d": 26,
+        "stars": 9848,
+        "starDelta7d": 30,
         "verifiedOwner": false
       }
     },
@@ -448,8 +448,8 @@
         "repoName": "FreeCAD",
         "version": "26.3",
         "assetName": "FreeCAD_26.3-Windows-x86_64-installer.exe",
-        "stars": 36914,
-        "starDelta7d": 212,
+        "stars": 36984,
+        "starDelta7d": 258,
         "verifiedOwner": false
       }
     },
@@ -476,7 +476,7 @@
         "repoName": "Roo-Code",
         "version": "v3.54.0",
         "assetName": "roo-cline-3.54.0.vsix",
-        "stars": 24216,
+        "stars": 24217,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -504,7 +504,7 @@
         "repoName": "cline",
         "version": "desktop-v0.0.51",
         "assetName": "Cline_0.0.51_x64-setup.exe",
-        "stars": 72345,
+        "stars": 72364,
         "starDelta7d": 112,
         "verifiedOwner": false
       }
@@ -532,8 +532,8 @@
         "repoName": "continue",
         "version": "v1.3.40-vscode",
         "assetName": "continue-alpine-x64-1.3.40.vsix",
-        "stars": 36729,
-        "starDelta7d": 31,
+        "stars": 36733,
+        "starDelta7d": 35,
         "verifiedOwner": false
       }
     },
@@ -560,8 +560,8 @@
         "repoName": "n8n",
         "version": "master",
         "assetName": "https://app.n8n.cloud/login",
-        "stars": 215477,
-        "starDelta7d": 854,
+        "stars": 215579,
+        "starDelta7d": 860,
         "verifiedOwner": false
       }
     },
@@ -588,8 +588,8 @@
         "repoName": "krita",
         "version": "master",
         "assetName": "https://invent.kde.org/graphics/krita",
-        "stars": 11051,
-        "starDelta7d": 63,
+        "stars": 11059,
+        "starDelta7d": 59,
         "verifiedOwner": false
       }
     },
@@ -616,8 +616,8 @@
         "repoName": "joplin",
         "version": "v3.8.4",
         "assetName": "Joplin-Setup-3.8.4-arm64.exe",
-        "stars": 57809,
-        "starDelta7d": 111,
+        "stars": 57821,
+        "starDelta7d": 104,
         "verifiedOwner": false
       }
     },
@@ -644,8 +644,8 @@
         "repoName": "localsend",
         "version": "v1.19.0",
         "assetName": "LocalSend-1.19.0-windows-x86-64.exe",
-        "stars": 106177,
-        "starDelta7d": 1377,
+        "stars": 106384,
+        "starDelta7d": 1397,
         "verifiedOwner": false
       }
     },
@@ -672,8 +672,8 @@
         "repoName": "blender",
         "version": "main",
         "assetName": "https://developer.blender.org/docs/handbook/contributing/using_git/#github-mirror",
-        "stars": 24288,
-        "starDelta7d": 326,
+        "stars": 24356,
+        "starDelta7d": 348,
         "verifiedOwner": false
       }
     },
@@ -700,8 +700,8 @@
         "repoName": "obs-studio",
         "version": "33.0.3",
         "assetName": "OBS-Studio-33.0.3-Windows-x64-Installer.exe",
-        "stars": 81660,
-        "starDelta7d": 453,
+        "stars": 81718,
+        "starDelta7d": 422,
         "verifiedOwner": false
       }
     },
@@ -728,8 +728,8 @@
         "repoName": "rustdesk",
         "version": "1.5.3",
         "assetName": "rustdesk-1.5.3-x86_64.exe",
-        "stars": 137492,
-        "starDelta7d": 1189,
+        "stars": 137643,
+        "starDelta7d": 1169,
         "verifiedOwner": false
       }
     },
@@ -756,8 +756,8 @@
         "repoName": "PowerToys",
         "version": "v0.102.3290",
         "assetName": "PowerToysSetup-0.102.3290.0-x64.exe",
-        "stars": 142930,
-        "starDelta7d": 393,
+        "stars": 143008,
+        "starDelta7d": 424,
         "verifiedOwner": false
       }
     },
@@ -784,8 +784,8 @@
         "repoName": "scrcpy",
         "version": "v5.0.1",
         "assetName": "scrcpy-win64-v5.0.1.zip",
-        "stars": 159098,
-        "starDelta7d": 557,
+        "stars": 159217,
+        "starDelta7d": 595,
         "verifiedOwner": false
       }
     },
@@ -812,7 +812,7 @@
         "repoName": "jq",
         "version": "jq-1.8.2",
         "assetName": "jq-win64.exe",
-        "stars": 36539,
+        "stars": 36545,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -840,8 +840,8 @@
         "repoName": "cli",
         "version": "v2.106.0",
         "assetName": "gh_2.106.0_windows_386.msi",
-        "stars": 47787,
-        "starDelta7d": 169,
+        "stars": 47801,
+        "starDelta7d": 156,
         "verifiedOwner": false
       }
     },
@@ -868,8 +868,8 @@
         "repoName": "btop",
         "version": "v1.4.8",
         "assetName": "btop-x86_64-unknown-linux-musl.tar.gz",
-        "stars": 35839,
-        "starDelta7d": 63,
+        "stars": 35854,
+        "starDelta7d": 61,
         "verifiedOwner": false
       }
     },
@@ -896,8 +896,8 @@
         "repoName": "bat",
         "version": "v0.27.0",
         "assetName": "bat_0.27.0_amd64.deb",
-        "stars": 61873,
-        "starDelta7d": 14,
+        "stars": 61894,
+        "starDelta7d": 7,
         "verifiedOwner": false
       }
     },
@@ -924,8 +924,8 @@
         "repoName": "reanimate",
         "version": "main",
         "assetName": "SKILL.md",
-        "stars": 4312,
-        "starDelta7d": 224,
+        "stars": 4352,
+        "starDelta7d": 219,
         "verifiedOwner": false
       }
     },
@@ -952,8 +952,8 @@
         "repoName": "lazygit",
         "version": "v0.66.3",
         "assetName": "lazygit_0.66.3_windows_32-bit.zip",
-        "stars": 84684,
-        "starDelta7d": 163,
+        "stars": 84705,
+        "starDelta7d": 161,
         "verifiedOwner": false
       }
     },
@@ -980,8 +980,8 @@
         "repoName": "agent-skills",
         "version": "main",
         "assetName": "deploy-to-vercel.md",
-        "stars": 36343,
-        "starDelta7d": 239,
+        "stars": 36381,
+        "starDelta7d": 244,
         "verifiedOwner": false
       }
     },
@@ -1008,8 +1008,8 @@
         "repoName": "fzf",
         "version": "v0.75.0",
         "assetName": "fzf-0.75.0-android_arm64.tar.gz",
-        "stars": 84998,
-        "starDelta7d": 46,
+        "stars": 85021,
+        "starDelta7d": 41,
         "verifiedOwner": false
       }
     },
@@ -1036,8 +1036,8 @@
         "repoName": "ripgrep",
         "version": "16.0.0",
         "assetName": "ripgrep-16.0.0-aarch64-apple-darwin.tar.gz",
-        "stars": 71230,
-        "starDelta7d": 110,
+        "stars": 71260,
+        "starDelta7d": 100,
         "verifiedOwner": false
       }
     },
@@ -1064,8 +1064,8 @@
         "repoName": "Neo-Store",
         "version": "1.3.3",
         "assetName": "Neo_Store_1.3.3_release.apk",
-        "stars": 5917,
-        "starDelta7d": 33,
+        "stars": 5925,
+        "starDelta7d": 31,
         "verifiedOwner": false
       }
     },
@@ -1092,8 +1092,8 @@
         "repoName": "FairEmail",
         "version": "1.2343",
         "assetName": "FairEmail-v1.2343a-github-release.apk",
-        "stars": 4916,
-        "starDelta7d": 20,
+        "stars": 4919,
+        "starDelta7d": 16,
         "verifiedOwner": false
       }
     },
@@ -1120,8 +1120,8 @@
         "repoName": "AmazeFileManager",
         "version": "release/4.0",
         "assetName": "https://api.codacy.com/project/badge/Grade/9ea2667dabaa4e8c98dbf0876ebacd3e",
-        "stars": 6533,
-        "starDelta7d": 8,
+        "stars": 6535,
+        "starDelta7d": 9,
         "verifiedOwner": false
       }
     },
@@ -1148,8 +1148,8 @@
         "repoName": "AntennaPod",
         "version": "develop",
         "assetName": "https://www.gnu.org/licenses/gpl-3.0",
-        "stars": 8488,
-        "starDelta7d": 19,
+        "stars": 8491,
+        "starDelta7d": 21,
         "verifiedOwner": false
       }
     },
@@ -1176,8 +1176,8 @@
         "repoName": "vlc-android",
         "version": "master",
         "assetName": "https://videolan.org/vlc/",
-        "stars": 4240,
-        "starDelta7d": 17,
+        "stars": 4245,
+        "starDelta7d": 23,
         "verifiedOwner": false
       }
     },
@@ -1204,8 +1204,8 @@
         "repoName": "organicmaps",
         "version": "master",
         "assetName": "https://www.openstreetmap.org",
-        "stars": 16430,
-        "starDelta7d": 60,
+        "stars": 16446,
+        "starDelta7d": 69,
         "verifiedOwner": false
       }
     },
@@ -1233,7 +1233,7 @@
         "version": "master",
         "assetName": "https://invent.kde.org/network/kdeconnect-kde/",
         "stars": 1577,
-        "starDelta7d": 14,
+        "starDelta7d": 12,
         "verifiedOwner": false
       }
     },
@@ -1260,8 +1260,8 @@
         "repoName": "fdroidclient",
         "version": "master",
         "assetName": "https://gitlab.com/fdroid/fdroidclient/badges/master/pipeline.svg",
-        "stars": 3418,
-        "starDelta7d": 14,
+        "stars": 3421,
+        "starDelta7d": 12,
         "verifiedOwner": false
       }
     },
@@ -1288,8 +1288,8 @@
         "repoName": "Obtainium",
         "version": "main",
         "assetName": "https://wiki.obtainium.imranr.dev/",
-        "stars": 23047,
-        "starDelta7d": 255,
+        "stars": 23094,
+        "starDelta7d": 242,
         "verifiedOwner": false
       }
     },
@@ -1316,8 +1316,8 @@
         "repoName": "termux-app",
         "version": "master",
         "assetName": "https://gitter.im/termux/termux](https://badges.gitter.im/termux/termux.svg",
-        "stars": 67831,
-        "starDelta7d": 451,
+        "stars": 67911,
+        "starDelta7d": 444,
         "verifiedOwner": false
       }
     },
@@ -1344,8 +1344,8 @@
         "repoName": "NewPipe",
         "version": "dev",
         "assetName": "source-archive.zip",
-        "stars": 41608,
-        "starDelta7d": 114,
+        "stars": 41631,
+        "starDelta7d": 121,
         "verifiedOwner": false
       }
     },
@@ -1372,8 +1372,8 @@
         "repoName": "agentic-awesome-skills",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 54981,
-        "starDelta7d": 3206,
+        "stars": 55112,
+        "starDelta7d": 2782,
         "verifiedOwner": false
       }
     },
@@ -1400,8 +1400,8 @@
         "repoName": "awesome-copilot",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 42414,
-        "starDelta7d": 153,
+        "stars": 42445,
+        "starDelta7d": 162,
         "verifiedOwner": false
       }
     }

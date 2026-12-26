@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/4209276?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 61873,
-  "pushedAt": "2026-12-23T09:17:46Z",
+  "stars": 61894,
+  "pushedAt": "2026-12-26T07:47:28Z",
   "topics": [
     "cli",
     "command-line",
@@ -38,14 +38,10 @@
     "https://i.imgur.com/2lSW4RE.png",
     "https://i.imgur.com/WndGp9H.png"
   ],
-  "starDelta7d": 14,
-  "releaseDownloads": 3026470,
-  "trendingScore": 113.57,
+  "starDelta7d": 7,
+  "releaseDownloads": 3035261,
+  "trendingScore": 92.58,
   "starsHistory": [
-    {
-      "date": "2026-12-19",
-      "stars": 61859
-    },
     {
       "date": "2026-12-20",
       "stars": 61887
@@ -69,10 +65,14 @@
     {
       "date": "2026-12-25",
       "stars": 61873
+    },
+    {
+      "date": "2026-12-26",
+      "stars": 61894
     }
   ],
-  "forks": 1994,
+  "forks": 1997,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 656
+  "openIssues": 658
 }

@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/164750393?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 1315,
+  "stars": 1317,
   "pushedAt": "2026-12-24T15:39:45Z",
   "topics": [
     "agent-skills",
@@ -38,14 +38,10 @@
     "https://github.com/mananbharti.png?size=100",
     "https://github.com/RudraMakwana257.png?size=100"
   ],
-  "starDelta7d": 19,
+  "starDelta7d": 18,
   "releaseDownloads": 0,
-  "trendingScore": 89.48,
+  "trendingScore": 86.48,
   "starsHistory": [
-    {
-      "date": "2026-12-19",
-      "stars": 1296
-    },
     {
       "date": "2026-12-20",
       "stars": 1299
@@ -69,10 +65,14 @@
     {
       "date": "2026-12-25",
       "stars": 1315
+    },
+    {
+      "date": "2026-12-26",
+      "stars": 1317
     }
   ],
-  "forks": 115,
+  "forks": 116,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 3
+  "openIssues": 5
 }

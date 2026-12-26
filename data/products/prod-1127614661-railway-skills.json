@@ -31,18 +31,18 @@
   "promoImages": [],
   "starDelta7d": 1,
   "releaseDownloads": 0,
-  "trendingScore": 33.18,
+  "trendingScore": 21.18,
   "starsHistory": [
-    {
-      "date": "2026-12-19",
-      "stars": 348
-    },
     {
       "date": "2026-12-23",
       "stars": 348
     },
     {
       "date": "2026-12-25",
+      "stars": 349
+    },
+    {
+      "date": "2026-12-26",
       "stars": 349
     }
   ],
