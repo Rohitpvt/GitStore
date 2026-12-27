@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/110953?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 126789,
+  "stars": 126921,
   "pushedAt": "2026-12-23T22:32:00Z",
   "topics": [
     "agent-skills",
@@ -34,14 +34,10 @@
   "promoImages": [
     "https://addyosmani.com/assets/images/addys-agent-skills.jpg"
   ],
-  "starDelta7d": 952,
+  "starDelta7d": 926,
   "releaseDownloads": 0,
-  "trendingScore": 2896.41,
+  "trendingScore": 2818.41,
   "starsHistory": [
-    {
-      "date": "2026-12-20",
-      "stars": 125837
-    },
     {
       "date": "2026-12-21",
       "stars": 125995
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-26",
       "stars": 126789
+    },
+    {
+      "date": "2026-12-27",
+      "stars": 126921
     }
   ],
-  "forks": 13185,
+  "forks": 13203,
   "language": "JavaScript",
   "license": "MIT",
-  "openIssues": 144
+  "openIssues": 145
 }

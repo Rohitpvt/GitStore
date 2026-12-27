@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/59704711?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 47801,
+  "stars": 47829,
   "pushedAt": "2026-12-25T14:02:22Z",
   "topics": [
     "cli",
@@ -32,14 +32,10 @@
   "promoImages": [
     "https://user-images.githubusercontent.com/98482/84171218-327e7a80-aa40-11ea-8cd1-5177fc2d0e72.png"
   ],
-  "starDelta7d": 156,
-  "releaseDownloads": 8369929,
-  "trendingScore": 541.33,
+  "starDelta7d": 155,
+  "releaseDownloads": 8593868,
+  "trendingScore": 538.39,
   "starsHistory": [
-    {
-      "date": "2026-12-20",
-      "stars": 47645
-    },
     {
       "date": "2026-12-21",
       "stars": 47674
@@ -63,10 +59,14 @@
     {
       "date": "2026-12-26",
       "stars": 47801
+    },
+    {
+      "date": "2026-12-27",
+      "stars": 47829
     }
   ],
-  "forks": 9490,
+  "forks": 9498,
   "language": "Go",
   "license": "MIT",
-  "openIssues": 1184
+  "openIssues": 1191
 }

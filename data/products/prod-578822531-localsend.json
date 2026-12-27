@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/120677616?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 106384,
+  "stars": 106610,
   "pushedAt": "2026-12-25T20:56:49Z",
   "topics": [
     "dart",
@@ -32,14 +32,10 @@
   "promoImages": [
     "https://raw.githubusercontent.com/localsend/localsend/main/support/docs/dependency-hierarchy.svg"
   ],
-  "starDelta7d": 1397,
-  "releaseDownloads": 5516040,
-  "trendingScore": 4264.82,
+  "starDelta7d": 1367,
+  "releaseDownloads": 5580747,
+  "trendingScore": 4174.84,
   "starsHistory": [
-    {
-      "date": "2026-12-20",
-      "stars": 104987
-    },
     {
       "date": "2026-12-21",
       "stars": 105243
@@ -63,10 +59,14 @@
     {
       "date": "2026-12-26",
       "stars": 106384
+    },
+    {
+      "date": "2026-12-27",
+      "stars": 106610
     }
   ],
-  "forks": 6263,
+  "forks": 6278,
   "language": "Dart",
   "license": "Apache-2.0",
-  "openIssues": 1207
+  "openIssues": 1212
 }

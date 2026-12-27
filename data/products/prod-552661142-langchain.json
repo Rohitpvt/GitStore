@@ -7,17 +7,17 @@
   "platforms": [
     "ai-agent"
   ],
-  "version": "langchain-anthropic==1.9.3",
-  "assetName": "langchain_anthropic-1.9.3.tar.gz",
+  "version": "langchain-core==1.9.7",
+  "assetName": "langchain_core-1.9.7.tar.gz",
   "repoOwner": "langchain-ai",
   "repoName": "langchain",
   "repoUrl": "https://github.com/langchain-ai/langchain",
-  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain-anthropic%3D%3D1.9.3/langchain_anthropic-1.9.3.tar.gz",
+  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain-core%3D%3D1.9.7/langchain_core-1.9.7.tar.gz",
   "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 151196,
-  "pushedAt": "2026-12-26T08:09:13Z",
+  "stars": 151233,
+  "pushedAt": "2026-12-27T08:31:14Z",
   "topics": [
     "agents",
     "ai",
@@ -28,20 +28,16 @@
     "enterprise",
     "framework"
   ],
-  "publishedAt": "2026-12-23T08:48:34.427Z",
+  "publishedAt": "2026-12-27T08:51:15.241Z",
   "description": "The agent engineering platform.\n\nLangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development — all while future-proofing decisions as the underlying technology evolves.\n\nJust getting started? Check out **Deep Agents** — a higher-level package built on LangChain for agents that have built-in capabilities for common usage patterns such as planning, subagents, file system usage, and more.\n\nIf you're looking for more advanced customization or agent orchestration, check out LangGraph, our framework for building controllable agent workflows.\n\nFor an equivalent JS/TS library, check out LangChain.js.\n\nFor developing, debugging, and deploying AI agents and LLM applications, see LangSmith.\n\nLangChain ecosystem\n\nWhile the LangChain framework can be used standalone, it also integrates seamlessly with any LangChain product, giving developers a full suite of tools when building LLM applications.",
-  "assetSizeBytes": 816867,
-  "sha256": "b3d50cf02ab6cbe7a3c158a0aa8cf7d4058322f225f493f23f7e64da533bd3b9",
-  "releaseNotes": "Changes since langchain-anthropic==1.9.2\n\nrelease(anthropic): 1.9.3 (#42594)\nfix(anthropic,langchain): parse structured output from the last text block (#42593)\nfeat(anthropic): support Claude Opus 5.6 and Sonnet 5.6 (#42592)",
+  "assetSizeBytes": 1100297,
+  "sha256": "fec7818d984ea87558e84de69ab39c6417860cd05aac3ec5fa1e546c64898720",
+  "releaseNotes": "Changes since langchain-core==1.9.6\n\nrelease(core): 1.9.7 (#42663)\nfix(core): default to empty properties in `BaseTool.args` (#39916)\nchore(core): add @override annotations (#42582)\nchore(core): bump mypy to 2.5 (#42538)",
   "promoImages": [],
-  "starDelta7d": 224,
-  "releaseDownloads": 258,
-  "trendingScore": 724.78,
+  "starDelta7d": 216,
+  "releaseDownloads": 183,
+  "trendingScore": 700.04,
   "starsHistory": [
-    {
-      "date": "2026-12-20",
-      "stars": 150972
-    },
     {
       "date": "2026-12-21",
       "stars": 151017
@@ -65,9 +61,13 @@
     {
       "date": "2026-12-26",
       "stars": 151196
+    },
+    {
+      "date": "2026-12-27",
+      "stars": 151233
     }
   ],
-  "forks": 25391,
+  "forks": 25400,
   "language": "Python",
   "license": "MIT",
   "openIssues": 882
