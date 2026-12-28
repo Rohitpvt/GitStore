@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/259573?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 4924,
-  "pushedAt": "2026-12-26T19:55:51Z",
+  "stars": 4927,
+  "pushedAt": "2026-12-28T09:06:03Z",
   "topics": [
     "android",
     "app",
@@ -33,14 +33,10 @@
   "promoImages": [
     "https://raw.githubusercontent.com/M66B/FairEmail/master/images/localization-at-white-rounded-bordered@1x.png"
   ],
-  "starDelta7d": 17,
-  "releaseDownloads": 31067,
-  "trendingScore": 108.23,
+  "starDelta7d": 16,
+  "releaseDownloads": 31881,
+  "trendingScore": 105.29,
   "starsHistory": [
-    {
-      "date": "2026-12-21",
-      "stars": 4907
-    },
     {
       "date": "2026-12-22",
       "stars": 4911
@@ -64,9 +60,13 @@
     {
       "date": "2026-12-27",
       "stars": 4924
+    },
+    {
+      "date": "2026-12-28",
+      "stars": 4927
     }
   ],
-  "forks": 722,
+  "forks": 724,
   "language": "Java",
   "license": "GPL-3.0",
   "openIssues": 3

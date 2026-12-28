@@ -34,14 +34,10 @@
     "https://hosted.weblate.org/widget/neo-store/matrix-auto.svg",
     "https://api.star-history.com/svg?repos=NeoApplications/Neo-Store&type=Date"
   ],
-  "starDelta7d": 32,
-  "releaseDownloads": 120136,
-  "trendingScore": 144.49,
+  "starDelta7d": 28,
+  "releaseDownloads": 120699,
+  "trendingScore": 132.5,
   "starsHistory": [
-    {
-      "date": "2026-12-21",
-      "stars": 5898
-    },
     {
       "date": "2026-12-22",
       "stars": 5902
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-27",
       "stars": 5930
+    },
+    {
+      "date": "2026-12-28",
+      "stars": 5930
     }
   ],
-  "forks": 202,
+  "forks": 203,
   "language": "Kotlin",
   "license": "GPL-3.0",
-  "openIssues": 126
+  "openIssues": 127
 }
