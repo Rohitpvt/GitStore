@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/8596759?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 642,
+  "stars": 645,
   "pushedAt": "2026-12-18T18:52:13Z",
   "topics": [
     "ai",
@@ -31,14 +31,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 32,
+  "starDelta7d": 26,
   "releaseDownloads": 0,
-  "trendingScore": 115.23,
+  "trendingScore": 97.24,
   "starsHistory": [
-    {
-      "date": "2026-12-22",
-      "stars": 610
-    },
     {
       "date": "2026-12-23",
       "stars": 619
@@ -62,12 +58,16 @@
     {
       "date": "2026-12-28",
       "stars": 642
+    },
+    {
+      "date": "2026-12-29",
+      "stars": 645
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-28T09:51:29.929Z",
+    "checkedAt": "2026-12-29T09:39:38.232Z",
     "error": ""
   },
   "forks": 61,

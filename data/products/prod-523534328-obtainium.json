@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/ImranR98?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 23192,
+  "stars": 23240,
   "pushedAt": "2026-12-23T19:05:21Z",
   "topics": [
     "android",
@@ -36,14 +36,10 @@
   "promoImages": [
     "https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/icon_small.png"
   ],
-  "starDelta7d": 247,
+  "starDelta7d": 272,
   "releaseDownloads": 0,
-  "trendingScore": 778.46,
+  "trendingScore": 853.47,
   "starsHistory": [
-    {
-      "date": "2026-12-22",
-      "stars": 22945
-    },
     {
       "date": "2026-12-23",
       "stars": 22968
@@ -67,16 +63,20 @@
     {
       "date": "2026-12-28",
       "stars": 23192
+    },
+    {
+      "date": "2026-12-29",
+      "stars": 23240
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-28T09:51:18.520Z",
+    "checkedAt": "2026-12-29T09:39:28.381Z",
     "error": ""
   },
-  "forks": 795,
+  "forks": 798,
   "language": "Dart",
   "license": "GPL-3.0",
-  "openIssues": 431
+  "openIssues": 436
 }

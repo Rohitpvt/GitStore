@@ -7,17 +7,17 @@
   "platforms": [
     "ai-agent"
   ],
-  "version": "langchain-core==1.9.7",
-  "assetName": "langchain_core-1.9.7.tar.gz",
+  "version": "langchain-core==1.9.8",
+  "assetName": "langchain_core-1.9.8.tar.gz",
   "repoOwner": "langchain-ai",
   "repoName": "langchain",
   "repoUrl": "https://github.com/langchain-ai/langchain",
-  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain-core%3D%3D1.9.7/langchain_core-1.9.7.tar.gz",
+  "downloadUrl": "https://github.com/langchain-ai/langchain/releases/download/langchain-core%3D%3D1.9.8/langchain_core-1.9.8.tar.gz",
   "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 151282,
-  "pushedAt": "2026-12-28T08:11:20Z",
+  "stars": 151325,
+  "pushedAt": "2026-12-29T08:10:23Z",
   "topics": [
     "agents",
     "ai",
@@ -28,20 +28,16 @@
     "enterprise",
     "framework"
   ],
-  "publishedAt": "2026-12-27T08:51:15.241Z",
+  "publishedAt": "2026-12-29T09:39:04.943Z",
   "description": "The agent engineering platform.\n\nLangChain is a framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development — all while future-proofing decisions as the underlying technology evolves.\n\nJust getting started? Check out **Deep Agents** — a higher-level package built on LangChain for agents that have built-in capabilities for common usage patterns such as planning, subagents, file system usage, and more.\n\nIf you're looking for more advanced customization or agent orchestration, check out LangGraph, our framework for building controllable agent workflows.\n\nFor an equivalent JS/TS library, check out LangChain.js.\n\nFor developing, debugging, and deploying AI agents and LLM applications, see LangSmith.\n\nLangChain ecosystem\n\nWhile the LangChain framework can be used standalone, it also integrates seamlessly with any LangChain product, giving developers a full suite of tools when building LLM applications.",
-  "assetSizeBytes": 1100297,
-  "sha256": "fec7818d984ea87558e84de69ab39c6417860cd05aac3ec5fa1e546c64898720",
-  "releaseNotes": "Changes since langchain-core==1.9.6\n\nrelease(core): 1.9.7 (#42663)\nfix(core): default to empty properties in `BaseTool.args` (#39916)\nchore(core): add @override annotations (#42582)\nchore(core): bump mypy to 2.5 (#42538)",
+  "assetSizeBytes": 1100634,
+  "sha256": "2dbc5bd7a895a6d701fe2f8e000dc7c11427d92d33c59df7e1475389ea7a0867",
+  "releaseNotes": "Changes since langchain-core==1.9.7\n\nrelease(core): 1.9.8 (#42700)\nfix(core): keep declared message fields when converting message dicts (#42696)",
   "promoImages": [],
-  "starDelta7d": 208,
-  "releaseDownloads": 194,
-  "trendingScore": 676.17,
+  "starDelta7d": 202,
+  "releaseDownloads": 234,
+  "trendingScore": 658.57,
   "starsHistory": [
-    {
-      "date": "2026-12-22",
-      "stars": 151074
-    },
     {
       "date": "2026-12-23",
       "stars": 151123
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-28",
       "stars": 151282
+    },
+    {
+      "date": "2026-12-29",
+      "stars": 151325
     }
   ],
-  "forks": 25406,
+  "forks": 25412,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 885
+  "openIssues": 888
 }

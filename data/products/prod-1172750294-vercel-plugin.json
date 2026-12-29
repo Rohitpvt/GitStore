@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/14985020?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 383,
-  "pushedAt": "2026-12-28T09:38:34Z",
+  "stars": 386,
+  "pushedAt": "2026-12-29T00:14:55Z",
   "topics": [],
   "publishedAt": "2026-11-29T18:07:29.456Z",
   "description": "| Tool                                                          | Status    |\n\n| ------------------------------------------------------------- | --------- |\n\n| Claude Code | Supported |\n\n| Cursor                              | Supported |\n\n| GitHub Copilot CLI   | Supported |\n\n| OpenAI Codex               | Supported |\n\n| Grok Build                | Supported |\n\n| Kimi Code                                 | Supported |",
@@ -25,14 +25,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 8,
+  "starDelta7d": 10,
   "releaseDownloads": 0,
-  "trendingScore": 54.34,
+  "trendingScore": 60.35,
   "starsHistory": [
-    {
-      "date": "2026-12-22",
-      "stars": 375
-    },
     {
       "date": "2026-12-23",
       "stars": 376
@@ -56,10 +52,14 @@
     {
       "date": "2026-12-28",
       "stars": 383
+    },
+    {
+      "date": "2026-12-29",
+      "stars": 386
     }
   ],
-  "forks": 100,
+  "forks": 101,
   "language": "TypeScript",
   "license": "NOASSERTION",
-  "openIssues": 95
+  "openIssues": 98
 }

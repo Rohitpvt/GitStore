@@ -36,14 +36,10 @@
   "promoImages": [
     "https://www.appbrain.com/shield/com.amaze.filemanager.svg"
   ],
-  "starDelta7d": 12,
+  "starDelta7d": 13,
   "releaseDownloads": 0,
-  "trendingScore": 71.26,
+  "trendingScore": 74.26,
   "starsHistory": [
-    {
-      "date": "2026-12-22",
-      "stars": 6527
-    },
     {
       "date": "2026-12-23",
       "stars": 6526
@@ -67,16 +63,20 @@
     {
       "date": "2026-12-28",
       "stars": 6539
+    },
+    {
+      "date": "2026-12-29",
+      "stars": 6539
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-28T09:51:13.165Z",
+    "checkedAt": "2026-12-29T09:39:24.386Z",
     "error": ""
   },
-  "forks": 1733,
+  "forks": 1734,
   "language": "Kotlin",
   "license": "GPL-3.0",
-  "openIssues": 673
+  "openIssues": 674
 }

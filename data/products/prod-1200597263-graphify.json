@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/297659074?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 165731,
-  "pushedAt": "2026-12-28T05:18:35Z",
+  "stars": 166172,
+  "pushedAt": "2026-12-28T16:10:02Z",
   "topics": [
     "ai-agents",
     "antigravity",
@@ -34,14 +34,10 @@
   "sha256": "a3fa187842f14e02d2d054bf3bdd48529e5f69e966559c97a34a7ac5480a23fe",
   "releaseNotes": "Upgrades the Blood extractor to a real tree-sitter AST pass behind an optional dependency, and points construction call edges at the constructor in five more languages. Cached extractions for affected files re-run on the first build after upgrading (the AST cache is namespaced by version); no schema bump.\n\n### Blood\n- `.blood` now parses with the [tree-sitter-blood](https://github.com/Graphify-Labs/tree-sitter-blood) grammar when the optional `graphifyy[blood]` dependency is installed, falling back to the regex extractor otherwise (default install unchanged, no C toolchain). The AST path emits the same schema but is materially more accurate: methods inside `impl`/`service`/`layer`/`bundle` bodies, calls inside string interpolation, enum variants, `implements` edges, and bodies attached to trailing `requires` clauses. Against the full ~6,500-file Blood tree it adds ~3,800 method edges, ~6,100 enum-variant edges, and ~1,700 resolved calls over the regex pass.\n- Dotted calls now resolve where unambiguous: function-on-type (`Cart.new()`) binds to the type's method, full-path (`std.num.by_key()`) binds to the free function in that namespace, and value-method calls (`cart.total()`) are left unresolved. Calls with explicit type arguments are seen and dispatched.\n\n### Call graph\n- A construction call in Python, JavaScript, TypeScript, PHP, and Ruby now links to the class's constructor (`__init__`, `constructor`, `__construct`, `initialize`) when the class defines one, matching Java and C#, instead of stopping at the class node. Falls back to the class when none exists. Applies on incremental rebuilds as well as full builds.\n\nFull suite green: 14310 passed.",
   "promoImages": [],
-  "starDelta7d": 1998,
-  "releaseDownloads": 559,
-  "trendingScore": 6048.62,
+  "starDelta7d": 2004,
+  "releaseDownloads": 713,
+  "trendingScore": 6067.15,
   "starsHistory": [
-    {
-      "date": "2026-12-22",
-      "stars": 163733
-    },
     {
       "date": "2026-12-23",
       "stars": 164168
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-28",
       "stars": 165731
+    },
+    {
+      "date": "2026-12-29",
+      "stars": 166172
     }
   ],
-  "forks": 16046,
+  "forks": 16071,
   "language": "Python",
   "license": "Apache-2.0",
-  "openIssues": 2099
+  "openIssues": 2114
 }

@@ -26,13 +26,9 @@
   "releaseNotes": "Release v3.54.0",
   "promoImages": [],
   "starDelta7d": 0,
-  "releaseDownloads": 16656,
-  "trendingScore": 38.64,
+  "releaseDownloads": 16793,
+  "trendingScore": 38.66,
   "starsHistory": [
-    {
-      "date": "2026-12-22",
-      "stars": 24222
-    },
     {
       "date": "2026-12-23",
       "stars": 24219
@@ -55,6 +51,10 @@
     },
     {
       "date": "2026-12-28",
+      "stars": 24215
+    },
+    {
+      "date": "2026-12-29",
       "stars": 24215
     }
   ],
