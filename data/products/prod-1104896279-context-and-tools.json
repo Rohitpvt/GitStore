@@ -17,7 +17,7 @@
   "featured": false,
   "verifiedOwner": false,
   "stars": 66,
-  "pushedAt": "2026-12-28T00:58:33Z",
+  "pushedAt": "2026-12-30T09:08:16Z",
   "topics": [],
   "publishedAt": "2026-11-29T18:07:29.456Z",
   "description": "Netlify Context and Tools\n\nPublic Netlify skills for AI coding agents. Each skill is a focused, factual reference for a Netlify platform primitive — designed to help agents build correctly on Netlify without needing to search docs.\n\n| Skill | What it covers |\n\n| netlify-functions | Serverless functions — modern syntax, routing, background/scheduled/streaming |\n\n| netlify-edge-functions | Edge compute — Deno runtime, middleware, geolocation |\n\n| netlify-blobs | Object storage — key-value and binary data |\n\n| netlify-database | Managed Postgres (Neon) with Drizzle ORM and migrations |\n\n| netlify-image-cdn | Image transformation and optimization via CDN |",
@@ -30,10 +30,6 @@
   "trendingScore": 33.3,
   "starsHistory": [
     {
-      "date": "2026-12-23",
-      "stars": 64
-    },
-    {
       "date": "2026-12-26",
       "stars": 64
     },
@@ -43,6 +39,10 @@
     },
     {
       "date": "2026-12-29",
+      "stars": 66
+    },
+    {
+      "date": "2026-12-30",
       "stars": 66
     }
   ],

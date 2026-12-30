@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/videolan?size=160",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 4251,
+  "stars": 4255,
   "pushedAt": "2026-12-18T08:42:26Z",
   "topics": [
     "android",
@@ -36,12 +36,8 @@
   ],
   "starDelta7d": 20,
   "releaseDownloads": 0,
-  "trendingScore": 82.51,
+  "trendingScore": 82.52,
   "starsHistory": [
-    {
-      "date": "2026-12-23",
-      "stars": 4231
-    },
     {
       "date": "2026-12-24",
       "stars": 4235
@@ -65,15 +61,19 @@
     {
       "date": "2026-12-29",
       "stars": 4251
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 4255
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-29T09:39:26.474Z",
+    "checkedAt": "2026-12-30T09:22:22.370Z",
     "error": ""
   },
-  "forks": 965,
+  "forks": 966,
   "language": "Kotlin",
   "license": "GPL-2.0",
   "openIssues": 8

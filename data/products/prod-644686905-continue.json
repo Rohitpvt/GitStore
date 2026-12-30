@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/127876214?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 36750,
+  "stars": 36756,
   "pushedAt": "2026-12-28T01:41:59Z",
   "topics": [
     "agent",
@@ -32,13 +32,9 @@
   "releaseNotes": "Pre-release of the Continue VS Code extension (final-release cleanup).",
   "promoImages": [],
   "starDelta7d": 29,
-  "releaseDownloads": 8400,
-  "trendingScore": 144.88,
+  "releaseDownloads": 8457,
+  "trendingScore": 144.9,
   "starsHistory": [
-    {
-      "date": "2026-12-23",
-      "stars": 36721
-    },
     {
       "date": "2026-12-24",
       "stars": 36727
@@ -62,10 +58,14 @@
     {
       "date": "2026-12-29",
       "stars": 36750
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 36756
     }
   ],
-  "forks": 5663,
+  "forks": 5665,
   "language": "TypeScript",
   "license": "Apache-2.0",
-  "openIssues": 904
+  "openIssues": 906
 }

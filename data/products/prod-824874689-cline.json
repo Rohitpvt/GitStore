@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/184127137?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 72429,
+  "stars": 72444,
   "pushedAt": "2026-12-23T21:24:18Z",
   "topics": [],
   "publishedAt": "2026-12-02T17:07:36.102Z",
@@ -26,13 +26,9 @@
   "releaseNotes": "- Refreshed the model catalog. The OpenAI provider no longer lists ids the upstream catalog marks deprecated, including `gpt-4o`, `gpt-4.1`, `gpt-5`, `gpt-5-mini`, `gpt-5.1`, `gpt-5.3-codex`, `o3` and `o3-pro`. `gpt-5.3-codex-spark` is no longer listed for ChatGPT subscriptions. Adds the Concentrate and Prima Labs providers\n- The third-party notices in Settings → About now cover software that was missing from the list\n- Internal telemetry cleanup\n\n**Full Changelog**: https://github.com/cline/cline/compare/desktop-v0.0.50...desktop-v0.0.51",
   "promoImages": [],
   "starDelta7d": 117,
-  "releaseDownloads": 44755,
-  "trendingScore": 413.69,
+  "releaseDownloads": 46787,
+  "trendingScore": 413.79,
   "starsHistory": [
-    {
-      "date": "2026-12-23",
-      "stars": 72312
-    },
     {
       "date": "2026-12-24",
       "stars": 72327
@@ -56,10 +52,14 @@
     {
       "date": "2026-12-29",
       "stars": 72429
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 72444
     }
   ],
-  "forks": 8286,
+  "forks": 8297,
   "language": "TypeScript",
   "license": "Apache-2.0",
-  "openIssues": 1923
+  "openIssues": 1932
 }

@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/161781182?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 8605,
+  "stars": 8703,
   "pushedAt": "2026-12-18T16:38:38Z",
   "topics": [
     "gemini",
@@ -29,14 +29,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 783,
+  "starDelta7d": 742,
   "releaseDownloads": 0,
-  "trendingScore": 2372.74,
+  "trendingScore": 2249.76,
   "starsHistory": [
-    {
-      "date": "2026-12-23",
-      "stars": 7822
-    },
     {
       "date": "2026-12-24",
       "stars": 7961
@@ -60,10 +56,14 @@
     {
       "date": "2026-12-29",
       "stars": 8605
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 8703
     }
   ],
-  "forks": 840,
+  "forks": 848,
   "language": "Python",
   "license": "Apache-2.0",
-  "openIssues": 27
+  "openIssues": 28
 }

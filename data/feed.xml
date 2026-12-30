@@ -6,7 +6,23 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 09:39:04 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:22:00 GMT</lastBuildDate>
+    <item>
+      <title>obs-studio (33.1.0)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-13233158-obs-studio</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-13233158-obs-studio</guid>
+      <pubDate>Wed, 30 Dec 2026 09:22:00 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>OBS Studio - Free and open source software for live streaming and screen recording | Repo: obsproject/obs-studio | Version: 33.1.0 | Asset: OBS-Studio-33.1.0-Windows-x64-Installer.exe</description>
+    </item>
+    <item>
+      <title>graphify (v0.9.138)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</guid>
+      <pubDate>Wed, 30 Dec 2026 09:22:00 GMT</pubDate>
+      <category>plugin</category>
+      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.138 | Asset: graphify-self-graph.tar.gz</description>
+    </item>
     <item>
       <title>langchain (langchain-core==1.9.8)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain</link>
@@ -30,14 +46,6 @@
       <pubDate>Tue, 29 Dec 2026 09:39:04 GMT</pubDate>
       <category>desktop-app</category>
       <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.21 | Asset: context7.mcpb</description>
-    </item>
-    <item>
-      <title>graphify (v0.9.137)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify</guid>
-      <pubDate>Mon, 28 Dec 2026 09:50:50 GMT</pubDate>
-      <category>plugin</category>
-      <description>Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso | Repo: Graphify-Labs/graphify | Version: v0.9.137 | Asset: graphify-self-graph.tar.gz</description>
     </item>
     <item>
       <title>rtk (dev-1.4.1-rc.741)</title>
@@ -198,14 +206,6 @@
       <pubDate>Wed, 02 Dec 2026 17:07:36 GMT</pubDate>
       <category>web-template</category>
       <description>Official mirror of Blender | Repo: blender/blender | Version: main | Asset: https://developer.blender.org/docs/handbook/contributing/using_git/#github-mirror</description>
-    </item>
-    <item>
-      <title>obs-studio (33.0.3)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-13233158-obs-studio</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-13233158-obs-studio</guid>
-      <pubDate>Wed, 02 Dec 2026 16:07:36 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>OBS Studio - Free and open source software for live streaming and screen recording | Repo: obsproject/obs-studio | Version: 33.0.3 | Asset: OBS-Studio-33.0.3-Windows-x64-Installer.exe</description>
     </item>
     <item>
       <title>rustdesk (1.5.3)</title>

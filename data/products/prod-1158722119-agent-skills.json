@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/110953?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 127299,
-  "pushedAt": "2026-12-23T22:32:00Z",
+  "stars": 127496,
+  "pushedAt": "2026-12-30T03:30:23Z",
   "topics": [
     "agent-skills",
     "antigravity",
@@ -34,14 +34,10 @@
   "promoImages": [
     "https://addyosmani.com/assets/images/addys-agent-skills.jpg"
   ],
-  "starDelta7d": 943,
+  "starDelta7d": 948,
   "releaseDownloads": 0,
-  "trendingScore": 2869.42,
+  "trendingScore": 2884.42,
   "starsHistory": [
-    {
-      "date": "2026-12-23",
-      "stars": 126356
-    },
     {
       "date": "2026-12-24",
       "stars": 126548
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-29",
       "stars": 127299
+    },
+    {
+      "date": "2026-12-30",
+      "stars": 127496
     }
   ],
-  "forks": 13247,
+  "forks": 13278,
   "language": "JavaScript",
   "license": "MIT",
-  "openIssues": 153
+  "openIssues": 131
 }

@@ -6,6 +6,62 @@
   "description": "Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.",
   "items": [
     {
+      "id": "prod-13233158-obs-studio",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-13233158-obs-studio",
+      "external_url": "https://github.com/obsproject/obs-studio/releases/download/33.1.0/OBS-Studio-33.1.0-Windows-x64-Installer.exe",
+      "title": "obs-studio (33.1.0)",
+      "summary": "OBS Studio - Free and open source software for live streaming and screen recording",
+      "image": "https://avatars.githubusercontent.com/u/7725691?v=4",
+      "date_published": "2026-12-30T09:22:00.313Z",
+      "authors": [
+        {
+          "name": "@obsproject",
+          "url": "https://github.com/obsproject"
+        }
+      ],
+      "tags": [
+        "desktop-app",
+        "windows"
+      ],
+      "_gitstore": {
+        "repoOwner": "obsproject",
+        "repoName": "obs-studio",
+        "version": "33.1.0",
+        "assetName": "OBS-Studio-33.1.0-Windows-x64-Installer.exe",
+        "stars": 81962,
+        "starDelta7d": 396,
+        "verifiedOwner": false
+      }
+    },
+    {
+      "id": "prod-1200597263-graphify",
+      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify",
+      "external_url": "https://github.com/Graphify-Labs/graphify/releases/download/v0.9.138/graphify-self-graph.tar.gz",
+      "title": "graphify (v0.9.138)",
+      "summary": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso",
+      "image": "https://avatars.githubusercontent.com/u/297659074?v=4",
+      "date_published": "2026-12-30T09:22:00.313Z",
+      "authors": [
+        {
+          "name": "@Graphify-Labs",
+          "url": "https://github.com/Graphify-Labs"
+        }
+      ],
+      "tags": [
+        "plugin",
+        "plugin"
+      ],
+      "_gitstore": {
+        "repoOwner": "Graphify-Labs",
+        "repoName": "graphify",
+        "version": "v0.9.138",
+        "assetName": "graphify-self-graph.tar.gz",
+        "stars": 166780,
+        "starDelta7d": 2299,
+        "verifiedOwner": false
+      }
+    },
+    {
       "id": "prod-552661142-langchain",
       "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-552661142-langchain",
       "external_url": "https://github.com/langchain-ai/langchain/releases/download/langchain-core%3D%3D1.9.8/langchain_core-1.9.8.tar.gz",
@@ -28,8 +84,8 @@
         "repoName": "langchain",
         "version": "langchain-core==1.9.8",
         "assetName": "langchain_core-1.9.8.tar.gz",
-        "stars": 151325,
-        "starDelta7d": 202,
+        "stars": 151350,
+        "starDelta7d": 214,
         "verifiedOwner": false
       }
     },
@@ -56,8 +112,8 @@
         "repoName": "codex",
         "version": "rust-v0.181.0-alpha.34",
         "assetName": "codex-aarch64-pc-windows-msvc.exe",
-        "stars": 140531,
-        "starDelta7d": 790,
+        "stars": 140664,
+        "starDelta7d": 813,
         "verifiedOwner": false
       }
     },
@@ -84,36 +140,8 @@
         "repoName": "context7",
         "version": "mcpb-v4.9.21",
         "assetName": "context7.mcpb",
-        "stars": 67106,
+        "stars": 67150,
         "starDelta7d": 256,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-1200597263-graphify",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-1200597263-graphify",
-      "external_url": "https://github.com/Graphify-Labs/graphify/releases/download/v0.9.137/graphify-self-graph.tar.gz",
-      "title": "graphify (v0.9.137)",
-      "summary": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso",
-      "image": "https://avatars.githubusercontent.com/u/297659074?v=4",
-      "date_published": "2026-12-28T09:50:50.508Z",
-      "authors": [
-        {
-          "name": "@Graphify-Labs",
-          "url": "https://github.com/Graphify-Labs"
-        }
-      ],
-      "tags": [
-        "plugin",
-        "plugin"
-      ],
-      "_gitstore": {
-        "repoOwner": "Graphify-Labs",
-        "repoName": "graphify",
-        "version": "v0.9.137",
-        "assetName": "graphify-self-graph.tar.gz",
-        "stars": 166172,
-        "starDelta7d": 2004,
         "verifiedOwner": false
       }
     },
@@ -140,8 +168,8 @@
         "repoName": "rtk",
         "version": "dev-1.4.1-rc.741",
         "assetName": "rtk-0.49.0-1.x86_64.rpm",
-        "stars": 91609,
-        "starDelta7d": 750,
+        "stars": 91778,
+        "starDelta7d": 784,
         "verifiedOwner": false
       }
     },
@@ -168,8 +196,8 @@
         "repoName": "desktop",
         "version": "1.28b",
         "assetName": "zen.installer-arm64.exe",
-        "stars": 46652,
-        "starDelta7d": 123,
+        "stars": 46667,
+        "starDelta7d": 120,
         "verifiedOwner": false
       }
     },
@@ -196,8 +224,8 @@
         "repoName": "immich",
         "version": "v4.0.1",
         "assetName": "app-x86_64-release.apk",
-        "stars": 124694,
-        "starDelta7d": 1025,
+        "stars": 124797,
+        "starDelta7d": 1002,
         "verifiedOwner": false
       }
     },
@@ -224,8 +252,8 @@
         "repoName": "ruff",
         "version": "0.17.8",
         "assetName": "ruff-aarch64-pc-windows-msvc.zip",
-        "stars": 52292,
-        "starDelta7d": 142,
+        "stars": 52321,
+        "starDelta7d": 231,
         "verifiedOwner": false
       }
     },
@@ -252,8 +280,8 @@
         "repoName": "uv",
         "version": "0.14.0",
         "assetName": "uv-aarch64-pc-windows-msvc.zip",
-        "stars": 94024,
-        "starDelta7d": 355,
+        "stars": 94055,
+        "starDelta7d": 306,
         "verifiedOwner": false
       }
     },
@@ -280,8 +308,8 @@
         "repoName": "gemini-cli",
         "version": "v0.74.1",
         "assetName": "gemini-cli-bundle.zip",
-        "stars": 110377,
-        "starDelta7d": 181,
+        "stars": 110416,
+        "starDelta7d": 196,
         "verifiedOwner": false
       }
     },
@@ -308,8 +336,8 @@
         "repoName": "Understand-Anything",
         "version": "v2.10.6",
         "assetName": "understand-anything-viewer.tgz",
-        "stars": 98170,
-        "starDelta7d": 737,
+        "stars": 98315,
+        "starDelta7d": 805,
         "verifiedOwner": false
       }
     },
@@ -336,8 +364,8 @@
         "repoName": "obsidian-skills",
         "version": "1.2.4",
         "assetName": "obsidian-gemini.tar.gz",
-        "stars": 60200,
-        "starDelta7d": 517,
+        "stars": 60269,
+        "starDelta7d": 495,
         "verifiedOwner": false
       }
     },
@@ -364,8 +392,8 @@
         "repoName": "yt-dlp",
         "version": "2026.12.12",
         "assetName": "yt-dlp.exe",
-        "stars": 219266,
-        "starDelta7d": 1608,
+        "stars": 219500,
+        "starDelta7d": 1579,
         "verifiedOwner": false
       }
     },
@@ -392,7 +420,7 @@
         "repoName": "android",
         "version": "v2026.12.0-bwpm",
         "assetName": "com.x8bit.bitwarden-fdroid.apk",
-        "stars": 9870,
+        "stars": 9874,
         "starDelta7d": 39,
         "verifiedOwner": false
       }
@@ -448,8 +476,8 @@
         "repoName": "FreeCAD",
         "version": "26.3",
         "assetName": "FreeCAD_26.3-Windows-x86_64-installer.exe",
-        "stars": 37124,
-        "starDelta7d": 285,
+        "stars": 37163,
+        "starDelta7d": 287,
         "verifiedOwner": false
       }
     },
@@ -476,7 +504,7 @@
         "repoName": "Roo-Code",
         "version": "v3.54.0",
         "assetName": "roo-cline-3.54.0.vsix",
-        "stars": 24215,
+        "stars": 24213,
         "starDelta7d": 0,
         "verifiedOwner": false
       }
@@ -504,7 +532,7 @@
         "repoName": "cline",
         "version": "desktop-v0.0.51",
         "assetName": "Cline_0.0.51_x64-setup.exe",
-        "stars": 72429,
+        "stars": 72444,
         "starDelta7d": 117,
         "verifiedOwner": false
       }
@@ -532,7 +560,7 @@
         "repoName": "continue",
         "version": "v1.3.40-vscode",
         "assetName": "continue-alpine-x64-1.3.40.vsix",
-        "stars": 36750,
+        "stars": 36756,
         "starDelta7d": 29,
         "verifiedOwner": false
       }
@@ -560,8 +588,8 @@
         "repoName": "n8n",
         "version": "master",
         "assetName": "https://app.n8n.cloud/login",
-        "stars": 215913,
-        "starDelta7d": 890,
+        "stars": 216019,
+        "starDelta7d": 727,
         "verifiedOwner": false
       }
     },
@@ -588,8 +616,8 @@
         "repoName": "krita",
         "version": "master",
         "assetName": "https://invent.kde.org/graphics/krita",
-        "stars": 11093,
-        "starDelta7d": 59,
+        "stars": 11103,
+        "starDelta7d": 60,
         "verifiedOwner": false
       }
     },
@@ -616,8 +644,8 @@
         "repoName": "joplin",
         "version": "v3.8.4",
         "assetName": "Joplin-Setup-3.8.4-arm64.exe",
-        "stars": 57876,
-        "starDelta7d": 89,
+        "stars": 57884,
+        "starDelta7d": 83,
         "verifiedOwner": false
       }
     },
@@ -644,8 +672,8 @@
         "repoName": "localsend",
         "version": "v1.19.0",
         "assetName": "LocalSend-1.19.0-windows-x86-64.exe",
-        "stars": 107085,
-        "starDelta7d": 1375,
+        "stars": 107320,
+        "starDelta7d": 1386,
         "verifiedOwner": false
       }
     },
@@ -672,36 +700,8 @@
         "repoName": "blender",
         "version": "main",
         "assetName": "https://developer.blender.org/docs/handbook/contributing/using_git/#github-mirror",
-        "stars": 24558,
-        "starDelta7d": 345,
-        "verifiedOwner": false
-      }
-    },
-    {
-      "id": "prod-13233158-obs-studio",
-      "url": "https://rohitpvt.github.io/GitStore/product.html?id=prod-13233158-obs-studio",
-      "external_url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe",
-      "title": "obs-studio (33.0.3)",
-      "summary": "OBS Studio - Free and open source software for live streaming and screen recording",
-      "image": "https://avatars.githubusercontent.com/u/7725691?v=4",
-      "date_published": "2026-12-02T16:07:36.080Z",
-      "authors": [
-        {
-          "name": "@obsproject",
-          "url": "https://github.com/obsproject"
-        }
-      ],
-      "tags": [
-        "desktop-app",
-        "windows"
-      ],
-      "_gitstore": {
-        "repoOwner": "obsproject",
-        "repoName": "obs-studio",
-        "version": "33.0.3",
-        "assetName": "OBS-Studio-33.0.3-Windows-x64-Installer.exe",
-        "stars": 81933,
-        "starDelta7d": 438,
+        "stars": 24622,
+        "starDelta7d": 430,
         "verifiedOwner": false
       }
     },
@@ -728,8 +728,8 @@
         "repoName": "rustdesk",
         "version": "1.5.3",
         "assetName": "rustdesk-1.5.3-x86_64.exe",
-        "stars": 138303,
-        "starDelta7d": 1205,
+        "stars": 138544,
+        "starDelta7d": 1211,
         "verifiedOwner": false
       }
     },
@@ -756,8 +756,8 @@
         "repoName": "PowerToys",
         "version": "v0.102.3290",
         "assetName": "PowerToysSetup-0.102.3290.0-x64.exe",
-        "stars": 143202,
-        "starDelta7d": 411,
+        "stars": 143250,
+        "starDelta7d": 388,
         "verifiedOwner": false
       }
     },
@@ -784,8 +784,8 @@
         "repoName": "scrcpy",
         "version": "v5.0.1",
         "assetName": "scrcpy-win64-v5.0.1.zip",
-        "stars": 159517,
-        "starDelta7d": 603,
+        "stars": 159638,
+        "starDelta7d": 629,
         "verifiedOwner": false
       }
     },
@@ -812,8 +812,8 @@
         "repoName": "jq",
         "version": "jq-1.8.2",
         "assetName": "jq-win64.exe",
-        "stars": 36570,
-        "starDelta7d": 0,
+        "stars": 36565,
+        "starDelta7d": 29,
         "verifiedOwner": false
       }
     },
@@ -840,8 +840,8 @@
         "repoName": "cli",
         "version": "v2.106.0",
         "assetName": "gh_2.106.0_windows_386.msi",
-        "stars": 47895,
-        "starDelta7d": 151,
+        "stars": 47912,
+        "starDelta7d": 146,
         "verifiedOwner": false
       }
     },
@@ -868,8 +868,8 @@
         "repoName": "btop",
         "version": "v1.4.8",
         "assetName": "btop-x86_64-unknown-linux-musl.tar.gz",
-        "stars": 35897,
-        "starDelta7d": 75,
+        "stars": 35907,
+        "starDelta7d": 76,
         "verifiedOwner": false
       }
     },
@@ -896,8 +896,8 @@
         "repoName": "bat",
         "version": "v0.27.0",
         "assetName": "bat_0.27.0_amd64.deb",
-        "stars": 61967,
-        "starDelta7d": 11,
+        "stars": 61982,
+        "starDelta7d": 123,
         "verifiedOwner": false
       }
     },
@@ -924,8 +924,8 @@
         "repoName": "reanimate",
         "version": "main",
         "assetName": "SKILL.md",
-        "stars": 4470,
-        "starDelta7d": 203,
+        "stars": 4508,
+        "starDelta7d": 220,
         "verifiedOwner": false
       }
     },
@@ -952,8 +952,8 @@
         "repoName": "lazygit",
         "version": "v0.66.3",
         "assetName": "lazygit_0.66.3_windows_32-bit.zip",
-        "stars": 84794,
-        "starDelta7d": 161,
+        "stars": 84832,
+        "starDelta7d": 169,
         "verifiedOwner": false
       }
     },
@@ -980,8 +980,8 @@
         "repoName": "agent-skills",
         "version": "main",
         "assetName": "deploy-to-vercel.md",
-        "stars": 36498,
-        "starDelta7d": 243,
+        "stars": 36535,
+        "starDelta7d": 229,
         "verifiedOwner": false
       }
     },
@@ -1008,8 +1008,8 @@
         "repoName": "fzf",
         "version": "v0.75.0",
         "assetName": "fzf-0.75.0-android_arm64.tar.gz",
-        "stars": 85113,
-        "starDelta7d": 54,
+        "stars": 85126,
+        "starDelta7d": 149,
         "verifiedOwner": false
       }
     },
@@ -1036,8 +1036,8 @@
         "repoName": "ripgrep",
         "version": "16.0.0",
         "assetName": "ripgrep-16.0.0-aarch64-apple-darwin.tar.gz",
-        "stars": 71368,
-        "starDelta7d": 68,
+        "stars": 71389,
+        "starDelta7d": 180,
         "verifiedOwner": false
       }
     },
@@ -1064,8 +1064,8 @@
         "repoName": "Neo-Store",
         "version": "1.3.3",
         "assetName": "Neo_Store_1.3.3_release.apk",
-        "stars": 5936,
-        "starDelta7d": 33,
+        "stars": 5938,
+        "starDelta7d": 32,
         "verifiedOwner": false
       }
     },
@@ -1092,8 +1092,8 @@
         "repoName": "FairEmail",
         "version": "1.2343",
         "assetName": "FairEmail-v1.2343a-github-release.apk",
-        "stars": 4931,
-        "starDelta7d": 21,
+        "stars": 4933,
+        "starDelta7d": 20,
         "verifiedOwner": false
       }
     },
@@ -1120,8 +1120,8 @@
         "repoName": "AmazeFileManager",
         "version": "release/4.0",
         "assetName": "https://api.codacy.com/project/badge/Grade/9ea2667dabaa4e8c98dbf0876ebacd3e",
-        "stars": 6539,
-        "starDelta7d": 13,
+        "stars": 6544,
+        "starDelta7d": 15,
         "verifiedOwner": false
       }
     },
@@ -1148,7 +1148,7 @@
         "repoName": "AntennaPod",
         "version": "develop",
         "assetName": "https://www.gnu.org/licenses/gpl-3.0",
-        "stars": 8505,
+        "stars": 8509,
         "starDelta7d": 23,
         "verifiedOwner": false
       }
@@ -1176,7 +1176,7 @@
         "repoName": "vlc-android",
         "version": "master",
         "assetName": "https://videolan.org/vlc/",
-        "stars": 4251,
+        "stars": 4255,
         "starDelta7d": 20,
         "verifiedOwner": false
       }
@@ -1204,8 +1204,8 @@
         "repoName": "organicmaps",
         "version": "master",
         "assetName": "https://www.openstreetmap.org",
-        "stars": 16495,
-        "starDelta7d": 77,
+        "stars": 16509,
+        "starDelta7d": 82,
         "verifiedOwner": false
       }
     },
@@ -1232,7 +1232,7 @@
         "repoName": "kdeconnect-android",
         "version": "master",
         "assetName": "https://invent.kde.org/network/kdeconnect-kde/",
-        "stars": 1582,
+        "stars": 1584,
         "starDelta7d": 9,
         "verifiedOwner": false
       }
@@ -1260,8 +1260,8 @@
         "repoName": "fdroidclient",
         "version": "master",
         "assetName": "https://gitlab.com/fdroid/fdroidclient/badges/master/pipeline.svg",
-        "stars": 3435,
-        "starDelta7d": 19,
+        "stars": 3439,
+        "starDelta7d": 22,
         "verifiedOwner": false
       }
     },
@@ -1288,8 +1288,8 @@
         "repoName": "Obtainium",
         "version": "main",
         "assetName": "https://wiki.obtainium.imranr.dev/",
-        "stars": 23240,
-        "starDelta7d": 272,
+        "stars": 23279,
+        "starDelta7d": 263,
         "verifiedOwner": false
       }
     },
@@ -1316,8 +1316,8 @@
         "repoName": "termux-app",
         "version": "master",
         "assetName": "https://gitter.im/termux/termux](https://badges.gitter.im/termux/termux.svg",
-        "stars": 68153,
-        "starDelta7d": 467,
+        "stars": 68216,
+        "starDelta7d": 459,
         "verifiedOwner": false
       }
     },
@@ -1344,8 +1344,8 @@
         "repoName": "NewPipe",
         "version": "dev",
         "assetName": "source-archive.zip",
-        "stars": 41696,
-        "starDelta7d": 126,
+        "stars": 41711,
+        "starDelta7d": 118,
         "verifiedOwner": false
       }
     },
@@ -1372,8 +1372,8 @@
         "repoName": "agentic-awesome-skills",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 55864,
-        "starDelta7d": 1452,
+        "stars": 55948,
+        "starDelta7d": 1158,
         "verifiedOwner": false
       }
     },
@@ -1400,8 +1400,8 @@
         "repoName": "awesome-copilot",
         "version": "main",
         "assetName": "source-archive.zip",
-        "stars": 42532,
-        "starDelta7d": 157,
+        "stars": 42556,
+        "starDelta7d": 161,
         "verifiedOwner": false
       }
     }
