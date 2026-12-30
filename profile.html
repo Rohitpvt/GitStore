@@ -126,6 +126,10 @@
             </select>
           </div>
 
+          <p class="text-muted" style="font-size:0.8rem; margin-bottom:12px;">
+            Your profile info is stored in Cloud Firestore and used for your GitStore developer identity (<a class="text-cyan" href="./privacy.html">Privacy Policy</a>).
+          </p>
+
           <button id="save-profile-btn" type="submit" class="btn btn-primary" style="width:100%;">
             Save Profile Changes
           </button>
@@ -159,6 +163,19 @@
           <p class="text-muted">Loading saved apps...</p>
         </div>
       </section>
+
+      <!-- Privacy & Account Data Deletion -->
+      <section class="glass-panel crosshair-box" style="margin-top:24px; border-color: rgba(255, 42, 109, 0.35);">
+        <span class="tech-label text-pink">PRIVACY_&_ERASURE // DATA_DELETION</span>
+        <h3 class="font-display" style="font-size:1.3rem; margin:6px 0 10px;">Delete Account &amp; Personal Data</h3>
+        <p class="text-muted" style="font-size:0.88rem; line-height:1.55; margin-bottom:14px;">
+          Permanently delete your Firestore developer profile, saved bookmarks, and pending/rejected queue submissions. For published catalog entries or full OAuth revocation, see our <a class="text-cyan" href="./data-deletion.html">Data Deletion Request</a> guide.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button id="delete-account-btn" type="button" class="btn btn-sm btn-primary">Delete My Profile &amp; Data</button>
+          <a class="btn btn-sm" href="./data-deletion.html">Full Deletion Options &rarr;</a>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -174,7 +191,7 @@
 
   <script type="module">
     import { watchAuth, syncNavAuth, logoutUser, getGithubProviderInfo, isStoreOwnerUser } from "./assets/js/auth.js";
-    import { loadUserProfile, saveUserProfile, fetchBookmarks, removeBookmark } from "./assets/js/profile.js";
+    import { loadUserProfile, saveUserProfile, fetchBookmarks, removeBookmark, deleteUserAccountData } from "./assets/js/profile.js";
     import { fetchUserSubmissions, startBatchCountdown } from "./assets/js/dashboard.js";
     import { loadCatalog, escapeHtml, buildGitStoreBadgeMarkdown, copyWithFeedback } from "./assets/js/catalog.js";
     import { deleteRejectedSubmission, queueProductRemoval } from "./assets/js/submit.js";
@@ -478,6 +495,25 @@
     logoutBtn.addEventListener("click", async () => {
       await logoutUser();
       window.location.href = "./index.html";
+    });
+
+    document.getElementById("delete-account-btn")?.addEventListener("click", async () => {
+      if (!activeUser) return;
+      if (!window.confirm("This will permanently delete your Firestore profile, saved bookmarks, and pending/rejected queue items, then sign you out. Continue?")) {
+        return;
+      }
+      alertBox.innerHTML = `<div class="status-banner">Deleting your account data...</div>`;
+      try {
+        await deleteUserAccountData(activeUser);
+        try {
+          localStorage.removeItem("gitstore_readme_draft_v1");
+          localStorage.removeItem("gitstore_auth_hint");
+        } catch {}
+        await logoutUser();
+        window.location.href = "./data-deletion.html";
+      } catch (err) {
+        alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+      }
     });
   </script>
 </body>

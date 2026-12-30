@@ -4,6 +4,7 @@ import {
   getDoc,
   getDocs,
   query,
+  where,
   limit,
   setDoc,
   deleteDoc,
@@ -93,4 +94,32 @@ export async function fetchBookmarks(uid) {
 
 export async function removeBookmark(uid, productId) {
   await deleteDoc(doc(db, "users", uid, "bookmarks", productId));
+}
+
+export async function deleteUserAccountData(user) {
+  if (!user || !db) throw new Error("Not signed in.");
+  let bookmarksDeleted = 0;
+  let submissionsDeleted = 0;
+
+  // 1. Delete all user bookmarks
+  const bmSnap = await getDocs(collection(db, "users", user.uid, "bookmarks"));
+  for (const d of bmSnap.docs) {
+    await deleteDoc(d.ref);
+    bookmarksDeleted += 1;
+  }
+
+  // 2. Delete non-published user submissions (published entries are managed via catalog removal queue)
+  const subSnap = await getDocs(query(collection(db, "submissions"), where("developerUid", "==", user.uid)));
+  for (const d of subSnap.docs) {
+    const st = d.data()?.status;
+    if (["queued", "needs_review", "approved_for_batch", "removal_queued", "rejected"].includes(st)) {
+      await deleteDoc(d.ref);
+      submissionsDeleted += 1;
+    }
+  }
+
+  // 3. Delete user profile document
+  await deleteDoc(doc(db, "users", user.uid));
+
+  return { bookmarksDeleted, submissionsDeleted };
 }

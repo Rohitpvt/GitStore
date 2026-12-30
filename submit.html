@@ -144,6 +144,11 @@
         <textarea id="promo-urls" class="textarea" rows="3" placeholder="https://raw.githubusercontent.com/.../screen1.png"></textarea>
       </div>
 
+      <label style="display:flex; align-items:flex-start; gap:10px; font-size:0.84rem; color:var(--text-muted); margin-bottom:16px; cursor:pointer;">
+        <input id="submit-consent" type="checkbox" required style="margin-top:4px;" />
+        <span>I confirm I have the right to submit this public repository and agree to the <a class="text-cyan" href="./terms.html">Terms of Service</a> and <a class="text-cyan" href="./privacy.html">Privacy Policy</a> (submitted metadata will be published publicly on GitStore).</span>
+      </label>
+
       <button id="submit-btn" type="submit" class="btn btn-primary" style="width:100%;">
         Push to 20-Min Batch Queue
       </button>
@@ -160,6 +165,10 @@
         <textarea id="bulk-urls" class="textarea" rows="5" placeholder="https://github.com/owner/repo-one&#10;https://github.com/owner/repo-two"></textarea>
       </div>
       <div id="bulk-status" style="margin-bottom: 12px;"></div>
+      <label style="display:flex; align-items:flex-start; gap:10px; font-size:0.84rem; color:var(--text-muted); margin-bottom:16px; cursor:pointer;">
+        <input id="bulk-consent" type="checkbox" required style="margin-top:4px;" />
+        <span>I confirm these are public repositories eligible under the <a class="text-cyan" href="./terms.html">Terms of Service</a> and consent to publishing their metadata in accordance with the <a class="text-cyan" href="./privacy.html">Privacy Policy</a>.</span>
+      </label>
       <button id="bulk-submit-btn" type="submit" class="btn btn-green" style="width:100%;">
         Queue All Repos
       </button>

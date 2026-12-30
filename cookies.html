@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://github.com; object-src 'none'; base-uri 'self';" />
+  <title>Cookie &amp; Storage Policy // GitStore</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css?v=2" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./explore.html">Explore</a></li>
+        <li><a href="./readme-builder.html">README Builder</a></li>
+        <li><a href="./submit.html">Submit</a></li>
+        <li><a href="./dashboard.html">Queue</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="./login.html" data-auth-guest>Sign In</a>
+        <a class="btn btn-sm" href="./profile.html" data-auth-user style="display:none;">Profile</a>
+        <a class="btn btn-sm btn-primary" href="./submit.html">+ Drop App</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container" style="max-width: 900px;">
+    <div class="section-header" style="margin-top:0;">
+      <div>
+        <span class="tech-label">LEGAL_DOC // COOKIE_&_STORAGE_POLICY</span>
+        <h1 class="section-title">Cookie &amp; Storage Policy</h1>
+        <p class="text-muted" style="margin-top:8px;">Last Updated: December 30, 2026</p>
+      </div>
+      <button id="open-consent-btn" type="button" class="btn btn-sm btn-green">Manage Preferences</button>
+    </div>
+
+    <article class="glass-panel crosshair-box" style="display:flex; flex-direction:column; gap:20px; line-height:1.7;">
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">1. How GitStore Uses Storage</h2>
+        <p class="text-muted">
+          GitStore does not set advertising cookies or run third-party analytics trackers. We use minimal browser storage (<code>localStorage</code>, <code>sessionStorage</code>, and Firebase Authentication IndexedDB/session storage) to keep authentication working, remember your consent choice, and optionally save local drafts.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">2. Storage Categories</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+            <thead>
+              <tr style="border-bottom:1px solid var(--glass-border); text-align:left;">
+                <th style="padding:10px 8px;">Name / Mechanism</th>
+                <th style="padding:10px 8px;">Category</th>
+                <th style="padding:10px 8px;">Purpose</th>
+                <th style="padding:10px 8px;">Duration</th>
+              </tr>
+            </thead>
+            <tbody class="text-muted">
+              <tr style="border-bottom:1px solid var(--glass-border);">
+                <td style="padding:10px 8px;"><code>gitstore_consent_v1</code> (localStorage)</td>
+                <td style="padding:10px 8px;">Essential</td>
+                <td style="padding:10px 8px;">Stores your cookie/storage consent choices.</td>
+                <td style="padding:10px 8px;">Persistent until cleared</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--glass-border);">
+                <td style="padding:10px 8px;">Firebase Auth (IndexedDB) &amp; <code>gitstore_auth_hint</code></td>
+                <td style="padding:10px 8px;">Essential</td>
+                <td style="padding:10px 8px;">Maintains your GitHub OAuth sign-in session and prevents nav flicker.</td>
+                <td style="padding:10px 8px;">Session / until sign-out</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--glass-border);">
+                <td style="padding:10px 8px;"><code>gitstore_readme_draft_v1</code> (localStorage)</td>
+                <td style="padding:10px 8px;">Functional (Optional)</td>
+                <td style="padding:10px 8px;">Saves your README Builder form draft locally. Only active if you enable Functional storage.</td>
+                <td style="padding:10px 8px;">Persistent until cleared</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--glass-border);">
+                <td style="padding:10px 8px;">Catalog &amp; GitHub API caches (sessionStorage)</td>
+                <td style="padding:10px 8px;">Functional (Optional)</td>
+                <td style="padding:10px 8px;">Caches public GitHub API and catalog JSON responses for 10 minutes to avoid rate limits.</td>
+                <td style="padding:10px 8px;">10 minutes / tab session</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 8px;">Analytics &amp; Marketing Cookies</td>
+                <td style="padding:10px 8px;">Analytics / Marketing</td>
+                <td style="padding:10px 8px;"><strong>None used.</strong> GitStore does not load Google Analytics, ad pixels, or behavioral trackers.</td>
+                <td style="padding:10px 8px;">N/A</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">3. Changing or Withdrawing Consent</h2>
+        <p class="text-muted">
+          You can click <strong>Manage Preferences</strong> above or <strong>Cookie Settings</strong> in the footer at any time to accept, reject, or customize functional storage. Rejecting functional storage clears any saved README Builder drafts from <code>localStorage</code>.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <script type="module">
+    import { syncNavAuth, openCookiePreferences } from "./assets/js/auth.js";
+    syncNavAuth();
+    document.getElementById("open-consent-btn")?.addEventListener("click", () => openCookiePreferences());
+  </script>
+</body>
+</html>

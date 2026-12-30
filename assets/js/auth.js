@@ -128,6 +128,189 @@ function ensureMobileNav() {
       const open = drawer.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", String(open));
     });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+        drawer.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    });
+  }
+}
+
+const CONSENT_STORAGE_KEY = "gitstore_consent_v1";
+
+export function getConsentPreferences() {
+  try {
+    const raw = localStorage.getItem(CONSENT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return {
+      essential: true,
+      functional: Boolean(parsed?.functional),
+      updatedAt: parsed?.updatedAt || null
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function hasFunctionalConsent() {
+  const prefs = getConsentPreferences();
+  return Boolean(prefs && prefs.functional);
+}
+
+export function setConsentPreferences({ functional = false } = {}) {
+  const payload = {
+    essential: true,
+    functional: Boolean(functional),
+    updatedAt: new Date().toISOString()
+  };
+  try {
+    localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(payload));
+    if (!payload.functional) {
+      localStorage.removeItem("gitstore_readme_draft_v1");
+    }
+  } catch {}
+  window.dispatchEvent(new CustomEvent("gitstore:consent-updated", { detail: payload }));
+  return payload;
+}
+
+export function openCookiePreferences() {
+  if (typeof document === "undefined") return;
+  document.getElementById("gitstore-consent-modal")?.remove();
+  const current = getConsentPreferences();
+  const functionalChecked = current ? current.functional : false;
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "gitstore-consent-modal";
+  backdrop.className = "consent-modal-backdrop";
+  backdrop.setAttribute("role", "dialog");
+  backdrop.setAttribute("aria-modal", "true");
+  backdrop.setAttribute("aria-labelledby", "consent-modal-title");
+  backdrop.innerHTML = `
+    <div class="consent-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <span class="tech-label text-cyan">PRIVACY_PREFERENCES</span>
+          <h2 id="consent-modal-title" class="font-display" style="font-size:1.3rem; margin-top:4px;">Cookie &amp; Storage Settings</h2>
+        </div>
+        <button id="consent-modal-close" type="button" class="btn btn-sm" aria-label="Close privacy preferences">✕</button>
+      </div>
+      <p class="text-muted" style="font-size:0.88rem; line-height:1.5;">
+        GitStore uses zero analytics or advertising trackers. Choose whether optional functional browser storage may be used. See our <a class="text-cyan" href="./cookies.html">Cookie &amp; Storage Policy</a>.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="padding:12px; border:1px solid var(--glass-border); background:var(--bg-primary);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong>Essential Storage &amp; Auth</strong>
+            <span class="badge badge-green">ALWAYS ACTIVE</span>
+          </div>
+          <p class="text-muted" style="font-size:0.82rem; margin-top:6px;">Required for GitHub OAuth sign-in state and saving your consent preference.</p>
+        </div>
+        <label style="padding:12px; border:1px solid var(--glass-border); background:var(--bg-primary); display:flex; justify-content:space-between; align-items:flex-start; gap:12px; cursor:pointer;">
+          <div>
+            <strong>Functional Storage (Optional)</strong>
+            <p class="text-muted" style="font-size:0.82rem; margin-top:4px;">Saves your README Builder drafts locally in <code>localStorage</code>. Disabling this clears saved drafts.</p>
+          </div>
+          <input id="consent-functional-toggle" type="checkbox" ${functionalChecked ? "checked" : ""} style="margin-top:4px; width:18px; height:18px;" />
+        </label>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; margin-top:4px;">
+        <button id="consent-modal-reject" type="button" class="btn btn-sm">Reject Non-Essential</button>
+        <button id="consent-modal-save" type="button" class="btn btn-sm btn-green">Save Preferences</button>
+        <button id="consent-modal-accept" type="button" class="btn btn-sm btn-primary">Accept All</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+
+  const closeModal = () => {
+    backdrop.remove();
+    document.removeEventListener("keydown", onEsc);
+  };
+  const onEsc = (e) => {
+    if (e.key === "Escape") closeModal();
+  };
+  document.addEventListener("keydown", onEsc);
+
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+  document.getElementById("consent-modal-close")?.addEventListener("click", closeModal);
+  document.getElementById("consent-modal-reject")?.addEventListener("click", () => {
+    setConsentPreferences({ functional: false });
+    document.getElementById("gitstore-consent-banner")?.remove();
+    closeModal();
+  });
+  document.getElementById("consent-modal-save")?.addEventListener("click", () => {
+    const toggle = document.getElementById("consent-functional-toggle");
+    setConsentPreferences({ functional: Boolean(toggle?.checked) });
+    document.getElementById("gitstore-consent-banner")?.remove();
+    closeModal();
+  });
+  document.getElementById("consent-modal-accept")?.addEventListener("click", () => {
+    setConsentPreferences({ functional: true });
+    document.getElementById("gitstore-consent-banner")?.remove();
+    closeModal();
+  });
+  document.getElementById("consent-modal-close")?.focus();
+}
+
+function ensureConsentBanner() {
+  if (typeof document === "undefined") return;
+  if (getConsentPreferences() !== null) return;
+  if (document.getElementById("gitstore-consent-banner")) return;
+
+  const banner = document.createElement("aside");
+  banner.id = "gitstore-consent-banner";
+  banner.className = "consent-banner";
+  banner.setAttribute("role", "region");
+  banner.setAttribute("aria-label", "Cookie and storage consent");
+  banner.innerHTML = `
+    <div style="flex:1; min-width:240px;">
+      <div class="tech-label text-cyan" style="margin-bottom:4px;">STORAGE_&_PRIVACY_NOTICE</div>
+      <p class="text-muted" style="font-size:0.85rem; line-height:1.45;">
+        GitStore uses essential storage for authentication and optional functional storage for README Builder drafts. Zero ad or analytics trackers.
+        <a href="./cookies.html" style="color:var(--accent-cyan); text-decoration:underline;">Cookie Policy</a> ·
+        <a href="./privacy.html" style="color:var(--accent-cyan); text-decoration:underline;">Privacy Policy</a>
+      </p>
+    </div>
+    <div class="consent-actions">
+      <button id="consent-reject-btn" type="button" class="btn btn-sm">Reject Non-Essential</button>
+      <button id="consent-custom-btn" type="button" class="btn btn-sm">Customize</button>
+      <button id="consent-accept-btn" type="button" class="btn btn-sm btn-green">Accept All</button>
+    </div>
+  `;
+  document.body.appendChild(banner);
+
+  document.getElementById("consent-reject-btn")?.addEventListener("click", () => {
+    setConsentPreferences({ functional: false });
+    banner.remove();
+  });
+  document.getElementById("consent-custom-btn")?.addEventListener("click", () => {
+    openCookiePreferences();
+  });
+  document.getElementById("consent-accept-btn")?.addEventListener("click", () => {
+    setConsentPreferences({ functional: true });
+    banner.remove();
+  });
+}
+
+function ensureSkipLink() {
+  if (typeof document === "undefined") return;
+  const mainEl = document.querySelector("main");
+  if (mainEl) {
+    if (!mainEl.id) mainEl.id = "main-content";
+    if (!mainEl.hasAttribute("tabindex")) mainEl.setAttribute("tabindex", "-1");
+  }
+  if (!document.querySelector(".skip-link") && mainEl) {
+    const skip = document.createElement("a");
+    skip.className = "skip-link";
+    skip.href = `#${mainEl.id}`;
+    skip.textContent = "Skip to main content";
+    document.body.insertAdjacentElement("afterbegin", skip);
   }
 }
 
@@ -186,6 +369,18 @@ function ensureSharedFooter() {
           </ul>
         </div>
         <div>
+          <div class="footer-col-title">Legal &amp; Privacy</div>
+          <ul class="footer-links">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="./cookies.html">Cookie Policy</a></li>
+            <li><a href="./refund.html">Refund Policy</a></li>
+            <li><a href="./data-deletion.html">Data Deletion</a></li>
+            <li><a href="./contact.html">Business &amp; Contact</a></li>
+            <li><button id="footer-cookie-settings" type="button" style="background:none; border:none; padding:0; color:var(--text-muted); font-size:0.85rem; cursor:pointer; text-decoration:underline;">Cookie Settings</button></li>
+          </ul>
+        </div>
+        <div>
           <div class="footer-col-title">Resources</div>
           <ul class="footer-links">
             <li><a href="https://github.com/Rohitpvt/GitStore" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a></li>
@@ -201,11 +396,16 @@ function ensureSharedFooter() {
       </div>
     </div>
   `;
+  footer.querySelector("#footer-cookie-settings")?.addEventListener("click", () => {
+    openCookiePreferences();
+  });
 }
 
 export function syncNavAuth() {
+  ensureSkipLink();
   ensureMobileNav();
   ensureSharedFooter();
+  ensureConsentBanner();
   try {
     if (localStorage.getItem("gitstore_auth_hint") === "1") {
       applyNavAuthState(true);

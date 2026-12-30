@@ -12,8 +12,7 @@ export const firebaseConfig = {
   projectId: "gitstore-80835",
   storageBucket: "gitstore-80835.firebasestorage.app",
   messagingSenderId: "583389509636",
-  appId: "1:583389509636:web:fb3a6fb380962bb06d9d51",
-  measurementId: "G-CH0XGY5VVR"
+  appId: "1:583389509636:web:fb3a6fb380962bb06d9d51"
 };
 
 export function isFirebaseConfigured() {

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://github.com; object-src 'none'; base-uri 'self';" />
+  <title>Business &amp; Contact Details // GitStore</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css?v=2" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./explore.html">Explore</a></li>
+        <li><a href="./readme-builder.html">README Builder</a></li>
+        <li><a href="./submit.html">Submit</a></li>
+        <li><a href="./dashboard.html">Queue</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="./login.html" data-auth-guest>Sign In</a>
+        <a class="btn btn-sm" href="./profile.html" data-auth-user style="display:none;">Profile</a>
+        <a class="btn btn-sm btn-primary" href="./submit.html">+ Drop App</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container" style="max-width: 900px;">
+    <div class="section-header" style="margin-top:0;">
+      <div>
+        <span class="tech-label">TRANSPARENCY // OPERATOR_&_GRIEVANCE_INFO</span>
+        <h1 class="section-title">Business &amp; Contact Details</h1>
+        <p class="text-muted" style="margin-top:8px;">Operator, support, and grievance redressal details for GitStore.</p>
+      </div>
+    </div>
+
+    <article class="glass-panel crosshair-box" style="display:flex; flex-direction:column; gap:20px; line-height:1.7;">
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">1. Operator / Legal Entity</h2>
+        <ul style="padding-left:20px; display:flex; flex-direction:column; gap:6px;" class="text-muted">
+          <li><strong>Platform Name:</strong> GitStore</li>
+          <li><strong>Developer / Operator:</strong> Rohit Ghosh (<code>@Rohitpvt</code>) — Open-Source Project</li>
+          <li><strong>Legal Entity Name (if registered):</strong> <code>[LEGAL_ENTITY_NAME_PLACEHOLDER]</code></li>
+          <li><strong>Registered / Mailing Address:</strong> <code>[BUSINESS_OR_MAILING_ADDRESS_PLACEHOLDER, India]</code></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">2. Contact &amp; Technical Support</h2>
+        <ul style="padding-left:20px; display:flex; flex-direction:column; gap:6px;" class="text-muted">
+          <li><strong>Official Contact Email:</strong> <code>[CONTACT_EMAIL_PLACEHOLDER]</code></li>
+          <li><strong>Public Issue Tracker:</strong> <a class="text-cyan" href="https://github.com/Rohitpvt/GitStore/issues" target="_blank" rel="noopener noreferrer">github.com/Rohitpvt/GitStore/issues &nearr;</a></li>
+          <li><strong>Security Disclosures:</strong> See <a class="text-cyan" href="https://github.com/Rohitpvt/GitStore/blob/main/.github/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md &nearr;</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">3. Grievance Officer (India IT Rules / DPDP Act)</h2>
+        <p class="text-muted">
+          In accordance with the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023 (where applicable), grievances, takedown requests, or privacy complaints may be directed to:
+        </p>
+        <ul style="padding-left:20px; display:flex; flex-direction:column; gap:6px; margin-top:8px;" class="text-muted">
+          <li><strong>Grievance Officer:</strong> <code>[GRIEVANCE_OFFICER_NAME_PLACEHOLDER]</code></li>
+          <li><strong>Grievance Email:</strong> <code>[GRIEVANCE_EMAIL_PLACEHOLDER]</code></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <script type="module">
+    import { syncNavAuth } from "./assets/js/auth.js";
+    syncNavAuth();
+  </script>
+</body>
+</html>

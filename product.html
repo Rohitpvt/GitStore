@@ -262,13 +262,17 @@
                     <textarea id="report-details" class="textarea" rows="2" maxlength="500" placeholder="Describe the broken URL or rule violation..."></textarea>
                   </div>
                   <div id="report-status" style="margin-bottom:8px;"></div>
+                  <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px; cursor:pointer;">
+                    <input id="report-consent" type="checkbox" required style="margin-top:3px;" />
+                    <span>I consent to GitStore storing this report with my GitHub username for moderation review (<a class="text-cyan" href="./privacy.html">Privacy Policy</a>).</span>
+                  </label>
                   <div style="display:flex; gap:8px;">
                     <button id="report-submit-btn" type="submit" class="btn btn-sm btn-primary" style="flex:1;">Send Report</button>
                     <button id="report-cancel-btn" type="button" class="btn btn-sm">Cancel</button>
                   </div>
                 </form>
                 <p class="tech-label" style="margin-top:12px; text-align:center;">
-                  ${isLiveWeb ? "LIVE WEB DEPLOYMENT" : "SERVED DIRECTLY FROM GITHUB.COM"}
+                  ${isLiveWeb ? "LIVE WEB DEPLOYMENT · EXTERNAL SITE" : "DIRECT GITHUB LINK · VERIFY SHA-256 BEFORE RUNNING"}
                 </p>
               </aside>
             </div>
@@ -303,6 +307,10 @@
                   <label class="field-label" for="review-comment">Review Comment *</label>
                   <textarea id="review-comment" class="textarea" rows="3" maxlength="1000" required placeholder="Share your experience with this release..."></textarea>
                 </div>
+                <label style="display:flex; align-items:flex-start; gap:10px; font-size:0.82rem; color:var(--text-muted); margin-bottom:14px; cursor:pointer;">
+                  <input id="review-consent" type="checkbox" required style="margin-top:3px;" />
+                  <span>I understand my review, rating, and GitHub username will be displayed publicly on this page (<a class="text-cyan" href="./privacy.html">Privacy Policy</a>).</span>
+                </label>
                 <button id="submit-review-btn" type="submit" class="btn btn-primary btn-sm">Post Review</button>
               </form>
 

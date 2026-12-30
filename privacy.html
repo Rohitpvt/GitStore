@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://github.com; object-src 'none'; base-uri 'self';" />
+  <title>Privacy Policy // GitStore</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css?v=2" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./explore.html">Explore</a></li>
+        <li><a href="./readme-builder.html">README Builder</a></li>
+        <li><a href="./submit.html">Submit</a></li>
+        <li><a href="./dashboard.html">Queue</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="./login.html" data-auth-guest>Sign In</a>
+        <a class="btn btn-sm" href="./profile.html" data-auth-user style="display:none;">Profile</a>
+        <a class="btn btn-sm btn-primary" href="./submit.html">+ Drop App</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container" style="max-width: 900px;">
+    <div class="section-header" style="margin-top:0;">
+      <div>
+        <span class="tech-label">LEGAL_DOC // PRIVACY_POLICY</span>
+        <h1 class="section-title">Privacy Policy</h1>
+        <p class="text-muted" style="margin-top:8px;">Last Updated: December 30, 2026</p>
+      </div>
+    </div>
+
+    <article class="glass-panel crosshair-box" style="display:flex; flex-direction:column; gap:20px; line-height:1.7;">
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">1. Overview &amp; Scope</h2>
+        <p class="text-muted">
+          GitStore is an open-source software storefront that indexes public GitHub Releases, web apps, plugins, and developer tools.
+          Public browsing of the catalog does not require an account and makes zero database reads.
+          This Privacy Policy explains what personal data is collected when you sign in or interact with authenticated features, how it is used, stored, and protected, and your rights.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">2. Data We Collect</h2>
+        <ul style="padding-left:20px; display:flex; flex-direction:column; gap:8px;" class="text-muted">
+          <li><strong>GitHub OAuth Account Data (via Firebase Authentication):</strong> Firebase User ID (<code>uid</code>), GitHub numeric ID, GitHub username, display name, and public GitHub avatar URL. We only request GitHub's basic <code>read:user</code> scope and do not access your private repositories.</li>
+          <li><strong>Developer Profile Data (Optional):</strong> Display name, short bio, portfolio/website URL, and preferred platform you choose to save in <a class="text-cyan" href="./profile.html">profile.html</a>.</li>
+          <li><strong>User Submissions &amp; Bookmarks:</strong> Repository URLs, release metadata, and saved app bookmarks stored in Cloud Firestore. Approved submissions are published to GitStore's public static catalog on GitHub.</li>
+          <li><strong>Reviews &amp; Reports:</strong> Ratings, comments, and replies posted on product pages (publicly visible alongside your GitHub username and avatar), and broken-link/abuse reports submitted for moderation review.</li>
+          <li><strong>Local Browser Storage:</strong> Essential auth state, consent preferences, optional README Builder drafts (only when functional storage is enabled), and short-lived 10-minute session caches for GitHub API responses. See our <a class="text-cyan" href="./cookies.html">Cookie &amp; Storage Policy</a>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">3. Why &amp; How We Process Data</h2>
+        <p class="text-muted">
+          We process your data strictly to: (a) authenticate you via GitHub OAuth, (b) verify repository ownership for automated 20-minute batch publishing, (c) display your public developer shelf, reviews, and submitted listings, and (d) moderate abuse or broken-link reports. We do <strong>not</strong> sell personal data, run behavioral advertising, or load third-party analytics trackers.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">4. Third-Party Services &amp; Data Sharing</h2>
+        <ul style="padding-left:20px; display:flex; flex-direction:column; gap:8px;" class="text-muted">
+          <li><strong>Google Firebase (Authentication &amp; Cloud Firestore):</strong> Stores account profiles, bookmarks, queue submissions, reviews, and moderation reports under strict Firestore Security Rules.</li>
+          <li><strong>GitHub (Pages, REST API &amp; Actions):</strong> Hosts the static website, provides OAuth login, serves public repository metadata/READMEs, and runs the 20-minute batch sync workflow.</li>
+          <li><strong>Google Fonts:</strong> Serves open-source typography (<code>Syne</code>, <code>Space Grotesk</code>, <code>Noto Sans JP</code>), which receives standard HTTP request headers (such as IP address) when stylesheets are loaded.</li>
+          <li><strong>README Builder External Preview Services:</strong> Only if you use the <a class="text-cyan" href="./readme-builder.html">README Builder</a> and select templates with external badges/widgets (e.g., <code>img.shields.io</code>, <code>readme-typing-svg.demolab.com</code>, <code>komarev.com</code>, <code>skillicons.dev</code>), your browser loads those preview images directly from those services.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">5. Security &amp; Retention</h2>
+        <p class="text-muted">
+          All connections use HTTPS, Content Security Policy (CSP) headers, and strict Firestore Security Rules enforcing owner-only writes. Profile and submission data are retained while your account is active or until you request deletion.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">6. Your Rights &amp; Data Deletion</h2>
+        <p class="text-muted">
+          Depending on your jurisdiction (including India's Digital Personal Data Protection Act, 2023 and GDPR where applicable), you have the right to access, correct, or request deletion of your personal data, and to withdraw consent. You can edit your profile or delete your account data directly from <a class="text-cyan" href="./profile.html">Developer Profile</a>, or review full instructions on our <a class="text-cyan" href="./data-deletion.html">Data Deletion Request</a> page.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">7. Contact &amp; Grievance Information</h2>
+        <p class="text-muted">
+          For privacy inquiries or grievance requests, please see our <a class="text-cyan" href="./contact.html">Business &amp; Contact Details</a> page or reach out via <code>[CONTACT_EMAIL_PLACEHOLDER]</code>.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <script type="module">
+    import { syncNavAuth } from "./assets/js/auth.js";
+    syncNavAuth();
+  </script>
+</body>
+</html>

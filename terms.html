@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://github.com; object-src 'none'; base-uri 'self';" />
+  <title>Terms of Service // GitStore</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css?v=2" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/pages.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="./index.html">
+        <img src="./assets/images/logo-green.svg" alt="GitStore Logo" width="26" height="26" style="display:inline-block;" />
+        <span>GITSTORE</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="./explore.html">Explore</a></li>
+        <li><a href="./readme-builder.html">README Builder</a></li>
+        <li><a href="./submit.html">Submit</a></li>
+        <li><a href="./dashboard.html">Queue</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="./login.html" data-auth-guest>Sign In</a>
+        <a class="btn btn-sm" href="./profile.html" data-auth-user style="display:none;">Profile</a>
+        <a class="btn btn-sm btn-primary" href="./submit.html">+ Drop App</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container" style="max-width: 900px;">
+    <div class="section-header" style="margin-top:0;">
+      <div>
+        <span class="tech-label">LEGAL_DOC // TERMS_OF_SERVICE</span>
+        <h1 class="section-title">Terms of Service</h1>
+        <p class="text-muted" style="margin-top:8px;">Last Updated: December 30, 2026</p>
+      </div>
+    </div>
+
+    <article class="glass-panel crosshair-box" style="display:flex; flex-direction:column; gap:20px; line-height:1.7;">
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">1. Acceptance of Terms</h2>
+        <p class="text-muted">
+          By accessing or using GitStore, you agree to these Terms of Service and our <a class="text-cyan" href="./privacy.html">Privacy Policy</a>. If you do not agree, please discontinue use of the site.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">2. Nature of Service</h2>
+        <p class="text-muted">
+          GitStore is a free, open-source directory that indexes public GitHub repositories, GitHub Release assets, and developer tools. GitStore does not host executable binaries on its own servers; download links point directly to third-party GitHub Releases or external web deployments.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">3. Acceptable Use &amp; User Responsibilities</h2>
+        <ul style="padding-left:20px; display:flex; flex-direction:column; gap:8px;" class="text-muted">
+          <li>You must only submit public repositories that you own or are authorized to list, or submit legitimate public open-source repositories subject to moderation review.</li>
+          <li>You must not submit malware, spyware, phishing links, pirated software, or misleading/spam listings.</li>
+          <li>Reviews and discussions must remain respectful and factual; abusive or fraudulent reviews may be removed.</li>
+          <li>Users downloading third-party binaries are responsible for reviewing repository source code, licenses, and SHA-256 hashes before execution.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">4. Intellectual Property &amp; Asset Licensing</h2>
+        <p class="text-muted">
+          GitStore's source code, original SVG banners, and README Builder templates are licensed under the <strong>MIT License</strong>. Typography uses open-source Google Fonts (<code>Syne</code>, <code>Space Grotesk</code>, <code>Noto Sans JP</code>) under the SIL Open Font License (OFL). Third-party software listings, icons, and screenshots remain the intellectual property of their respective repository authors and are governed by their own licenses.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">5. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+        <p class="text-muted">
+          GitStore is provided "AS IS" and "AS AVAILABLE" without warranties of any kind. GitStore does not guarantee the safety, availability, accuracy, or fitness of any third-party software indexed on the platform. To the maximum extent permitted by law, GitStore and its maintainers shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of the site or any linked third-party software.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">6. Moderation &amp; Termination</h2>
+        <p class="text-muted">
+          We reserve the right to reject, delist, or remove any submission, review, or user account that violates these Terms or is reported for security/copyright issues. You may stop using GitStore and request data deletion at any time via <a class="text-cyan" href="./data-deletion.html">Data Deletion</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display" style="font-size:1.25rem; margin-bottom:8px;">7. Governing Law &amp; Disputes</h2>
+        <p class="text-muted">
+          These Terms are governed by the laws of <code>[JURISDICTION_PLACEHOLDER, e.g., India]</code>. Any disputes shall be subject to the exclusive jurisdiction of courts in <code>[CITY_STATE_PLACEHOLDER]</code>. For legal or takedown notices, see <a class="text-cyan" href="./contact.html">Business &amp; Contact Details</a>.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <script type="module">
+    import { syncNavAuth } from "./assets/js/auth.js";
+    syncNavAuth();
+  </script>
+</body>
+</html>

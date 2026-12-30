@@ -92,7 +92,7 @@
       font-family: var(--font-mono);
       font-size: 0.62rem;
       font-weight: 700;
-      background: rgba(5, 150, 105, 0.94);
+      background: rgba(4, 120, 87, 0.96);
       color: #ecfdf5;
       border: 1px solid rgba(52, 211, 153, 0.6);
       box-shadow: 0 2px 8px rgba(0,0,0,0.45);
@@ -477,7 +477,7 @@
   </div>
 
   <script type="module">
-    import { watchAuth, syncNavAuth, getGithubProviderInfo } from "./assets/js/auth.js";
+    import { watchAuth, syncNavAuth, getGithubProviderInfo, hasFunctionalConsent } from "./assets/js/auth.js";
     import { loadCatalog, escapeHtml } from "./assets/js/catalog.js";
     import { renderGitHubReadme } from "./assets/js/readme.js";
     import {
@@ -534,18 +534,21 @@
     };
 
     try {
-      const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
-      if (saved && saved.mode && saved.templateId) {
-        state.mode = saved.mode;
-        state.templateId = saved.templateId;
-        state.targetInput = saved.targetInput || state.targetInput;
-        if (Array.isArray(saved.blocks)) state.blocks = saved.blocks;
-        if (saved.custom) state.custom = { ...state.custom, ...saved.custom };
+      if (hasFunctionalConsent()) {
+        const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+        if (saved && saved.mode && saved.templateId) {
+          state.mode = saved.mode;
+          state.templateId = saved.templateId;
+          state.targetInput = saved.targetInput || state.targetInput;
+          if (Array.isArray(saved.blocks)) state.blocks = saved.blocks;
+          if (saved.custom) state.custom = { ...state.custom, ...saved.custom };
+        }
       }
     } catch {}
 
     function saveDraft() {
       try {
+        if (!hasFunctionalConsent()) return;
         localStorage.setItem(DRAFT_KEY, JSON.stringify({
           mode: state.mode,
           templateId: state.templateId,
@@ -888,6 +891,12 @@
     if (submitTplModal) {
       submitTplModal.addEventListener("click", (e) => {
         if (e.target === submitTplModal) submitTplModal.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && submitTplModal.classList.contains("open")) {
+          submitTplModal.classList.remove("open");
+          openSubmitTplBtn?.focus();
+        }
       });
     }
     if (testCustomTplBtn) {

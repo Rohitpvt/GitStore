@@ -31,6 +31,7 @@ service cloud.firestore {
       allow update: if isOwner(uid)
         && request.resource.data.uid == uid
         && request.resource.data.role == resource.data.role;
+      allow delete: if isOwner(uid) || isAdmin();
 
       match /bookmarks/{productId} {
         allow read: if isOwner(uid);
