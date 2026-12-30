@@ -118,6 +118,8 @@
       targetTimeEl.textContent = "NO QUEUED ITEMS";
     }
 
+    let cachedEtaEls = [];
+
     function ensureActiveTimer() {
       if (countdownTimerId) return;
       countdownTimerId = startBatchCountdown(({ isDeploying, formatted, targetLocalTime, justCompleted }) => {
@@ -127,11 +129,11 @@
         }
         countdownEl.textContent = formatted;
         targetTimeEl.textContent = targetLocalTime;
-        document.querySelectorAll("[data-live-batch-eta]").forEach((el) => {
+        for (const el of cachedEtaEls) {
           el.textContent = isDeploying
             ? "Batch deploying now..."
             : `Going live in ${formatted} (~${targetLocalTime})`;
-        });
+        }
       });
     }
 
@@ -298,6 +300,7 @@
             `;
           })
           .join("");
+        cachedEtaEls = [...tbody.querySelectorAll("[data-live-batch-eta]")];
       } catch (err) {
         statusEl.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
       }

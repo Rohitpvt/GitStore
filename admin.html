@@ -397,6 +397,7 @@
       const hasPendingSync = products.some(
         (p) => overrides.has(p.id) && overrides.get(p.id) !== Boolean(p.featured)
       );
+      let cachedAdminEtaEls = [];
       if (hasPendingSync) {
         featuredEtaEl.style.display = "inline-block";
         if (!featuredTimerId) {
@@ -407,9 +408,9 @@
             featuredEtaEl.textContent = isDeploying
               ? "BATCH DEPLOYING NOW..."
               : `NEXT SYNC IN ${formatted} (~${targetLocalTime})`;
-            document.querySelectorAll("[data-admin-batch-eta]").forEach((el) => {
+            for (const el of cachedAdminEtaEls) {
               el.textContent = etaText;
-            });
+            }
           });
         }
       } else {
@@ -444,16 +445,24 @@
           `;
         })
         .join("");
+      cachedAdminEtaEls = [...document.querySelectorAll("[data-admin-batch-eta]")];
     }
 
+    const featInFlight = new Set();
     featuredTbody.addEventListener("click", async (e) => {
       const btn = e.target.closest("button[data-toggle-featured]");
       if (!btn || !currentAdminUid) return;
       const row = btn.closest("tr[data-feat-id]");
       const productId = row?.dataset.featId;
       const nextFeatured = row?.dataset.featNext === "true";
-      if (!productId) return;
-      btn.disabled = true;
+      if (!productId || featInFlight.has(productId)) return;
+      featInFlight.add(productId);
+      const prevNext = row.dataset.featNext;
+      const prevText = btn.textContent;
+      const prevClass = btn.className;
+      row.dataset.featNext = String(!nextFeatured);
+      btn.textContent = nextFeatured ? "Unfeature" : "Set Featured";
+      btn.className = `btn btn-sm ${nextFeatured ? "btn-primary" : "btn-green"}`;
       try {
         await setDoc(doc(db, "featured_overrides", productId), {
           productId,
@@ -463,8 +472,12 @@
         });
         await Promise.all([loadFeaturedManager(), loadReviewQueue()]);
       } catch (err) {
+        row.dataset.featNext = prevNext;
+        btn.textContent = prevText;
+        btn.className = prevClass;
         alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
-        btn.disabled = false;
+      } finally {
+        featInFlight.delete(productId);
       }
     });
 

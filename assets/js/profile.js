@@ -68,32 +68,56 @@ export async function isBookmarked(uid, productId) {
 export async function toggleBookmark(uid, product) {
   const ref = doc(db, "users", uid, "bookmarks", product.id);
   const snap = await getDoc(ref);
+  let saved = false;
   if (snap.exists()) {
     await deleteDoc(ref);
-    return false;
+    saved = false;
+  } else {
+    await setDoc(ref, {
+      productId: product.id,
+      displayName: product.displayName || product.repoName || "",
+      repoOwner: product.repoOwner || "",
+      repoName: product.repoName || "",
+      assetName: product.assetName || "",
+      category: product.category || "",
+      iconUrl: product.iconUrl || "",
+      savedAt: serverTimestamp()
+    });
+    saved = true;
   }
-  await setDoc(ref, {
-    productId: product.id,
-    displayName: product.displayName || product.repoName || "",
-    repoOwner: product.repoOwner || "",
-    repoName: product.repoName || "",
-    assetName: product.assetName || "",
-    category: product.category || "",
-    iconUrl: product.iconUrl || "",
-    savedAt: serverTimestamp()
-  });
-  return true;
+  try {
+    sessionStorage.removeItem(`gitstore_cache_v1:bookmarks:${uid}`);
+  } catch {}
+  return saved;
 }
 
 export async function fetchBookmarks(uid) {
   if (!uid || !db) return [];
+  const cacheKey = `gitstore_cache_v1:bookmarks:${uid}`;
+  try {
+    const raw = sessionStorage.getItem(cacheKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed?.data) && Date.now() - parsed.ts < 5 * 60 * 1000) {
+        return parsed.data;
+      }
+    }
+  } catch {}
+
   const q = query(collection(db, "users", uid, "bookmarks"), limit(100));
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  try {
+    sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: items }));
+  } catch {}
+  return items;
 }
 
 export async function removeBookmark(uid, productId) {
   await deleteDoc(doc(db, "users", uid, "bookmarks", productId));
+  try {
+    sessionStorage.removeItem(`gitstore_cache_v1:bookmarks:${uid}`);
+  } catch {}
 }
 
 export async function deleteUserAccountData(user) {

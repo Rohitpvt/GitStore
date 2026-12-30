@@ -31,9 +31,10 @@ export async function fetchRepoAndReleases(owner, repo) {
     const repoData = await repoRes.json();
     const branch = repoData.default_branch || "main";
 
-    const [relRes, contentsRes] = await Promise.all([
+    const [relRes, contentsRes, headReadmeRes] = await Promise.all([
       fetch(`${base}/releases?per_page=5`).catch(() => null),
-      fetch(`${base}/contents?ref=${encodeURIComponent(branch)}`).catch(() => null)
+      fetch(`${base}/contents?ref=${encodeURIComponent(branch)}`).catch(() => null),
+      fetch(`${rawBase}/HEAD/README.md`).catch(() => null)
     ]);
 
     const releases = relRes && relRes.ok ? await relRes.json() : [];
@@ -45,7 +46,9 @@ export async function fetchRepoAndReleases(owner, repo) {
     const readmeName = fileNames.find((n) => n.toLowerCase() === "readme.md") || hasSkillMd;
 
     let readmeText = "";
-    if (readmeName) {
+    if (readmeName === "README.md" && headReadmeRes && headReadmeRes.ok) {
+      readmeText = await headReadmeRes.text();
+    } else if (readmeName) {
       try {
         const rawRes = await fetch(`${rawBase}/${encodeURIComponent(branch)}/${encodeURIComponent(readmeName)}`);
         if (rawRes.ok) readmeText = await rawRes.text();

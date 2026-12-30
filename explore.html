@@ -9,6 +9,8 @@
   <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.github.com" crossorigin />
+  <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/tokens.css" />
   <link rel="stylesheet" href="./assets/css/base.css?v=2" />
@@ -151,6 +153,17 @@
       });
     }
 
+    function prepareProductsIndex(list) {
+      return (list || []).map((p) => {
+        const tags = (Array.isArray(p.topics) && p.topics.length ? p.topics : (p.platforms || [])).map((t) => String(t).toLowerCase());
+        return {
+          ...p,
+          _tags: tags,
+          _haystack: `${p.displayName} ${p.tagline} ${p.repoOwner} ${p.repoName} ${p.assetName} ${tags.join(" ")}`.toLowerCase()
+        };
+      });
+    }
+
     function renderFiltered() {
       const q = searchInput.value.trim().toLowerCase();
       const platform = platformSelect.value;
@@ -158,10 +171,8 @@
       const filtered = allProducts.filter((p) => {
         const matchCat = activeCategory === "all" || p.category === activeCategory;
         const matchPlat = platform === "all" || (p.platforms || []).includes(platform);
-        const tags = (Array.isArray(p.topics) && p.topics.length ? p.topics : (p.platforms || [])).map((t) => String(t).toLowerCase());
-        const matchTag = activeTag === "all" || tags.includes(activeTag);
-        const haystack = `${p.displayName} ${p.tagline} ${p.repoOwner} ${p.repoName} ${p.assetName} ${tags.join(" ")}`.toLowerCase();
-        const matchQuery = !q || haystack.includes(q);
+        const matchTag = activeTag === "all" || (p._tags || []).includes(activeTag);
+        const matchQuery = !q || (p._haystack || "").includes(q);
         return matchCat && matchPlat && matchTag && matchQuery;
       });
 
@@ -174,51 +185,98 @@
       grid.innerHTML = sorted.map(renderProductCard).join("");
     }
 
-    async function enrichRepoMetaInBackground() {
-      let changed = false;
-      await Promise.all(
-        allProducts.map(async (p) => {
-          if (typeof p.stars === "number" && Array.isArray(p.topics) && p.pushedAt) return;
-          const repoInfo = await fetchGitHubCached(
-            `gh-repo:${p.repoOwner}/${p.repoName}`,
-            `repos/${encodeURIComponent(p.repoOwner)}/${encodeURIComponent(p.repoName)}`
+    let enrichPromise = null;
+    async function enrichRepoMetaIfNeeded() {
+      const missing = allProducts.filter((p) => !(typeof p.stars === "number" && Array.isArray(p.topics) && p.pushedAt));
+      if (missing.length === 0) return;
+      if (enrichPromise) return enrichPromise;
+
+      enrichPromise = (async () => {
+        let changed = false;
+        const batchSize = 6;
+        for (let i = 0; i < missing.length; i += batchSize) {
+          const slice = missing.slice(i, i + batchSize);
+          await Promise.all(
+            slice.map(async (p) => {
+              const repoInfo = await fetchGitHubCached(
+                `gh-repo:${p.repoOwner}/${p.repoName}`,
+                `repos/${encodeURIComponent(p.repoOwner)}/${encodeURIComponent(p.repoName)}`
+              );
+              if (repoInfo) {
+                p.stars = repoInfo.stargazers_count ?? 0;
+                p.pushedAt = repoInfo.pushed_at || p.publishedAt;
+                p.topics = Array.isArray(repoInfo.topics) ? repoInfo.topics.slice(0, 8) : [];
+                p._tags = p.topics.length ? p.topics.map((t) => String(t).toLowerCase()) : p._tags;
+                changed = true;
+              }
+            })
           );
-          if (repoInfo) {
-            p.stars = repoInfo.stargazers_count ?? 0;
-            p.pushedAt = repoInfo.pushed_at || p.publishedAt;
-            p.topics = Array.isArray(repoInfo.topics) ? repoInfo.topics.slice(0, 8) : [];
-            changed = true;
-          }
-        })
-      );
-      if (changed) {
-        renderTopicTags();
-        if (sortSelect.value === "stars" || sortSelect.value === "updated" || activeTag !== "all") {
-          renderFiltered();
         }
-      }
+        if (changed) {
+          renderTopicTags();
+          if (sortSelect.value === "stars" || sortSelect.value === "updated" || activeTag !== "all") {
+            renderFiltered();
+          }
+        }
+      })();
+      return enrichPromise;
     }
 
+    let ratingsPromise = null;
     async function loadRatingsIfNeeded() {
+      const cacheKey = "gitstore_cache_v1:ratings";
+      try {
+        const raw = sessionStorage.getItem(cacheKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Date.now() - parsed.ts < 5 * 60 * 1000 && parsed.data) {
+            for (const [k, v] of Object.entries(parsed.data)) {
+              ratingsCache.set(k, v);
+            }
+          }
+        }
+      } catch {}
+
       const missing = allProducts.filter((p) => !ratingsCache.has(p.id));
       if (missing.length === 0) return;
-      await Promise.all(
-        missing.map(async (p) => {
-          try {
-            const reviews = await fetchProductReviews(p.id);
-            const top = reviews.filter((r) => !r.parentId && r.rating);
-            const avg = top.length ? top.reduce((s, r) => s + Number(r.rating), 0) / top.length : 0;
-            ratingsCache.set(p.id, avg);
-          } catch {
-            ratingsCache.set(p.id, 0);
-          }
-        })
-      );
+      if (ratingsPromise) return ratingsPromise;
+
+      ratingsPromise = (async () => {
+        const batchSize = 8;
+        for (let i = 0; i < missing.length; i += batchSize) {
+          const slice = missing.slice(i, i + batchSize);
+          await Promise.all(
+            slice.map(async (p) => {
+              try {
+                const reviews = await fetchProductReviews(p.id);
+                const top = reviews.filter((r) => !r.parentId && r.rating);
+                const avg = top.length ? top.reduce((s, r) => s + Number(r.rating), 0) / top.length : 0;
+                ratingsCache.set(p.id, avg);
+              } catch {
+                ratingsCache.set(p.id, 0);
+              }
+            })
+          );
+        }
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: Object.fromEntries(ratingsCache) }));
+        } catch {}
+      })().finally(() => {
+        ratingsPromise = null;
+      });
+      return ratingsPromise;
     }
 
-    Promise.all([loadCatalog(), loadCategories()])
+    Promise.all([
+      loadCatalog((fresh) => {
+        allProducts = prepareProductsIndex(fresh.products || []);
+        renderTopicTags();
+        renderFiltered();
+      }),
+      loadCategories()
+    ])
       .then(([catData, categoriesData]) => {
-        allProducts = catData.products || [];
+        allProducts = prepareProductsIndex(catData.products || []);
         const categories = categoriesData.categories || [{ id: "all", label: "All Drops" }];
 
         categoryPills.innerHTML = categories
@@ -227,13 +285,13 @@
               `<button type="button" class="btn btn-sm ${c.id === "all" ? "btn-green" : ""}" data-cat="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
           )
           .join("");
+        const categoryButtons = [...categoryPills.querySelectorAll("button[data-cat]")];
 
         categoryPills.addEventListener("click", (e) => {
           const btn = e.target.closest("button[data-cat]");
           if (!btn) return;
           activeCategory = btn.dataset.cat;
-          categoryPills.querySelectorAll("button").forEach((b) => b.classList.remove("btn-green"));
-          btn.classList.add("btn-green");
+          categoryButtons.forEach((b) => b.classList.toggle("btn-green", b === btn));
           renderFiltered();
         });
 
@@ -244,6 +302,7 @@
           activeTag = activeTag === tag && tag !== "all" ? "all" : tag;
           renderTopicTags();
           renderFiltered();
+          if (activeTag !== "all") enrichRepoMetaIfNeeded();
         });
 
         searchInput.addEventListener("input", renderFiltered);
@@ -251,6 +310,8 @@
         sortSelect.addEventListener("change", async () => {
           if (sortSelect.value === "rating") {
             await loadRatingsIfNeeded();
+          } else if (sortSelect.value === "stars" || sortSelect.value === "updated") {
+            enrichRepoMetaIfNeeded();
           }
           renderFiltered();
         });
@@ -262,7 +323,6 @@
 
         renderTopicTags();
         renderFiltered();
-        enrichRepoMetaInBackground();
       })
       .catch((err) => {
         grid.innerHTML = `<div class="status-banner error">Error loading catalog: ${escapeHtml(err.message)}</div>`;

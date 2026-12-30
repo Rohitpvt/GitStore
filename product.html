@@ -9,6 +9,9 @@
   <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.github.com" crossorigin />
+  <link rel="dns-prefetch" href="https://raw.githubusercontent.com" />
+  <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/tokens.css" />
   <link rel="stylesheet" href="./assets/css/base.css?v=2" />
@@ -90,7 +93,7 @@
                    ${promoList
                      .map(
                        (img, idx) =>
-                         `<img class="promo-shot" src="${escapeHtml(img)}" alt="${escapeHtml(p.displayName)} screenshot ${idx + 1}" loading="lazy" role="button" tabindex="0" data-promo-idx="${idx}" style="cursor:zoom-in;" />`
+                         `<img class="promo-shot" src="${escapeHtml(img)}" alt="${escapeHtml(p.displayName)} screenshot ${idx + 1}" loading="lazy" decoding="async" role="button" tabindex="0" data-promo-idx="${idx}" style="cursor:zoom-in;" />`
                      )
                      .join("")}
                  </div>
@@ -129,7 +132,7 @@
               <div class="glass-panel crosshair-box">
                 <div class="product-card-head" style="margin-bottom: 18px;">
                   <a href="${escapeHtml(devShelfUrl)}" title="View all GitStore releases by @${escapeHtml(p.repoOwner)}">
-                    <img class="product-icon" style="width:72px;height:72px;filter:none;border-color:var(--accent-green);" src="${escapeHtml(iconUrl)}" alt="${escapeHtml(p.repoOwner)} avatar" />
+                    <img class="product-icon" width="72" height="72" loading="eager" fetchpriority="high" decoding="sync" style="width:72px;height:72px;filter:none;border-color:var(--accent-green);" src="${escapeHtml(iconUrl)}" alt="${escapeHtml(p.repoOwner)} avatar" />
                   </a>
                   <div>
                     <a class="tech-label text-cyan" href="${escapeHtml(devShelfUrl)}">
@@ -460,7 +463,7 @@
                 <div data-review-id="${escapeHtml(item.id)}" style="${borderStyle}">
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
                     <div style="display:flex; align-items:center; gap:10px;">
-                      <img src="${escapeHtml(avatar)}" alt="${escapeHtml(item.authorName)}" width="28" height="28" style="border:1px solid var(--glass-border);" />
+                      <img src="${escapeHtml(avatar)}" alt="${escapeHtml(item.authorName)}" width="28" height="28" loading="lazy" decoding="async" style="border:1px solid var(--glass-border);" />
                       <strong>${escapeHtml(item.authorName)}</strong>
                       ${!isReply && item.rating ? `<span class="text-green" style="letter-spacing:2px;">${renderStarsText(item.rating)}</span>` : `<span class="badge badge-cyan">REPLY</span>`}
                     </div>
@@ -487,10 +490,13 @@
           }
 
           const bookmarkBtn = document.getElementById("bookmark-btn");
+          let isSavedBookmark = false;
+          let bookmarkInFlight = false;
           function paintBookmark(saved) {
+            isSavedBookmark = Boolean(saved);
             if (!bookmarkBtn) return;
-            bookmarkBtn.classList.toggle("btn-green", saved);
-            bookmarkBtn.innerHTML = saved ? "&#9733; Saved in Library" : "&#9734; Save to Library";
+            bookmarkBtn.classList.toggle("btn-green", isSavedBookmark);
+            bookmarkBtn.innerHTML = isSavedBookmark ? "&#9733; Saved in Library" : "&#9734; Save to Library";
           }
 
           if (bookmarkBtn) {
@@ -499,14 +505,18 @@
                 window.location.href = `./login.html?next=${encodeURIComponent(window.location.pathname + window.location.search)}`;
                 return;
               }
-              bookmarkBtn.disabled = true;
+              if (bookmarkInFlight) return;
+              bookmarkInFlight = true;
+              const prevState = isSavedBookmark;
+              paintBookmark(!prevState);
               try {
                 const saved = await toggleBookmark(activeUser.uid, p);
                 paintBookmark(saved);
               } catch (err) {
-                reviewNotice.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
+                paintBookmark(prevState);
+                reviewNotice.innerHTML = `<div class="status-banner error">Could not update bookmark: ${escapeHtml(err.message)}</div>`;
               } finally {
-                bookmarkBtn.disabled = false;
+                bookmarkInFlight = false;
               }
             });
           }

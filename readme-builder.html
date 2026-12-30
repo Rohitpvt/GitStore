@@ -627,7 +627,7 @@
         return `
         <button type="button" class="rb-tpl-card ${t.id === state.templateId ? "active" : ""}" data-tpl="${escapeHtml(t.id)}">
           <div class="rb-tpl-thumb">
-            <img src="${escapeHtml(previewSrc)}" alt="${escapeHtml(t.name)} preview" loading="lazy" />
+            <img src="${escapeHtml(previewSrc)}" alt="${escapeHtml(t.name)} preview" width="320" height="180" loading="lazy" decoding="async" />
             <span class="rb-tpl-badge-top-right">FREE</span>
             ${t.featured ? `<span class="rb-tpl-badge-bottom-left">Featured</span>` : ""}
             ${t.animated ? `<span class="rb-tpl-badge-bottom-right">ANIMATED</span>` : ""}

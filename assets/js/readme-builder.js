@@ -51,17 +51,38 @@ export const FALLBACK_TEMPLATES = [
   }
 ];
 
+let templatesInFlight = null;
+
 export async function loadReadmeTemplates() {
+  const cacheKey = "gitstore_cache_v1:readme-templates";
   try {
-    const res = await fetch("./data/readme-templates.json", { cache: "no-store" });
-    if (res.ok) {
-      const json = await res.json();
-      if (Array.isArray(json?.templates) && json.templates.length > 0) {
-        return json.templates;
+    const raw = sessionStorage.getItem(cacheKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed?.data) && parsed.data.length > 0 && Date.now() - parsed.ts < 30 * 60 * 1000) {
+        return parsed.data;
       }
     }
   } catch {}
-  return FALLBACK_TEMPLATES;
+
+  if (!templatesInFlight) {
+    templatesInFlight = fetch("./data/readme-templates.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (Array.isArray(json?.templates) && json.templates.length > 0) {
+          try {
+            sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: json.templates }));
+          } catch {}
+          return json.templates;
+        }
+        return FALLBACK_TEMPLATES;
+      })
+      .catch(() => FALLBACK_TEMPLATES)
+      .finally(() => {
+        templatesInFlight = null;
+      });
+  }
+  return templatesInFlight;
 }
 
 export const DEFAULT_PROFILE_BLOCKS = [

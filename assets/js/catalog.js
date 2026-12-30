@@ -120,9 +120,77 @@ export async function copyWithFeedback(button, text, copiedLabel = "Copied!") {
   } catch {}
 }
 
-export async function fetchGitHubCached(cacheKey, apiPath, ttlMs = 10 * 60 * 1000) {
+const CACHE_VERSION = "gitstore_cache_v1";
+const inFlightRequests = new Map();
+const memoryCache = new Map();
+
+function dedupedFetchJson(key, url, fetchOptions = {}) {
+  if (inFlightRequests.has(key)) return inFlightRequests.get(key);
+  const promise = fetch(url, fetchOptions)
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .finally(() => {
+      inFlightRequests.delete(key);
+    });
+  inFlightRequests.set(key, promise);
+  return promise;
+}
+
+function readSWRStorage(storageKey, ttlMs) {
   try {
-    const raw = sessionStorage.getItem(cacheKey);
+    const raw = sessionStorage.getItem(`${CACHE_VERSION}:${storageKey}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed.ts !== "number") return null;
+    return { data: parsed.data, isFresh: Date.now() - parsed.ts < ttlMs };
+  } catch {
+    return null;
+  }
+}
+
+function writeSWRStorage(storageKey, data) {
+  try {
+    sessionStorage.setItem(`${CACHE_VERSION}:${storageKey}`, JSON.stringify({ ts: Date.now(), data }));
+  } catch {}
+}
+
+async function fetchJsonSWR(storageKey, url, ttlMs, onUpdate) {
+  const mem = memoryCache.get(storageKey);
+  if (mem && Date.now() - mem.ts < ttlMs) {
+    return mem.data;
+  }
+
+  const cached = readSWRStorage(storageKey, ttlMs);
+  if (cached) {
+    memoryCache.set(storageKey, { ts: Date.now(), data: cached.data });
+    if (!cached.isFresh) {
+      dedupedFetchJson(`swr:${url}`, url, { cache: "no-store" })
+        .then((fresh) => {
+          const prevStr = JSON.stringify(cached.data);
+          const nextStr = JSON.stringify(fresh);
+          writeSWRStorage(storageKey, fresh);
+          memoryCache.set(storageKey, { ts: Date.now(), data: fresh });
+          if (prevStr !== nextStr && typeof onUpdate === "function") {
+            onUpdate(fresh);
+          }
+        })
+        .catch(() => {});
+    }
+    return cached.data;
+  }
+
+  const fresh = await dedupedFetchJson(`swr:${url}`, url, { cache: "no-store" });
+  writeSWRStorage(storageKey, fresh);
+  memoryCache.set(storageKey, { ts: Date.now(), data: fresh });
+  return fresh;
+}
+
+export async function fetchGitHubCached(cacheKey, apiPath, ttlMs = 10 * 60 * 1000) {
+  const fullKey = `${CACHE_VERSION}:${cacheKey}`;
+  try {
+    const raw = sessionStorage.getItem(fullKey);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Date.now() - parsed.ts < ttlMs) return parsed.data;
@@ -130,11 +198,9 @@ export async function fetchGitHubCached(cacheKey, apiPath, ttlMs = 10 * 60 * 100
   } catch {}
 
   try {
-    const res = await fetch(`https://api.github.com/${apiPath}`);
-    if (!res.ok) return null;
-    const data = await res.json();
+    const data = await dedupedFetchJson(`gh:${apiPath}`, `https://api.github.com/${apiPath}`);
     try {
-      sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data }));
+      sessionStorage.setItem(fullKey, JSON.stringify({ ts: Date.now(), data }));
     } catch {}
     return data;
   } catch {
@@ -142,26 +208,20 @@ export async function fetchGitHubCached(cacheKey, apiPath, ttlMs = 10 * 60 * 100
   }
 }
 
-export async function loadCatalog() {
-  const res = await fetch("./data/catalog.json", { cache: "no-store" });
-  if (!res.ok) throw new Error(`Failed to load catalog (${res.status})`);
-  return res.json();
+export async function loadCatalog(onUpdate) {
+  return fetchJsonSWR("catalog", "./data/catalog.json", 5 * 60 * 1000, onUpdate);
 }
 
-export async function loadCategories() {
-  const res = await fetch("./data/categories.json", { cache: "no-store" });
-  if (!res.ok) throw new Error(`Failed to load categories (${res.status})`);
-  return res.json();
+export async function loadCategories(onUpdate) {
+  return fetchJsonSWR("categories", "./data/categories.json", 30 * 60 * 1000, onUpdate);
 }
 
-export async function loadProductById(productId) {
+export async function loadProductById(productId, onUpdate) {
   if (!/^[A-Za-z0-9_-]+$/.test(String(productId || ""))) {
     throw new Error("Invalid product ID.");
   }
   const safeId = encodeURIComponent(productId);
-  const res = await fetch(`./data/products/${safeId}.json`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`Product not found (${res.status})`);
-  return res.json();
+  return fetchJsonSWR(`product:${safeId}`, `./data/products/${safeId}.json`, 5 * 60 * 1000, onUpdate);
 }
 
 export function computeProductTrendingScore(product = {}) {
@@ -203,7 +263,7 @@ export function renderProductCard(product) {
     <article class="product-card crosshair-box">
       <div>
         <div class="product-card-head">
-          <img class="product-icon" src="${escapeHtml(iconUrl)}" alt="${escapeHtml(product.displayName)} icon" loading="lazy" />
+          <img class="product-icon" width="52" height="52" src="${escapeHtml(iconUrl)}" alt="${escapeHtml(product.displayName)} icon" loading="lazy" decoding="async" />
           <div>
             <h3 class="product-title">${escapeHtml(product.displayName)}</h3>
             <span class="tech-label">${escapeHtml(product.repoOwner)}/${escapeHtml(product.repoName)}</span>
@@ -229,7 +289,7 @@ export function renderMenuItemRow(product) {
   const iconUrl = safeUrl(product.iconUrl || fallbackIcon);
   return `
     <div class="menu-item">
-      <img class="product-icon" style="width:44px;height:44px;" src="${escapeHtml(iconUrl)}" alt="${escapeHtml(product.displayName)} icon" loading="lazy" />
+      <img class="product-icon" width="44" height="44" style="width:44px;height:44px;" src="${escapeHtml(iconUrl)}" alt="${escapeHtml(product.displayName)} icon" loading="lazy" decoding="async" />
       <div>
         <strong style="font-family:var(--font-display); font-size:1.05rem;">${escapeHtml(product.displayName)}</strong>
         <div class="tech-label">${escapeHtml(product.repoOwner)}/${escapeHtml(product.repoName)} · ${escapeHtml(product.assetName)}</div>

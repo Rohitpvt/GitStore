@@ -283,9 +283,14 @@
           }));
 
         let allReleases = [...subs, ...catalogMatches];
+        let releaseByKey = new Map(allReleases.map((r) => [r.id || r.catalogId, r]));
         let activeFilterKey = "all";
-        const pub = allReleases.filter((s) => s.status === "published").length;
-        const queued = allReleases.filter((s) => s.status === "queued" || s.status === "approved_for_batch").length;
+        let pub = 0;
+        let queued = 0;
+        for (const s of allReleases) {
+          if (s.status === "published") pub += 1;
+          else if (s.status === "queued" || s.status === "approved_for_batch") queued += 1;
+        }
         const other = allReleases.length - pub - queued;
 
         document.getElementById("stat-sub-total").textContent = pad2(allReleases.length);
@@ -377,7 +382,7 @@
           const btn = e.target.closest("button[data-delete-release]");
           if (!btn || !activeUser) return;
           const key = btn.dataset.deleteRelease;
-          const target = allReleases.find((r) => (r.id || r.catalogId) === key);
+          const target = releaseByKey.get(key);
           if (!target) return;
 
           const name = target.productData?.displayName || target.repoName || "this release";
@@ -392,6 +397,7 @@
             if (isRejected) {
               await deleteRejectedSubmission(target.id);
               allReleases = allReleases.filter((r) => r.id !== target.id);
+              releaseByKey = new Map(allReleases.map((r) => [r.id || r.catalogId, r]));
               alertBox.innerHTML = `<div class="status-banner success">Deleted rejected submission <strong>${escapeHtml(name)}</strong>.</div>`;
             } else {
               const res = await queueProductRemoval(activeUser, target);
@@ -446,18 +452,24 @@
           `).join("");
         }
 
+        const bookmarkRemoving = new Set();
         savedListEl.addEventListener("click", async (e) => {
           const btn = e.target.closest("button[data-remove-bookmark]");
           if (!btn || !activeUser) return;
           const pid = btn.dataset.removeBookmark;
-          btn.disabled = true;
+          if (bookmarkRemoving.has(pid)) return;
+          bookmarkRemoving.add(pid);
+          const prevBookmarks = [...bookmarks];
+          bookmarks = bookmarks.filter((b) => (b.productId || b.id) !== pid);
+          renderBookmarks();
           try {
             await removeBookmark(activeUser.uid, pid);
-            bookmarks = bookmarks.filter((b) => (b.productId || b.id) !== pid);
-            renderBookmarks();
           } catch (err) {
-            alertBox.innerHTML = `<div class="status-banner error">${escapeHtml(err.message)}</div>`;
-            btn.disabled = false;
+            bookmarks = prevBookmarks;
+            renderBookmarks();
+            alertBox.innerHTML = `<div class="status-banner error">Failed to remove bookmark: ${escapeHtml(err.message)}</div>`;
+          } finally {
+            bookmarkRemoving.delete(pid);
           }
         });
 

@@ -19,16 +19,18 @@ export function isStoreOwnerUser(user) {
   );
 }
 
+const adminCheckCache = new Map();
+
 export async function isAdminUser(user) {
   if (!user) return false;
   if (isStoreOwnerUser(user)) return true;
   if (!db) return false;
-  try {
-    const snap = await getDoc(doc(db, "users", user.uid));
-    return snap.exists() && snap.data().role === "admin";
-  } catch {
-    return false;
-  }
+  if (adminCheckCache.has(user.uid)) return adminCheckCache.get(user.uid);
+  const promise = getDoc(doc(db, "users", user.uid))
+    .then((snap) => snap.exists() && snap.data().role === "admin")
+    .catch(() => false);
+  adminCheckCache.set(user.uid, promise);
+  return promise;
 }
 
 export function getGithubProviderInfo(user) {
