@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/74989412?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 67150,
-  "pushedAt": "2026-12-29T09:46:25Z",
+  "stars": 67196,
+  "pushedAt": "2026-12-31T08:57:03Z",
   "topics": [
     "llm",
     "mcp",
@@ -32,14 +32,10 @@
   "promoImages": [
     "https://github.com/upstash/context7/blob/master/public/cover.png?raw=true"
   ],
-  "starDelta7d": 256,
-  "releaseDownloads": 80,
-  "trendingScore": 816.85,
+  "starDelta7d": 265,
+  "releaseDownloads": 85,
+  "trendingScore": 843.98,
   "starsHistory": [
-    {
-      "date": "2026-12-24",
-      "stars": 66894
-    },
     {
       "date": "2026-12-25",
       "stars": 66931
@@ -63,10 +59,14 @@
     {
       "date": "2026-12-30",
       "stars": 67150
+    },
+    {
+      "date": "2026-12-31",
+      "stars": 67196
     }
   ],
-  "forks": 3445,
+  "forks": 3447,
   "language": "TypeScript",
   "license": "MIT",
-  "openIssues": 105
+  "openIssues": 112
 }

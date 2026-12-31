@@ -34,14 +34,10 @@
   "promoImages": [
     "https://images.videolan.org/images/libvlc_stack.png"
   ],
-  "starDelta7d": 20,
+  "starDelta7d": 15,
   "releaseDownloads": 0,
-  "trendingScore": 82.52,
+  "trendingScore": 67.52,
   "starsHistory": [
-    {
-      "date": "2026-12-24",
-      "stars": 4235
-    },
     {
       "date": "2026-12-25",
       "stars": 4240
@@ -65,12 +61,16 @@
     {
       "date": "2026-12-30",
       "stars": 4255
+    },
+    {
+      "date": "2026-12-31",
+      "stars": 4255
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2026-12-30T09:22:22.370Z",
+    "checkedAt": "2026-12-31T09:29:11.532Z",
     "error": ""
   },
   "forks": 966,

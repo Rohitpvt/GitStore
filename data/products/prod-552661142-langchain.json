@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/126733545?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 151350,
-  "pushedAt": "2026-12-30T08:09:49Z",
+  "stars": 151389,
+  "pushedAt": "2026-12-31T08:10:10Z",
   "topics": [
     "agents",
     "ai",
@@ -34,14 +34,10 @@
   "sha256": "2dbc5bd7a895a6d701fe2f8e000dc7c11427d92d33c59df7e1475389ea7a0867",
   "releaseNotes": "Changes since langchain-core==1.9.7\n\nrelease(core): 1.9.8 (#42700)\nfix(core): keep declared message fields when converting message dicts (#42696)",
   "promoImages": [],
-  "starDelta7d": 214,
-  "releaseDownloads": 268,
-  "trendingScore": 694.87,
+  "starDelta7d": 218,
+  "releaseDownloads": 291,
+  "trendingScore": 707.05,
   "starsHistory": [
-    {
-      "date": "2026-12-24",
-      "stars": 151136
-    },
     {
       "date": "2026-12-25",
       "stars": 151171
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-30",
       "stars": 151350
+    },
+    {
+      "date": "2026-12-31",
+      "stars": 151389
     }
   ],
-  "forks": 25417,
+  "forks": 25423,
   "language": "Python",
   "license": "MIT",
-  "openIssues": 897
+  "openIssues": 902
 }

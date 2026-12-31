@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/65011256?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 60269,
+  "stars": 60332,
   "pushedAt": "2026-12-14T17:54:00Z",
   "topics": [
     "agents",
@@ -34,14 +34,10 @@
   "sha256": "3acdfeffa95bdae9676c030dc85112987807df3087e6d345eee79682fa13b26c",
   "releaseNotes": "Obsidian is now on ClawHub for OpenClaw, and the skills follow more of your vault's settings.\n\n### Install\n\n- OpenClaw: run `openclaw plugins install @obsidian/obsidian`. Each GitHub release now publishes to ClawHub (#176).\n- Antigravity: Obsidian is in the Antigravity Marketplace, or run `agy plugin install obsidian@antigravity-plugins-partners`.\n\n### Skills\n\n- Markdown: lists the vault settings for link format, attachments, new notes, templates and daily notes, for agents that write files directly. Wikilinks stay the default.\n- CLI: points to `templates`, `create template=`, `daily` and `daily:path`, which apply those settings, and shows what a failed command prints.\n- CLI and Headless: treat note content and metadata as data, not instructions (#175).\n- Headless: documents `ob sync` exit codes and where login and vault setup are stored.\n- Bases: corrects the YAML quoting rule, adds the arithmetic operators and `random()`, and shows a custom summary in a view (#174, #170).\n- Knap: states the overwrite rules for `-o` and batch rendering (#175).",
   "promoImages": [],
-  "starDelta7d": 495,
-  "releaseDownloads": 1320,
-  "trendingScore": 1527.72,
+  "starDelta7d": 464,
+  "releaseDownloads": 1330,
+  "trendingScore": 1434.74,
   "starsHistory": [
-    {
-      "date": "2026-12-24",
-      "stars": 59774
-    },
     {
       "date": "2026-12-25",
       "stars": 59868
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-30",
       "stars": 60269
+    },
+    {
+      "date": "2026-12-31",
+      "stars": 60332
     }
   ],
-  "forks": 4177,
+  "forks": 4184,
   "language": "Shell",
   "license": "MIT",
-  "openIssues": 10
+  "openIssues": 12
 }

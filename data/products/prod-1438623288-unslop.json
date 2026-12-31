@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/97800728?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 35391,
+  "stars": 35796,
   "pushedAt": "2026-12-26T17:09:55Z",
   "topics": [],
   "publishedAt": "2026-11-29T18:07:29.456Z",
@@ -27,14 +27,10 @@
   "promoImages": [
     "https://raw.githubusercontent.com/heydamir/unslop/main/skills/unslop/references/refs/story-dashboard-frames.webp"
   ],
-  "starDelta7d": 2014,
+  "starDelta7d": 2131,
   "releaseDownloads": 0,
-  "trendingScore": 6080.2,
+  "trendingScore": 6431.22,
   "starsHistory": [
-    {
-      "date": "2026-12-24",
-      "stars": 33377
-    },
     {
       "date": "2026-12-25",
       "stars": 33665
@@ -58,10 +54,14 @@
     {
       "date": "2026-12-30",
       "stars": 35391
+    },
+    {
+      "date": "2026-12-31",
+      "stars": 35796
     }
   ],
-  "forks": 2388,
+  "forks": 2417,
   "language": "JavaScript",
   "license": "CC-BY-4.0",
-  "openIssues": 13
+  "openIssues": 15
 }

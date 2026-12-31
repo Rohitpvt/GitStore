@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/14957082?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 140664,
+  "stars": 140788,
   "pushedAt": "2026-12-28T18:09:12Z",
   "topics": [],
   "publishedAt": "2026-12-29T09:39:04.943Z",
@@ -25,14 +25,10 @@
   "sha256": "53297b48d5ecfec7096d5ccfc26862b08e2740c2d8f9dd408c7e6accd3faaa40",
   "releaseNotes": "Release 0.181.0-alpha.34",
   "promoImages": [],
-  "starDelta7d": 813,
-  "releaseDownloads": 126156,
-  "trendingScore": 2505.1,
+  "starDelta7d": 798,
+  "releaseDownloads": 147562,
+  "trendingScore": 2460.44,
   "starsHistory": [
-    {
-      "date": "2026-12-24",
-      "stars": 139851
-    },
     {
       "date": "2026-12-25",
       "stars": 139990
@@ -56,10 +52,14 @@
     {
       "date": "2026-12-30",
       "stars": 140664
+    },
+    {
+      "date": "2026-12-31",
+      "stars": 140788
     }
   ],
-  "forks": 22283,
+  "forks": 22302,
   "language": "Rust",
   "license": "Apache-2.0",
-  "openIssues": 31701
+  "openIssues": 31831
 }

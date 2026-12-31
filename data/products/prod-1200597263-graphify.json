@@ -7,17 +7,17 @@
   "platforms": [
     "plugin"
   ],
-  "version": "v0.9.138",
+  "version": "v0.9.139",
   "assetName": "graphify-self-graph.tar.gz",
   "repoOwner": "Graphify-Labs",
   "repoName": "graphify",
   "repoUrl": "https://github.com/Graphify-Labs/graphify",
-  "downloadUrl": "https://github.com/Graphify-Labs/graphify/releases/download/v0.9.138/graphify-self-graph.tar.gz",
+  "downloadUrl": "https://github.com/Graphify-Labs/graphify/releases/download/v0.9.139/graphify-self-graph.tar.gz",
   "iconUrl": "https://avatars.githubusercontent.com/u/297659074?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 166780,
-  "pushedAt": "2026-12-29T23:56:56Z",
+  "stars": 167335,
+  "pushedAt": "2026-12-30T18:31:34Z",
   "topics": [
     "ai-agents",
     "antigravity",
@@ -28,20 +28,16 @@
     "codex",
     "cursor"
   ],
-  "publishedAt": "2026-12-30T09:22:00.313Z",
+  "publishedAt": "2026-12-31T09:28:45.232Z",
   "description": "Website: graphify.com &nbsp;&middot;&nbsp; Docs: docs.graphify.com\n\nRead this in other languages\n\nEnglish | 简体中文 | 日本語 | 한국어 | Deutsch | Français | Español | हिन्दी | Português | Русский | العربية | فارسی | Italiano | Polski | Nederlands | Türkçe | Українська | Tiếng Việt | Bahasa Indonesia | Svenska | Ελληνικά | Română | Čeština | Suomi | Dansk | Norsk | Magyar | ภาษาไทย | Oʻzbekcha | 繁體中文 | Filipino | עברית\n\nShared codebase context for agents and humans.\n\nTurn your codebase into a queryable knowledge graph. Trace dependencies, understand how components connect, and give your coding agent reusable context across sessions.\n\nStart free, no card required &rarr; &nbsp;&middot;&nbsp; Graphify keeps that graph always-on across your whole SDLC.\n\nType `/graphify` in your AI coding assistant and it maps your entire project (code, docs, PDFs, images, videos) into a **knowledge graph** you can **query instead of grepping** through files.\n\n**Code maps for free, fully local.** Code is parsed with tree-sitter AST: deterministic, no LLM, nothing leaves your machine. (Docs, PDFs, images and video use your assistant's model, or a configured API key, for a semantic pass.)",
-  "assetSizeBytes": 451295,
-  "sha256": "3f24a2405ec0b7646d28fb6b5b8cc203cf59f95944ff85b28531f11a5ce78c73",
-  "releaseNotes": "Call-binding accuracy fixes across several languages, a path-traversal fix in the terse CLI commands, and a bitemporal history correctness fix. The C#, PHP, Swift, Ruby, Kotlin, Java, Scala, C++, and Python changes alter AST-cached extraction output, so the AST cache schema is bumped (72 to 73) and cached extractions for those languages re-run on the first build after upgrading.\n\n### Security\n- **terse** `graphify def` and `graphify chain` read a node's source line by joining the node's `source_file` field to the graph root with no confinement check, so a crafted or shared `graph.json` pointing at `../`, an absolute path, or an in-root symlink could make the command print the contents of files outside the graph root. The read now goes through the same `_resolve_inside` confinement helper the section reader uses, which resolves the path (normalizing `..` and following symlinks) and refuses anything that lands outside the root, while legitimate in-root reads are unaffected. #6379. Thanks @Ayushdevo.\n\n### Call graph\n- **csharp** A same-file `new Type()` or `new Ns.Type()` bound to whichever same-named type was declared last in the file, ignoring namespaces, because the lookup used a file-wide bare-name map. It now binds to the type in scope for the caller's namespace (walking outward and failing closed when ambiguous), and qualified `new Ns.Type()` matches the full path. #6373. Thanks @Gaurav-meena95.\n- **php** A bare `foo()` call could bind to a same-named class method, and a later-defined method could shadow a real free function. PHP is now excluded from method binding for bare calls on both the in-file and cross-file paths, so a bare call reaches only a free function while `$obj->foo()` and `Class::foo()` still bind to the method. #6374. Thanks @Gaurav-meena95.\n- **swift** A bare `foo()` call could bind to an unrelated class method that merely lived in the same file. The free-function caller path now excludes class methods, so a bare call resolves to a free function and only real member calls reach methods. #6375. Thanks @Gaurav-meena95.\n- **ruby** A call on a chained or namespaced `Klass.new(...)` receiver (`Refund.new.pay`, `Billing::Charge.new(o).call`) did not bind to the class's instance method, and an instance receiver could wrongly bind to a `def self.m` singleton. The `.new` receiver is now typed as an instance of its class so the method binds and emits a construction edge, and instance receivers no longer reach singleton methods. #6381, #6380. Thanks @Deepanshu-Mehta.\n- **blood** A namespace-qualified type-method call such as `std.a.Cart.new()` pooled every same-named type across the whole corpus, so it was dropped as ambiguous or bound across namespaces by the same-file tie-breaker. It now respects the leading namespace and only considers types declared under it, mirroring the free-function path. #6388. Thanks @Gaurav-meena95.\n- **kotlin** A chained factory or call-result receiver (`Builder.make().run()`, `this.helper().ping()`) bound its inner call to whatever same-named method was declared last in the file, because the return-type check only ran when the receiver's owner matched the caller's own class. The check now runs for every call-result receiver, resolving through the factory's return-type owner (walking the base chain for inherited methods) and failing closed when the return type is unknown or overloaded rather than guessing. #6357. Thanks @Gaurav-meena95.\n- **java, csharp, scala, cpp** A bare `foo()` call with no receiver could bind to an unrelated class's `foo` method that merely lived in the same file, after the caller's own class, in-file bases, and enclosing classes were exhausted. The lexical fallback and the inferred re-bind now drop same-file methods for these languages, so a bare call reaches only a free function while `this.foo()`, `obj.foo()`, and inherited calls still bind. The C++ half also covers inline methods declared in headers (`.h`, `.cu`, `.cuh`), and a Scala and a C++ header regression t",
+  "assetSizeBytes": 454609,
+  "sha256": "2c5ac5f658080011dddbc12ede916766c8cd2500141e20f24d3651b590dd6257",
+  "releaseNotes": "Fixes for the bitemporal history layer and a stable order for graph diffs, call-binding and name-matching accuracy fixes across several languages, and a fix for an orphaned backup file after a concurrent atomic write. The Python import-rebinding change, a C++ parsing fix for Qt QML macros, and a node-id fix for a nested type colliding with a same-cased method all alter AST-cached extraction output, so the AST cache schema is bumped (73 to 74) and cached extractions re-run on the first build after upgrading; the constructor-resolution and non-ASCII name-matching fixes run in post-cache resolution passes and need no rebuild. History files and SQLite stores written by earlier versions still load; run `graphify history export-sqlite` again on a store exported by 0.9.137 or earlier, so its times are in UTC like the queries (#6404).\n\n### Call graph\n- **python** After the 0.9.138 fix that resolves a capitalized module alias (`import m as M; M.f()`), a later module-level `class` or `def` that rebinds the same name was ignored, so `import mathlib as M` followed by `class M:` still resolved `M.f()` to the module instead of the local class. Each import edge now records whether a later top-level class, def or assignment rebinds the name, and the resolver drops rebound bindings, failing closed across `if`/`else` branches where the binding is conditional. A capitalized alias with no shadowing local still resolves to the module. #6428, #6427. Thanks @Aman-kumar-git12.\n- **extract** A `new X()` whose class declared a static method named like the constructor (a JS/TS `static constructor()`) retargeted the construction edge onto that static method instead of the class. Static methods are now excluded when building the class-to-constructor map, so the edge stays on the class and a direct `X.constructor()` call still binds. #6425, #6419. Thanks @azizur100389.\n- **php** PHP method names are case-insensitive, so a constructor written `__Construct` or `__CONSTRUCT` was not matched as the constructor and a `new X()` edge was not retargeted to it. The constructor lookup now case-folds the method name for PHP (ASCII only, original label preserved), while exact matches keep the existing path. #6426, #6420. Thanks @azizur100389.\n- **extract** Non-ASCII letters (Cyrillic, Greek, accented Latin, CJK) were stripped from the keys used to match a call to its definition, so a call to a non-ASCII-named function or type lost its edge, and two different non-ASCII names could collapse to the same empty key and fabricate a wrong edge. The shared match key now keeps non-ASCII letters across scripts, with NFC normalization so differently composed spellings match, case folded like node ids (`Straße` and `Strasse` stay distinct), and the Greek final sigma folded to a regular sigma. ASCII behavior is unchanged. #6372. Thanks @Elifanny.\n- **extract** Two `new X()` constructions at different lines collapsed to one call site when the construction edge was retargeted to the constructor, because the redirect's dedup key ignored the file and line. The key now includes the source file and location, so each distinct site is kept and the graph builder folds them as usual. #6422, #6416. Thanks @azizur100389.\n- **extract** The constructor lookup used a file's raw extension while the parser used the effective one, so a file whose language is set by a `.graphifyrc` override (for example `.inc` parsed as PHP) did not retarget `new X()` to its constructor. The lookup now uses the effective extension, and `.rake` files map to Ruby's `initialize`. #6423, #6417. Thanks @azizur100389.\n- **blood** A Blood function that made the same qualified call more than once (for example two `Cart.new()` sites) kept only one, because the dispatcher deduplicated by caller and callee alone and dropped the earlier line. The dedup key now includes the call site, so each distinct line is preserved. #6424, #6418. Thanks @azizur100389.\n\n### Extraction\n- **cpp** A C++ class that used Qt's `QML_ELEMENT`, `QML_S",
   "promoImages": [],
-  "starDelta7d": 2299,
-  "releaseDownloads": 615,
-  "trendingScore": 6951.84,
+  "starDelta7d": 2565,
+  "releaseDownloads": 750,
+  "trendingScore": 7750.27,
   "starsHistory": [
-    {
-      "date": "2026-12-24",
-      "stars": 164481
-    },
     {
       "date": "2026-12-25",
       "stars": 164770
@@ -65,10 +61,14 @@
     {
       "date": "2026-12-30",
       "stars": 166780
+    },
+    {
+      "date": "2026-12-31",
+      "stars": 167335
     }
   ],
-  "forks": 16117,
+  "forks": 16159,
   "language": "Python",
   "license": "Apache-2.0",
-  "openIssues": 2119
+  "openIssues": 2122
 }
