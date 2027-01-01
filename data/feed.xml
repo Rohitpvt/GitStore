@@ -6,7 +6,31 @@
     <atom:link href="https://rohitpvt.github.io/GitStore/data/feed.xml" rel="self" type="application/rss+xml" />
     <description>Latest GitHub Releases, AI Agent Skills, Plugins, and Web Apps published on GitStore.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 09:28:45 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 09:48:28 GMT</lastBuildDate>
+    <item>
+      <title>FreeCAD (weekly-2026.12.31)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-5736080-freecad</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-5736080-freecad</guid>
+      <pubDate>Fri, 01 Jan 2027 09:48:28 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Official source code of FreeCAD, a free and opensource multiplatform 3D parametric modeler. | Repo: FreeCAD/FreeCAD | Version: weekly-2026.12.31 | Asset: FreeCAD_weekly-2026.12.31-Windows-x86_64-installer.exe</description>
+    </item>
+    <item>
+      <title>gemini-cli (v0.76.0-nightly.20270101.g4b0312ccb)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
+      <pubDate>Fri, 01 Jan 2027 09:48:28 GMT</pubDate>
+      <category>plugin</category>
+      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.76.0-nightly.20270101.g4b0312ccb | Asset: gemini-cli-bundle.zip</description>
+    </item>
+    <item>
+      <title>context7 (mcpb-v4.9.22)</title>
+      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
+      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
+      <pubDate>Fri, 01 Jan 2027 09:48:28 GMT</pubDate>
+      <category>desktop-app</category>
+      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.22 | Asset: context7.mcpb</description>
+    </item>
     <item>
       <title>rtk (dev-1.4.1-rc.750)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-1139971460-rtk</link>
@@ -48,14 +72,6 @@
       <description>Lightweight coding agent that runs in your terminal | Repo: openai/codex | Version: rust-v0.181.0-alpha.34 | Asset: codex-aarch64-pc-windows-msvc.exe</description>
     </item>
     <item>
-      <title>context7 (mcpb-v4.9.21)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-955620917-context7</guid>
-      <pubDate>Tue, 29 Dec 2026 09:39:04 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Context7 Platform -- Up-to-date docs for AI agents | Repo: upstash/context7 | Version: mcpb-v4.9.21 | Asset: context7.mcpb</description>
-    </item>
-    <item>
       <title>desktop (1.28b)</title>
       <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</link>
       <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-778556932-desktop</guid>
@@ -86,14 +102,6 @@
       <pubDate>Fri, 18 Dec 2026 08:18:33 GMT</pubDate>
       <category>desktop-app</category>
       <description>An extremely fast Python package and project manager, written in Rust. | Repo: astral-sh/uv | Version: 0.14.0 | Asset: uv-aarch64-pc-windows-msvc.zip</description>
-    </item>
-    <item>
-      <title>gemini-cli (v0.74.1)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-968197216-gemini-cli</guid>
-      <pubDate>Fri, 18 Dec 2026 08:18:33 GMT</pubDate>
-      <category>plugin</category>
-      <description>An open-source AI agent that brings the power of Gemini directly into your terminal. | Repo: google-gemini/gemini-cli | Version: v0.74.1 | Asset: gemini-cli-bundle.zip</description>
     </item>
     <item>
       <title>Understand-Anything (v2.10.6)</title>
@@ -134,14 +142,6 @@
       <pubDate>Sun, 06 Dec 2026 08:17:32 GMT</pubDate>
       <category>web-template</category>
       <description>A website where user can submit resume and get selected in one go, a source of truth. | Repo: Gurjyot-gurz/TalentFlow_Project | Version: main | Asset: TalentFlow</description>
-    </item>
-    <item>
-      <title>FreeCAD (26.3)</title>
-      <link>https://rohitpvt.github.io/GitStore/product.html?id=prod-5736080-freecad</link>
-      <guid isPermaLink="true">https://rohitpvt.github.io/GitStore/product.html?id=prod-5736080-freecad</guid>
-      <pubDate>Fri, 04 Dec 2026 03:12:59 GMT</pubDate>
-      <category>desktop-app</category>
-      <description>Official source code of FreeCAD, a free and opensource multiplatform 3D parametric modeler. | Repo: FreeCAD/FreeCAD | Version: 26.3 | Asset: FreeCAD_26.3-Windows-x86_64-installer.exe</description>
     </item>
     <item>
       <title>Roo-Code (v3.54.0)</title>

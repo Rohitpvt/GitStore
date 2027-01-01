@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/28293365?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 362931,
+  "stars": 363956,
   "pushedAt": "2026-12-28T16:13:44Z",
   "topics": [],
   "publishedAt": "2026-12-01T07:47:32.033Z",
@@ -27,14 +27,10 @@
   "promoImages": [
     "https://skills.sh/b/mattpocock/skills"
   ],
-  "starDelta7d": 5769,
+  "starDelta7d": 6265,
   "releaseDownloads": 0,
-  "trendingScore": 17349.24,
+  "trendingScore": 18837.24,
   "starsHistory": [
-    {
-      "date": "2026-12-25",
-      "stars": 357162
-    },
     {
       "date": "2026-12-26",
       "stars": 357691
@@ -58,10 +54,14 @@
     {
       "date": "2026-12-31",
       "stars": 362931
+    },
+    {
+      "date": "2027-01-01",
+      "stars": 363956
     }
   ],
-  "forks": 30686,
+  "forks": 30788,
   "language": "Shell",
   "license": "MIT",
-  "openIssues": 245
+  "openIssues": 255
 }

@@ -17,7 +17,7 @@
   "featured": false,
   "verifiedOwner": false,
   "stars": 386,
-  "pushedAt": "2026-12-31T09:27:36Z",
+  "pushedAt": "2026-12-31T18:27:27Z",
   "topics": [],
   "publishedAt": "2026-11-29T18:07:29.456Z",
   "description": "| Tool                                                          | Status    |\n\n| ------------------------------------------------------------- | --------- |\n\n| Claude Code | Supported |\n\n| Cursor                              | Supported |\n\n| GitHub Copilot CLI   | Supported |\n\n| OpenAI Codex               | Supported |\n\n| Grok Build                | Supported |\n\n| Kimi Code                                 | Supported |",
@@ -25,14 +25,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 8,
+  "starDelta7d": 6,
   "releaseDownloads": 0,
-  "trendingScore": 54.35,
+  "trendingScore": 48.35,
   "starsHistory": [
-    {
-      "date": "2026-12-25",
-      "stars": 378
-    },
     {
       "date": "2026-12-26",
       "stars": 380
@@ -56,9 +52,13 @@
     {
       "date": "2026-12-31",
       "stars": 386
+    },
+    {
+      "date": "2027-01-01",
+      "stars": 386
     }
   ],
-  "forks": 101,
+  "forks": 102,
   "language": "TypeScript",
   "license": "NOASSERTION",
   "openIssues": 95

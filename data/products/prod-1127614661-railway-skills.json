@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/66716858?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 350,
+  "stars": 348,
   "pushedAt": "2026-12-18T19:19:47Z",
   "topics": [
     "agents",
@@ -29,14 +29,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 1,
+  "starDelta7d": 0,
   "releaseDownloads": 0,
-  "trendingScore": 21.18,
+  "trendingScore": 18.17,
   "starsHistory": [
-    {
-      "date": "2026-12-25",
-      "stars": 349
-    },
     {
       "date": "2026-12-26",
       "stars": 349
@@ -48,6 +44,10 @@
     {
       "date": "2026-12-30",
       "stars": 350
+    },
+    {
+      "date": "2027-01-01",
+      "stars": 348
     }
   ],
   "forks": 57,
