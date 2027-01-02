@@ -31,14 +31,10 @@
   "sha256": "8438b95a0e2c532e8d2b3fb11345382f67377625f493d3243ee6b11a04056c35",
   "releaseNotes": "Pre-release of the Continue VS Code extension (final-release cleanup).",
   "promoImages": [],
-  "starDelta7d": 35,
-  "releaseDownloads": 8501,
-  "trendingScore": 162.91,
+  "starDelta7d": 25,
+  "releaseDownloads": 8537,
+  "trendingScore": 132.92,
   "starsHistory": [
-    {
-      "date": "2026-12-26",
-      "stars": 36733
-    },
     {
       "date": "2026-12-27",
       "stars": 36743
@@ -62,10 +58,14 @@
     {
       "date": "2027-01-01",
       "stars": 36768
+    },
+    {
+      "date": "2027-01-02",
+      "stars": 36768
     }
   ],
-  "forks": 5670,
+  "forks": 5671,
   "language": "TypeScript",
   "license": "Apache-2.0",
-  "openIssues": 906
+  "openIssues": 910
 }

@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/14312869?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 11127,
+  "stars": 11141,
   "pushedAt": "2027-01-01T02:15:17Z",
   "topics": [],
   "publishedAt": "2026-12-02T17:07:36.102Z",
@@ -28,14 +28,10 @@
     "https://krita.org/images/krita-logo-light.svg",
     "https://krita.org/images/hero-image-50.webp"
   ],
-  "starDelta7d": 68,
+  "starDelta7d": 65,
   "releaseDownloads": 0,
-  "trendingScore": 240.19,
+  "trendingScore": 231.19,
   "starsHistory": [
-    {
-      "date": "2026-12-26",
-      "stars": 11059
-    },
     {
       "date": "2026-12-27",
       "stars": 11076
@@ -59,15 +55,19 @@
     {
       "date": "2027-01-01",
       "stars": 11127
+    },
+    {
+      "date": "2027-01-02",
+      "stars": 11141
     }
   ],
   "linkHealth": {
     "ok": true,
     "status": 200,
-    "checkedAt": "2027-01-01T09:48:35.007Z",
+    "checkedAt": "2027-01-02T09:11:31.907Z",
     "error": ""
   },
-  "forks": 993,
+  "forks": 994,
   "language": "C++",
   "license": "GPL-3.0",
   "openIssues": 0

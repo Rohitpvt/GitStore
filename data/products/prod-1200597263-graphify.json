@@ -7,17 +7,17 @@
   "platforms": [
     "plugin"
   ],
-  "version": "v0.9.139",
+  "version": "v0.9.140",
   "assetName": "graphify-self-graph.tar.gz",
   "repoOwner": "Graphify-Labs",
   "repoName": "graphify",
   "repoUrl": "https://github.com/Graphify-Labs/graphify",
-  "downloadUrl": "https://github.com/Graphify-Labs/graphify/releases/download/v0.9.139/graphify-self-graph.tar.gz",
+  "downloadUrl": "https://github.com/Graphify-Labs/graphify/releases/download/v0.9.140/graphify-self-graph.tar.gz",
   "iconUrl": "https://avatars.githubusercontent.com/u/297659074?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 167717,
-  "pushedAt": "2026-12-30T18:31:34Z",
+  "stars": 168307,
+  "pushedAt": "2027-01-01T14:54:31Z",
   "topics": [
     "ai-agents",
     "antigravity",
@@ -28,20 +28,16 @@
     "codex",
     "cursor"
   ],
-  "publishedAt": "2026-12-31T09:28:45.232Z",
+  "publishedAt": "2027-01-02T09:11:25.803Z",
   "description": "Website: graphify.com &nbsp;&middot;&nbsp; Docs: docs.graphify.com\n\nRead this in other languages\n\nEnglish | 简体中文 | 日本語 | 한국어 | Deutsch | Français | Español | हिन्दी | Português | Русский | العربية | فارسی | Italiano | Polski | Nederlands | Türkçe | Українська | Tiếng Việt | Bahasa Indonesia | Svenska | Ελληνικά | Română | Čeština | Suomi | Dansk | Norsk | Magyar | ภาษาไทย | Oʻzbekcha | 繁體中文 | Filipino | עברית\n\nShared codebase context for agents and humans.\n\nTurn your codebase into a queryable knowledge graph. Trace dependencies, understand how components connect, and give your coding agent reusable context across sessions.\n\nStart free, no card required &rarr; &nbsp;&middot;&nbsp; Graphify keeps that graph always-on across your whole SDLC.\n\nType `/graphify` in your AI coding assistant and it maps your entire project (code, docs, PDFs, images, videos) into a **knowledge graph** you can **query instead of grepping** through files.\n\n**Code maps for free, fully local.** Code is parsed with tree-sitter AST: deterministic, no LLM, nothing leaves your machine. (Docs, PDFs, images and video use your assistant's model, or a configured API key, for a semantic pass.)",
-  "assetSizeBytes": 454609,
-  "sha256": "2c5ac5f658080011dddbc12ede916766c8cd2500141e20f24d3651b590dd6257",
-  "releaseNotes": "Fixes for the bitemporal history layer and a stable order for graph diffs, call-binding and name-matching accuracy fixes across several languages, and a fix for an orphaned backup file after a concurrent atomic write. The Python import-rebinding change, a C++ parsing fix for Qt QML macros, and a node-id fix for a nested type colliding with a same-cased method all alter AST-cached extraction output, so the AST cache schema is bumped (73 to 74) and cached extractions re-run on the first build after upgrading; the constructor-resolution and non-ASCII name-matching fixes run in post-cache resolution passes and need no rebuild. History files and SQLite stores written by earlier versions still load; run `graphify history export-sqlite` again on a store exported by 0.9.137 or earlier, so its times are in UTC like the queries (#6404).\n\n### Call graph\n- **python** After the 0.9.138 fix that resolves a capitalized module alias (`import m as M; M.f()`), a later module-level `class` or `def` that rebinds the same name was ignored, so `import mathlib as M` followed by `class M:` still resolved `M.f()` to the module instead of the local class. Each import edge now records whether a later top-level class, def or assignment rebinds the name, and the resolver drops rebound bindings, failing closed across `if`/`else` branches where the binding is conditional. A capitalized alias with no shadowing local still resolves to the module. #6428, #6427. Thanks @Aman-kumar-git12.\n- **extract** A `new X()` whose class declared a static method named like the constructor (a JS/TS `static constructor()`) retargeted the construction edge onto that static method instead of the class. Static methods are now excluded when building the class-to-constructor map, so the edge stays on the class and a direct `X.constructor()` call still binds. #6425, #6419. Thanks @azizur100389.\n- **php** PHP method names are case-insensitive, so a constructor written `__Construct` or `__CONSTRUCT` was not matched as the constructor and a `new X()` edge was not retargeted to it. The constructor lookup now case-folds the method name for PHP (ASCII only, original label preserved), while exact matches keep the existing path. #6426, #6420. Thanks @azizur100389.\n- **extract** Non-ASCII letters (Cyrillic, Greek, accented Latin, CJK) were stripped from the keys used to match a call to its definition, so a call to a non-ASCII-named function or type lost its edge, and two different non-ASCII names could collapse to the same empty key and fabricate a wrong edge. The shared match key now keeps non-ASCII letters across scripts, with NFC normalization so differently composed spellings match, case folded like node ids (`Straße` and `Strasse` stay distinct), and the Greek final sigma folded to a regular sigma. ASCII behavior is unchanged. #6372. Thanks @Elifanny.\n- **extract** Two `new X()` constructions at different lines collapsed to one call site when the construction edge was retargeted to the constructor, because the redirect's dedup key ignored the file and line. The key now includes the source file and location, so each distinct site is kept and the graph builder folds them as usual. #6422, #6416. Thanks @azizur100389.\n- **extract** The constructor lookup used a file's raw extension while the parser used the effective one, so a file whose language is set by a `.graphifyrc` override (for example `.inc` parsed as PHP) did not retarget `new X()` to its constructor. The lookup now uses the effective extension, and `.rake` files map to Ruby's `initialize`. #6423, #6417. Thanks @azizur100389.\n- **blood** A Blood function that made the same qualified call more than once (for example two `Cart.new()` sites) kept only one, because the dispatcher deduplicated by caller and callee alone and dropped the earlier line. The dedup key now includes the call site, so each distinct line is preserved. #6424, #6418. Thanks @azizur100389.\n\n### Extraction\n- **cpp** A C++ class that used Qt's `QML_ELEMENT`, `QML_S",
+  "assetSizeBytes": 456016,
+  "sha256": "de624666810c70362d4a20efb8e9e5e6c884988737debd93600de4f8fb204ca4",
+  "releaseNotes": "## 0.9.140 (2026-12-31)\n\nCall-binding fixes for Python, Swift and Java, a Lua extraction fix for functions written as assignments, `.zsh` files now extracted as shell source, and three CLI input-validation guards. The Lua, Swift and Java changes alter AST-cached extraction output, so the AST cache schema is bumped (74 to 75) and cached Lua, Swift and Java extractions re-run on the first build after upgrading. The Python capitalized-submodule fix runs in a post-cache resolution pass, and the `.zsh` change routes a new extension to the unchanged bash extractor, so neither needs a rebuild; the CLI guards are in the command layer and do not touch extraction.\n\n### Call graph\n- **python** A capitalized, unaliased `from pkg import CapMod` submodule import did not resolve `CapMod.run()` to the module, and a capitalized module reference in a dispatch table (`{'c': CapMod.run}`, `import Config` then `Config.load`) emitted no indirect call, both because the capitalized-receiver path did not consult submodule imports. Unaliased submodule imports now bind their capitalized name so the call resolves, and dispatch-table values resolve capitalized module aliases, capitalized module names and capitalized submodules as inferred indirect calls. A local class, a package `__init__.py` re-export, or an aliased import still takes precedence, so a capitalized receiver that is not a bound module emits no edge. #6421. Thanks @ZoneDawn.\n- **swift** A call made directly on a freshly constructed instance (`Service().fetch()`) bound only to the type, not to the method, so the call edge to `Service.fetch` was missing. The constructed type is now derived from the construction expression and the call binds to that type's method as an inferred edge. It fails closed when the type is unknown, when the receiver is a method result (`make().fetch()`), or when two project types share the name, and a chained `A().b().c()` binds the inner call without fabricating an edge for the outer call on the method result. #6439, #6436. Thanks @aryanbonigala.\n- **java** A method that declared a local variable of some type and used it did not record a reference from the method to that type, so impact queries (\"which methods use `Item`?\") missed local-variable uses. Local-variable declarations now emit `references` edges to their types, including declarations without an initializer, for-each loop variables, try-with-resources and catch locals, and their generic arguments. `var` and in-scope type parameters are skipped, and unknown types are treated the same as in the existing parameter, field and return contexts. #6432, #6430. Thanks @marcatkin.\n\n### Extraction\n- **lua** A Lua function written as an assignment (`local validate = function() ... end`, `M.setup = function() ... end`, or a function in a table constructor) was not extracted as a function node, so it had no node and its calls were lost; only statement-form `function foo() end` declarations were found. Assignment-form functions are now extracted with the correct name and ownership for the local, global, table-field and nested-table forms, a non-function assignment (`x = 5`) and a computed key mint no node, and a declaration that appears both as a statement and an assignment collapses to one node. Lua imports are now read from `require` calls rather than the text of a local declaration, which also drops false imports from `require` text inside strings and comments. #6336, #6335. Thanks @Ayushraj06-bit.\n- **extract** `.zsh` files were not recognized as shell source, so they were not classified as code, collected, or extracted, and their functions and calls were absent from the graph (only extensionless zsh scripts with a shebang were handled). `.zsh` now routes to the unchanged bash extractor across the detection, dispatch and language-family tables, so its functions and intra-file call edges extract like `.sh` and `.bash`. #6348, #2825. Thanks @ferqis.\n\n### CLI\n- **cli** `graphify check-update` passed its argument straight",
   "promoImages": [],
-  "starDelta7d": 2668,
-  "releaseDownloads": 982,
-  "trendingScore": 8059.86,
+  "starDelta7d": 2934,
+  "releaseDownloads": 1232,
+  "trendingScore": 8858.36,
   "starsHistory": [
-    {
-      "date": "2026-12-26",
-      "stars": 165049
-    },
     {
       "date": "2026-12-27",
       "stars": 165373
@@ -65,10 +61,14 @@
     {
       "date": "2027-01-01",
       "stars": 167717
+    },
+    {
+      "date": "2027-01-02",
+      "stars": 168307
     }
   ],
-  "forks": 16186,
+  "forks": 16236,
   "language": "Python",
   "license": "Apache-2.0",
-  "openIssues": 2134
+  "openIssues": 2171
 }

@@ -16,7 +16,7 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/128464815?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 82606,
+  "stars": 82643,
   "pushedAt": "2026-09-18T07:16:11Z",
   "topics": [
     "agent-skills",
@@ -34,14 +34,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 351,
+  "starDelta7d": 336,
   "releaseDownloads": 0,
-  "trendingScore": 1072.67,
+  "trendingScore": 1027.67,
   "starsHistory": [
-    {
-      "date": "2026-12-26",
-      "stars": 82255
-    },
     {
       "date": "2026-12-27",
       "stars": 82307
@@ -65,10 +61,14 @@
     {
       "date": "2027-01-01",
       "stars": 82606
+    },
+    {
+      "date": "2027-01-02",
+      "stars": 82643
     }
   ],
-  "forks": 10698,
+  "forks": 10709,
   "language": "Python",
   "license": "NONE",
-  "openIssues": 2020
+  "openIssues": 2019
 }

@@ -16,8 +16,8 @@
   "iconUrl": "https://avatars.githubusercontent.com/u/101910870?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 5950,
-  "pushedAt": "2026-12-06T14:50:49Z",
+  "stars": 5952,
+  "pushedAt": "2027-01-02T02:21:24Z",
   "topics": [
     "android",
     "f-droid",
@@ -34,14 +34,10 @@
     "https://hosted.weblate.org/widget/neo-store/matrix-auto.svg",
     "https://api.star-history.com/svg?repos=NeoApplications/Neo-Store&type=Date"
   ],
-  "starDelta7d": 25,
-  "releaseDownloads": 122794,
-  "trendingScore": 123.54,
+  "starDelta7d": 22,
+  "releaseDownloads": 123334,
+  "trendingScore": 126.55,
   "starsHistory": [
-    {
-      "date": "2026-12-26",
-      "stars": 5925
-    },
     {
       "date": "2026-12-27",
       "stars": 5930
@@ -65,10 +61,14 @@
     {
       "date": "2027-01-01",
       "stars": 5950
+    },
+    {
+      "date": "2027-01-02",
+      "stars": 5952
     }
   ],
-  "forks": 203,
+  "forks": 202,
   "language": "Kotlin",
   "license": "GPL-3.0",
-  "openIssues": 128
+  "openIssues": 125
 }

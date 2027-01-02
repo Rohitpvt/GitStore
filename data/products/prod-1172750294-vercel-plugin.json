@@ -25,14 +25,10 @@
   "sha256": null,
   "releaseNotes": "",
   "promoImages": [],
-  "starDelta7d": 6,
+  "starDelta7d": 4,
   "releaseDownloads": 0,
-  "trendingScore": 48.35,
+  "trendingScore": 42.35,
   "starsHistory": [
-    {
-      "date": "2026-12-26",
-      "stars": 380
-    },
     {
       "date": "2026-12-27",
       "stars": 382
@@ -56,9 +52,13 @@
     {
       "date": "2027-01-01",
       "stars": 386
+    },
+    {
+      "date": "2027-01-02",
+      "stars": 386
     }
   ],
-  "forks": 102,
+  "forks": 101,
   "language": "TypeScript",
   "license": "NOASSERTION",
   "openIssues": 95

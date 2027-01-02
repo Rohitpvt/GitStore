@@ -7,17 +7,17 @@
   "platforms": [
     "plugin"
   ],
-  "version": "v0.76.0-nightly.20270101.g4b0312ccb",
+  "version": "v0.76.0-nightly.20270102.g4b0312ccb",
   "assetName": "gemini-cli-bundle.zip",
   "repoOwner": "google-gemini",
   "repoName": "gemini-cli",
   "repoUrl": "https://github.com/google-gemini/gemini-cli",
-  "downloadUrl": "https://github.com/google-gemini/gemini-cli/releases/download/v0.76.0-nightly.20270101.g4b0312ccb/gemini-cli-bundle.zip",
+  "downloadUrl": "https://github.com/google-gemini/gemini-cli/releases/download/v0.76.0-nightly.20270102.g4b0312ccb/gemini-cli-bundle.zip",
   "iconUrl": "https://avatars.githubusercontent.com/u/161781182?v=4",
   "featured": false,
   "verifiedOwner": false,
-  "stars": 110507,
-  "pushedAt": "2027-01-01T01:59:53Z",
+  "stars": 110532,
+  "pushedAt": "2027-01-02T01:34:34Z",
   "topics": [
     "ai",
     "ai-agents",
@@ -27,20 +27,16 @@
     "mcp-client",
     "mcp-server"
   ],
-  "publishedAt": "2027-01-01T09:48:28.550Z",
+  "publishedAt": "2027-01-02T09:11:25.803Z",
   "description": "https://github.com/google-gemini/gemini-cli/actions/workflows/ci.yml\n\nhttps://github.com/google-gemini/gemini-cli/actions/workflows/chained_e2e.yml\n\nhttps://www.npmjs.com/package/@google/gemini-cli\n\nhttps://github.com/google-gemini/gemini-cli/blob/main/LICENSE\n\nhttps://codewiki.google/github.com/google-gemini/gemini-cli?utm_source=badge&utm_medium=github&utm_campaign=github.com/google-gemini/gemini-cli\n\n**Read before installing — Gemini CLI status & tool guide**\n\n- **Enterprise Code Assist only:** Designed for **Gemini Code Assist Standard / Enterprise** licenses and **Code Assist for GitHub** on Google Cloud (your access remains unchanged).\n\n- **No free tier or Google AI plans:** Free individual access and **Google AI Pro / Ultra** (Google One) moved to Antigravity CLI on June 18, 2026 (transition post).",
-  "assetSizeBytes": 12802067,
-  "sha256": "ebf35d81cebdbf42842af1170932ab5078d57d051c6d84c4c06cca8c0c2c1a32",
-  "releaseNotes": "**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.76.0-nightly.20261230.g4b0312ccb...v0.76.0-nightly.20270101.g4b0312ccb",
+  "assetSizeBytes": 12802087,
+  "sha256": "60b7f1d14568029f243268652b20a97de051c49b032c527d12a878c18b4d7da8",
+  "releaseNotes": "**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.76.0-nightly.20270101.g4b0312ccb...v0.76.0-nightly.20270102.g4b0312ccb",
   "promoImages": [],
-  "starDelta7d": 229,
-  "releaseDownloads": 596,
-  "trendingScore": 741.05,
+  "starDelta7d": 235,
+  "releaseDownloads": 571,
+  "trendingScore": 758.96,
   "starsHistory": [
-    {
-      "date": "2026-12-26",
-      "stars": 110278
-    },
     {
       "date": "2026-12-27",
       "stars": 110297
@@ -64,10 +60,14 @@
     {
       "date": "2027-01-01",
       "stars": 110507
+    },
+    {
+      "date": "2027-01-02",
+      "stars": 110532
     }
   ],
-  "forks": 15287,
+  "forks": 15299,
   "language": "TypeScript",
   "license": "Apache-2.0",
-  "openIssues": 952
+  "openIssues": 951
 }
